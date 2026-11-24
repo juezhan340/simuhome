@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+  <defs>
+    <marker id="sr9" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="sr9blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .head{font-size:20px;font-weight:700;fill:#0f172a}
+      .body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .tiny{font-size:14px;fill:#64748b}
+      .label{font-size:14px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1280" height="820" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Surface 是 derive 之前的可见节点序列</text>
+  <text x="44" y="80" class="sub">Session 先维护 Surface；deriveMessages() 再读取 Surface，把事件投影成模型消息。</text>
+
+  <rect x="42" y="112" width="350" height="530" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="217" y="150" text-anchor="middle" class="head">Session Event Log</text>
+  <text x="217" y="177" text-anchor="middle" class="small">完整追加记录，原始事件都在这里</text>
+
+  <rect x="72" y="203" width="290" height="42" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="217" y="230" text-anchor="middle" class="body">System</text>
+  <rect x="72" y="254" width="290" height="42" rx="9" fill="#ffedd5" stroke="#fb923c" stroke-dasharray="5 4"/>
+  <text x="217" y="281" text-anchor="middle" class="body">Message A</text>
+  <rect x="72" y="305" width="290" height="42" rx="9" fill="#ffedd5" stroke="#fb923c" stroke-dasharray="5 4"/>
+  <text x="217" y="332" text-anchor="middle" class="body">Message B</text>
+  <rect x="72" y="356" width="290" height="42" rx="9" fill="#ffedd5" stroke="#fb923c" stroke-dasharray="5 4"/>
+  <text x="217" y="383" text-anchor="middle" class="body">Message C</text>
+  <rect x="72" y="407" width="290" height="42" rx="9" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="217" y="434" text-anchor="middle" class="body">Message D</text>
+  <rect x="72" y="458" width="290" height="42" rx="9" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="217" y="485" text-anchor="middle" class="body">Message E</text>
+  <rect x="72" y="509" width="290" height="52" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="217" y="540" text-anchor="middle" class="body">Checkpoint S（新追加）</text>
+  <text x="217" y="598" text-anchor="middle" class="tiny">A/B/C 从未被删除</text>
+
+  <rect x="468" y="112" width="350" height="530" rx="20" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.4"/>
+  <text x="643" y="150" text-anchor="middle" class="head">Surface</text>
+  <text x="643" y="177" text-anchor="middle" class="small">当前可见事件的 seq 顺序</text>
+
+  <rect x="498" y="203" width="290" height="55" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="643" y="237" text-anchor="middle" class="body">seq(System)</text>
+  <rect x="498" y="273" width="290" height="61" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="643" y="299" text-anchor="middle" class="body">seq(Checkpoint S)</text>
+  <text x="643" y="322" text-anchor="middle" class="tiny">replace(A … C)</text>
+  <rect x="498" y="349" width="290" height="55" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="643" y="383" text-anchor="middle" class="body">seq(Message D)</text>
+  <rect x="498" y="419" width="290" height="55" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="643" y="453" text-anchor="middle" class="body">seq(Message E)</text>
+
+  <text x="643" y="520" text-anchor="middle" class="small">这里存的是 seq 成员与顺序</text>
+  <text x="643" y="548" text-anchor="middle" class="small">消息正文仍在 Event Log 中</text>
+  <text x="643" y="590" text-anchor="middle" class="tiny">A/B/C 不在 surface.nodes 中</text>
+
+  <rect x="894" y="112" width="344" height="530" rx="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.4"/>
+  <text x="1066" y="150" text-anchor="middle" class="head">Message History</text>
+  <text x="1066" y="177" text-anchor="middle" class="small">deriveMessages() 生成的 Message[]</text>
+
+  <rect x="922" y="203" width="288" height="55" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="1066" y="237" text-anchor="middle" class="body">System</text>
+  <rect x="922" y="273" width="288" height="61" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="1066" y="299" text-anchor="middle" class="body">Checkpoint S</text>
+  <text x="1066" y="322" text-anchor="middle" class="tiny">摘要文本</text>
+  <rect x="922" y="349" width="288" height="55" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="1066" y="383" text-anchor="middle" class="body">Message D</text>
+  <rect x="922" y="419" width="288" height="55" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="1066" y="453" text-anchor="middle" class="body">Message E</text>
+
+  <text x="1066" y="520" text-anchor="middle" class="small">这才是发给模型的 messages</text>
+  <text x="1066" y="548" text-anchor="middle" class="small">A/B/C 不在这里</text>
+
+  <path d="M392 360 L458 360" stroke="#475569" stroke-width="2.4" fill="none" marker-end="url(#sr9)"/>
+  <text x="425" y="342" text-anchor="middle" class="label">应用 append / replace</text>
+
+  <path d="M818 360 L884 360" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#sr9blue)"/>
+  <text x="851" y="342" text-anchor="middle" class="label">deriveMessages()</text>
+
+  <rect x="42" y="690" width="1196" height="96" rx="17" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="68" y="724" class="head">重点</text>
+  <text x="68" y="753" class="body">Surface 在 derive 之前就存在；它维护当前可见事件成员与顺序。Message History 是 derive 之后的结果。</text>
+  <text x="68" y="777" class="tiny">遮蔽只改变 Surface 成员；A/B/C 的原始事件仍留在 Event Log。</text>
+</svg>

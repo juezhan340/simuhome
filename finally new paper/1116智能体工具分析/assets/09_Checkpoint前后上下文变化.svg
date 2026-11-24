@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="980" viewBox="0 0 1280 980">
+  <defs>
+    <marker id="ctx9" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="ctx9blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .phase{font-size:21px;font-weight:700;fill:#0f172a}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}
+      .body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .tiny{font-size:14px;fill:#64748b}
+      .label{font-size:14px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1280" height="980" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Checkpoint 前后：上下文如何打包</text>
+  <text x="44" y="80" class="sub">压缩前使用完整可见历史；压缩中生成摘要 S；压缩后用 Checkpoint-S 接替 A+B+C。</text>
+
+  <rect x="42" y="105" width="1196" height="210" rx="19" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="68" y="140" class="phase">① 压缩前：正常组装上下文</text>
+  <rect x="70" y="165" width="420" height="118" rx="15" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="280" y="197" text-anchor="middle" class="head">Session 当前可见历史</text>
+  <text x="280" y="235" text-anchor="middle" class="body">System　A　B　C　D　E</text>
+  <text x="280" y="262" text-anchor="middle" class="tiny">A+B+C 是待压缩旧消息</text>
+
+  <rect x="540" y="183" width="190" height="82" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="635" y="216" text-anchor="middle" class="head">上下文组装</text>
+  <text x="635" y="244" text-anchor="middle" class="small">生成模型请求</text>
+
+  <rect x="790" y="165" width="418" height="118" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="999" y="197" text-anchor="middle" class="head">模型看到的 messages</text>
+  <text x="999" y="235" text-anchor="middle" class="body">System　A　B　C　D　E</text>
+  <text x="999" y="262" text-anchor="middle" class="tiny">全部旧消息都进入本轮上下文</text>
+
+  <path d="M490 224 L530 224" stroke="#3b82f6" stroke-width="2.3" fill="none" marker-end="url(#ctx9blue)"/>
+  <path d="M730 224 L780 224" stroke="#475569" stroke-width="2.3" fill="none" marker-end="url(#ctx9)"/>
+
+  <rect x="42" y="340" width="1196" height="245" rx="19" fill="#fffdf7" stroke="#eab308" stroke-width="2.2"/>
+  <text x="68" y="375" class="phase">② 压缩中：旧消息变成 checkpoint</text>
+
+  <rect x="70" y="402" width="250" height="132" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="195" y="436" text-anchor="middle" class="head">选择旧消息</text>
+  <text x="195" y="469" text-anchor="middle" class="body">A + B + C</text>
+  <text x="195" y="500" text-anchor="middle" class="tiny">D+E 保持原文</text>
+
+  <rect x="360" y="402" width="250" height="132" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="485" y="436" text-anchor="middle" class="head">摘要模型</text>
+  <text x="485" y="469" text-anchor="middle" class="body">生成文本摘要 S</text>
+  <text x="485" y="500" text-anchor="middle" class="tiny">只输出摘要内容</text>
+
+  <rect x="650" y="402" width="270" height="132" rx="15" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="785" y="436" text-anchor="middle" class="head">生成 Checkpoint S</text>
+  <text x="785" y="469" text-anchor="middle" class="body">用摘要接替 A+B+C</text>
+  <text x="785" y="500" text-anchor="middle" class="tiny">成为当前历史中的一个节点</text>
+
+  <rect x="960" y="402" width="248" height="132" rx="15" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="1084" y="436" text-anchor="middle" class="head">原始日志保留</text>
+  <text x="1084" y="469" text-anchor="middle" class="body">A+B+C 仍然存在</text>
+  <text x="1084" y="500" text-anchor="middle" class="tiny">不进入新的可见历史</text>
+
+  <path d="M320 468 L350 468" stroke="#475569" stroke-width="2.3" fill="none" marker-end="url(#ctx9)"/>
+  <path d="M610 468 L640 468" stroke="#475569" stroke-width="2.3" fill="none" marker-end="url(#ctx9)"/>
+  <text x="946" y="391" text-anchor="end" class="tiny">完整日志与当前可见历史是两套视图</text>
+
+  <rect x="42" y="615" width="1196" height="238" rx="19" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="68" y="650" class="phase">③ 压缩后：用新的可见历史组装上下文</text>
+  <rect x="70" y="676" width="420" height="138" rx="15" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+  <text x="280" y="708" text-anchor="middle" class="head">Session 当前可见历史</text>
+  <text x="280" y="746" text-anchor="middle" class="body">System　Checkpoint-S　D　E</text>
+  <text x="280" y="777" text-anchor="middle" class="tiny">A+B+C 已被 Checkpoint-S 接替</text>
+
+  <rect x="540" y="704" width="190" height="82" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="635" y="737" text-anchor="middle" class="head">上下文组装</text>
+  <text x="635" y="765" text-anchor="middle" class="small">重新生成请求</text>
+
+  <rect x="790" y="676" width="418" height="138" rx="15" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+  <text x="999" y="708" text-anchor="middle" class="head">模型看到的 messages</text>
+  <text x="999" y="746" text-anchor="middle" class="body">System　S　D　E</text>
+  <text x="999" y="777" text-anchor="middle" class="tiny">后续新增 F：System + S + D + E + F</text>
+
+  <path d="M490 745 L530 745" stroke="#3b82f6" stroke-width="2.3" fill="none" marker-end="url(#ctx9blue)"/>
+  <path d="M730 745 L780 745" stroke="#475569" stroke-width="2.3" fill="none" marker-end="url(#ctx9)"/>
+
+  <rect x="42" y="884" width="1196" height="62" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="68" y="910" class="body">重点：压缩前模型看到 A+B+C；压缩中 A+B+C 被摘要 S 接替；压缩后模型看到 Checkpoint-S + D+E。</text>
+  <text x="68" y="934" class="tiny">原始消息仍可审计，但不会继续进入新的上下文打包路径。</text>
+</svg>

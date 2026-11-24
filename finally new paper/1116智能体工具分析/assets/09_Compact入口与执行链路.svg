@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <marker id="arrowCompactEntry" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:30px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .head{font-size:20px;font-weight:700;fill:#0f172a}
+      .body{font-size:15px;fill:#334155}
+      .small{font-size:14px;fill:#475569}
+      .label{font-size:14px;font-weight:600;fill:#475569}
+    </style>
+  </defs>
+  <rect width="1400" height="920" rx="22" fill="#ffffff"/>
+  <text x="48" y="54" class="title">DSH Compact 的入口与执行链路</text>
+  <text x="48" y="84" class="sub">compact 是用户命令和运行时服务，不是模型可见的 Tool；自动、溢出、手动和程序范围最终共享同一压缩后端。</text>
+
+  <rect x="60" y="125" width="285" height="118" rx="17" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="202" y="160" text-anchor="middle" class="head">用户命令 /compact</text>
+  <text x="202" y="190" text-anchor="middle" class="body">Agent 空闲时立即压缩</text>
+  <text x="202" y="217" text-anchor="middle" class="small">命令事件不进入模型历史</text>
+
+  <rect x="385" y="125" width="285" height="118" rx="17" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="527" y="160" text-anchor="middle" class="head">自动 Token 压力</text>
+  <text x="527" y="190" text-anchor="middle" class="body">agent/pre-step 检查阈值</text>
+  <text x="527" y="217" text-anchor="middle" class="small">请求派生之前触发</text>
+
+  <rect x="710" y="125" width="285" height="118" rx="17" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="852" y="160" text-anchor="middle" class="head">Context Overflow</text>
+  <text x="852" y="190" text-anchor="middle" class="body">agent/request-error 恢复</text>
+  <text x="852" y="217" text-anchor="middle" class="small">只有 Surface 推进才重试</text>
+
+  <rect x="1035" y="125" width="305" height="118" rx="17" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="1187" y="160" text-anchor="middle" class="head">compactRegion</text>
+  <text x="1187" y="190" text-anchor="middle" class="body">程序选择明确历史范围</text>
+  <text x="1187" y="217" text-anchor="middle" class="small">面向调用方，不由模型调用</text>
+
+  <path d="M202 243 L202 285 L700 285 L700 330" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+  <path d="M527 243 L527 285 L700 285 L700 330" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+  <path d="M852 243 L852 285 L700 285 L700 330" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+  <path d="M1187 243 L1187 285 L700 285 L700 330" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+
+  <rect x="425" y="340" width="550" height="145" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2.4"/>
+  <text x="700" y="380" text-anchor="middle" class="head">CompactionEngine</text>
+  <text x="700" y="412" text-anchor="middle" class="body">compactIfNeeded · compactNow · compactRegion</text>
+  <text x="700" y="443" text-anchor="middle" class="small">共享 Token Meter、选区验证、持久锁和同一事务</text>
+  <text x="700" y="469" text-anchor="middle" class="small">默认压缩阈值约为窗口的 80%，近期 16% 原文保留</text>
+
+  <path d="M700 485 L700 535" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+
+  <rect x="65" y="550" width="365" height="175" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="247" y="588" text-anchor="middle" class="head">1. 可选 Tool Result 修剪</text>
+  <text x="247" y="620" text-anchor="middle" class="body">超长结果 → 头部 + 中间省略 + 尾部</text>
+  <text x="247" y="650" text-anchor="middle" class="body">不调用模型，可能直接解除压力</text>
+  <text x="247" y="680" text-anchor="middle" class="small">原结果保留在 Session Log</text>
+  <text x="247" y="704" text-anchor="middle" class="small">新结果通过 sourceEventSeqs 引用原文</text>
+
+  <rect x="495" y="550" width="365" height="175" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="677" y="588" text-anchor="middle" class="head">2. 旧历史摘要</text>
+  <text x="677" y="620" text-anchor="middle" class="body">最旧平衡范围 → 一条摘要</text>
+  <text x="677" y="650" text-anchor="middle" class="body">最近消息逐字保留</text>
+  <text x="677" y="680" text-anchor="middle" class="small">一次 purpose=compaction 模型请求</text>
+  <text x="677" y="704" text-anchor="middle" class="small">复用 System、Tools 和旧消息前缀</text>
+
+  <rect x="925" y="550" width="410" height="175" rx="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="1130" y="588" text-anchor="middle" class="head">3. Checkpoint 进入模型视图</text>
+  <text x="1130" y="620" text-anchor="middle" class="body">user/message + &lt;compacted-summary&gt;</text>
+  <text x="1130" y="650" text-anchor="middle" class="body">后面接最近保留的原文消息</text>
+  <text x="1130" y="680" text-anchor="middle" class="small">旧事件仍留在 Event Log</text>
+  <text x="1130" y="704" text-anchor="middle" class="small">回放可确定性重建同一 Surface</text>
+
+  <path d="M430 637 L485 637" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+  <path d="M860 637 L915 637" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowCompactEntry)"/>
+
+  <rect x="210" y="790" width="980" height="78" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="700" y="823" text-anchor="middle" class="body">模型工具面中没有 compact_context；压缩由宿主命令、运行时压力或程序 API 发起。</text>
+  <text x="700" y="850" text-anchor="middle" class="small">这使压缩成为运行时控制能力，而不是模型可以任意调用的业务工具。</text>
+</svg>

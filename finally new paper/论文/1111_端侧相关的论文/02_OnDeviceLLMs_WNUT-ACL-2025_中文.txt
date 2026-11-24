@@ -1,0 +1,486 @@
+            端侧大语言模型在家庭助手中的双重角色：意图检测与
+          回复生成
+
+       Rune Birkmose* Nathan Mørkeberg Reece* EsbenHofstedt Norvin*
+       JohannesBjerva Mike Zhang 丹麦奥尔堡大学 {rbirkm20, nreece20,
+                                †              *
+
+       enorvi20}@student.aau.dk †jjz@cs.aau.dk
+
+
+
+
+               摘要                         效，但它们也可能过于僵化，有时要求用户输
+  本文研究在仅使用资源受限的纯CPU边缘                     入精确措辞，并产生重复或缺乏个性化的回答。
+  硬件上运行时，基于合成但具有领域代表
+  性数据微调的大语言模型（LLM）能否同                         近年来，端侧计算的发展——加之模型压
+  时完成（i）槽位与意图检测和（ii）智能                    缩与量化技术的进步（Liang et al., 2021;
+  家居助手的自然语言回复生成这两项任务。                     Gholami et al., 2022; Lang et al., 2024）——
+  我们微调LLM以同时生成JSON动作调用                    为更小但仍具能力的语言模型在商用硬件上运
+  和文本回复。实验表明，16位和8位量化变
+                                          行铺平了道路。这些模型具有隐私优势，并允
+  体在槽位与意图检测上保持高准确率，并
+                                          许以较低延迟进行可定制的本地推理。然而，
+  在生成文本中维持较强的语义连贯性；而
+                                          在严格的内存和计算约束下部署一个能力强的
+  4位模型虽保留生成流畅性，但在设备服务
+  分类准确率上出现明显下降。针对含噪人
+                                          模型仍然具有挑战性。基于Transformer的
+  类（非合成）提示和域外意图的进一步评                      大规模语言模型（Vaswani et al., 2017），
+  估证实了模型的泛化能力，准确率约为                       尤其是LLMs（Touvron et al., 2023;
+  80–86%。虽然平均推理时间为每查询5–                   Dubey et al., 2024; Bai et al., 2023; Yang
+  6秒——对于单次命令尚可接受，但对于多                     et al., 2024; Groeneveld et al., 2024），已
+  轮对话则不够理想——但我们的结果证实，                     在从问答到文本生成等任务中展现出卓越的能
+  端侧LLM无需依赖专用硬件即可有效统一                     力（Arora et al., 2024; Yin et al., 2024），
+  家庭自动化的命令理解和灵活回复生成。                      但通常需要大量硬件资源，这使其局限于基于
+                                          云的服务或大型计算集群。
+
+
+                                            本文探讨了一个经过微调的较小LLM能
+1 引言                                      否提供家庭助手所必需的两项能力——准确识
+近年来，智能家居技术和物联网设备迅速普及， 别用户想要什么（即槽位和意图检测），以及
+预计到2024年底，联网设备数量将从166亿台 自然的文本回复——同时完全在CPU和内存有
+增长至188亿台（IoT Analytics，2024）。亚            限的边缘设备上运行。通过将这些任务统一到
+马逊、谷歌和苹果等主要提供商通常将语音识                      一个端到端系统中，我们消除了对独立的领域
+别和意图检测交由云服务器处理，这引发了用                      特定分类模块和模板化回复的需求，专注于效
+户对隐私、数据所有权以及对专有生态系统依                      率、稳健的语言理解以及JSON动作输出的严
+赖的担忧（BBCNews，2025）。家庭助理的                  格正确性。
+传统解决方案往往依赖专门的领域特定分类器
+来进行槽位与意图检测（SID），并配合模板                         此外，我们不再使用经典的SID数据集和
+化的系统回复。虽然这些方法可能高                          其他通用的口语理解基准。相反，我们研究
+                                          LLM是否能直接应用于数字助理软件。为此，
+  作者对本工作贡献均等。
+  *                                       我们采用开源的
+
+                                     57
+             第十届噪声与用户生成文本研讨会论文集，第57–67页 2025年5月3日 ©2025 计
+             算语言学协会
+Home Assistant软件1 作为我们评估的黄金标准，                                                    Test
+                                                            分区           训练                总计
+面向真实世界的设备‑服务对和可操作的JSON输出。                                                23,372   5,843   29,215
+                                                            分类
+                                                            LLM          33,361   2,435   35,796
+
+
+贡献。 我们的贡献可以总结如下：2 1 我们证                                 表1：聚合训练/测试划分。对于分类基线，原始训
+明，一个0.5B的LLM可以被微调，从而已经                                  练集的20%被用作测试数据（在移除多意图样本
+能够以高准确率联合处理SID和响应生成。2                                   后）。大语言模型使用了完整的合成数据；其中
+通过对模型进行量化（从16位到8位和4位），                                  2,435条保留为测试集。
+我们量化了在仅CPU的边缘硬件上内存使用、
+准确性和生成流畅性之间的权衡。3 我们在合 3 方法论
+成数据、人类查询和域外任务上评估了该方法，
+                      我们的目标是将家庭助理的两个核心功能集成到
+确认了稳健的泛化能力。
+                      一个单一模型中：
+
+2 相关工作                                                   • 槽位与意图检测：模型输出一个有效的JSON
+槽位与意图检测。传统的口语理解（SLU）方法                                   对象，映射到所需的服务（意图）和设备（槽
+通常使用领域特定的分类或序列标注方法分别处                                    位）对：
+理SID（Zhang and Wang, 2016; Wang et
+                                                           {"service": "light.turn_on", "device":
+al., 2018; Weld et al., 2022; Qin et al., 2021;            "light.living_room", "assistant": "好
+Pham et al., 2023）。更近期的基于                                  的，正在打开客厅的灯。"}
+Transformer的解决方案统一了这两项任务，
+利用上下文嵌入来提高性能（Castellucci et
+al., 2019; van der Goot et al., 2021; Stoica             • 自然语言生成：模型还会生成文本响应，
+et al., 2021; Arora et al., 2024），并使用
+                                                         以确认或详述其操作，如上述示例所示。
+BERT等模型（Devlin et al., 2019）。然而，
+                                                         随后，该文本可传递至例如文本转语音模
+这些解决方案中的许多仍然假定使用定制的序列
+                                                         型。
+标注数据集或全尺寸的Transformer后端。我
+们的工作与面向SLU采用更具表现力的
+                                                        传统分类器仅处理设备‑服务分类，不生成任
+Transformer模型的转变相一致，但我们把推
+                                                        何文本。对于面向用户的文本，基线方法将依
+理推到本地环境，同时还加入了动态文本生成。
+                                                        赖模板化响应。
+在边缘设备上运行LLM。尽管训练大规模
+LLM仍然需要大量计算资源，但已有许多工
+                                                        3.1 数据与预处理
+作探索将其部署到边缘硬件上的策略。
+                                                        据我们所知，目前尚无专门针对Home
+Haris等人（2024）提出了基于FPGA的加速
+                                                        Assistant软件的人工整理数据集。因此，我们
+器，以降低LLM推理的内存开销。Zhang等
+                                                        依赖合成数据。我们使用一个公开可用的合成数
+人（2024）将LLM分布到多个低功耗设备上                                  据集（acon96，2024），该数据集包含35,840个
+以提高吞吐量。Dhar等人（2024）的一项实                                 合成示例，旨在模拟Home Assistant命令。每
+证占用研究表明，即使7B参数的模型，如果                                    个实例包含：
+压缩不够充分，也可能给嵌入式硬件带来压力。
+我们的方法使用更小的LLM（0.5B–1.5B参数）                               • 一个用户提示：例如，“打开厨房灯”，“将
+并配合权重量化，表明只要领域足够专门化，                                     恒温器设为22度”。
+配备8GB RAM的近商用设备即可同时处理意                                   •一个有效的JSON操作，包含对应Ho
+图分类和文本生成。                                                me Assistant调用的服务和设备字段。
+  1
+   https://github.com/home-assistant/core2我们在以下地
+址发布了所有代码和模型：https://github. com/Run396/P9。               • A自然语言响应：例如，对已执行操作的复
+                                                         述或确认。
+                                                   58
+                                                                         CPU   T/Q（秒） 负载（秒）
+  模型                    准确率      BERTScore           模型
+  基线                                                 基线
+  SVC 分类器                                            SVC分类器                4      <1      —
+    服务                    76.6           —           DistilBERT            4      <1      —
+    设备                    45.4           —
+                                                     Qwen2.5‑0.5B（16位）     4     6.25   ±3.2
+  DistilBERT
+                          98.8           —           Qwen2.5‑1.5B（16位）     4    10.81   ±5.6
+     服务                                              Qwen2.5‑0.5B（8位）      4     5.50   ±3.2
+     设备                   47.9           —
+                                                     Qwen2.5‑1.5B（8位）      4    10.32   ±5.6
+  Qwen2.5‑0.5B（16位）       98.8         0.84
+                                                     Qwen2.5‑0.5B（16位）     2     8.49   ±5.6
+  Qwen2.5‑0.5B（8位）        98.4         0.79
+  Qwen2.5‑0.5B（4位量化）      81.7         0.88          Qwen2.5‑1.5B（16位）     2    17.72   ±5.6
+                                                     Qwen2.5‑0.5B（8位）      2     7.89   ±5.6
+  Qwen2.5‑1.5B（16位量化）     96.9         0.84          Qwen2.5‑1.5B（8位）      2    16.11   ±5.6
+  Qwen2.5‑1.5B（8位量化）      96.5         0.83
+  Qwen2.5‑1.5B（4位量化）      90.7         0.82        表3：计算时间。不同CPU核心数和量化级别下
+表 2：合成测试数据上的槽位/意图检测与自然语言生成                         500个样本每次查询的平均时间（T/Q）。加载时
+结果。准确率基于JSON精确匹配。BERTScore衡量生                      间为模型初始化。
+成文本与标准参考文本之间的语义相似度。
+
+                                                   以及 Qwen2.5‑1.5B‑Instruct（Yang 等，
+   完整示例见图1（附录A）。我们对数据                              2024）。我们使用 AdamW 优化器以 2 × 10−5
+集进行分层，保持其固有的不平衡性（某些设                               的学习率配合余弦调度器对两个模型微调一个轮
+                                                   次，批量大小为4。最大序列长度设置为2,048个
+备类型和服务出现得更频繁）。共有38个服务
+                                                   token。我们使用 HuggingFace
+标签和858个设备标签。我们按照表1所示划
+                                                   Transformers 库（Wolf 等，2020）在
+分训练集和测试集。LLM的最终训练集包含
+                                                   NVIDIA L4（24GB）GPU 上进行训练。
+∼33k个示例，我们预留了2,435个合成样本
+用于评估。请注意，对于基于分类的基线方法， 量化。在微调并获得原始16位模型后，我们
+我们将训练集和测试集分开，以分别预测服务                               使用bitsandbytes为每个模型生成两个量化
+和设备，而非作为单一预测，最终得到双倍的                               版本：NF8和NF4（Dettmersetal.,2024）。3
+测试数据（5,843个样本；排除多意图示例）。                            这使我们能够在不同内存约束下比较准确性、
+输入仅包含用户消息，不包含系统消息。更详                               生成质量和推理速度。
+细的数据分布见表6（附录B）。
+                                                   3.3 评估
+                                                   槽位‑意图检测准确率。SID 必须通过近乎精
+3.2 模型                                             确的字符串匹配来正确识别，因为 JSON 调用
+基线分类器。我们在用户提示词的TF‑IDF特征上                           会被下游的家庭自动化系统消费。因此，我们
+训练了一个来自Scikit‑Learn的Linear SVC（                    解析模型输出中的服务字段和设备字段；如果
+Pedregosa等，2011）。该分类器输出拼接的设备‑                      它们与金标准标注完全匹配，则计为正确。任
+服务对，随后被包装为JSON。此外，我们还微调
+                                                   何不匹配或无效的 JSON 都会导致错误。
+了DistilBERT（Sanh等，2019）用于分类。我们
+                                                     相反，对于分类任务，我们使用相同的分
+使用transformers库（Wolf等，2020）进行微调。
+                                                   类模型分别预测服务和设备，并取平均准确率。
+我们使用AdamW优化器、学习率 3×10−4 训练1个
+epoch，批大小为64，在NVIDIA A10（24GB）
+GPU上运行。两个模型均不具备生成能力，因此面                            文本生成质量。对于使用LLMs生成的自然语
+向用户的文本为模板化生成。                                      言回复，我们使用BERTScore将每个生成的
+                                                   回复与参考回复进行比较（Zhangetal., 2020）。
+
+小型大语言模型。我们使用用户‑助手配对的聊天                                 3
+                                                        参见 https://github.com/
+式格式进行训练。我们主要使用                                     bitsandbytes-foundation/bitsandbytes。我们还使用了
+Qwen2.5‑0.5B‑Instruct 模型                           双重量化。
+
+                                              59
+    模型             准确率      BERTScore              模型             准确率      BERTScore
+    Qwen2.5‑0.5B     80.0         0.76             Qwen2.5‑0.5B     84.0         0.68
+    Qwen2.5‑1.5B     86.7         0.74             Qwen2.5‑1.5B     86.4         0.66
+
+表 4：域外查询结果。在 60 个 OOD 样本上的准确                  表 5：人类生成查询的结果。在 81 个真实用户查询
+率和 BERTScore。                                 上的准确率和 BERTScore。
+
+
+推理环境。我们在具有8GB RAM、最多四个                        次查询高达 10–17 秒），这对于多轮对话中的
+CPU核心的设备上模拟仅使用CPU的配置。                         实时使用可能处于临界水平。
+我们在500个样本的子集上测量平均推理时间， 4.4 域外意图
+同时改变量化级别和CPU核心数量。      在表 4中，我们评估了 60 个域外查询，这些
+                                              查询涉及训练集中未出现的新设备类型或服务。
+4 结果                                          0.5B 模型的准确率为 80.0%，而 1.5B 模型为
+4.1 槽位与意图检测                                   86.7%，BERTScore 分别为 0.76 和 0.74。
+表2展示了0.5B和1.5B大语言模型在不同量化级                     结果表明，1.5B 模型对不熟悉领域的泛化能
+别下的SID性能，并与SVC和DistilBERT基线进                  力稍好一些，但两者相比域内性能均有所下降。
+行了对比。对于0.5B模型，16位和8位变体达到
+了接近完美的准确率（∼ 99%）。4位版本降至                       4.5 人类提示
+81.7%，但仍优于SVC基线（平均准确率61.0%）                   最后，我们在81条人工编写的提示词上测试了每
+和DistilBERT基线（平均准确率73.4%）。                    个模型。十名参与者（年龄23–69岁）提供了他
+                                              们向家庭助手发出的典型指令，包括不完整或含
+   有趣的是，对于更大的1.5B模型，16位和                      糊的措辞。表5显示，0.5B模型达到了84.0%的
+8位变体分别达到了96.9%和96.5%的准确率，                     准确率，而1.5B模型略高，为86.4%。
+而4位版本则为90.7%。因此，虽然较小的                         BERTScore约为0.66–0.68。与合成数据之间的
+0.5B模型在域内实际上能获得更高的原始准确                        差距反映了真实用户查询具有更多变化和噪声数
+率，但1.5B模型仍具有竞争力，并且在某些域                        据。
+外测试中（见下一节）表现更好。
+                                              5 讨论
+4.2 自然语言生成                                    尽管在合成测试集上表现近乎完美，表4和表
+尽管4比特模型在SID准确率上表现不佳，表                         5显示，在真实或域外查询中准确率下降至
+2显示0.5B的4比特变体具有最高的                            80–86%。这一差异可能源于处理自发性人类
+BERTScore（0.88）。这表明，虽然它可能                     措辞、缺失位置或设备细节以及真正新颖的设
+对设备/服务字段分类错误，但生成的文本仍                          备类型所带来的困难。尽管如此，结果仍超过
+然流畅且语义上接近目标。同时，8比特版本                          了SVC和DistilBERT基线。
+在0.5B模型上的BERTScore下降（0.79），
+而在1.5B模型上保持稳定（0.83）。定性样本                           有趣的是，尽管4位模型能够生成流畅的自
+表明，量化中的微小变化可以改变生成文本的                          然语言响应（在0.5B的情况下通常获得最高的
+风格和词汇选择。                                      BERTScore），但其分类准确率却有所下降。
+                                              这凸显出，将模型量化到极端水平对结构化预测
+4.3 推理时间与内存                                   的负面影响可能大于对开放式文本生成的影响。
+表 3总结了不同模型大小、量化和 CPU 核心
+设置下的推理速度。8 位模型仅比 16 位模型                            在速度方面，1.5B 模型在 OOD 数据上带
+略快（0.5B 模型在 4 核上为 5.5 秒 vs. 6.25              来了持续的准确率提升，但也会使推理时间最
+秒）。将 CPU 核心数从 2 增加到 4 可使延迟                    多增加 2–3×。对于单轮命令，每次查询 5–6
+大约减半。1.5B 模型耗时更长（每                            秒或许可以接受，但多轮对话则需要更快或
+
+                                         60
+更高效的策略。未来的工作可以探索参数高效                  参考文献
+微调、上下文截断或高级量化（例如 8 位 +                acon96. 2024. Home Assistant Requests 数据集。
+                                      h
+部分 4 位分层）来缩短推理时间。                     ttps://huggingface.co/datasets/acon96/Home-Assistant-Requests。
+                                      访问日期：2025年。
+
+                                      Gaurav Arora, Shreya Jain, and SrujanaMerugu. 2024.大语
+6 结论                                  言模型时代的意图检测. arXiv
+                                      preprintarXiv:2410.01627.
+我们展示了LLM可以在家庭自动化领域同时
+执行SID和自然语言响应生成。在8GB RA                JinzeBai, ShuaiBai, Yunfei Chu, Zeyu Cui, Kai
+                                      Dang,Xiaodong Deng,YangFan,Wenbin Ge,Yu Han,
+M、仅CPU环境下的实验表明，8位量化很大                 FeiHuang, et al.2023. Qwen技术报告.
+程度上保留了域内准确率（高达99%）和良好                 ArXivpreprint, abs/2309.16609.
+的文本流畅性，而4位量化尽管保留了良好的                  BBC News.2025. 苹果支付9500万美元就Siri“监听”
+生成能力，却引入了显著的分类错误。我们进                  诉讼达成和解。
+
+一步展示了对人类编写提示和域外任务的良好                  Giuseppe Castellucci, Valentina Bellomaria, Andrea
+                                      Favalli, and Raniero Romagnoli. 2019. 基于BERT联合模
+泛化能力，准确率约为80–86%。然而，每次
+                                      型的多语言意图检测与槽位填充。arXiv预印本
+查询5–6秒的推理时间表明，此处实现的基于                 arXiv:1907.02884。
+LLM的助手尚未理想地适用于边缘设备上的                  Tim Dettmers, Artidoro Pagnoni, Ari Holtzman,
+快速多轮对话。未来工作可以改进这些模型以                  and Luke Zettlemoyer. 2024. QLoRA：量化大语言
+实现更快、更内存高效的推理，从而赋能隐私                  模型的高效微调。神经信息处理系统进展，36。
+保护且灵活的家庭自动化助手。
+                                      JacobDevlin, Ming-WeiChang, KentonLee,
+                                      andKristinaToutanova.2019. BERT：用于语言理解
+                                      的深度双向Transformer预训练。载于2019年北
+局限性                                   美计算语言学协会分会会议论文集：人类语言技术，
+                                      第1卷（长论文与短论文），第4171–4186页，明
+我们对合成数据的使用可能限制了用户提示的多
+                                      尼苏达州明尼阿波利斯。计算语言学协会。
+样性；虽然我们通过人类编写的查询部分缓解了
+这一问题，但数据覆盖范围仍然是一个挑战。该
+模型还依赖于结构有效的JSON输出。实际使用                NobelDhar,Bobin Deng, DanLo, XiaofengWu,
+                                      LiangZhao, andKun Suo.2024. 在边缘设备上部署大型
+中可能需要回退逻辑来处理格式错误或不完整的
+                                      语言模型的实证分析与资源占用研究. ACM会议录.
+响应。此外，我们聚焦于单一领域（家庭自动化）；
+扩展到更广泛或开放式的任务可能需要更大的模
+                       Abhimanyu Dubey, AbhinavJauhri, Abhinav
+型，并且在仅CPU约束下可能导致性能下降。  Pandey,AbhishekKadian,
+                       AhmadAl-Dahle,AieshaLetman,Akhil Mathur, Alan
+                       Schelten, AmyYang, AngelaFan, et al.2024.
+                       Llama 3 模型系列. ArXiv预印本, abs/2407.21783.
+伦理考量
+                                      Amir Gholami, Sehoon Kim, Zhen Dong, Zhewei
+我们预计本工作不会引发任何重大伦理问题。
+                                      Yao, Michael W Mahoney, and Kurt Keutzer.
+其主要应用领域为家庭自动化，所用数据集为                  2022. 高效神经网络推理的量化方法综述. 载于低功耗计
+合成数据或在知情同意下由用户提供的数据。                  算机视觉，第291–326页. Chapman and Hall/CRC.
+尽管如此，在面向用户的应用中部署生成式模
+                                      Dirk Groeneveld, Iz Beltagy, Evan Walsh, Akshita Bhagia,
+型时，仍需谨慎对待虚构或错误回复以及用户                  Rodney Kinney, Oyvind Tafjord, Ananya Jha, Hamish
+数据隐私等问题。                              Ivison, Ian Magnusson, Yizhong Wang, Shane Arora,
+                                      David Atkinson, Russell Authur, Khyathi Chandu, Arman
+                                      Cohan, Jennifer Dumas, Yanai Elazar, Yuling Gu, Jack
+致谢                                    Hessel, Tushar Khot, William Merrill, Jacob Morrison,
+                                      Niklas Muen‑ nighoff, Aakanksha Naik, Crystal Nam,
+MZ 和 JB 获得 VILLUM FONDEN 研究资助         Matthew Peters, Valentina Pyatkin, Abhilasha
+（VIL57392）的支持。                        Ravichander, Dustin Schwenk, Saurabh Shah, William
+                                      Smith,
+
+                                 61
+  Emma Strubell, Nishant Subramani, Mitchell                    Rob van der Goot、Ibrahim Sharaf、
+  Worts‑man, Pradeep Dasigi, Nathan Lambert,                    Aizhan Imankulova、Ahmet Üstün、
+  Kyle Richardson, Luke Zettlemoyer, Jesse
+                                                                Marija Stepanovi´c、Alan Ramponi、Siti
+  Dodge, Kyle Lo, Luca Soldaini, Noah Smith, and
+  Hannaneh Hajishirzi. 2024. OLMo：加速语言模型科
+                                                                Oryza Khairunnisa、Mamoru Komachi 和
+  学。载于第62届计算语言学协会年会论文集（第1卷：                                     Barbara Plank。2021。从掩码语言建模到翻译：
+  长论文），第15789–15809页，泰国曼谷。计算语言学                                 非英语辅助任务提升零样本口语理解。载于2021
+  协会。                                                           年北美计算语言学协会分会：人类语言技术会议论
+Jude Haris，Rappy Saha，Wenhao Hu，和 José                          文集，第 2479–2497 页，在线。计算语言学协会。
+Cano。2024年。为边缘设备设计高效的LLM加速器。
+arXiv预印本arXiv:2408.00462。                                       A Vaswani, N Shazeer, N Parmar, JUszkoreit, L Jones,
+                                                                A Gomez, L Kaiser, 和 I Polosukhin. 2017. 注意力就是你所
+IoT Analytics。2024年。连接的IoT设备数量。
+                                                                需要的一切。载于神经信息处理系统进展 (NIPS)。
+https://iot-analytics.com/number-connected-iot-devices/。
+访问日期：2024‑10‑16。
+
+                                                                Yu Wang, Yilin Shen, 和 Hongxia Jin. 2018. 一
+Jiedong Lang，Zhehao Guo，和 Shuyu                                 种基于双模型的RNN语义帧解析模型用于意图检
+Huang。2024年。关于大语言模型量化技术的综                                       测和槽填充。载于2018年北美计算语言学协会分
+合研究。arXiv预印本arXiv:2411.02530。                                   会会议论文集：人类语言技术，第2卷（短论文），
+                                                                第309–314页，新奥尔良，路易斯安那州。计算语
+Tailin Liang，John Glossner，Lei Wang，Shaobo                      言学协会。
+Shi，和 Xiaotong Zhang。2021年。深度神经网络加速的
+剪枝与量化：综述。Neurocomputing，461:370–403。                            Henry Weld, Xiaoqi Huang, Siqu Long, Josiah
+                                                                Poon, 和 Soyeon Caren Han. 2022. 自然语言理解
+Fabian Pedregosa，Gaël Varoquaux，Alexandre Gramfort，             中联合意图检测和槽填充模型的综述。ACM计算综
+Vincent Michel，Bertrand Thirion，Olivier Grisel，
+                                                                述，55(8):1–38。
+Mathieu Blondel，Peter Prettenhofer，Ron Weiss，
+Vincent Dubourg，等。2011年。Scikit‑learn：Python中的机
+器学习。the Journalof machine Learningresearch，12:2825–2830。
+                                                                Thomas Wolf, Lysandre Debut, Victor
+                                                                Sanh, Julien Chaumond, Clement
+                                                                Delangue, Anthony Moi, Pierric Cistac, Ti
+Thinh Pham、Chi Tran 和 Dat Quoc Nguyen。
+                                                                m Rault, Remi Louf, Morgan Funtowicz, J
+2023。MISCA：一种带有意图‑槽位协同注意力的多
+                                                                oe Davison, Sam Shleifer, Patrick von
+意图检测与槽填充联合模型。载于计算语言学协会发
+                                                                Platen, Clara Ma, Yacine Jernite, Julien Plu,
+现：EMNLP 2023，第 12641–12650 页，新加坡。
+                                      Canwen Xu, Teven Le Scao, Sylvain
+计算语言学协会。Libo Qin、Tianbao Xie、
+Wanxiang Che 和 Ting Liu。2021。口语理解综述： Gugger, Mariama Drame, Quentin Lhoest,
+最新进展与新前沿。arXiv 预印本                    and Alexander Rush. 2020. Transformers:
+arXiv:2103.03095。Victor Sanh、Lysandre State‑of‑the‑art natural language
+Debut、Julien Chaumond 和 Thomas Wolf。                            processing.In Proceedingsof the 2020Conference
+                                                                on EmpiricalMethodsinNaturalLanguage
+2019。Distilbert，bert 的蒸馏版本：更小、更快、                               Processing: SystemDemonstrations, pages 38–45,
+                                                                Online.Associationfor Computational
+更便宜、更轻量。arXiv 预印本 arXiv:1910.01108。                             Linguistics.AnYang, BaosongYang, and
+                                                                Beichen Zhang.2024. Qwen2.5TechnicalReport.
+Anda Stoica、Tibor Kadar、Camelia Le                              arXiv preprintarXiv:2412.15115.ShangjianYin,
+mnaru、Rodica Potolea 和 Mihaela Dîn¸                             Peijie Huang, YuhongXu, HaojingHuang, and
+                                                                JiatianChen. 2024. Do large
+soreanu。2021。面向罗马尼亚语家庭助手的基于胶                                    languagemodelsunderstand multi-intent spoken
+囊网络架构的意图检测与槽填充。Sensors，
+                                                                language?arXivpreprint arXiv:2403.04481.Mingjin
+                                                                Zhang, JiannongCao, Xiaoming Shen, andZeyang
+21(4):1230。Hugo Touvron、Louis Martin、                           Cui. 2024. Edgeshard: Efficient llm
+Kevin Stone、Peter Albert、Amjad Almahairi、                       inference via collaborative edge c
+Yasmine Babaei、Nikolay Bashlykov、                               omputing. arXivpreprint ar
+Soumya Batra、Prajjwal Bhargava、Shruti                           Xiv:2405.14371.Tianyi Zhang, Varsha Kishore,
+Bhosale 等。2023。Llama 2：开放基础模型与微                                 FelixWu, Kilian Q.Weinberger, and Yoav
+                                                                Artzi.2020. BERTScore:Evaluating text
+调对话模型。ArXiv 预印本，abs/2307.09288。                                 generationwith BERT. In International
+                                                                Conference on Learning Representations.
+                                                           62
+张晓东和王厚峰。2016年。面向口语理解的一种
+意图确定与槽填充联合模型。载于国际人工智能联
+合会议论文集（IJCAI），第16卷，第2993–
+2999页。
+
+
+
+
+                            63
+A 数据示例
+我们在图1中展示了一个数据示例。
+
+
+
+
+                   64
+[
+    {
+        "来自": "系统",
+                 "你是一个 'Al', 控制房屋中设备的有用AI助手。
+        "值":
+        请按指示完成以下任务，或回答以下
+        仅使用所提供信息回答问题。\n服务：cover.close_cover()，
+        cover.open_cover()， cover.stop_cover()， cover.toggle()， lock.lock()，
+        lock.unlock()， media_player.media_next_track(),   media_player.media_pause(),
+        media_player.media_play()， media_player.media_play_pause(),
+        media_player.media_previous_track(),   media_player.media_stop(),
+        media_player.toggle(),  media_player.turn_off(),  media_player.turn_on(),
+        media_player.volume_down()、media_player.volume_mute()、
+        media_player.volume_up(),    switch.toggle(),   switch.turn_off(),
+        switch.turn_on(),   timer.cancel(),   timer.pause(),  timer.start(duration),
+        vacuum.pause(),   vacuum.return to base(),
+                                        _   _         vacuum.start(),  vacuum.stop()
+        设备：media_player.harman_kardon_aura            'Harman Kardon Glass Speaker'
+      =待机；vol=0.88\ntimer.kitchen_烤箱     “厨房烤箱定时器” =
+       已启用\nlock.office     _柜子“办公室柜锁” = 已解锁
+       cover.master _卧室“主卧” = 已关闭
+       vacuum.hallway_neato   ‘走廊扫地机器人’ = 已对接
+       switch.basement_灯       ‘地下室灯开关’ = 关闭"
+    },
+    {
+       "来自": "用户" ,
+       "值":       “反转主卧百叶窗”
+    },
+    {
+       “from”： “assistant” ,
+       “value”：“正在按请求切换主卧状态\n
+        ```homeassistant
+           {
+               \"service\": \"cover.toggle\",
+               "target_device": "cover.master_bedroom"
+          }
+        ```"
+    }
+]
+
+
+图 1：数据示例。图中展示了来自acon96 （2024）数据集的一个数据示例。
+
+
+
+
+                                             65
+B 数据分布详细说明
+我们在表6中展示了更详细的数据集分布。
+
+
+
+
+                      66
+           类别                                    总数据集       Test
+           climate.set    _fan_mode                  1080     0
+           climate.set_humidity                      1080     0
+           climate.set    _hvac_mode                 1080     0
+           climate.set_temperature                   1000     0
+           cover.close                                385    35
+           cover.open                                 395    40
+           cover.stop                                 320    25
+           cover.toggle                               365    25
+           fan.decrease_speed                         360    60
+           fan.increase_speed                         300    40
+           fan.toggle                                 390    85
+           fan.turn   _off                            390    70
+           fan.turn   _on                             405    60
+           light.toggle                               450    90
+           light.turn_off                            2535   600
+           light.turn_on                            11940   150
+           lock.lock                                  200   125
+           lock.unlock                                185   125
+           media_player.media_next_track               55    25
+           media_player.media_pause                    55    25
+           media_player.media_play                     70    25
+           media_player.media_previous_track           55    25
+           media_player.media_停止                       55    25
+           media_player.关闭                             25    25
+           media_player.打开                             40    40
+           media_player.音量_调低                          65    35
+           media_player.音量_静音                          60    30
+           media_player.音量_调高                          85    40
+           switch.toggle                              250    50
+           switch.turn     _off                       500   175
+           switch.turn     _on                        540   165
+           timer.cancel                               600     0
+           timer.start                                600     0
+           todo.add      _item                       1560     0
+           vacuum.pause                                15     0
+           vacuum.return         _to_base             150     0
+           vacuum.start                               370   220
+           vacuum.stop                                 15     0
+
+表 6：服务类别详细分布。 完整数据集与 LLM 测试子集对比
+
+
+
+
+                                            67
+

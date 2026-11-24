@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <marker id="arrowLoop" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowLoopPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowLoopOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowLoopGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:34px;font-weight:700;fill:#0f172a}
+      .sub{font-size:17px;fill:#475569}
+      .actor{font-size:19px;font-weight:700;fill:#0f172a}
+      .head{font-size:20px;font-weight:700;fill:#0f172a}
+      .body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .label{font-size:16px;fill:#0f172a}
+      .life{stroke:#94a3b8;stroke-width:1.6;stroke-dasharray:7 6}
+      .flow{stroke:#475569;stroke-width:2.2;fill:none;marker-end:url(#arrowLoop)}
+      .purple{stroke:#7c3aed;stroke-width:2.4;fill:none;marker-end:url(#arrowLoopPurple)}
+      .orange{stroke:#ea580c;stroke-width:2.4;fill:none;marker-end:url(#arrowLoopOrange)}
+      .green{stroke:#059669;stroke-width:2.4;fill:none;marker-end:url(#arrowLoopGreen)}
+      .dashed{stroke:#64748b;stroke-width:2.1;stroke-dasharray:7 5;fill:none;marker-end:url(#arrowLoop)}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="#ffffff"/>
+  <text x="48" y="56" class="title">最小运行闭环：从 Host 输入到 Session 上下文</text>
+  <text x="48" y="88" class="sub">Host 投递输入，Inbox 调度 Turn / Step，React Agent Loop 组装上下文、调用模型并写回 Session。</text>
+
+  <rect x="40" y="125" width="200" height="70" rx="16" fill="#e2e8f0"/>
+  <text x="140" y="159" text-anchor="middle" class="actor">Host / User</text>
+  <rect x="280" y="125" width="200" height="70" rx="16" fill="#dbeafe"/>
+  <text x="380" y="159" text-anchor="middle" class="actor">Inbox</text>
+  <rect x="520" y="125" width="280" height="70" rx="16" fill="#ede9fe"/>
+  <text x="660" y="159" text-anchor="middle" class="actor">React Agent Loop</text>
+  <rect x="840" y="125" width="260" height="70" rx="16" fill="#dcfce7"/>
+  <text x="970" y="159" text-anchor="middle" class="actor">Session</text>
+  <rect x="1140" y="125" width="200" height="70" rx="16" fill="#fef3c7"/>
+  <text x="1240" y="159" text-anchor="middle" class="actor">Model</text>
+  <rect x="1380" y="125" width="180" height="70" rx="16" fill="#ffedd5"/>
+  <text x="1470" y="159" text-anchor="middle" class="actor">Tools</text>
+
+  <line x1="140" y1="195" x2="140" y2="820" class="life"/>
+  <line x1="380" y1="195" x2="380" y2="820" class="life"/>
+  <line x1="660" y1="195" x2="660" y2="820" class="life"/>
+  <line x1="970" y1="195" x2="970" y2="820" class="life"/>
+  <line x1="1240" y1="195" x2="1240" y2="820" class="life"/>
+  <line x1="1470" y1="195" x2="1470" y2="820" class="life"/>
+
+  <path d="M140 235 L270 235" class="flow"/>
+  <text x="205" y="224" text-anchor="middle" class="label">next-turn</text>
+
+  <path d="M380 300 L510 300" class="flow"/>
+  <text x="445" y="289" text-anchor="middle" class="label">认领输入</text>
+
+  <path d="M660 365 L830 365" class="purple"/>
+  <text x="745" y="354" text-anchor="middle" class="label">写 turn/start · user/message</text>
+
+  <path d="M840 430 L680 430" class="dashed"/>
+  <text x="760" y="419" text-anchor="middle" class="label">deriveMessages + Request Header</text>
+
+  <path d="M660 495 L1130 495" class="purple"/>
+  <text x="895" y="484" text-anchor="middle" class="label">Context Assembly → Model Request</text>
+
+  <path d="M1240 560 L680 560" class="green"/>
+  <text x="960" y="549" text-anchor="middle" class="label">assistant response：text / tool-call / max-tokens</text>
+
+  <path d="M660 625 L1370 625" class="orange"/>
+  <text x="1015" y="614" text-anchor="middle" class="label">有 tool-call：权限检查 → 执行工具</text>
+
+  <path d="M1470 690 L840 690" class="orange"/>
+  <text x="1160" y="679" text-anchor="middle" class="label">tool/result 写回 Session</text>
+
+  <path d="M840 755 L680 755" class="dashed"/>
+  <text x="760" y="744" text-anchor="middle" class="label">下一 Step 重新组装上下文</text>
+
+  <path d="M660 800 L830 800" class="purple"/>
+  <text x="745" y="789" text-anchor="middle" class="label">assistant/message · turn/end</text>
+
+  <rect x="55" y="850" width="720" height="110" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="415" y="884" text-anchor="middle" class="head">有工具调用</text>
+  <text x="415" y="914" text-anchor="middle" class="body">tool-call → Tools → tool/result → Session</text>
+  <text x="415" y="941" text-anchor="middle" class="small">Step 返回 null，继续下一 Step 读取工具结果</text>
+
+  <rect x="825" y="850" width="720" height="110" rx="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="1185" y="884" text-anchor="middle" class="head">没有工具调用</text>
+  <text x="1185" y="914" text-anchor="middle" class="body">assistant/message → Session → turn/end</text>
+  <text x="1185" y="941" text-anchor="middle" class="small">Step 返回 completed；仍先检查是否存在 next-step</text>
+</svg>

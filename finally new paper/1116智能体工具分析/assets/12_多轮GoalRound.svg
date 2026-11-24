@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="850" viewBox="0 0 1360 850">
+  <defs>
+    <marker id="gm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <marker id="gmblue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="gmred" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}.sub{font-size:16px;fill:#475569}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}.body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}.tiny{font-size:14px;fill:#64748b}.label{font-size:14px;font-weight:700;fill:#64748b}.ellipsis{font-size:34px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1360" height="850" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">多轮 Goal：Round 1、Round 2 与后续判断</text>
+  <text x="44" y="80" class="sub">Round 数量不预先写死；每轮结束后重新读取 Goal，满足条件才继续下一轮。</text>
+
+  <rect x="50" y="120" width="370" height="460" rx="19" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="235" y="156" text-anchor="middle" class="head">Round 1</text>
+  <rect x="78" y="185" width="314" height="88" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="235" y="215" text-anchor="middle" class="body">goal-round 进入 Inbox</text>
+  <text x="235" y="243" text-anchor="middle" class="small">准入通过，roundsStarted = 1</text>
+  <rect x="78" y="298" width="314" height="110" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="235" y="330" text-anchor="middle" class="head">Turn 1</text>
+  <text x="235" y="359" text-anchor="middle" class="body">Step 1 → Step 2 → ...</text>
+  <text x="235" y="386" text-anchor="middle" class="tiny">结束前：update_goal(complete) 或保持 active</text>
+  <rect x="78" y="433" width="314" height="110" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+  <text x="235" y="467" text-anchor="middle" class="head">Turn 1 结束</text>
+  <text x="235" y="496" text-anchor="middle" class="body">Goal 仍 active，预算尚有余量</text>
+  <text x="235" y="522" text-anchor="middle" class="tiny">Agent idle 后重新交给 Driver</text>
+
+  <rect x="500" y="120" width="370" height="460" rx="19" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="685" y="156" text-anchor="middle" class="head">Round 2</text>
+  <rect x="528" y="185" width="314" height="88" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="685" y="215" text-anchor="middle" class="body">新的 goal-round 进入 Inbox</text>
+  <text x="685" y="243" text-anchor="middle" class="small">准入通过，roundsStarted = 2</text>
+  <rect x="528" y="298" width="314" height="110" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="685" y="330" text-anchor="middle" class="head">Turn 2</text>
+  <text x="685" y="359" text-anchor="middle" class="body">基于最新工作区继续执行</text>
+  <text x="685" y="386" text-anchor="middle" class="tiny">结束前再次按结果更新 Goal 或保持 active</text>
+  <rect x="528" y="433" width="314" height="110" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+  <text x="685" y="467" text-anchor="middle" class="head">Turn 2 结束</text>
+  <text x="685" y="496" text-anchor="middle" class="body">再次检查 phase / activation / 预算</text>
+  <text x="685" y="522" text-anchor="middle" class="tiny">仍未完成则继续</text>
+
+  <rect x="950" y="120" width="360" height="460" rx="19" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="1130" y="156" text-anchor="middle" class="head">Round 3 …</text>
+  <text x="1130" y="270" text-anchor="middle" class="ellipsis">…</text>
+  <text x="1130" y="320" text-anchor="middle" class="body">Drive → Turn → Steps</text>
+  <text x="1130" y="350" text-anchor="middle" class="body">直到 Goal 停止条件出现</text>
+  <text x="1130" y="390" text-anchor="middle" class="tiny">实际轮数由目标进展动态决定</text>
+  <text x="1130" y="430" text-anchor="middle" class="small">上限：maxGoalRounds</text>
+
+  <path d="M392 488 L455 488 L455 160 L490 160" stroke="#475569" stroke-width="2.4" fill="none" marker-end="url(#gm)"/>
+  <text x="460" y="420" text-anchor="start" class="label">Agent idle</text>
+  <path d="M842 488 L910 488 L910 160 L940 160" stroke="#475569" stroke-width="2.4" fill="none" marker-end="url(#gm)"/>
+  <text x="915" y="420" text-anchor="start" class="label">Agent idle</text>
+
+  <rect x="80" y="640" width="1190" height="145" rx="18" fill="#fff2f0" stroke="#dc7c7c" stroke-width="2.2"/>
+  <text x="108" y="676" class="head">哪些情况停止自动开启下一 Round</text>
+  <text x="108" y="707" class="body">Goal 变为 complete / paused / blocked；activation 变为 disarmed；Round 达到 maxGoalRounds。</text>
+  <text x="108" y="737" class="body">Agent 被取消、持久化失败、max-token 结束，或出现需要让行的新用户输入。</text>
+  <text x="108" y="766" class="tiny">语义完成由模型 update_goal；Workflow / Job 完成和模型口头声称都不会自动完成 Goal。</text>
+  <path d="M235 580 L235 620 L660 620 L660 628" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#gmred)"/>
+</svg>

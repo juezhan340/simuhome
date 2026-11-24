@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <!-- cache-bust: 2026-11-19 22:21 -->
+  <defs>
+    <marker id="arrowSmolObj" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 28px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 15px; fill: #475569; }
+      .head { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 15px; fill: #334155; }
+      .small { font-size: 13px; fill: #475569; }
+      .label { font-size: 14px; font-weight: 600; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">smolagents 的核心对象关系</text>
+  <text x="48" y="82" class="sub">MultiStepAgent 持有并协调 Model、Memory、Tool 和运行结果；子类只替换动作协议。</text>
+
+  <rect x="45" y="112" width="1110" height="440" rx="22" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="600" y="150" text-anchor="middle" class="head">MultiStepAgent：一次 run() 对应一个用户任务</text>
+  <text x="600" y="177" text-anchor="middle" class="small">维护步数、上下文组装、模型调用、Tool 执行、错误处理和结束条件</text>
+
+  <rect x="80" y="215" width="250" height="245" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="205" y="249" text-anchor="middle" class="head">Model</text>
+  <text x="100" y="285" class="body">接收 Memory 转换后的消息</text>
+  <text x="100" y="313" class="body">生成文本、Tool Call</text>
+  <text x="100" y="341" class="body">或流式增量</text>
+  <text x="100" y="390" class="small">工具 Schema 按协议一同发送</text>
+  <text x="100" y="418" class="small">模型本身不保存运行状态</text>
+
+  <rect x="360" y="215" width="250" height="245" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="485" y="249" text-anchor="middle" class="head">AgentMemory</text>
+  <text x="380" y="285" class="body">SystemPromptStep</text>
+  <text x="380" y="313" class="body">TaskStep / PlanningStep</text>
+  <text x="380" y="341" class="body">ActionStep / FinalAnswerStep</text>
+  <text x="380" y="390" class="small">write_memory_to_messages()</text>
+  <text x="380" y="418" class="small">每次 Step 重新派生模型上下文</text>
+
+  <rect x="640" y="215" width="250" height="245" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="765" y="249" text-anchor="middle" class="head">Tool Registry</text>
+  <text x="660" y="285" class="body">name 与 description</text>
+  <text x="660" y="313" class="body">inputs 与 output_type</text>
+  <text x="660" y="341" class="body">args validation</text>
+  <text x="660" y="390" class="small">普通函数、MCP、Hub 等来源</text>
+  <text x="660" y="418" class="small">返回结果转换为 Observation</text>
+
+  <rect x="920" y="215" width="200" height="245" rx="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1020" y="249" text-anchor="middle" class="head">Loop Control</text>
+  <text x="940" y="285" class="body">max_steps</text>
+  <text x="940" y="313" class="body">planning_interval</text>
+  <text x="940" y="341" class="body">final_answer_checks</text>
+  <text x="940" y="390" class="small">run 结束时产生</text>
+  <text x="940" y="418" class="body">RunResult</text>
+
+  <text x="600" y="508" text-anchor="middle" class="small">对象之间是直接组合与调用关系，不是多服务拆分。Memory 是运行内存，没有持久 Event Log。</text>
+
+  <path d="M600 552 L600 590 L370 590 L370 625" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolObj)"/>
+  <path d="M600 590 L830 590 L830 625" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolObj)"/>
+  <text x="600" y="580" text-anchor="middle" class="label">两种动作协议共享同一个循环</text>
+
+  <rect x="215" y="635" width="310" height="155" rx="17" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.3"/>
+  <text x="370" y="674" text-anchor="middle" class="head">ToolCallingAgent</text>
+  <text x="370" y="708" text-anchor="middle" class="body">模型输出 JSON Tool Call</text>
+  <text x="370" y="736" text-anchor="middle" class="body">或使用模型原生 Function Calling</text>
+  <text x="370" y="766" text-anchor="middle" class="small">参数校验后直接执行注册工具</text>
+
+  <rect x="675" y="635" width="310" height="155" rx="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.3"/>
+  <text x="830" y="674" text-anchor="middle" class="head">CodeAgent</text>
+  <text x="830" y="708" text-anchor="middle" class="body">模型输出 Python 代码块</text>
+  <text x="830" y="736" text-anchor="middle" class="body">用代码组合工具与控制流</text>
+  <text x="830" y="766" text-anchor="middle" class="small">交给 Python Executor 执行</text>
+
+  <rect x="180" y="825" width="840" height="48" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="600" y="855" text-anchor="middle" class="small">适用判断：简单结构化设备工具优先 ToolCallingAgent；CodeAgent 的表达力更强，但执行风险和端侧推理成本更高。</text>
+</svg>

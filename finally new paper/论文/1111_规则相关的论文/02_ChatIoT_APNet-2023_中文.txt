@@ -1,0 +1,151 @@
+       ChatIoT：利用ChatGPT零代码生成基于触发‑动作
+       的物联网程序
+                                          李甫，黄嘉明，高艺，董玮
+                                          lif,huangjm,gaoy,dongw@emnets.org 浙江
+                                          大学计算机科学与技术学院 中国杭州
+
+摘要                                                                      s     用户界面             确认
+                                                                                                                             ChatIoT
+
+
+触发‑动作程序（TAP）是物联网（IoT）应用中一种流                                                   配置
+                                                                                          请求
+行且重要的形式，常用于智能家居。现有工作要么仅根                                                    提示词管理器             阶段 #1        阶段 #2     阶段 #3
+
+                                                                                               预处理          选择         指定
+据命令执行动作，要么需要人工干预来生成TAP。随着                                                             统一        输入          函数         字段
+                                                                            定制        规则
+大语言模型（LLM）的出现，用户能够以零代码方式                                                                                            跨模态
+                                                                                                  ChatGPT
+                                                                            翻译器
+                                                                 云                                                  模型库
+使用自然语言创建物联网TAP成为可能。因此，我们提                                               可执行
+                                                                         代码          触发器                             更新
+出了ChatIoT，它利用LLM处理聊天中的自然语言，实                                                                                                   状态
+                                                                 Edge                                                         空间
+现对现有设备的TAP零代码生成。                                                             Home    动作                               call
+                                                                 设备         助手
+
+
+                                                                              图1：ChatIoT概览。
+ACM引用格式：
+李甫，黄嘉明，高艺，董玮。2023。ChatIoT：利用ChatGPT零代码生
+成基于触发‑动作的物联网程序。载于第七届亚太网络研讨会（APNET
+                                                                 进一步手动细化和部署。此外，LLM还被应用于借助
+2023），2023年6月29日至30日，中国香港。ACM，美国纽约州纽约市，
+2页。https://doi.org/10.1145/3600061.3603141                       跨模态信息来突破传统物联网设备的极限。
+
+                                                                   然而，实现ChatIoT面临两个挑战。其一是如何高
+1 引言                                                             效利用LLM。在减少提示词所需token的同时提高
+物联网已经彻底改变了我们与环境交互的方式。然而，创                                        TAP生成质量至关重要。其二是如何高效利用跨模态信
+建物联网程序可能既困难又耗时，而TAPs（即一组采用"                                      息。
+如果这样，那么那样"语法的规则）的出现则简化了这一过                                           我们提出ChatIoT，在应对上述挑战的同时提供零代
+程。物联网TAPs常用于智能家居中，在这些场景下，语音                                      码规则生成。Prompts Manager 旨在引导基于LLM的准
+助手（即Google Assistant、Amazon Alexa、Apple                          确规则生成。经过额外确认后，规则将被精炼，使其更加
+Siri等）等免手操作交互方式已经可用于执行用户指令。                                      准确且执行更安全。为在保护用户隐私的同时避免边缘设
+然而，它们生成TAPs的能力较为有限。                                              备上的开销，我们在云端开发了Cross‑modal Model
+                                                                 Zoo，以向用户分发功能定制且大小合适的模型。
+     随着自然语言处理（NLP）的发展，大语言模型（LLM）
+的推理能力日益增强。与以往的TAP生成工作相比，LLM能够
+赋能用户通过聊天来生成和部署TAP。同样，RecipeGen [3]                               2 设计
+也是为TAP生成而设计的，但生成的TAP需要
+                                                                 图1展示了ChatIoT的概览。它旨在与用户聊天，利用
+允许出于个人或课堂使用目的，免费制作本作品部分或全部内容的数
+                                                                 ChatGPT生成统一规则。此外，我们实现了一个转换
+字或纸质副本，前提是副本不得用于盈利或商业目的，且副本须在首                                   器，将统一规则部署到Home Assistant（HA）。接下
+页注明此声明及完整引用信息。本作品中第三方组件的版权必须予以                                   来我们将详细介绍ChatIoT的两个关键部分。
+尊重。其他所有用途请联系所有者/作者。APNET 2023，2023年6月
+29日至30日，中国香港© 2023 版权归所有者/作者所有。ACM                               2.1 Prompts Manager
+ISBN 979‑8‑4007‑0782‑7/23/06。
+                                                                 提出提示管理器是为了让ChatGPT更好地协助用户生成统
+                                                                 一规则，目标是减少输入token并提高效率。如图所示
+https://doi.org/10.1145/3600061.3603141
+
+
+
+
+                                                           219
+APNET 2023，2023年6月29日至30日，中国香港                                               李富、黄嘉明、高逸、董伟
+
+
+在图1中，规则生成的整个过程可分为三个阶段：                   传感器、摄像头等。我们通过MIoT将所有设备集成到
+                                         HA中，摄像头则通过RTMP服务器连接。此外，我们
+• 预处理输入：判断用户输入是否包含显式规则并提取                实现了一个转换器，将统一规则转换为HA自动化。当
+关键细节。提示管理器将在初始化阶段建立关于用户物                 需要视频理解时，它会创建相应的实体和包含定制模型
+联网系统的功能与设备知识。基于提取的细节，                    的python脚本，以更新实体的状态。
+ChatGPT将在确定范围内生成具体规则。
+
+• 选择功能：选择适当的功能以创建规则。若目标规则                3.1 性能
+超出确定范围，ChatGPT将尝试利用视频理解能力，               结果表明，ChatIoT 在通道和功能预测上达到了
+在跨模态模型库中寻找合适的模型以满足规则需求。                  94.1-98.5% 的准确率，约消耗 350 个与功能相关的 token。
+                                         与不进行输入预处理相比，准确率提升了 3‑24%，t
+• 指定字段：指定规则的字段。当用户输入不足以生成                oken 数量减少了 79.41%。在用户额外确认的情况下，它
+所有必需字段时，将提示用户进行进一步说明。                    还能提供额外的字段参数，这实际上超出了 RecipeGen
+                                         的能力范围。
+得益于这样的设计，ChatIoT能够生成针对特定用户场景定
+制的物联网程序。                                 3.2 案例研究
+                                         我们开展了两个案例来展示 ChatIoT 的能力。案例 1
+2.2 跨模态模型库                               演示了简单且明确的规则生成，而案例 2 展示了涉及跨
+在本节中，我们将描述跨模态模型的确切含义以及
+                                         模态信息的复杂规则生成。
+ModelZoo 如何与边缘设备协同工作。
+跨模态模型。跨模态模型是指能够处理和整合多模态传                                     阶段 #1：
+                                          案例1：                            阶段 #2：                   阶段 #3：   翻译器用于
+感器数据的神经网络。BLIP [1] 就是一种预训练模型，             如果⋯⋯的亮度           预处理         选择功能                      指定字段      Home Assistant
+                                                              输入
+                                          客厅的亮度
+                                          低于50lx，
+具备连接视觉与语言信息的能力。当指令超出系统限制                  打开灯。
+                                                                           视频
+时，我们提出利用摄像头进行联合推理以满足用户需求。                                                 处理                      字段已
+                                                             显式                                   完成??
+
+
+
+
+                                                                                    Appropriate
+                                                             规则??         需要??
+
+
+
+
+                                                                                      Model
+此外，推理结果附带置信度，可对用户期望做出更智能                  案例2：
+                                          请通过
+
+的判断。                                      钉钉通知我，当猫                                                   确认
+                                                                        跨模态
+                                          出现时。                           模型库
+
+
+定制化协同。为保护用户隐私，模型部署在靠近用户侧                                         图 2：案例研究。
+的位置，但用户侧设备能力有限，限制了高性能推理。
+为此，我们提出基于云侧协同的轻量化模型定制方案。
+我们利用知识蒸馏技术在云端根据用户需求蒸馏出定制                 4 结论
+化的学生模型，然后动态分发模型至用户侧，并在用户                 借助 ChatIoT，用户可以轻松生成针对特定场景定制的
+侧设备上执行模型替换。                              IoT TAP，并利用跨模态模型库来增强其 IoT 系统的能力。
+
+
+                                         参考文献
+3 评估                                     [1] Junnan Li, Dongxu Li, Caiming Xiong, and Steven Hoi. 2022. Blip:
+                                         Bootstrapping language‑image pre‑training for unified vision‑language
+数据集。为验证ChatIoT生成规则的能力，我们将规则              understanding and generation. In International Conference on Machine
+                                         Learning. PMLR, 12888–12900. [2] Chris Quirk, Raymond Mooney, and
+格式统一为与IFTTT平台一致，并在Gold15 [2] 数据集
+                                         Michel Galley. 2015. Language to code: Learning semantic parsers for
+上评估其性能，该数据集包含305个功能级粒度的                  if‑this‑then‑that recipes. In Proceedings of the 53rd Annual Meeting of the
+
+TAP。我们提取172个函数来初始化提示管理器。为与               Association for Computational Linguistics and the 7th International Joint
+                                         Conference on Natural Language Processing (Volume 1: Long Papers). 878–
+目标对齐，我们在第二阶段暂停该过程                        888. [3] Imam Nur Bani Yusuf, Lingxiao Jiang, and David Lo. 2022.
+并检查生成规则的性能。                              Accurate generation of trigger‑action programs with domain‑adapted
+设置。我们考虑了一个假设的家庭环境进行案例研究，该家庭包             sequence‑to‑sequence learning. In Proceedings ofthe 30th IEEE/
+                                         ACMInternational Conference on Program Comprehension. 99–110.
+含客厅、卧室、厨房和浴室，配备了9个小米智能设备，如灯、
+光
+
+
+
+
+                                   220
+

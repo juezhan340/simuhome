@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">端侧 Agent 的四层结构</title>
+  <desc id="desc">从模型执行层、Agent 运行层、环境工具层到应用产品层，展示各层职责与代表项目。</desc>
+  <defs>
+    <style>
+      .title { font: 700 44px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .subtitle { font: 500 24px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #536078; }
+      .layer { font: 700 31px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .role { font: 500 23px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #40506a; }
+      .item { font: 600 24px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .note { font: 500 21px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #5d6980; }
+      .arrow { stroke: #6f7f99; stroke-width: 5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 Z" fill="#6f7f99"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="980" rx="28" fill="#f5f7fb"/>
+  <text x="70" y="72" class="title">端侧 Agent 的四层结构</text>
+  <text x="70" y="112" class="subtitle">同一项目可以跨层；学习前先确认自己关注“模型、循环、环境，还是产品”。</text>
+
+  <rect x="70" y="160" width="1460" height="150" rx="24" fill="#e9f4ee" stroke="#78a88c" stroke-width="3"/>
+  <text x="105" y="208" class="layer">应用产品层</text>
+  <text x="105" y="246" class="role">安装、授权、用户交互、任务恢复与交付</text>
+  <text x="105" y="283" class="item">PhoneClaw · Roubao · OmniBot · DSHBox · OpenGUI</text>
+  <text x="1260" y="208" class="note">面向用户</text>
+
+  <path d="M800 320 L800 360" class="arrow"/>
+
+  <rect x="70" y="370" width="1460" height="150" rx="24" fill="#fff2de" stroke="#d79b48" stroke-width="3"/>
+  <text x="105" y="418" class="layer">环境工具层</text>
+  <text x="105" y="456" class="role">观察屏幕、操作设备、读取传感器、调用 ROS2 / 家电</text>
+  <text x="105" y="493" class="item">MobileAgent · mobilerun · OpenGUI · edge-agents · ROSA · RAI</text>
+  <text x="1260" y="418" class="note">面向环境</text>
+
+  <path d="M800 530 L800 570" class="arrow"/>
+
+  <rect x="70" y="580" width="1460" height="150" rx="24" fill="#e9effb" stroke="#6e8fc7" stroke-width="3"/>
+  <text x="105" y="628" class="layer">Agent 运行层</text>
+  <text x="105" y="666" class="role">Session、上下文、模型循环、Tool Call、失败恢复与权限</text>
+  <text x="105" y="703" class="item">smolagents · OpenAI Agents SDK · PydanticAI · LangGraph · Android Agent Runtime</text>
+  <text x="1260" y="628" class="note">面向控制</text>
+
+  <path d="M800 740 L800 780" class="arrow"/>
+
+  <rect x="70" y="790" width="1460" height="135" rx="24" fill="#f0eafa" stroke="#8b72be" stroke-width="3"/>
+  <text x="105" y="838" class="layer">模型执行层</text>
+  <text x="105" y="876" class="role">本地加载、流式生成、约束解码、函数调用与 RAG</text>
+  <text x="105" y="908" class="item">LiteRT-LM · ML Kit · Apple Foundation Models · Llamatik · llama.cpp</text>
+  <text x="1260" y="838" class="note">面向推理</text>
+</svg>

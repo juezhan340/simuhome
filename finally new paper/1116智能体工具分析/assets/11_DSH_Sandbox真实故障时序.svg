@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+  <defs>
+    <marker id="a11seq" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="a11seqBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .head{font-size:19px;font-weight:700;fill:#0f172a}
+      .body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .tiny{font-size:14px;fill:#475569}
+      .step{font-size:15px;font-weight:700;fill:#1d4ed8}
+      .seq{font-size:14px;font-weight:700;fill:#9a3412}
+    </style>
+  </defs>
+
+  <rect width="1280" height="1040" rx="22" fill="#ffffff"/>
+  <text x="44" y="52" class="title">DSH 真实会话中的 Sandbox 故障、批准与模式切换</text>
+  <text x="44" y="82" class="sub">Session 352f99c3：Agent Scope 先准入 pwsh 与 skill；执行按 workspace-write，ACL 故障后只批准一次升权。</text>
+
+  <rect x="90" y="112" width="790" height="92" rx="17" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="116" y="144" class="step">Session 起点</text>
+  <text x="116" y="173" class="body">permission/preset = workspace-write</text>
+  <text x="116" y="195" class="small">sandbox/mode = workspace-write；授权根是 D:\D_coderesource\simuhome</text>
+  <text x="820" y="144" text-anchor="end" class="seq">seq 0 → seq 1</text>
+
+  <path d="M485 204 L485 234" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11seq)"/>
+
+  <rect x="90" y="242" width="790" height="108" rx="17" fill="#fff1f2" stroke="#fb7185" stroke-width="2.3"/>
+  <text x="116" y="274" class="step">Turn 1 · Step 1</text>
+  <text x="116" y="303" class="body">模型调用 pwsh 列工作区，runner 在 spawn 前准备 Windows 写入授权</text>
+  <text x="116" y="329" class="small">SetNamedSecurityInfoW failed (Win32 5): grantWrite(D:\D_coderesource\simuhome)</text>
+  <text x="850" y="274" text-anchor="end" class="seq">tool/result seq 24</text>
+
+  <rect x="925" y="250" width="290" height="92" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="1070" y="281" text-anchor="middle" class="body">关键分类</text>
+  <text x="1070" y="307" text-anchor="middle" class="small">runner 准备失败，命令没有运行</text>
+  <text x="1070" y="329" text-anchor="middle" class="small">没有退化成无隔离直通</text>
+  <path d="M880 296 L915 296" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#a11seq)"/>
+
+  <path d="M485 350 L485 380" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11seq)"/>
+
+  <rect x="90" y="388" width="790" height="88" rx="17" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="116" y="420" class="step">Turn 1 · Step 2</text>
+  <text x="116" y="449" class="body">模型调用 skill，加载 diagnose-windows-sandbox-acl</text>
+  <text x="116" y="469" class="small">先取得平台故障的诊断与修复流程，再考虑升权</text>
+  <text x="850" y="420" text-anchor="end" class="seq">tool/result seq 34</text>
+
+  <path d="M485 476 L485 506" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11seq)"/>
+
+  <rect x="90" y="514" width="790" height="104" rx="17" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.3"/>
+  <text x="116" y="546" class="step">Turn 1 · Step 4</text>
+  <text x="116" y="575" class="body">模型重试 pwsh，附带 sandbox_permissions = danger-full-access 与中文 justification</text>
+  <text x="116" y="601" class="small">理由说明：修复脚本需要完成受限令牌无法完成的 Windows 文件权限修复</text>
+  <text x="850" y="546" text-anchor="end" class="seq">tool/call seq 45</text>
+
+  <path d="M485 618 L485 648" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11seq)"/>
+
+  <rect x="90" y="656" width="790" height="112" rx="17" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.3"/>
+  <text x="116" y="688" class="step">执行前的 Approval</text>
+  <text x="116" y="717" class="body">approval/asked → 用户批准 → approval/decided: allowed-once</text>
+  <text x="116" y="743" class="small">只放行这一条修复命令；长期 sandbox/mode 没有因批准本身而改变</text>
+  <text x="850" y="688" text-anchor="end" class="seq">seq 46 → seq 47</text>
+
+  <path d="M485 768 L485 798" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11seq)"/>
+
+  <rect x="90" y="806" width="790" height="88" rx="17" fill="#ecfdf5" stroke="#10b981" stroke-width="2.3"/>
+  <text x="116" y="838" class="step">一次性执行与结果</text>
+  <text x="116" y="867" class="body">修复脚本运行并返回 REPORT；tool/result 写回 Session</text>
+  <text x="116" y="887" class="small">command/run seq 49 → command/done seq 54 → tool/result seq 56</text>
+  <text x="850" y="838" text-anchor="end" class="seq">allowed-once 已消费</text>
+
+  <rect x="925" y="514" width="290" height="310" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="1070" y="548" text-anchor="middle" class="head">同一时间段中的另一条链</text>
+  <text x="952" y="584" class="body">用户改变会话权限选择</text>
+  <rect x="952" y="602" width="236" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1070" y="625" text-anchor="middle" class="small">permission/preset</text>
+  <text x="1070" y="645" text-anchor="middle" class="tiny">danger-full-access · seq 50</text>
+  <rect x="952" y="666" width="236" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1070" y="689" text-anchor="middle" class="small">sandbox/mode</text>
+  <text x="1070" y="709" text-anchor="middle" class="tiny">danger-full-access · seq 51</text>
+  <rect x="952" y="730" width="236" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1070" y="753" text-anchor="middle" class="small">approval/policy</text>
+  <text x="1070" y="773" text-anchor="middle" class="tiny">会话长期策略事件 · seq 52</text>
+  <text x="1070" y="803" text-anchor="middle" class="tiny">这是独立持久切换，不是 allowed-once 的自动续期</text>
+
+  <rect x="90" y="914" width="1125" height="82" rx="17" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.3"/>
+  <text x="652" y="946" text-anchor="middle" class="head">Turn 1 · Step 5 验证</text>
+  <text x="652" y="975" text-anchor="middle" class="body">列工作区 tool/result seq 67 成功；Git 检查 tool/result seq 71 成功，会话继续</text>
+  <path d="M485 894 L485 904" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#a11seqBlue)"/>
+</svg>

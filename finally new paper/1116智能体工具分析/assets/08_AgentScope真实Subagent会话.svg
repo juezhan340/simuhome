@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <marker id="arrowSession" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowSessionPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowSessionGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:34px;font-weight:700;fill:#0f172a}
+      .sub{font-size:18px;fill:#475569}
+      .head{font-size:21px;font-weight:700;fill:#0f172a}
+      .body{font-size:17px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .label{font-size:15px;font-weight:600;fill:#475569}
+      .flow{stroke:#475569;stroke-width:2.3;fill:none;marker-end:url(#arrowSession)}
+      .purple{stroke:#7c3aed;stroke-width:2.5;fill:none;marker-end:url(#arrowSessionPurple)}
+      .green{stroke:#059669;stroke-width:2.5;fill:none;marker-end:url(#arrowSessionGreen)}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="#ffffff"/>
+  <text x="48" y="56" class="title">真实会话：Root Agent 启动 7 个论文精读 Subagent</text>
+  <text x="48" y="90" class="sub">同一用户 Turn 内并行启动 7 个 Child Session；每个 Child 有自己的 Agent Scope、Inbox、Turn 和 Step。</text>
+
+  <rect x="60" y="145" width="330" height="230" rx="22" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.5"/>
+  <text x="225" y="184" text-anchor="middle" class="head">Root Agent</text>
+  <text x="225" y="216" text-anchor="middle" class="small">Session 6314…46549b</text>
+  <text x="225" y="250" text-anchor="middle" class="body">用户：读七篇论文</text>
+  <text x="225" y="282" text-anchor="middle" class="small">Turn 1</text>
+  <text x="225" y="313" text-anchor="middle" class="small">Step 68–74 发起 subagent 调用</text>
+  <text x="225" y="344" text-anchor="middle" class="small">拥有 Root Agent Scope</text>
+
+  <rect x="470" y="120" width="1040" height="570" rx="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="990" y="158" text-anchor="middle" class="head">7 个 Child Session：独立 Agent Scope 与独立日志</text>
+
+  <rect x="500" y="195" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="520" y="226" class="body">f60009ed…</text>
+  <text x="970" y="226" text-anchor="end" class="small">MemAura 精读</text>
+  <text x="520" y="258" class="small">Child Session · delegationDepth=1</text>
+
+  <rect x="1010" y="195" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="1030" y="226" class="body">969c6e42…</text>
+  <text x="1480" y="226" text-anchor="end" class="small">TSGen 精读</text>
+  <text x="1030" y="258" class="small">Child Session · delegationDepth=1</text>
+
+  <rect x="500" y="305" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="520" y="336" class="body">5af75136…</text>
+  <text x="970" y="336" text-anchor="end" class="small">MultiResident 精读</text>
+  <text x="520" y="368" class="small">Child Session · delegationDepth=1</text>
+
+  <rect x="1010" y="305" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="1030" y="336" class="body">5ebf97b2…</text>
+  <text x="1480" y="336" text-anchor="end" class="small">LastAct 精读</text>
+  <text x="1030" y="368" class="small">Child Session · delegationDepth=1</text>
+
+  <rect x="500" y="415" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="520" y="446" class="body">65b89908…</text>
+  <text x="970" y="446" text-anchor="end" class="small">Room for Improvement</text>
+  <text x="520" y="478" class="small">Child Session · delegationDepth=1</text>
+
+  <rect x="1010" y="415" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="1030" y="446" class="body">c65a3559…</text>
+  <text x="1480" y="446" text-anchor="end" class="small">EchoLIFE 精读</text>
+  <text x="1030" y="478" class="small">Child Session · delegationDepth=1</text>
+
+  <rect x="500" y="525" width="470" height="90" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="520" y="556" class="body">f76b43e5…</text>
+  <text x="970" y="556" text-anchor="end" class="small">OurData 精读</text>
+  <text x="520" y="588" class="small">Child Session · delegationDepth=1</text>
+
+  <text x="1010" y="570" class="body">每个 Child：</text>
+  <text x="1010" y="601" class="small">独立 Inbox / Scope / Turn / Step</text>
+  <text x="1010" y="631" class="small">父 Agent 不自动读取其完整 transcript</text>
+  <text x="1010" y="661" class="small">结果通过 send_message 返回</text>
+
+  <rect x="80" y="735" width="1440" height="215" rx="24" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="800" y="775" text-anchor="middle" class="head">代表性 Child Trace：TSGen 子 Agent</text>
+
+  <rect x="115" y="820" width="230" height="95" rx="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="230" y="852" text-anchor="middle" class="body">seq 4</text>
+  <text x="230" y="881" text-anchor="middle" class="small">收到独立任务提示</text>
+
+  <rect x="390" y="820" width="260" height="95" rx="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="520" y="852" text-anchor="middle" class="body">seq 18–60</text>
+  <text x="520" y="881" text-anchor="middle" class="small">连续 read，分片读完论文</text>
+
+  <rect x="695" y="820" width="250" height="95" rx="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="820" y="852" text-anchor="middle" class="body">seq 66</text>
+  <text x="820" y="881" text-anchor="middle" class="small">写临时笔记文件</text>
+
+  <rect x="990" y="820" width="250" height="95" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1115" y="852" text-anchor="middle" class="body">seq 178</text>
+  <text x="1115" y="881" text-anchor="middle" class="small">send_message 给父 Agent</text>
+
+  <rect x="1285" y="820" width="200" height="95" rx="15" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="1385" y="852" text-anchor="middle" class="body">seq 185</text>
+  <text x="1385" y="881" text-anchor="middle" class="small">turn/end completed</text>
+
+  <path d="M345 867 L380 867" class="flow"/>
+  <path d="M650 867 L685 867" class="flow"/>
+  <path d="M945 867 L980 867" class="purple"/>
+  <path d="M1240 867 L1275 867" class="green"/>
+
+  <path d="M390 260 L455 260" class="purple"/>
+  <text x="423" y="246" text-anchor="middle" class="label">spawn 7</text>
+  <path d="M455 500 L395 500" class="green"/>
+  <text x="425" y="486" text-anchor="middle" class="label">返回</text>
+</svg>

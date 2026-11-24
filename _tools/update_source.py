@@ -39,6 +39,8 @@ REGISTERED: dict[str, str] = {
     "homebenchproject": "HomeBench 相关项目副本",
     "sageproject": "SAGE 相关项目副本",
     "qixuancai_papers": "论文 PDF 收集（当前为空）",
+    "agent_program/dsh": "外部主线源码：DeepSeek Harness（DSH，插件化 agent harness，仅作研究参考，不入库）",
+    "agent_program/codex": "外部主线源码：OpenAI Codex CLI（本地 agent 客户端主仓，仅作研究参考，不入库）",
 }
 
 # 不入库的文件类型：登记名称与体积即可

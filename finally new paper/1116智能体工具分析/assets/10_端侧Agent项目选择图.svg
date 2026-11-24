@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1050" viewBox="0 0 1700 1050" role="img" aria-labelledby="title desc">
+  <title id="title">端侧 Agent 项目选择图</title>
+  <desc id="desc">根据最小循环、手机运行、GUI 操作、Jetson 与机器人、本地语音五类学习目标推荐不同项目。</desc>
+  <defs>
+    <style>
+      .title { font: 700 44px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #162033; }
+      .subtitle { font: 500 23px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #5b687f; }
+      .goal { font: 700 28px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .body { font: 500 22px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #394961; }
+      .repo { font: 700 23px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .tag { font: 500 19px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #66748b; }
+      .line { stroke: #70809a; stroke-width: 5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14 Z" fill="#70809a"/>
+    </marker>
+  </defs>
+  <rect width="1700" height="1050" rx="30" fill="#f5f7fb"/>
+  <text x="70" y="72" class="title">端侧 Agent 项目选择图</text>
+  <text x="70" y="111" class="subtitle">先按学习目标选主线，再用产品项目补权限、恢复和用户体验。</text>
+
+  <rect x="650" y="150" width="400" height="105" rx="28" fill="#172033"/>
+  <text x="850" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#ffffff">你要研究什么？</text>
+  <text x="850" y="228" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#dbe4f2">从核心机制选主线</text>
+
+  <path d="M760 255 L310 335" class="line"/>
+  <path d="M820 255 L620 335" class="line"/>
+  <path d="M880 255 L1080 335" class="line"/>
+  <path d="M940 255 L1390 335" class="line"/>
+
+  <rect x="90" y="350" width="430" height="530" rx="26" fill="#e9effb" stroke="#6e8fc7" stroke-width="3"/>
+  <text x="122" y="400" class="goal">最小 Agent Loop</text>
+  <text x="122" y="437" class="body">
+    <tspan x="122" dy="0">先看清 Prompt、Memory、Tool、</tspan>
+    <tspan x="122" dy="30">Step 和停止条件。</tspan>
+  </text>
+  <rect x="122" y="475" width="366" height="80" rx="16" fill="#ffffff"/>
+  <text x="145" y="510" class="repo">smolagents</text>
+  <text x="145" y="538" class="tag">首选：代码量低，结构清楚</text>
+  <rect x="122" y="575" width="366" height="80" rx="16" fill="#ffffff"/>
+  <text x="145" y="610" class="repo">OpenAI Agents SDK</text>
+  <text x="145" y="638" class="tag">下一阶段：Handoff、Session、Tracing</text>
+  <rect x="122" y="675" width="366" height="80" rx="16" fill="#ffffff"/>
+  <text x="145" y="710" class="repo">PydanticAI</text>
+  <text x="145" y="738" class="tag">强类型工具、输出与长任务能力</text>
+  <text x="122" y="816" class="body">目标：能独立画出五件套</text>
+  <text x="122" y="848" class="tag">Context · Memory · Model · Tools · Loop</text>
+
+  <rect x="550" y="350" width="430" height="530" rx="26" fill="#e8f4ee" stroke="#6fa589" stroke-width="3"/>
+  <text x="582" y="400" class="goal">真实手机 Harness</text>
+  <text x="582" y="437" class="body">
+    <tspan x="582" dy="0">关注会话、权限、事件日志、</tspan>
+    <tspan x="582" dy="30">压缩和恢复。</tspan>
+  </text>
+  <rect x="582" y="475" width="366" height="80" rx="16" fill="#ffffff"/>
+  <text x="605" y="510" class="repo">Android Agent Runtime</text>
+  <text x="605" y="538" class="tag">首选：完整端侧运行层</text>
+  <rect x="582" y="575" width="366" height="80" rx="16" fill="#ffffff"/>
+  <text x="605" y="610" class="repo">PhoneClaw</text>
+  <text x="605" y="638" class="tag">小模型分流、确认和预算</text>
+  <rect x="582" y="675" width="366" height="80" rx="16" fill="#ffffff"/>
+  <text x="605" y="710" class="repo">Llamatik</text>
+  <text x="605" y="738" class="tag">Kotlin Multiplatform 与本地模型</text>
+  <text x="582" y="816" class="body">目标：识别端侧新增组件</text>
+  <text x="582" y="848" class="tag">Policy · Approval · Recovery · Event Log</text>
+
+  <rect x="1010" y="350" width="280" height="530" rx="26" fill="#fff1dc" stroke="#d59b49" stroke-width="3"/>
+  <text x="1042" y="400" class="goal">手机 GUI 操作</text>
+  <text x="1042" y="437" class="body">
+    <tspan x="1042" dy="0">研究看屏、规划、点按、</tspan>
+    <tspan x="1042" dy="30">输入与失败恢复。</tspan>
+  </text>
+  <rect x="1042" y="475" width="216" height="95" rx="16" fill="#ffffff"/>
+  <text x="1062" y="510" class="repo">MobileAgent</text>
+  <text x="1062" y="538" class="tag">研究谱系与评测</text>
+  <rect x="1042" y="590" width="216" height="95" rx="16" fill="#ffffff"/>
+  <text x="1062" y="625" class="repo">mobilerun</text>
+  <text x="1062" y="653" class="tag">Manager + Executor</text>
+  <rect x="1042" y="705" width="216" height="95" rx="16" fill="#ffffff"/>
+  <text x="1062" y="740" class="repo">OpenGUI</text>
+  <text x="1062" y="768" class="tag">产品化执行链</text>
+  <text x="1042" y="824" class="tag">
+    <tspan x="1042" dy="0">补充：Roubao / OmniBot</tspan>
+    <tspan x="1042" dy="26">/ DSHBox</tspan>
+  </text>
+
+  <rect x="1330" y="350" width="280" height="270" rx="26" fill="#f0eafa" stroke="#8b72be" stroke-width="3"/>
+  <text x="1362" y="400" class="goal">Jetson 与机器人</text>
+  <text x="1362" y="437" class="body">
+    <tspan x="1362" dy="0">设备 I/O、ROS2、固定</tspan>
+    <tspan x="1362" dy="30">工作流和离线运行。</tspan>
+  </text>
+  <rect x="1362" y="475" width="216" height="110" rx="16" fill="#ffffff"/>
+  <text x="1382" y="510" class="repo">edge-agents</text>
+  <text x="1382" y="538" class="tag">GPIO / UART / MQTT</text>
+
+  <rect x="1330" y="650" width="280" height="230" rx="26" fill="#fff0f0" stroke="#c47a7a" stroke-width="3"/>
+  <text x="1362" y="700" class="goal">本地语音与家庭</text>
+  <text x="1362" y="737" class="body">
+    <tspan x="1362" dy="0">设备实体、消息总线</tspan>
+    <tspan x="1362" dy="30">与长期运行。</tspan>
+  </text>
+  <rect x="1362" y="780" width="216" height="90" rx="16" fill="#ffffff"/>
+  <text x="1382" y="804" class="repo">
+    <tspan x="1382" dy="0">OVOS /</tspan>
+    <tspan x="1382" dy="28">Home Assistant</tspan>
+  </text>
+  <text x="1382" y="855" class="tag">工具边界与事件流</text>
+
+  <rect x="1010" y="900" width="600" height="90" rx="22" fill="#ffffff" stroke="#a7b0c1" stroke-width="2"/>
+  <text x="1040" y="939" class="repo">ROSA / RAI / tiny_agent</text>
+  <text x="1040" y="968" class="tag">分别补 ROS 工具、Physical AI 栈与嵌入式微内核样例</text>
+</svg>

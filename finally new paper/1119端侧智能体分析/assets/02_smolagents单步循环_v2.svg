@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000">
+  <!-- cache-bust: 2026-11-19 22:21 -->
+  <defs>
+    <marker id="arrowSmolStep" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowSmolStepDash" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 28px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 15px; fill: #475569; }
+      .head { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 14px; fill: #334155; }
+      .small { font-size: 13px; fill: #475569; }
+      .label { font-size: 14px; font-weight: 600; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1000" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">smolagents 的单步循环</text>
+  <text x="48" y="82" class="sub">每个 Action Step 都从 Memory 组装消息，生成并执行动作，再把结果写回 ActionStep。</text>
+
+  <rect x="45" y="112" width="1110" height="345" rx="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.3"/>
+  <text x="600" y="149" text-anchor="middle" class="head">Action Loop：直到出现 final_answer 或达到 max_steps</text>
+  <text x="600" y="176" text-anchor="middle" class="small">run() 内部维护 step_number；Planning 是可选的额外模型调用，不在默认链路中</text>
+
+  <rect x="70" y="215" width="190" height="155" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="165" y="248" text-anchor="middle" class="head">1. 组装上下文</text>
+  <text x="100" y="282" class="body">System Prompt</text>
+  <text x="100" y="308" class="body">Task 与历史 Steps</text>
+  <text x="100" y="334" class="body">Observation / Error</text>
+  <text x="100" y="357" class="small">转成模型消息</text>
+
+  <rect x="280" y="215" width="190" height="155" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="375" y="248" text-anchor="middle" class="head">2. Model</text>
+  <text x="310" y="282" class="body">生成下一步动作</text>
+  <text x="310" y="308" class="body">普通文本</text>
+  <text x="310" y="334" class="body">Tool Call / Code</text>
+  <text x="310" y="357" class="small">支持流式增量</text>
+
+  <rect x="490" y="215" width="190" height="155" rx="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+  <text x="585" y="248" text-anchor="middle" class="head">3. 解析动作</text>
+  <text x="520" y="282" class="body">ToolCallingAgent</text>
+  <text x="520" y="308" class="body">JSON / 原生 Tool Call</text>
+  <text x="520" y="334" class="body">CodeAgent</text>
+  <text x="520" y="357" class="small">提取 Python 代码块</text>
+
+  <rect x="700" y="215" width="190" height="155" rx="14" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="795" y="248" text-anchor="middle" class="head">4. 校验并执行</text>
+  <text x="730" y="282" class="body">检查工具名和参数</text>
+  <text x="730" y="308" class="body">调用 Tool</text>
+  <text x="730" y="334" class="body">或 Python Executor</text>
+  <text x="730" y="357" class="small">错误也转为结果</text>
+
+  <rect x="910" y="215" width="190" height="155" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="1005" y="248" text-anchor="middle" class="head">5. 写回 Memory</text>
+  <text x="940" y="282" class="body">模型输出</text>
+  <text x="940" y="308" class="body">Tool Call</text>
+  <text x="940" y="334" class="body">Observation / Error</text>
+  <text x="940" y="357" class="small">组成 ActionStep</text>
+
+  <path d="M260 292 L270 292" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+  <path d="M470 292 L480 292" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+  <path d="M680 292 L690 292" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+  <path d="M890 292 L900 292" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+
+  <path d="M1005 370 L1005 405 L165 405 L165 370" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowSmolStepDash)"/>
+  <text x="585" y="397" text-anchor="middle" class="label">未结束：下一 Step 重新组装上下文</text>
+
+  <path d="M600 457 L600 505" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+
+  <rect x="385" y="515" width="430" height="92" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2.3"/>
+  <text x="600" y="550" text-anchor="middle" class="head">ActionOutput.is_final_answer？</text>
+  <text x="600" y="580" text-anchor="middle" class="small">只有显式 final_answer 才算成功结束；普通文本不会结束任务</text>
+
+  <path d="M500 607 L500 630 L250 630 L250 665" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+  <text x="360" y="623" text-anchor="middle" class="label">是</text>
+
+  <path d="M700 607 L700 630 L950 630 L950 665" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSmolStep)"/>
+  <text x="840" y="623" text-anchor="middle" class="label">否</text>
+
+  <rect x="85" y="675" width="330" height="145" rx="17" fill="#ecfdf5" stroke="#10b981" stroke-width="2.3"/>
+  <text x="250" y="712" text-anchor="middle" class="head">结束本次 Run</text>
+  <text x="250" y="746" text-anchor="middle" class="body">执行 final_answer_checks</text>
+  <text x="250" y="774" text-anchor="middle" class="body">生成 FinalAnswerStep</text>
+  <text x="250" y="802" text-anchor="middle" class="small">状态记为 success</text>
+
+  <rect x="785" y="675" width="330" height="145" rx="17" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.3"/>
+  <text x="950" y="712" text-anchor="middle" class="head">进入下一 Step</text>
+  <text x="950" y="746" text-anchor="middle" class="body">step_number += 1</text>
+  <text x="950" y="774" text-anchor="middle" class="body">检查 interrupt 与 max_steps</text>
+  <text x="950" y="802" text-anchor="middle" class="small">返回 Action Loop</text>
+
+  <path d="M1115 748 L1140 748 L1140 405 L1115 405" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#arrowSmolStepDash)"/>
+  <text x="1152" y="570" text-anchor="middle" class="label" transform="rotate(90 1152 570)">继续循环</text>
+
+  <rect x="85" y="855" width="1030" height="110" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="110" y="889" class="head">循环边界</text>
+  <text x="110" y="919" class="body">错误通常写入 ActionStep，成为下一 Step 可见的 Observation；不会自动回滚设备动作。</text>
+  <text x="110" y="946" class="body">达到 max_steps 时记录 AgentMaxStepsError，并额外调用模型生成兜底回答，RunResult 状态为 max_steps_error。</text>
+</svg>

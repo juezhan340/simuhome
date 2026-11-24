@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930">
+  <defs>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:34px;font-weight:700;fill:#0f172a}
+      .sub{font-size:18px;fill:#475569}
+      .head{font-size:22px;font-weight:700;fill:#0f172a}
+      .body{font-size:17px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .hit{font-size:16px;font-weight:700;fill:#166534}
+      .miss{font-size:16px;font-weight:700;fill:#9a3412}
+    </style>
+  </defs>
+  <rect width="1500" height="930" rx="24" fill="#ffffff"/>
+  <text x="48" y="56" class="title">前缀缓存：追加内容可复用，修改前部会截断命中</text>
+  <text x="48" y="90" class="sub">DeepSeek 的缓存按完整 Token 前缀单元匹配；相同前缀越长，后续请求可复用的内容越多。</text>
+
+  <rect x="65" y="135" width="1370" height="300" rx="24" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="750" y="174" text-anchor="middle" class="head">场景一：消息只追加，命中旧前缀</text>
+
+  <text x="100" y="235" class="body">请求 1</text>
+  <rect x="200" y="195" width="250" height="60" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="325" y="232" text-anchor="middle" class="body">Tools</text>
+  <rect x="455" y="195" width="240" height="60" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="575" y="232" text-anchor="middle" class="body">System</text>
+  <rect x="700" y="195" width="250" height="60" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="825" y="232" text-anchor="middle" class="body">User 1</text>
+
+  <text x="100" y="340" class="body">请求 2</text>
+  <rect x="200" y="300" width="250" height="60" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="325" y="337" text-anchor="middle" class="body">Tools</text>
+  <rect x="455" y="300" width="240" height="60" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="575" y="337" text-anchor="middle" class="body">System</text>
+  <rect x="700" y="300" width="250" height="60" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="825" y="337" text-anchor="middle" class="body">User 1</text>
+  <rect x="955" y="300" width="220" height="60" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1065" y="337" text-anchor="middle" class="body">Assistant 1</text>
+  <rect x="1180" y="300" width="190" height="60" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1275" y="337" text-anchor="middle" class="body">User 2</text>
+
+  <line x1="200" y1="270" x2="945" y2="270" stroke="#059669" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="570" y="286" text-anchor="middle" class="hit">完整匹配，命中缓存</text>
+  <text x="1230" y="400" text-anchor="middle" class="hit">只计算新增后缀</text>
+
+  <rect x="65" y="480" width="1370" height="350" rx="24" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+  <text x="750" y="519" text-anchor="middle" class="head">场景二：前部内容改变，命中从变化点截断</text>
+
+  <text x="100" y="580" class="body">请求 A</text>
+  <rect x="200" y="540" width="250" height="60" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="325" y="577" text-anchor="middle" class="body">Tools V1</text>
+  <rect x="455" y="540" width="240" height="60" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="575" y="577" text-anchor="middle" class="body">System</text>
+  <rect x="700" y="540" width="360" height="60" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="880" y="577" text-anchor="middle" class="body">History</text>
+
+  <text x="100" y="690" class="body">请求 B</text>
+  <rect x="200" y="650" width="250" height="60" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2.4"/>
+  <text x="325" y="687" text-anchor="middle" class="body">Tools V2</text>
+  <rect x="455" y="650" width="240" height="60" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="575" y="687" text-anchor="middle" class="body">System</text>
+  <rect x="700" y="650" width="360" height="60" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="880" y="687" text-anchor="middle" class="body">History</text>
+
+  <line x1="200" y1="730" x2="1060" y2="730" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="630" y="756" text-anchor="middle" class="miss">Tools 位于缓存层级最前面，改变后 System 与 Messages 缓存一并失效</text>
+
+  <text x="750" y="875" text-anchor="middle" class="small">Anthropic 官方前缀层级为 Tools → System → Messages；DeepSeek 通过 Anthropic 兼容协议使用相同结构，实际缓存单元仍由 Provider 管理。</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <marker id="arrowStepSolid" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowStepPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowStepOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowStepControl" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:28px;font-weight:700;fill:#0f172a}
+      .sub{font-size:15px;fill:#475569}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}
+      .body{font-size:14px;fill:#334155}
+      .small{font-size:13px;fill:#475569}
+    </style>
+  </defs>
+  <rect width="1400" height="900" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">React Agent Loop 的单步数据流与任务阶段</text>
+  <text x="48" y="82" class="sub">四条任务阶段由多个 Step 完成；每个 Step 都重复同一条请求、行动和写回链路。</text>
+
+  <rect x="60" y="105" width="280" height="68" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+  <text x="200" y="135" text-anchor="middle" class="head">Step 1：读取现状</text>
+  <text x="200" y="158" text-anchor="middle" class="small">检查配置和测试入口</text>
+
+  <rect x="380" y="105" width="280" height="68" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="520" y="135" text-anchor="middle" class="head">Step 2：修改配置</text>
+  <text x="520" y="158" text-anchor="middle" class="small">替换模型名称</text>
+
+  <rect x="700" y="105" width="280" height="68" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="840" y="135" text-anchor="middle" class="head">Step 3：运行测试</text>
+  <text x="840" y="158" text-anchor="middle" class="small">执行并收集诊断</text>
+
+  <rect x="1020" y="105" width="300" height="68" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="1170" y="135" text-anchor="middle" class="head">Step 4：最终回答</text>
+  <text x="1170" y="158" text-anchor="middle" class="small">汇总结果并结束 Turn</text>
+
+  <path d="M340 139 L370 139" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+  <path d="M660 139 L690 139" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+  <path d="M980 139 L1010 139" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+
+  <rect x="65" y="230" width="240" height="75" rx="15" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="185" y="262" text-anchor="middle" class="head">React Agent Loop</text>
+  <text x="185" y="287" text-anchor="middle" class="small">控制 Step 与请求时机</text>
+
+  <rect x="335" y="230" width="220" height="75" rx="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="445" y="262" text-anchor="middle" class="head">Session</text>
+  <text x="445" y="287" text-anchor="middle" class="small">持久事件与消息历史</text>
+
+  <rect x="600" y="230" width="280" height="75" rx="15" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+  <text x="740" y="262" text-anchor="middle" class="head">Context Assembly / Request</text>
+  <text x="740" y="287" text-anchor="middle" class="small">历史 + 提示词 + 工具 Schema</text>
+
+  <rect x="925" y="230" width="220" height="75" rx="15" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1035" y="262" text-anchor="middle" class="head">Model</text>
+  <text x="1035" y="287" text-anchor="middle" class="small">推理并选择行动</text>
+
+  <rect x="1190" y="230" width="180" height="75" rx="15" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="1280" y="262" text-anchor="middle" class="head">工具执行</text>
+  <text x="1280" y="287" text-anchor="middle" class="small">执行与结果返回</text>
+
+  <path d="M185 305 L185 830" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M445 305 L445 830" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M740 305 L740 830" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M1035 305 L1035 830" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M1280 305 L1280 830" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/>
+
+  <path d="M185 355 L445 355" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+  <text x="315" y="346" text-anchor="middle" class="label">认领输入并写入 Session</text>
+
+  <path d="M445 405 L740 405" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+  <text x="592" y="396" text-anchor="middle" class="label">提供消息历史和上下文素材</text>
+
+  <path d="M185 455 L740 455" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowStepControl)"/>
+  <text x="460" y="446" text-anchor="middle" class="label">虚线：React Agent Loop 触发上下文组装</text>
+
+  <path d="M740 505 L1035 505" stroke="#7c3aed" stroke-width="2.3" fill="none" marker-end="url(#arrowStepPurple)"/>
+  <text x="888" y="496" text-anchor="middle" class="label">发送完整 Model Request</text>
+
+  <path d="M1035 555 L185 555" stroke="#7c3aed" stroke-width="2.3" fill="none" marker-end="url(#arrowStepPurple)"/>
+  <text x="610" y="546" text-anchor="middle" class="label">返回工具调用或最终回答</text>
+
+  <path d="M185 605 L1280 605" stroke="#ea580c" stroke-width="2.3" fill="none" marker-end="url(#arrowStepOrange)"/>
+  <text x="730" y="596" text-anchor="middle" class="label">若有工具调用：执行对应工具</text>
+
+  <path d="M1280 655 L185 655" stroke="#ea580c" stroke-width="2.3" fill="none" marker-end="url(#arrowStepOrange)"/>
+  <text x="730" y="646" text-anchor="middle" class="label">返回工具结果</text>
+
+  <path d="M185 705 L445 705" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+  <text x="315" y="696" text-anchor="middle" class="label">写入 tool/result</text>
+
+  <path d="M185 755 L740 755" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowStepControl)"/>
+  <text x="462" y="746" text-anchor="middle" class="label">仍需继续：重新触发上下文组装，进入下一 Step</text>
+
+  <path d="M185 805 L445 805" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowStepSolid)"/>
+  <text x="315" y="796" text-anchor="middle" class="label">最终回答写入 assistant/message，结束 Turn</text>
+
+  <rect x="70" y="850" width="1260" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="700" y="872" text-anchor="middle" class="small">实线：数据与结果流向；虚线：React Agent Loop 的控制与再次触发。</text>
+</svg>

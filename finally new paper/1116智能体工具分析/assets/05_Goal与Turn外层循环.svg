@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title{font:700 28px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#0f172a}
+      .sub{font:15px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#475569}
+      .head{font:700 19px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#0f172a}
+      .body{font:14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#334155}
+      .small{font:13px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#475569}
+      .line{stroke:#334155;stroke-width:2;fill:none;marker-end:url(#arrow3)}
+      .blue{stroke:#2563eb;stroke-width:2.5;fill:none;marker-end:url(#arrow3)}
+      .green{stroke:#059669;stroke-width:2.5;fill:none;marker-end:url(#arrow3)}
+    </style>
+  </defs>
+  <rect width="1200" height="780" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">Goal Round Driver 包住 Root Agent Loop</text>
+  <text x="48" y="82" class="sub">Agent Loop 驱动一个 Turn；Goal Round Driver 在新的 Turn 前决定是否继续同一个长期目标。</text>
+
+  <rect x="70" y="115" width="350" height="150" rx="20" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="245" y="150" text-anchor="middle" class="head">Goal</text>
+  <text x="245" y="180" text-anchor="middle" class="body">objective · phase · revision</text>
+  <text x="245" y="205" text-anchor="middle" class="body">roundsStarted / maxGoalRounds</text>
+  <text x="245" y="230" text-anchor="middle" class="body">activation: armed / disarmed</text>
+
+  <rect x="480" y="115" width="300" height="150" rx="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="630" y="150" text-anchor="middle" class="head">Goal Round Driver</text>
+  <text x="630" y="180" text-anchor="middle" class="body">读取 Goal</text>
+  <text x="630" y="205" text-anchor="middle" class="body">检查 active / armed / round 预算</text>
+  <text x="630" y="230" text-anchor="middle" class="body">没有用户 steering 抢占时继续</text>
+
+  <rect x="840" y="115" width="290" height="150" rx="20" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="985" y="150" text-anchor="middle" class="head">Root Agent</text>
+  <text x="985" y="180" text-anchor="middle" class="body">拥有 Root Session</text>
+  <text x="985" y="205" text-anchor="middle" class="body">调用 Todo / Workflow / Job</text>
+  <text x="985" y="230" text-anchor="middle" class="body">决定何时完成 Goal</text>
+
+  <path d="M420 190 L470 190" class="line"/>
+  <path d="M780 190 L830 190" class="line"/>
+
+  <rect x="190" y="350" width="820" height="250" rx="24" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="600" y="384" text-anchor="middle" class="head">Root Agent Turn / Agent Loop</text>
+
+  <rect x="235" y="420" width="170" height="80" rx="14" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="320" y="451" text-anchor="middle" class="body">认领 Goal Round</text>
+  <text x="320" y="475" text-anchor="middle" class="small">user/message: goal</text>
+
+  <rect x="455" y="420" width="170" height="80" rx="14" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="540" y="451" text-anchor="middle" class="body">Step 调用模型</text>
+  <text x="540" y="475" text-anchor="middle" class="small">模型决定下一步</text>
+
+  <rect x="675" y="420" width="170" height="80" rx="14" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="760" y="451" text-anchor="middle" class="body">工具 / 委派</text>
+  <text x="760" y="475" text-anchor="middle" class="small">结果写回 Session</text>
+
+  <rect x="895" y="420" width="85" height="80" rx="14" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="937" y="452" text-anchor="middle" class="body">回答</text>
+  <text x="937" y="475" text-anchor="middle" class="small">Turn 结束</text>
+
+  <path d="M405 460 L445 460" class="blue"/>
+  <path d="M625 460 L665 460" class="blue"/>
+  <path d="M845 460 L885 460" class="blue"/>
+
+  <path d="M985 265 L985 340" class="blue"/>
+  <text x="1010" y="305" class="small">启动新的 Goal Round</text>
+  <path d="M940 600 L940 710 L235 710 L235 605" class="green"/>
+  <text x="590" y="735" text-anchor="middle" class="body">Root Agent 判断目标达成 → update_goal(action="complete")</text>
+
+  <rect x="70" y="640" width="760" height="46" rx="10" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="450" y="667" text-anchor="middle" class="small">paused / blocked / complete 或 Round 预算耗尽 → 不再启动下一轮 Goal Round。</text>
+</svg>

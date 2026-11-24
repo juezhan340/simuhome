@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1520" viewBox="0 0 1600 1520" role="img" aria-label="DSH 最小运行组件及扩展关系执行边界版">
+  <defs>
+    <marker id="arrowLarge" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowLargePurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowLargeBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:38px;font-weight:700;fill:#0f172a}
+      .sub{font-size:21px;fill:#475569}
+      .group{font-size:23px;font-weight:700;fill:#64748b;letter-spacing:.4px}
+      .head{font-size:24px;font-weight:700;fill:#0f172a}
+      .body{font-size:19px;fill:#334155}
+      .small{font-size:18px;fill:#475569}
+      .label{font-size:18px;font-weight:600;fill:#475569}
+      .flow{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrowLarge)}
+      .purple{stroke:#7c3aed;stroke-width:2.7;fill:none;marker-end:url(#arrowLargePurple)}
+      .blue{stroke:#2563eb;stroke-width:2.7;fill:none;marker-end:url(#arrowLargeBlue)}
+      .returnLine{stroke:#0284c7;stroke-width:2.1;stroke-dasharray:8 6;fill:none;marker-end:url(#arrowLargeBlue)}
+    </style>
+  </defs>
+  <rect width="1600" height="1520" rx="24" fill="#ffffff"/>
+  <text x="48" y="58" class="title">DSH 最小运行组件及扩展关系</text>
+  <text x="48" y="98" class="sub">中心是单个在线 Session 的 Agent 运行闭环；Goal、Subagent、Workflow 和 Job 在需要时从外围接入。</text>
+
+  <text x="70" y="170" class="group">普通请求的核心闭环</text>
+
+  <rect x="630" y="180" width="340" height="100" rx="22" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.6"/>
+  <text x="800" y="220" text-anchor="middle" class="head">Host / UI</text>
+  <text x="800" y="255" text-anchor="middle" class="small">发起 create / resume；Host 持有返回的 Handle</text>
+
+  <rect x="430" y="360" width="340" height="140" rx="22" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.6"/>
+  <text x="600" y="402" text-anchor="middle" class="head">AgentLoop Service</text>
+  <text x="600" y="439" text-anchor="middle" class="body">全局 Agent 工厂与生命周期服务</text>
+  <text x="600" y="474" text-anchor="middle" class="small">创建 · 恢复 · 登记 · 销毁</text>
+
+  <rect x="840" y="360" width="300" height="140" rx="22" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.6"/>
+  <text x="990" y="400" text-anchor="middle" class="head">AgentHandle 1</text>
+  <text x="990" y="436" text-anchor="middle" class="body">Agent 1 + dispose</text>
+  <text x="990" y="472" text-anchor="middle" class="small">对应 Session 1 · 所有权与销毁入口</text>
+
+  <text x="1350" y="335" text-anchor="middle" class="small">同一 Service 管理多个在线 Agent</text>
+  <rect x="1175" y="360" width="300" height="140" rx="22" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="8 5"/>
+  <text x="1325" y="400" text-anchor="middle" class="head">AgentHandle 2</text>
+  <text x="1325" y="436" text-anchor="middle" class="body">Agent 2 + dispose</text>
+  <text x="1325" y="472" text-anchor="middle" class="small">对应 Session 2 · 默认不画连接线</text>
+
+  <rect x="620" y="590" width="360" height="190" rx="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.8"/>
+  <text x="800" y="632" text-anchor="middle" class="head">Agent / ReactLoopAgent</text>
+  <text x="800" y="671" text-anchor="middle" class="body">Agent interface ↔ ReactLoopAgent 实现</text>
+  <text x="800" y="708" text-anchor="middle" class="small">每个在线 Session 一个运行实例</text>
+  <text x="800" y="744" text-anchor="middle" class="small">驱动 Turn / Step / Context / Tools</text>
+
+  <rect x="80" y="590" width="300" height="210" rx="22" fill="#dcfce7" stroke="#22c55e" stroke-width="2.6"/>
+  <text x="230" y="634" text-anchor="middle" class="head">Session</text>
+  <text x="230" y="672" text-anchor="middle" class="body">持久事件日志</text>
+  <text x="230" y="708" text-anchor="middle" class="small">模型上下文与恢复的共同真源</text>
+  <text x="230" y="744" text-anchor="middle" class="small">Todo 状态也存于 Session</text>
+  <text x="230" y="778" text-anchor="middle" class="small">Agent 恢复时重新读取</text>
+
+  <rect x="1180" y="550" width="340" height="260" rx="22" fill="#ffedd5" stroke="#fb923c" stroke-width="2.6"/>
+  <text x="1350" y="594" text-anchor="middle" class="head">Agent Scope</text>
+  <text x="1350" y="631" text-anchor="middle" class="body">→ Tool Registry → Tools</text>
+  <text x="1350" y="670" text-anchor="middle" class="small">Scope 限定工具、提示词和监听器</text>
+  <text x="1350" y="706" text-anchor="middle" class="small">Registry 生成当前可见工具表</text>
+  <text x="1350" y="742" text-anchor="middle" class="small">权限、沙箱与审批在执行前检查</text>
+  <text x="1350" y="778" text-anchor="middle" class="small">工具结果写回 Session</text>
+
+  <rect x="160" y="880" width="300" height="180" rx="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.6"/>
+  <text x="310" y="923" text-anchor="middle" class="head">Inbox</text>
+  <text x="310" y="961" text-anchor="middle" class="body">下一批输入</text>
+  <text x="310" y="998" text-anchor="middle" class="small">next-turn / next-step</text>
+  <text x="310" y="1034" text-anchor="middle" class="small">认领后写入 Session</text>
+
+  <rect x="620" y="880" width="360" height="180" rx="22" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.6"/>
+  <text x="800" y="923" text-anchor="middle" class="head">Model</text>
+  <text x="800" y="961" text-anchor="middle" class="body">provider · model · reasoning effort</text>
+  <text x="800" y="998" text-anchor="middle" class="small">接收组装后的上下文</text>
+  <text x="800" y="1034" text-anchor="middle" class="small">返回回答、reasoning 或 tool-call</text>
+
+  <rect x="1080" y="880" width="300" height="180" rx="22" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.6"/>
+  <text x="1230" y="923" text-anchor="middle" class="head">Todo</text>
+  <text x="1230" y="961" text-anchor="middle" class="body">Session 内的计划状态</text>
+  <text x="1230" y="998" text-anchor="middle" class="small">由 todo_write 更新</text>
+  <text x="1230" y="1034" text-anchor="middle" class="small">供当前 Agent 读取与提醒</text>
+
+  <line x1="70" y1="1092" x2="1530" y2="1092" stroke="#f97316" stroke-width="2.4" stroke-dasharray="10 7"/>
+  <line x1="70" y1="1185" x2="1530" y2="1185" stroke="#f97316" stroke-width="2.4" stroke-dasharray="10 7"/>
+  <rect x="70" y="1102" width="1460" height="74" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="92" y="1132" class="head">横切执行边界：Sandbox 只约束有真实副作用的工具执行</text>
+  <text x="92" y="1161" class="small">文件变更 → FS Sandbox 路径围栏；命令执行 → Process Sandbox 与平台 runner。读取、web、Todo 不经过同一个文件写边界。</text>
+
+  <path d="M760 280 L625 350" class="flow"/>
+  <text x="670" y="310" text-anchor="middle" class="label">create / resume</text>
+  <path d="M770 430 L830 430" class="flow"/>
+  <text x="800" y="414" text-anchor="middle" class="label">返回</text>
+  <path d="M950 350 L900 290" class="returnLine"/>
+  <text x="955" y="322" text-anchor="middle" class="label">返回并持有</text>
+  <path d="M940 500 L875 580" class="purple"/>
+  <text x="940" y="544" text-anchor="middle" class="label">包含 Agent</text>
+
+  <path d="M620 685 L390 685" class="blue"/>
+  <text x="505" y="670" text-anchor="middle" class="label">绑定</text>
+  <path d="M980 685 L1170 685" class="blue"/>
+  <text x="1075" y="670" text-anchor="middle" class="label">使用</text>
+  <path d="M690 780 L430 870" class="flow"/>
+  <text x="530" y="838" text-anchor="middle" class="label">提供输入</text>
+  <path d="M800 780 L800 870" class="flow"/>
+  <text x="845" y="835" text-anchor="middle" class="label">请求 / 返回</text>
+  <path d="M910 780 L1200 870" class="flow"/>
+  <text x="1080" y="838" text-anchor="middle" class="label">读取 / 更新</text>
+
+  <text x="800" y="1235" text-anchor="middle" class="group">可选扩展：只在对应能力启用时接入</text>
+
+  <rect x="70" y="1280" width="350" height="190" rx="22" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.6"/>
+  <text x="245" y="1324" text-anchor="middle" class="head">Goal Round Driver</text>
+  <text x="245" y="1362" text-anchor="middle" class="body">读取 Goal 状态与 Round 预算</text>
+  <text x="245" y="1400" text-anchor="middle" class="small">向 Root Agent 注入新的 Turn</text>
+  <text x="245" y="1437" text-anchor="middle" class="small">跨 Turn 续行长期目标</text>
+
+  <rect x="450" y="1280" width="350" height="190" rx="22" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.6"/>
+  <text x="625" y="1324" text-anchor="middle" class="head">Subagent</text>
+  <text x="625" y="1362" text-anchor="middle" class="body">通过 subagent 工具启动</text>
+  <text x="625" y="1400" text-anchor="middle" class="small">创建 Child Agent + Child Session</text>
+  <text x="625" y="1437" text-anchor="middle" class="small">Child Agent 运行独立 Loop</text>
+
+  <rect x="830" y="1280" width="350" height="190" rx="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.6"/>
+  <text x="1005" y="1324" text-anchor="middle" class="head">Workflow</text>
+  <text x="1005" y="1362" text-anchor="middle" class="body">通过 workflow 工具启动</text>
+  <text x="1005" y="1400" text-anchor="middle" class="small">临时编排多个 Child Agent</text>
+  <text x="1005" y="1437" text-anchor="middle" class="small">最终向调用者返回结果</text>
+
+  <rect x="1210" y="1280" width="320" height="190" rx="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2.6"/>
+  <text x="1370" y="1324" text-anchor="middle" class="head">Job</text>
+  <text x="1370" y="1362" text-anchor="middle" class="body">后台命令或后台 Workflow</text>
+  <text x="1370" y="1400" text-anchor="middle" class="small">独立管理状态、输出与停止</text>
+  <text x="1370" y="1437" text-anchor="middle" class="small">属于旁路运行容器</text>
+</svg>

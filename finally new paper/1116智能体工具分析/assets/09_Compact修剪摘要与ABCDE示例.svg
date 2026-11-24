@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1200" viewBox="0 0 1280 1200">
+  <defs>
+    <marker id="a9c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="a9cblue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .lane{font-size:19px;font-weight:700;fill:#0f172a}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}
+      .body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .tiny{font-size:14px;fill:#64748b}
+      .label{font-size:14px;font-weight:600;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1280" height="1200" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Compact：从 Tool Result 修剪到摘要请求</text>
+  <text x="44" y="80" class="sub">先尝试不调用模型的缩减；重新测量后仍超阈值，才发起一次辅助模型请求。</text>
+
+  <rect x="42" y="110" width="1196" height="220" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="64" y="145" class="lane">① 无模型修剪与重新测量</text>
+
+  <rect x="70" y="170" width="220" height="112" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="180" y="202" text-anchor="middle" class="head">压力达到阈值</text>
+  <text x="180" y="232" text-anchor="middle" class="small">totalTokens ≥ threshold</text>
+  <text x="180" y="256" text-anchor="middle" class="tiny">进入压缩候选流程</text>
+
+  <rect x="330" y="160" width="390" height="132" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="525" y="191" text-anchor="middle" class="head">Tool Result Pruner</text>
+  <text x="352" y="220" class="small">超过 8,192 字符：保留前 4,096 + 标记 + 后 1,024</text>
+  <text x="352" y="246" class="small">不调用模型；原始结果仍保留在 Session Log</text>
+  <text x="352" y="272" class="tiny">大图可另由 image-offload 替换成只读附件占位符</text>
+
+  <rect x="758" y="170" width="210" height="112" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="863" y="202" text-anchor="middle" class="head">重新测量</text>
+  <text x="863" y="232" text-anchor="middle" class="small">修剪产生新的 surface</text>
+  <text x="863" y="256" text-anchor="middle" class="tiny">再由 TokenMeter 计价</text>
+
+  <rect x="1006" y="160" width="200" height="132" rx="15" fill="#fefce8" stroke="#eab308" stroke-width="2.2"/>
+  <text x="1106" y="191" text-anchor="middle" class="head">判断下一阶段</text>
+  <text x="1028" y="220" class="small">低于阈值 → 停止</text>
+  <text x="1028" y="246" class="small">仍达到阈值 → 摘要</text>
+  <text x="1028" y="272" class="tiny">修剪可能完全避免模型调用</text>
+
+  <path d="M290 226 L320 226" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+  <path d="M720 226 L748 226" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+  <path d="M968 226 L996 226" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+
+  <rect x="42" y="360" width="1196" height="520" rx="20" fill="#f7fcf9" stroke="#b9dfca" stroke-width="2"/>
+  <text x="64" y="395" class="lane">② 仍超阈值：构造一次摘要请求</text>
+
+  <path d="M1106 292 L1106 330 L370 330 L370 390" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#a9cblue)"/>
+  <text x="740" y="320" text-anchor="middle" class="label">仍达到阈值才进入摘要</text>
+
+  <rect x="70" y="400" width="600" height="226" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.3"/>
+  <text x="370" y="433" text-anchor="middle" class="head">摘要请求由四部分组成</text>
+  <rect x="92" y="452" width="260" height="52" rx="11" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="222" y="484" text-anchor="middle" class="body">当前 System Prompt</text>
+  <rect x="370" y="452" width="278" height="52" rx="11" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="509" y="484" text-anchor="middle" class="body">当前 Tool Schema</text>
+  <rect x="92" y="518" width="260" height="52" rx="11" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="222" y="550" text-anchor="middle" class="body">被压缩的旧消息</text>
+  <rect x="370" y="518" width="278" height="52" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="509" y="550" text-anchor="middle" class="body">最后追加压缩指令</text>
+  <text x="92" y="600" class="small">旧前缀继续复用，便于命中 Provider KV Cache；请求目的标记为 compaction。</text>
+
+  <rect x="710" y="400" width="480" height="94" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="950" y="431" text-anchor="middle" class="head">选择摘要模型</text>
+  <text x="732" y="460" class="small">默认：产生最新 Assistant Message 的模型</text>
+  <text x="732" y="483" class="small">可显式覆盖 summarizationProvider / Model</text>
+
+  <rect x="710" y="524" width="480" height="94" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="950" y="555" text-anchor="middle" class="head">模型只返回摘要文本</text>
+  <text x="732" y="584" class="small">Reasoning 与 Tool Call 不进入 checkpoint</text>
+  <text x="732" y="607" class="small">摘要必须更小，并由 compacted-summary 标签框定</text>
+
+  <rect x="710" y="648" width="480" height="94" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="950" y="679" text-anchor="middle" class="head">失败不修改历史</text>
+  <text x="732" y="708" class="small">空输出、摘要未缩小、失败或取消均保留原 surface</text>
+  <text x="732" y="731" class="small">成功后写入 compaction/summary 与替换 user/message</text>
+
+  <rect x="280" y="776" width="720" height="76" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="640" y="808" text-anchor="middle" class="head">旧消息范围被一个 checkpoint 摘要替换</text>
+  <text x="640" y="834" text-anchor="middle" class="small">原始事件仍保留在 Session Log；后续请求从摘要节点继续构建上下文</text>
+
+  <path d="M670 513 L700 513" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+  <path d="M950 494 L950 514" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+  <path d="M950 618 L950 638" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+  <path d="M950 742 L950 760 L960 760 L960 766" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a9c)"/>
+
+  <rect x="42" y="910" width="1196" height="248" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="66" y="944" class="head">ABCDE 示例：只摘要旧消息，System Prompt 与 Tool Schema 保留</text>
+
+  <rect x="72" y="966" width="500" height="132" rx="15" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="92" y="996" class="body">压缩前</text>
+  <text x="92" y="1024" class="small">System Prompt　+　Tool Schema</text>
+  <text x="92" y="1051" class="small">旧消息 A + B + C</text>
+  <text x="92" y="1078" class="small">最近消息 D + E</text>
+
+  <path d="M582 1032 L678 1032" stroke="#475569" stroke-width="2.4" fill="none" marker-end="url(#a9c)"/>
+  <text x="630" y="1014" text-anchor="middle" class="label">摘要 A+B+C</text>
+
+  <rect x="688" y="966" width="508" height="132" rx="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="708" y="996" class="body">压缩后</text>
+  <text x="708" y="1024" class="small">System Prompt　+　Tool Schema　（不变）</text>
+  <text x="708" y="1051" class="small">Checkpoint：A+B+C 的摘要文本</text>
+  <text x="708" y="1078" class="small">最近消息 D + E　（原文保留）</text>
+
+  <text x="72" y="1132" class="small">模型输出的是 A+B+C 的自然语言摘要；程序把旧范围替换成 checkpoint，D+E 不进入摘要范围。</text>
+</svg>

@@ -12,6 +12,7 @@
 
 两张目录表的分工：进入 `TRACKED` 才会被 git 跟踪并出现在第 1 张表；退役或外部目录写进 `REGISTERED`，只登记体积与来源。
 已退役的 `oldmcp`（早期 MCP 实验）就放在 `REGISTERED` 里，不再跟踪、不再作为参考材料。
+`agent_program/dsh` 与 `agent_program/codex` 分别登记，确保两个嵌套 Git 仓库各自记录远端、分支和上游提交。
 
 ## 输入 / 输出
 

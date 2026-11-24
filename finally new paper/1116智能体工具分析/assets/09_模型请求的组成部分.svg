@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <marker id="arrowRequest" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:34px;font-weight:700;fill:#0f172a}
+      .sub{font-size:18px;fill:#475569}
+      .head{font-size:21px;font-weight:700;fill:#0f172a}
+      .body{font-size:17px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .label{font-size:15px;font-weight:600;fill:#475569}
+      .flow{stroke:#475569;stroke-width:2.3;fill:none;marker-end:url(#arrowRequest)}
+    </style>
+  </defs>
+  <rect width="1500" height="900" rx="24" fill="#ffffff"/>
+  <text x="48" y="56" class="title">一次 Model Request 由哪些内容组成</text>
+  <text x="48" y="90" class="sub">逻辑上是系统提示词、消息历史、Tool Schema 和请求配置；网络字段顺序不等于模型实际看到的 Token 顺序。</text>
+
+  <rect x="70" y="170" width="300" height="120" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="220" y="205" text-anchor="middle" class="head">Session</text>
+  <text x="220" y="236" text-anchor="middle" class="body">持久事件日志</text>
+  <text x="220" y="265" text-anchor="middle" class="small">消息与工具结果的真源</text>
+
+  <rect x="70" y="345" width="300" height="120" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="220" y="380" text-anchor="middle" class="head">System Prompt Sources</text>
+  <text x="220" y="411" text-anchor="middle" class="body">基础规则 + Agent 局部规则</text>
+  <text x="220" y="440" text-anchor="middle" class="small">运行时变量与工具使用说明</text>
+
+  <rect x="70" y="520" width="300" height="120" rx="18" fill="#ffedd5" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="220" y="555" text-anchor="middle" class="head">Tool Registry</text>
+  <text x="220" y="586" text-anchor="middle" class="body">解析当前可见工具</text>
+  <text x="220" y="615" text-anchor="middle" class="small">名称、说明、参数和默认值</text>
+
+  <rect x="70" y="695" width="300" height="100" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2.2"/>
+  <text x="220" y="728" text-anchor="middle" class="head">Request Config</text>
+  <text x="220" y="759" text-anchor="middle" class="small">provider · model · effort · max tokens</text>
+
+  <rect x="520" y="135" width="900" height="690" rx="26" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
+  <text x="970" y="178" text-anchor="middle" class="head">Model Request</text>
+
+  <rect x="555" y="215" width="830" height="260" rx="20" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="970" y="250" text-anchor="middle" class="head">messages</text>
+
+  <rect x="590" y="285" width="350" height="140" rx="16" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="765" y="320" text-anchor="middle" class="body">System Prompt</text>
+  <text x="765" y="351" text-anchor="middle" class="small">通常是 leading system 消息</text>
+  <text x="765" y="380" text-anchor="middle" class="small">部分模型支持历史中的 system update</text>
+
+  <rect x="970" y="285" width="380" height="140" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="1160" y="320" text-anchor="middle" class="body">Message History</text>
+  <text x="1160" y="351" text-anchor="middle" class="small">user / assistant / tool-result</text>
+  <text x="1160" y="380" text-anchor="middle" class="small">按时间顺序追加</text>
+
+  <rect x="555" y="510" width="830" height="130" rx="20" fill="#ffedd5" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="970" y="546" text-anchor="middle" class="head">tools：Tool Schema 数组</text>
+  <text x="970" y="578" text-anchor="middle" class="body">工具名 · 描述 · 参数类型 · 必填项 · 默认值</text>
+  <text x="970" y="607" text-anchor="middle" class="small">这是机器可解析的调用合同，不嵌在普通消息正文中</text>
+
+  <rect x="555" y="675" width="830" height="105" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2.2"/>
+  <text x="970" y="710" text-anchor="middle" class="head">请求配置</text>
+  <text x="970" y="742" text-anchor="middle" class="small">provider、model、reasoning effort、max tokens 等控制参数</text>
+
+  <path d="M370 230 L510 230" class="flow"/>
+  <path d="M370 405 L510 375" class="flow"/>
+  <path d="M370 580 L510 575" class="flow"/>
+  <path d="M370 745 L510 730" class="flow"/>
+
+  <text x="755" y="860" class="small">注：JSON 中字段的书写顺序可以变化；真正影响缓存的通常是 Provider 规范化后的完整 Token 前缀。</text>
+</svg>

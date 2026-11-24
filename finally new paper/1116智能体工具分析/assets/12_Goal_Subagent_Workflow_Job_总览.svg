@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+  <defs>
+    <marker id="g12" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <marker id="g12blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}.sub{font-size:16px;fill:#475569}
+      .head{font-size:19px;font-weight:700;fill:#0f172a}.body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}.tiny{font-size:14px;fill:#64748b}.label{font-size:14px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1280" height="860" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Goal、Subagent、Workflow 与 Job 的分层关系</text>
+  <text x="44" y="80" class="sub">Goal 在 Turn 外层；Subagent 与 Workflow 扩展 Agent 工作；Job 管理后台运行。</text>
+
+  <rect x="90" y="115" width="270" height="115" rx="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.3"/>
+  <text x="225" y="150" text-anchor="middle" class="head">Goal</text>
+  <text x="225" y="181" text-anchor="middle" class="body">长期目标 · phase · Round 预算</text>
+  <text x="225" y="207" text-anchor="middle" class="tiny">持久 Session 状态</text>
+
+  <rect x="430" y="115" width="310" height="115" rx="17" fill="#fff7ed" stroke="#fb923c" stroke-width="2.3"/>
+  <text x="585" y="150" text-anchor="middle" class="head">Goal Round Driver</text>
+  <text x="585" y="181" text-anchor="middle" class="body">Agent 空闲时排入 goal-round</text>
+  <text x="585" y="207" text-anchor="middle" class="tiny">决定是否开启下一 Turn</text>
+
+  <rect x="810" y="115" width="380" height="115" rx="17" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="1000" y="150" text-anchor="middle" class="head">ReactLoopAgent / Root Session</text>
+  <text x="1000" y="181" text-anchor="middle" class="body">真正执行 Turn、Step、Tool 与 Session</text>
+  <text x="1000" y="207" text-anchor="middle" class="tiny">高层能力最终都落回这里</text>
+  <path d="M360 172 L420 172" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#g12)"/>
+  <path d="M740 172 L800 172" stroke="#3b82f6" stroke-width="2.3" fill="none" marker-end="url(#g12blue)"/>
+
+  <rect x="90" y="385" width="300" height="215" rx="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2.3"/>
+  <text x="240" y="423" text-anchor="middle" class="head">Subagent</text>
+  <text x="240" y="455" text-anchor="middle" class="body">独立 Agent Loop</text>
+  <text x="240" y="483" text-anchor="middle" class="body">独立 Session + Scope</text>
+  <text x="240" y="511" text-anchor="middle" class="small">父级只收启动确认、消息或结果</text>
+  <text x="240" y="545" text-anchor="middle" class="tiny">不复制父级完整 transcript</text>
+
+  <rect x="460" y="385" width="330" height="215" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.3"/>
+  <text x="625" y="423" text-anchor="middle" class="head">Workflow</text>
+  <text x="625" y="455" text-anchor="middle" class="body">JavaScript 编排脚本</text>
+  <text x="625" y="483" text-anchor="middle" class="body">agent / parallel / pipeline</text>
+  <text x="625" y="511" text-anchor="middle" class="small">编排多个 Subagent</text>
+  <text x="625" y="545" text-anchor="middle" class="tiny">自身不是 Agent，返回最终 JSON</text>
+
+  <rect x="862" y="385" width="330" height="215" rx="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2.3"/>
+  <text x="1027" y="423" text-anchor="middle" class="head">Job</text>
+  <text x="1027" y="455" text-anchor="middle" class="body">后台运行容器</text>
+  <text x="1027" y="483" text-anchor="middle" class="body">状态 · 输出 · 取消 · 通知</text>
+  <text x="1027" y="511" text-anchor="middle" class="small">可以跨 Turn 运行</text>
+  <text x="1027" y="545" text-anchor="middle" class="tiny">不理解 Goal 或计划语义</text>
+
+  <path d="M920 230 L710 375" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#g12)"/>
+  <path d="M1000 230 L625 375" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#g12)"/>
+  <path d="M1080 230 L1027 375" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#g12)"/>
+  <text x="790" y="345" text-anchor="middle" class="label">Root 通过工具启动扩展能力</text>
+
+  <rect x="90" y="670" width="1090" height="120" rx="18" fill="#fafafa" stroke="#94a3b8" stroke-width="2"/>
+  <text x="116" y="705" class="head">关系主线</text>
+  <text x="116" y="735" class="body">Goal 说明长期完成什么；Driver 负责下一 Turn；Subagent 负责独立执行；Workflow 负责多 Subagent 编排；Job 负责后台运行和结果投递。</text>
+  <text x="116" y="764" class="tiny">这些对象可以组合，但没有任何一个自动替代另一个。</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+  <defs>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:34px;font-weight:700;fill:#0f172a}
+      .sub{font-size:18px;fill:#475569}
+      .head{font-size:22px;font-weight:700;fill:#0f172a}
+      .body{font-size:17px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .hit{font-size:15px;font-weight:700;fill:#166534}
+    </style>
+  </defs>
+  <rect width="1500" height="980" rx="24" fill="#ffffff"/>
+  <text x="48" y="56" class="title">DSH 的缓存友好组装策略</text>
+  <text x="48" y="90" class="sub">系统提示词和工具发生变化时，尽量把变化放进后续历史，保持较早的请求前缀不变。</text>
+
+  <rect x="60" y="125" width="1380" height="360" rx="24" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="750" y="166" text-anchor="middle" class="head">系统提示词更新：保留原始头部，追加 system update</text>
+
+  <text x="90" y="232" class="body">首次</text>
+  <rect x="180" y="195" width="250" height="58" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="305" y="231" text-anchor="middle" class="body">Tools</text>
+  <rect x="445" y="195" width="290" height="58" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="590" y="231" text-anchor="middle" class="body">原 System Prompt</text>
+  <rect x="750" y="195" width="280" height="58" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="890" y="231" text-anchor="middle" class="body">User 1</text>
+
+  <text x="90" y="352" class="body">更新后</text>
+  <rect x="180" y="315" width="250" height="58" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="305" y="351" text-anchor="middle" class="body">Tools</text>
+  <rect x="445" y="315" width="290" height="58" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="590" y="351" text-anchor="middle" class="body">原 System Prompt</text>
+  <rect x="750" y="315" width="280" height="58" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="890" y="351" text-anchor="middle" class="body">User 1 + Assistant</text>
+  <rect x="1045" y="315" width="155" height="58" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1122" y="351" text-anchor="middle" class="body">User 2</text>
+  <rect x="1215" y="315" width="195" height="58" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1312" y="351" text-anchor="middle" class="body">system update</text>
+
+  <line x1="180" y1="280" x2="1035" y2="280" stroke="#059669" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="600" y="300" text-anchor="middle" class="hit">旧前缀保持不变，可继续命中</text>
+
+  <rect x="60" y="525" width="1380" height="375" rx="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="750" y="566" text-anchor="middle" class="head">工具变化：优先延迟声明，在历史中激活</text>
+
+  <text x="90" y="635" class="body">初始</text>
+  <rect x="180" y="600" width="350" height="60" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="355" y="637" text-anchor="middle" class="body">基础 Tool 声明</text>
+  <rect x="545" y="600" width="300" height="60" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="695" y="637" text-anchor="middle" class="body">System</text>
+  <rect x="860" y="600" width="270" height="60" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="995" y="637" text-anchor="middle" class="body">User 1</text>
+
+  <text x="90" y="755" class="body">新增 MCP</text>
+  <rect x="180" y="720" width="350" height="60" rx="12" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="355" y="757" text-anchor="middle" class="body">基础 Tool 声明</text>
+  <rect x="545" y="720" width="300" height="60" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="695" y="757" text-anchor="middle" class="body">System</text>
+  <rect x="860" y="720" width="270" height="60" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="995" y="757" text-anchor="middle" class="body">User 1 + Assistant</text>
+  <rect x="1145" y="720" width="210" height="60" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1250" y="757" text-anchor="middle" class="body">tool addition</text>
+
+  <line x1="180" y1="685" x2="1135" y2="685" stroke="#059669" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="650" y="705" text-anchor="middle" class="hit">基础声明可复用，变化放入后缀</text>
+
+  <text x="750" y="855" text-anchor="middle" class="small">能力边界：工具移除或从空工具集重建时，顶层声明仍可能变化；Provider 缓存会从变化点之后重新计算。</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <defs>
+    <marker id="arrow4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowJob" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#fb923c"/>
+    </marker>
+    <style>
+      .title{font:700 28px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#0f172a}
+      .sub{font:15px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#475569}
+      .head{font:700 18px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#0f172a}
+      .body{font:14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#334155}
+      .small{font:13px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#475569}
+      .line{stroke:#334155;stroke-width:2;fill:none;marker-end:url(#arrow4)}
+      .purple{stroke:#7c3aed;stroke-width:2.5;fill:none;marker-end:url(#arrow4)}
+      .green{stroke:#059669;stroke-width:2.5;fill:none;marker-end:url(#arrow4)}
+      .jobLine{stroke:#fb923c;stroke-width:2.7;fill:none;marker-end:url(#arrowJob)}
+    </style>
+  </defs>
+  <rect width="1400" height="1000" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">Subagent、Workflow 与 Job：复制、编排和后台运行</text>
+  <text x="48" y="82" class="sub">Subagent 复制独立 Loop；Workflow 编排多条 Child Loop；Job 从 Root Agent Loop 旁路启动并跨 Turn 运行。</text>
+
+  <rect x="420" y="110" width="360" height="120" rx="20" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="600" y="145" text-anchor="middle" class="head">Root Agent Loop</text>
+  <text x="600" y="174" text-anchor="middle" class="body">拥有 Root Session / Inbox / Scope</text>
+  <text x="600" y="199" text-anchor="middle" class="body">决定委派、编排、等待和汇总</text>
+
+  <rect x="90" y="308" width="250" height="110" rx="18" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="215" y="342" text-anchor="middle" class="head">subagent</text>
+  <text x="215" y="370" text-anchor="middle" class="body">创建独立 Child Session</text>
+  <text x="215" y="395" text-anchor="middle" class="body">权限范围启动时固定</text>
+
+  <rect x="860" y="308" width="250" height="110" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="985" y="342" text-anchor="middle" class="head">workflow</text>
+  <text x="985" y="370" text-anchor="middle" class="body">创建 WorkflowRun</text>
+  <text x="985" y="395" text-anchor="middle" class="body">JavaScript 控制并发与汇总</text>
+
+  <path d="M430 205 L215 298" class="purple"/>
+  <path d="M770 205 L985 298" class="green"/>
+
+  <rect x="50" y="475" width="330" height="150" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="215" y="510" text-anchor="middle" class="head">Child Agent Loop</text>
+  <text x="215" y="540" text-anchor="middle" class="body">Child Session ↔ Child Agent</text>
+  <text x="215" y="566" text-anchor="middle" class="body">独立 Inbox / Model / Todo</text>
+  <text x="215" y="592" text-anchor="middle" class="body">结果通知父 Agent 或返回调用方</text>
+  <path d="M215 418 L215 465" class="line"/>
+
+  <rect x="790" y="455" width="350" height="115" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="965" y="488" text-anchor="middle" class="head">WorkflowRun</text>
+  <text x="965" y="516" text-anchor="middle" class="body">pipeline / parallel / phase / log</text>
+  <text x="965" y="542" text-anchor="middle" class="body">返回最终 JSON，不持久跨 turn</text>
+  <path d="M985 418 L965 445" class="line"/>
+
+  <rect x="680" y="640" width="170" height="95" rx="16" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="765" y="674" text-anchor="middle" class="head">Subagent A</text>
+  <text x="765" y="700" text-anchor="middle" class="body">Agent Loop</text>
+  <rect x="880" y="640" width="170" height="95" rx="16" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="965" y="674" text-anchor="middle" class="head">Subagent B</text>
+  <text x="965" y="700" text-anchor="middle" class="body">Agent Loop</text>
+  <rect x="1080" y="640" width="80" height="95" rx="16" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1120" y="680" text-anchor="middle" class="head">...</text>
+  <text x="1120" y="704" text-anchor="middle" class="body">Loop</text>
+
+  <path d="M905 570 L765 630" class="green"/>
+  <path d="M965 570 L965 630" class="green"/>
+  <path d="M1025 570 L1120 630" class="green"/>
+
+  <rect x="1185" y="110" width="180" height="660" rx="20" fill="#fff7ed" stroke="#fb923c" stroke-width="2.4"/>
+  <text x="1275" y="150" text-anchor="middle" class="head">Job</text>
+  <text x="1275" y="185" text-anchor="middle" class="body">后台旁路</text>
+  <text x="1275" y="210" text-anchor="middle" class="body">运行容器</text>
+  <line x1="1210" y1="235" x2="1340" y2="235" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1275" y="270" text-anchor="middle" class="small">Root Agent Loop</text>
+  <text x="1275" y="295" text-anchor="middle" class="small">创建后台任务</text>
+  <line x1="1210" y1="320" x2="1340" y2="320" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1275" y="355" text-anchor="middle" class="small">当前 Turn 结束后</text>
+  <text x="1275" y="380" text-anchor="middle" class="small">仍可继续运行</text>
+  <line x1="1210" y1="405" x2="1340" y2="405" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1275" y="440" text-anchor="middle" class="small">完成后默认</text>
+  <text x="1275" y="465" text-anchor="middle" class="small">唤醒 idle Agent</text>
+  <text x="1275" y="490" text-anchor="middle" class="small">或注入 busy Agent</text>
+  <line x1="1210" y1="515" x2="1340" y2="515" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1275" y="550" text-anchor="middle" class="small">Agent Scope 销毁</text>
+  <text x="1275" y="575" text-anchor="middle" class="small">或 Session 归档</text>
+  <text x="1275" y="600" text-anchor="middle" class="small">时取消拥有的 Job</text>
+  <line x1="1210" y1="625" x2="1340" y2="625" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1275" y="660" text-anchor="middle" class="small">Job 可跨 Turn</text>
+  <text x="1275" y="685" text-anchor="middle" class="small">仍受 Session 生命周期约束</text>
+
+  <path d="M790 170 L1175 170" class="jobLine"/>
+  <text x="982" y="158" text-anchor="middle" class="small">Root Agent Loop 创建后台 Job（跨 Turn 运行）</text>
+
+  <rect x="70" y="910" width="1240" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="690" y="940" text-anchor="middle" class="small">权限：Workflow 只管理自己创建的 Child Agents；Subagent 不能修改 Root Goal；Job 可跨 Turn，但不脱离所属 Agent / Session 的生命周期。</text>
+</svg>

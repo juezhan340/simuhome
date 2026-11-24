@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="980" viewBox="0 0 1360 980">
+  <defs>
+    <marker id="sw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <marker id="swb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}.sub{font-size:16px;fill:#475569}
+      .head{font-size:19px;font-weight:700;fill:#0f172a}.body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}.tiny{font-size:14px;fill:#64748b}.label{font-size:14px;font-weight:700;fill:#64748b}
+      .tool{font-size:15px;font-weight:700;fill:#1e3a8a}
+    </style>
+  </defs>
+  <rect width="1360" height="980" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Subagent 与 Workflow：模型工具和结果流向</text>
+  <text x="44" y="80" class="sub">两者都是 Root Agent 可见的工具；真正执行时创建独立 Child Agent，父级不会收到完整 transcript。</text>
+
+  <rect x="45" y="110" width="1270" height="105" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="70" y="143" class="head">Root Agent 当前 Scope 可见的委派工具</text>
+  <rect x="70" y="158" width="140" height="38" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="140" y="183" text-anchor="middle" class="tool">subagent</text>
+  <rect x="225" y="158" width="170" height="38" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="310" y="183" text-anchor="middle" class="tool">subagent_fork</text>
+  <rect x="410" y="158" width="140" height="38" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="480" y="183" text-anchor="middle" class="tool">workflow</text>
+  <rect x="565" y="158" width="170" height="38" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="650" y="183" text-anchor="middle" class="tool">send_message</text>
+  <rect x="750" y="158" width="150" height="38" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="825" y="183" text-anchor="middle" class="tool">list_agents</text>
+  <text x="940" y="183" class="small">工具是否存在取决于 preset、Scope 与 tool restriction</text>
+
+  <rect x="45" y="250" width="620" height="430" rx="19" fill="#ecfdf5" stroke="#10b981" stroke-width="2.3"/>
+  <text x="72" y="286" class="head">直接 Subagent</text>
+  <rect x="72" y="315" width="240" height="92" rx="13" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="192" y="346" text-anchor="middle" class="body">Root 调用 subagent / fork</text>
+  <text x="192" y="374" text-anchor="middle" class="small">提交独立任务提示</text>
+  <text x="192" y="396" text-anchor="middle" class="tiny">fork 会带父级已完成历史</text>
+
+  <rect x="360" y="315" width="270" height="92" rx="13" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+  <text x="495" y="346" text-anchor="middle" class="body">启动确认立即返回</text>
+  <text x="495" y="374" text-anchor="middle" class="small">started subagent &lt;name&gt;</text>
+  <text x="495" y="396" text-anchor="middle" class="tiny">父 Turn 不必等待 Child 完成</text>
+  <path d="M312 361 L350 361" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#sw)"/>
+
+  <rect x="145" y="465" width="420" height="145" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+  <text x="355" y="498" text-anchor="middle" class="head">Child Agent</text>
+  <text x="355" y="528" text-anchor="middle" class="body">独立 Session + Scope + Inbox + Agent Loop</text>
+  <text x="355" y="558" text-anchor="middle" class="small">中间 Step 与工具结果留在 Child Session</text>
+  <text x="355" y="586" text-anchor="middle" class="tiny">完成通知或 send_message 返回 Root；完整 transcript 不进入 Root</text>
+  <path d="M495 407 L495 455" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#sw)"/>
+
+  <rect x="695" y="250" width="620" height="430" rx="19" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.3"/>
+  <text x="722" y="286" class="head">Workflow</text>
+  <rect x="722" y="315" width="240" height="92" rx="13" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="842" y="346" text-anchor="middle" class="body">Root 调用 workflow</text>
+  <text x="842" y="374" text-anchor="middle" class="small">提交 meta + JavaScript + args</text>
+  <text x="842" y="396" text-anchor="middle" class="tiny">Workflow 自身不是 Agent</text>
+
+  <rect x="1008" y="315" width="280" height="92" rx="13" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="1148" y="346" text-anchor="middle" class="body">Workflow Engine 执行脚本</text>
+  <text x="1148" y="374" text-anchor="middle" class="small">agent / parallel / pipeline</text>
+  <text x="1148" y="396" text-anchor="middle" class="tiny">按脚本启动多个 Subagent</text>
+  <path d="M962 361 L998 361" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#sw)"/>
+
+  <rect x="760" y="465" width="500" height="145" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="1010" y="498" text-anchor="middle" class="head">Children 运行与汇合</text>
+  <text x="1010" y="528" text-anchor="middle" class="body">脚本组合 Child A / B / C 的返回值</text>
+  <text x="1010" y="558" text-anchor="middle" class="small">Root 只看到最终 workflow tool/result JSON</text>
+  <text x="1010" y="586" text-anchor="middle" class="tiny">前台等待完成；后台模式返回 Job id</text>
+  <path d="M1148 407 L1148 455" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#sw)"/>
+
+  <rect x="45" y="720" width="1270" height="100" rx="17" fill="#fffbeb" stroke="#eab308" stroke-width="2"/>
+  <text x="70" y="752" class="head">怎么选</text>
+  <text x="70" y="782" class="body">一两次独立委派用 Subagent；需要脚本化并发、阶段、结构化结果时用 Workflow。两者都不自动完成 Goal。</text>
+  <text x="70" y="806" class="tiny">本机真实日志：subagent 调用 7 次，workflow 调用 0 次；workflow 工具已挂载，只是当前会话未使用。</text>
+</svg>

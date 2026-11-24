@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="880" viewBox="0 0 1360 880">
+  <defs>
+    <marker id="jobp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <marker id="jobpb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="jobpo" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#f97316"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}.sub{font-size:16px;fill:#475569}
+      .head{font-size:19px;font-weight:700;fill:#0f172a}.body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}.tiny{font-size:14px;fill:#64748b}.label{font-size:14px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1360" height="880" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Job 的两条结果路径：Pull 与 Push</text>
+  <text x="44" y="80" class="sub">模型通过生产方工具的后台参数启动 Job；主动读取走 tool/result，后台完成通知走 user/message。</text>
+
+  <rect x="55" y="115" width="340" height="125" rx="17" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="80" y="144" class="head">模型启动 Job 的入口</text>
+  <text x="80" y="171" class="body">bash(..., run_in_background: true)</text>
+  <text x="80" y="197" class="body">workflow(..., run_in_background: true)</text>
+  <text x="80" y="224" class="small">没有通用 job_start；由生产方注册 Job</text>
+  <rect x="465" y="115" width="370" height="125" rx="17" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="650" y="149" text-anchor="middle" class="head">Job Registry</text>
+  <text x="650" y="180" text-anchor="middle" class="body">按所有者 Session 隔离</text>
+  <text x="650" y="209" text-anchor="middle" class="small">状态 · 输出 · 取消</text>
+  <rect x="905" y="115" width="400" height="125" rx="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="1105" y="144" text-anchor="middle" class="head">启动结果回到模型</text>
+  <text x="1105" y="171" text-anchor="middle" class="body">tool/result：jobId / runId</text>
+  <text x="1105" y="197" text-anchor="middle" class="small">bash：started background job &lt;id&gt;</text>
+  <text x="1105" y="224" text-anchor="middle" class="tiny">workflow：background + jobId + runId</text>
+  <path d="M395 177 L455 177" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#jobp)"/>
+  <path d="M835 177 L895 177" stroke="#3b82f6" stroke-width="2.3" fill="none" marker-end="url(#jobpb)"/>
+
+  <text x="70" y="292" class="head">路径 A：模型主动 Pull</text>
+  <rect x="55" y="315" width="345" height="120" rx="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="228" y="349" text-anchor="middle" class="body">job_output / job_list / job_kill</text>
+  <text x="228" y="379" text-anchor="middle" class="small">读取增量、查看状态、请求停止</text>
+  <text x="228" y="406" text-anchor="middle" class="tiny">模型主动发起工具调用</text>
+
+  <rect x="485" y="315" width="330" height="120" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="650" y="349" text-anchor="middle" class="head">tool/result</text>
+  <text x="650" y="379" text-anchor="middle" class="small">状态、增量输出或最终结果</text>
+  <text x="650" y="406" text-anchor="middle" class="tiny">进入当前或下一 Step</text>
+
+  <rect x="900" y="315" width="405" height="120" rx="15" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="1102" y="349" text-anchor="middle" class="head">Message History</text>
+  <text x="1102" y="379" text-anchor="middle" class="small">tool/result 作为工具消息进入</text>
+  <text x="1102" y="406" text-anchor="middle" class="tiny">ReactLoopAgent 开启下一 Step 读取</text>
+  <path d="M400 375 L475 375" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#jobp)"/>
+  <path d="M815 375 L890 375" stroke="#3b82f6" stroke-width="2.3" fill="none" marker-end="url(#jobpb)"/>
+
+  <text x="70" y="505" class="head">路径 B：Job 完成时自动 Push</text>
+  <rect x="55" y="528" width="345" height="130" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="228" y="562" text-anchor="middle" class="body">Job 结算</text>
+  <text x="228" y="592" text-anchor="middle" class="small">completed / killed / failed</text>
+  <text x="228" y="620" text-anchor="middle" class="tiny">模型尚未通过主动读取收走结果</text>
+
+  <rect x="485" y="528" width="330" height="130" rx="15" fill="#fffbeb" stroke="#eab308" stroke-width="2.2"/>
+  <text x="650" y="562" text-anchor="middle" class="head">user/message 通知</text>
+  <text x="650" y="592" text-anchor="middle" class="small">来源：tool-jobs · form: notice</text>
+  <text x="650" y="620" text-anchor="middle" class="tiny">输出过大时，通知要求改用 job_output</text>
+
+  <rect x="900" y="528" width="405" height="130" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="1102" y="562" text-anchor="middle" class="head">按所有者状态投递</text>
+  <text x="1102" y="592" text-anchor="middle" class="small">忙：注入下一步；空闲：followup 唤醒新 Turn</text>
+  <text x="1102" y="620" text-anchor="middle" class="tiny">通知作为 user/message 进入 Message History</text>
+  <path d="M400 593 L475 593" stroke="#f97316" stroke-width="2.3" fill="none" marker-end="url(#jobpo)"/>
+  <path d="M815 593 L890 593" stroke="#f97316" stroke-width="2.3" fill="none" marker-end="url(#jobpo)"/>
+
+  <rect x="55" y="710" width="1250" height="72" rx="15" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="80" y="741" class="body">Job 属于启动它的 Agent Session，可以跨 Turn；Session / Agent 释放会停止仍运行的工作。</text>
+  <text x="80" y="766" class="tiny">Job 不理解 Goal、Workflow 或 Todo。完成只代表运行结算，Root 仍需读取证据并决定下一步。</text>
+
+  <rect x="55" y="805" width="1250" height="48" rx="12" fill="#fffbeb" stroke="#eab308" stroke-width="2"/>
+  <text x="680" y="835" text-anchor="middle" class="small">重点：主动读取是 tool/result；后台自动完成是 user/message notice。两条路径最终都进入模型上下文。</text>
+</svg>

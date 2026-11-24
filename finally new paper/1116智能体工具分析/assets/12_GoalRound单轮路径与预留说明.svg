@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1180" viewBox="0 0 1320 1180">
+  <defs>
+    <marker id="gr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <marker id="gr1blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="gr1red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}.sub{font-size:16px;fill:#475569}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}.body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}.tiny{font-size:14px;fill:#64748b}.label{font-size:14px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1320" height="1180" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">单轮 Goal Round：Driver 如何把输入送进 Inbox</text>
+  <text x="44" y="80" class="sub">Driver 产生的是下一次 Turn 的用户输入，并不直接创建 Step。</text>
+
+  <rect x="70" y="125" width="285" height="430" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="94" y="160" class="head">一次只预留下一轮</text>
+  <text x="94" y="190" class="small">N 表示下一轮编号，不是模型预测的总轮数。</text>
+  <rect x="94" y="212" width="237" height="62" rx="11" fill="#fffbeb" stroke="#eab308" stroke-width="2"/>
+  <text x="212" y="238" text-anchor="middle" class="body">例：maxGoalRounds = 5</text>
+  <text x="212" y="261" text-anchor="middle" class="tiny">最多允许 5 个自动 Goal Round</text>
+  <text x="94" y="310" class="body">Rounds：</text>
+  <rect x="166" y="288" width="34" height="32" rx="7" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="183" y="310" text-anchor="middle" class="small">1</text>
+  <rect x="210" y="288" width="34" height="32" rx="7" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="227" y="310" text-anchor="middle" class="small">2</text>
+  <rect x="254" y="288" width="34" height="32" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="271" y="310" text-anchor="middle" class="small">3</text>
+  <rect x="298" y="288" width="34" height="32" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="315" y="310" text-anchor="middle" class="small">4</text>
+  <rect x="94" y="326" width="34" height="32" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="111" y="348" text-anchor="middle" class="small">5</text>
+  <text x="146" y="348" class="tiny">只画到上限，不代表一定跑满</text>
+  <text x="94" y="395" class="small">当前只生成 Round N 的候选输入。</text>
+  <text x="94" y="422" class="small">进入 Step 后，N 才计入 roundsStarted。</text>
+  <text x="94" y="449" class="small">准入失败或被取消：Round 不消耗。</text>
+  <text x="94" y="476" class="small">提前完成 Goal：立即停止，不跑满 5。</text>
+  <text x="94" y="505" class="tiny">一个 Round 开启一个 Turn。</text>
+  <text x="94" y="527" class="tiny">Turn 内可以包含多个 Step。</text>
+  <path d="M355 410 L410 410" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#gr1)"/>
+
+  <rect x="420" y="115" width="480" height="80" rx="15" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="660" y="149" text-anchor="middle" class="head">Goal = active + armed</text>
+  <text x="660" y="178" text-anchor="middle" class="small">objective 仍未完成，Round 预算仍有容量</text>
+
+  <rect x="420" y="230" width="480" height="98" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="660" y="263" text-anchor="middle" class="head">Driver 检查是否可以续行</text>
+  <text x="660" y="292" text-anchor="middle" class="small">Agent idle · 后代结束 · 没有人类输入抢先</text>
+  <text x="660" y="315" text-anchor="middle" class="tiny">Goal revision 仍等于当前读取到的版本</text>
+
+  <rect x="420" y="363" width="480" height="92" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="660" y="396" text-anchor="middle" class="head">预留 Round N</text>
+  <text x="660" y="426" text-anchor="middle" class="small">生成带 Goal 来源、revision 与 Round 编号的用户消息</text>
+
+  <rect x="420" y="490" width="480" height="92" rx="15" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.3"/>
+  <text x="660" y="523" text-anchor="middle" class="head">写入 Inbox 的 next-turn</text>
+  <text x="660" y="553" text-anchor="middle" class="small">消息内容是 &lt;goal_round&gt; + objective + round/max</text>
+  <text x="660" y="576" text-anchor="middle" class="tiny">这里不会写入 next-step</text>
+
+  <rect x="420" y="618" width="480" height="92" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.3"/>
+  <text x="660" y="651" text-anchor="middle" class="head">ReactLoopAgent 认领 + 准入检查</text>
+  <text x="660" y="681" text-anchor="middle" class="small">再次核对 Goal revision、source Round 与当前状态</text>
+  <text x="660" y="704" text-anchor="middle" class="tiny">通过后，用户消息进入历史，Round 计数才推进</text>
+
+  <rect x="425" y="770" width="470" height="112" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2.3"/>
+  <text x="660" y="804" text-anchor="middle" class="head">Turn 开始，正常执行 Step Loop</text>
+  <text x="660" y="835" text-anchor="middle" class="body">Context → Model → Tool → Result → 下一 Step</text>
+  <text x="660" y="864" text-anchor="middle" class="small">Step 数量由 ReactLoopAgent 与模型响应决定</text>
+
+  <path d="M660 195 L660 220" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gr1)"/>
+  <path d="M660 328 L660 353" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gr1)"/>
+  <path d="M660 455 L660 480" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gr1)"/>
+  <path d="M660 582 L660 608" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#gr1blue)"/>
+  <path d="M660 710 L660 760" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gr1)"/>
+
+  <rect x="88" y="618" width="270" height="130" rx="15" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="223" y="652" text-anchor="middle" class="head">准入失败</text>
+  <text x="223" y="683" text-anchor="middle" class="small">revision 变了 / 输入被取消</text>
+  <text x="223" y="710" text-anchor="middle" class="small">/ 用户输入抢先</text>
+  <text x="223" y="736" text-anchor="middle" class="tiny">Round 不消耗，等待下一次 idle 判断</text>
+  <path d="M410 665 L368 665" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#gr1red)"/>
+
+  <rect x="390" y="925" width="540" height="105" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.3"/>
+  <text x="660" y="957" text-anchor="middle" class="head">Turn 结束前：模型做语义判断</text>
+  <text x="660" y="985" text-anchor="middle" class="body">读取真实结果 → 必要时 get_goal → update_goal</text>
+  <text x="660" y="1012" text-anchor="middle" class="small">complete / blocked，或保持 active 等待下一 Round</text>
+
+  <rect x="345" y="1065" width="630" height="82" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="660" y="1094" text-anchor="middle" class="head">Turn 结束 → Agent idle → Driver 机械判断</text>
+  <text x="660" y="1121" text-anchor="middle" class="small">读取 phase / activation / Round 预算 / revision；据此停止或准备下一 Round</text>
+
+  <path d="M660 882 L660 915" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gr1)"/>
+  <path d="M660 1030 L660 1055" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gr1)"/>
+  <text x="660" y="1155" text-anchor="middle" class="tiny">模型只在 text 里说“完成”却未调用 update_goal，Goal 仍可能是 active；Driver 会继续下一 Round。</text>
+</svg>

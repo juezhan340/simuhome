@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+  <defs>
+    <marker id="arrowScopeReq" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowScopeReqPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowScopeReqBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowScopeReqOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:34px;font-weight:700;fill:#0f172a}
+      .sub{font-size:18px;fill:#475569}
+      .head{font-size:22px;font-weight:700;fill:#0f172a}
+      .body{font-size:17px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .label{font-size:15px;font-weight:600;fill:#475569}
+      .flow{stroke:#475569;stroke-width:2.3;fill:none;marker-end:url(#arrowScopeReq)}
+      .purple{stroke:#7c3aed;stroke-width:2.5;fill:none;marker-end:url(#arrowScopeReqPurple)}
+      .blue{stroke:#2563eb;stroke-width:2.5;fill:none;marker-end:url(#arrowScopeReqBlue)}
+      .orange{stroke:#ea580c;stroke-width:2.5;fill:none;marker-end:url(#arrowScopeReqOrange)}
+    </style>
+  </defs>
+  <rect width="1500" height="1050" rx="24" fill="#ffffff"/>
+  <text x="48" y="56" class="title">Agent Scope 如何影响 System Prompt 与 Tool Schema</text>
+  <text x="48" y="90" class="sub">Scope 通过“注册来源”影响提示词和工具解析；系统提示词与工具 Schema 在最终请求中仍走不同通道。</text>
+
+  <rect x="70" y="135" width="300" height="70" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="220" y="166" text-anchor="middle" class="head">Global / Parent Scope</text>
+  <text x="220" y="190" text-anchor="middle" class="small">共享基础工具、提示词和监听器</text>
+
+  <rect x="70" y="255" width="300" height="250" rx="22" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.6"/>
+  <text x="220" y="294" text-anchor="middle" class="head">Agent A Scope</text>
+  <text x="220" y="326" text-anchor="middle" class="body">Agent 局部提示词片段</text>
+  <text x="220" y="355" text-anchor="middle" class="body">Agent 局部工具注册</text>
+  <text x="220" y="384" text-anchor="middle" class="body">事件监听器与 hooks</text>
+  <text x="220" y="414" text-anchor="middle" class="body">插件提供的运行时能力</text>
+  <text x="220" y="449" text-anchor="middle" class="small">沿 Scope 链继承父级可见内容</text>
+
+  <rect x="435" y="185" width="265" height="110" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="567" y="220" text-anchor="middle" class="head">Prompt Contributions</text>
+  <text x="567" y="251" text-anchor="middle" class="small">当前 Agent 可见的提示词片段</text>
+  <text x="567" y="276" text-anchor="middle" class="small">基础规则 + Scope 局部规则</text>
+
+  <rect x="745" y="185" width="260" height="110" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="875" y="220" text-anchor="middle" class="head">Prompt Assembly</text>
+  <text x="875" y="251" text-anchor="middle" class="small">按顺序与变量组装</text>
+  <text x="875" y="276" text-anchor="middle" class="small">生成当前 Step 的 System Prompt</text>
+
+  <rect x="1050" y="165" width="380" height="150" rx="20" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.2"/>
+  <text x="1240" y="201" text-anchor="middle" class="head">System Prompt</text>
+  <text x="1240" y="233" text-anchor="middle" class="body">身份、行为规则、工具使用说明</text>
+  <text x="1240" y="261" text-anchor="middle" class="small">进入请求的 messages，作为 system 消息</text>
+  <text x="1240" y="288" text-anchor="middle" class="small">不同 Scope 可产生不同系统提示词</text>
+
+  <rect x="435" y="425" width="265" height="115" rx="18" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="567" y="460" text-anchor="middle" class="head">Tool Registry</text>
+  <text x="567" y="491" text-anchor="middle" class="small">解析 Scope 链中的工具注册</text>
+  <text x="567" y="517" text-anchor="middle" class="small">结合 allow / deny 限制</text>
+
+  <rect x="745" y="425" width="260" height="115" rx="18" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+  <text x="875" y="460" text-anchor="middle" class="head">Tool Definitions</text>
+  <text x="875" y="491" text-anchor="middle" class="small">工具名称、说明和参数定义</text>
+  <text x="875" y="517" text-anchor="middle" class="small">形成当前 Step 的可调用工具表</text>
+
+  <rect x="1050" y="405" width="380" height="155" rx="20" fill="#fee2e2" stroke="#ef4444" stroke-width="2.2"/>
+  <text x="1240" y="441" text-anchor="middle" class="head">Tool Schema</text>
+  <text x="1240" y="473" text-anchor="middle" class="body">机器可解析的调用合同</text>
+  <text x="1240" y="501" text-anchor="middle" class="small">工具名、参数类型、必填项、默认值</text>
+  <text x="1240" y="529" text-anchor="middle" class="small">进入请求的 tools 字段</text>
+
+  <rect x="100" y="555" width="250" height="95" rx="17" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="225" y="588" text-anchor="middle" class="head">新增 MCP Server</text>
+  <text x="225" y="618" text-anchor="middle" class="small">向当前 Scope 注册工具定义</text>
+
+  <rect x="70" y="720" width="300" height="125" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="220" y="753" text-anchor="middle" class="head">Session Event Log</text>
+  <text x="220" y="783" text-anchor="middle" class="small">持久消息与工具结果</text>
+  <text x="220" y="809" text-anchor="middle" class="small">与 Agent Scope 分开保存</text>
+
+  <rect x="435" y="705" width="265" height="125" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="567" y="738" text-anchor="middle" class="head">Message History</text>
+  <text x="567" y="769" text-anchor="middle" class="small">从 Session 派生</text>
+  <text x="567" y="795" text-anchor="middle" class="small">不携带 Tool Schema</text>
+
+  <rect x="830" y="675" width="520" height="170" rx="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="1090" y="713" text-anchor="middle" class="head">Context Assembly → Model Request</text>
+  <text x="1090" y="746" text-anchor="middle" class="body">messages：System Prompt + Message History</text>
+  <text x="1090" y="774" text-anchor="middle" class="body">tools：Tool Schema 数组</text>
+  <text x="1090" y="802" text-anchor="middle" class="body">config：provider / model / reasoning effort</text>
+
+  <path d="M220 205 L220 245" class="purple"/>
+  <text x="260" y="230" text-anchor="middle" class="label">继承可见层</text>
+  <path d="M370 305 L425 260" class="purple"/>
+  <text x="396" y="270" text-anchor="middle" class="label">注册</text>
+  <path d="M370 450 L425 475" class="orange"/>
+  <path d="M700 240 L735 240" class="blue"/>
+  <path d="M1005 240 L1040 240" class="blue"/>
+  <path d="M700 482 L735 482" class="orange"/>
+  <path d="M1005 482 L1040 482" class="orange"/>
+  <path d="M350 602 L425 540" class="orange"/>
+  <text x="380" y="575" text-anchor="middle" class="label">新工具</text>
+  <path d="M370 782 L425 782" class="flow"/>
+  <path d="M700 780 L820 780" class="flow"/>
+
+  <path d="M1420 315 L1460 315 L1460 650 L1340 650 L1340 665" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrowScopeReqBlue)"/>
+  <path d="M1240 560 L1240 610 L1160 610 L1160 665" class="orange"/>
+
+  <rect x="930" y="895" width="480" height="100" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="1170" y="928" text-anchor="middle" class="head">关键边界</text>
+  <text x="1170" y="958" text-anchor="middle" class="small">System Prompt 负责“怎么使用”，Tool Schema 负责“怎样调用”；两者进入不同请求字段。</text>
+</svg>

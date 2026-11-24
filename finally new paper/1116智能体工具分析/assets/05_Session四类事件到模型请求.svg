@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040">
+  <defs>
+    <marker id="arrowSessionFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowSessionDashed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:30px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .head{font-size:20px;font-weight:700;fill:#0f172a}
+      .body{font-size:15px;fill:#334155}
+      .small{font-size:14px;fill:#475569}
+      .event{font-size:15px;font-weight:600;fill:#1e293b}
+    </style>
+  </defs>
+  <rect width="1400" height="1040" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">Session 的四类事件如何进入模型请求</text>
+  <text x="48" y="82" class="sub">消息与请求元数据直接组装；执行事件控制 Loop；业务状态先进入 Projection，再经过消息边界回流。</text>
+
+  <rect x="40" y="110" width="1320" height="455" rx="24" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="70" y="138" width="1260" height="54" rx="14" fill="#ffffff" stroke="#86efac"/>
+  <text x="700" y="163" text-anchor="middle" class="head">Session：Event Log + Header + 持久化边界</text>
+  <text x="700" y="183" text-anchor="middle" class="small">Session ID · 当前写句柄 · 恢复与 fork 的共同事实源</text>
+
+  <rect x="65" y="215" width="300" height="300" rx="18" fill="#d1fae5" stroke="#34d399" stroke-width="2"/>
+  <text x="215" y="248" text-anchor="middle" class="head">1. 消息表面事件</text>
+  <text x="215" y="281" text-anchor="middle" class="event">system/message</text>
+  <text x="215" y="307" text-anchor="middle" class="event">user/message</text>
+  <text x="215" y="333" text-anchor="middle" class="event">assistant/message</text>
+  <text x="215" y="359" text-anchor="middle" class="event">tool/result</text>
+  <rect x="90" y="397" width="250" height="82" rx="12" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="215" y="425" text-anchor="middle" class="body">用途：模型协议消息</text>
+  <text x="215" y="452" text-anchor="middle" class="small">之后派生 Message History</text>
+
+  <rect x="380" y="215" width="300" height="300" rx="18" fill="#fef3c7" stroke="#fbbf24" stroke-width="2"/>
+  <text x="530" y="248" text-anchor="middle" class="head">2. 请求元数据</text>
+  <text x="530" y="281" text-anchor="middle" class="event">request/header</text>
+  <text x="530" y="307" text-anchor="middle" class="small">provider · model · config</text>
+  <text x="530" y="333" text-anchor="middle" class="small">read / write / todo_write Schema</text>
+  <text x="530" y="359" text-anchor="middle" class="event">request/context</text>
+  <rect x="405" y="397" width="250" height="82" rx="12" fill="#ffffff" stroke="#fde68a"/>
+  <text x="530" y="425" text-anchor="middle" class="body">用途：工具与请求配置</text>
+  <text x="530" y="452" text-anchor="middle" class="small">之后进入 Context Assembly</text>
+
+  <rect x="695" y="215" width="300" height="300" rx="18" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="845" y="248" text-anchor="middle" class="head">3. Agent 执行事件</text>
+  <text x="845" y="281" text-anchor="middle" class="event">turn/start · turn/end</text>
+  <text x="845" y="307" text-anchor="middle" class="event">step/start · step/end</text>
+  <text x="845" y="333" text-anchor="middle" class="event">tool/call</text>
+  <text x="845" y="365" text-anchor="middle" class="small">Step 控制结果不从这里投影</text>
+  <rect x="720" y="397" width="250" height="82" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="845" y="425" text-anchor="middle" class="body">用途：控制运行过程</text>
+  <text x="845" y="452" text-anchor="middle" class="small">不直接提供消息内容</text>
+
+  <rect x="1010" y="215" width="300" height="300" rx="18" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+  <text x="1160" y="248" text-anchor="middle" class="head">4. 业务状态事件</text>
+  <text x="1160" y="281" text-anchor="middle" class="event">todo/write · goal/change</text>
+  <text x="1160" y="307" text-anchor="middle" class="event">agent/inbox/spliced</text>
+  <text x="1160" y="333" text-anchor="middle" class="event">workflow/* · job/*</text>
+  <rect x="1035" y="397" width="250" height="82" rx="12" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="1160" y="425" text-anchor="middle" class="body">用途：领域业务状态</text>
+  <text x="1160" y="452" text-anchor="middle" class="small">按 key 进入对应 Projection</text>
+
+  <path d="M215 515 L215 555" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSessionFlow)"/>
+  <path d="M530 515 L530 555" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSessionFlow)"/>
+  <path d="M845 515 L845 555" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSessionFlow)"/>
+  <path d="M1160 515 L1160 555" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowSessionFlow)"/>
+
+  <rect x="60" y="565" width="310" height="120" rx="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="215" y="598" text-anchor="middle" class="head">deriveMessages()</text>
+  <text x="215" y="628" text-anchor="middle" class="body">生成 Message History</text>
+  <text x="215" y="656" text-anchor="middle" class="small">系统提示词与对话历史都在这条链路</text>
+
+  <rect x="380" y="565" width="300" height="120" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="530" y="598" text-anchor="middle" class="head">Resolve Tools + Config</text>
+  <text x="530" y="628" text-anchor="middle" class="body">读取当前工具 Schema</text>
+  <text x="530" y="656" text-anchor="middle" class="small">解析 provider、model 与请求参数</text>
+
+  <rect x="695" y="565" width="300" height="120" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="845" y="594" text-anchor="middle" class="head">Agent Loop Control</text>
+  <text x="845" y="622" text-anchor="middle" class="body">维护 Turn / Step，决定何时组装请求</text>
+  <text x="845" y="647" text-anchor="middle" class="body">本地生成 null / completed / max-tokens</text>
+  <text x="845" y="671" text-anchor="middle" class="small">Projection 不计算 Step 控制结果</text>
+
+  <rect x="1010" y="565" width="300" height="120" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="1160" y="598" text-anchor="middle" class="head">Projection per Domain</text>
+  <text x="1160" y="628" text-anchor="middle" class="body">每个 Projection 独立计算当前值</text>
+  <text x="1160" y="656" text-anchor="middle" class="small">不是统一的 Current State 对象</text>
+
+  <path d="M215 685 L215 732 L330 732 L330 765" stroke="#7c3aed" stroke-width="2.5" fill="none" marker-end="url(#arrowSessionFlow)"/>
+  <path d="M530 685 L530 732 L780 732 L780 765" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arrowSessionFlow)"/>
+  <path d="M845 685 L845 765" stroke="#64748b" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowSessionDashed)"/>
+  <path d="M1160 685 L1160 765" stroke="#ea580c" stroke-width="2.5" fill="none" marker-end="url(#arrowSessionFlow)"/>
+
+  <rect x="230" y="775" width="650" height="150" rx="20" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="555" y="808" text-anchor="middle" class="head">Context Assembly</text>
+  <text x="555" y="840" text-anchor="middle" class="body">messages ← Message History</text>
+  <text x="555" y="866" text-anchor="middle" class="body">tools + config ← Request Header</text>
+  <text x="555" y="896" text-anchor="middle" class="small">Agent Loop 在合适的 Step 发起组装</text>
+
+  <rect x="920" y="775" width="430" height="175" rx="20" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+  <text x="1135" y="805" text-anchor="middle" class="head">Projection 的具体消费者</text>
+  <text x="1135" y="833" text-anchor="middle" class="body">Inbox → Agent Loop</text>
+  <text x="1135" y="857" text-anchor="middle" class="body">Goal → Driver / Goal 工具 / UI</text>
+  <text x="1135" y="881" text-anchor="middle" class="body">Todo → UI / 回放</text>
+  <text x="1135" y="905" text-anchor="middle" class="body">Workflow / Job → 对应工具与 UI</text>
+  <text x="1135" y="930" text-anchor="middle" class="small">需变为消息才能回流；不计算 Step 控制结果</text>
+
+  <path d="M555 925 L555 958" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arrowSessionFlow)"/>
+  <rect x="290" y="968" width="530" height="58" rx="15" fill="#dbeafe" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="555" y="1003" text-anchor="middle" class="head">Model Request：messages + tools + config</text>
+
+</svg>

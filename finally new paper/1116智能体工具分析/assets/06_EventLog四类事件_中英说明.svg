@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">
+  <defs>
+    <marker id="arrowTypesZh" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:30px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .common{font-size:20px;font-weight:700;fill:#0f172a}
+      .commonSub{font-size:14px;fill:#475569}
+      .head{font-size:21px;font-weight:700;fill:#0f172a}
+      .eng{font-size:13px}
+      .tag{font-size:14px}
+      .eventEn{font-size:16px;font-weight:600;fill:#1e293b}
+      .eventZh{font-size:14px;fill:#475569}
+      .outTitle{font-size:16px;font-weight:700}
+      .out{font-size:15px;fill:#334155}
+      .foot{font-size:16px}
+    </style>
+  </defs>
+  <rect width="1400" height="1120" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">Event Log 的四类事件与消费者</text>
+  <text x="48" y="82" class="sub">每个事件名称下方直接说明用途；所有事件先按 type 和 seq 写入 Event Log，再交给不同消费者。</text>
+
+  <rect x="70" y="112" width="1260" height="62" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="700" y="140" text-anchor="middle" class="common">Event Log：type + seq + payload</text>
+  <text x="700" y="163" text-anchor="middle" class="commonSub">并列保存原始事实，不先区分是否给模型看</text>
+
+  <path d="M195 174 L195 238" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowTypesZh)"/>
+  <path d="M530 174 L530 238" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowTypesZh)"/>
+  <path d="M870 174 L870 238" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowTypesZh)"/>
+  <path d="M1205 174 L1205 238" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowTypesZh)"/>
+
+  <rect x="40" y="245" width="310" height="790" rx="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="195" y="286" text-anchor="middle" class="head">1. 模型消息协议</text>
+  <text x="195" y="311" text-anchor="middle" class="eng" fill="#047857">MODEL MESSAGE SURFACE</text>
+  <rect x="65" y="330" width="260" height="36" rx="18" fill="#d1fae5" stroke="#34d399"/>
+  <text x="195" y="353" text-anchor="middle" class="tag" fill="#065f46">模型可见</text>
+
+  <text x="75" y="407" class="eventEn">system/message</text>
+  <text x="75" y="431" class="eventZh">系统身份、全局规则和行为约束</text>
+  <text x="75" y="477" class="eventEn">developer/message</text>
+  <text x="75" y="501" class="eventZh">开发者提供的补充指令</text>
+  <text x="75" y="547" class="eventEn">user/message</text>
+  <text x="75" y="571" class="eventZh">真人输入或运行时上下文</text>
+  <text x="75" y="617" class="eventEn">assistant/message</text>
+  <text x="75" y="641" class="eventZh">模型回复、推理和工具调用</text>
+  <text x="75" y="687" class="eventEn">tool/result</text>
+  <text x="75" y="711" class="eventZh">工具执行结果返回模型</text>
+
+  <rect x="58" y="817" width="274" height="170" rx="14" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="195" y="851" text-anchor="middle" class="outTitle" fill="#065f46">消费者：deriveMessages()</text>
+  <text x="195" y="884" text-anchor="middle" class="out">生成 Message History</text>
+  <text x="195" y="914" text-anchor="middle" class="out">再进入 Model Request</text>
+  <text x="195" y="952" text-anchor="middle" class="eventZh">模型实际读取这一路</text>
+
+  <rect x="385" y="245" width="310" height="790" rx="20" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="540" y="286" text-anchor="middle" class="head">2. Agent 执行事件</text>
+  <text x="540" y="311" text-anchor="middle" class="eng" fill="#1d4ed8">EXECUTION EVENTS</text>
+  <rect x="410" y="330" width="260" height="36" rx="18" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="540" y="353" text-anchor="middle" class="tag" fill="#1e40af">不直接进入消息历史</text>
+
+  <text x="420" y="407" class="eventEn">turn/start · turn/end</text>
+  <text x="420" y="431" class="eventZh">一次完整处理开始和结束</text>
+  <text x="420" y="477" class="eventEn">step/start · step/end</text>
+  <text x="420" y="501" class="eventZh">一轮模型请求开始和结束</text>
+  <text x="420" y="547" class="eventEn">tool/call</text>
+  <text x="420" y="571" class="eventZh">记录工具实际调用和参数</text>
+
+  <rect x="410" y="617" width="260" height="150" rx="14" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="540" y="648" text-anchor="middle" class="eventEn">注意</text>
+  <text x="540" y="678" text-anchor="middle" class="eventZh">模型看到的 tool-call</text>
+  <text x="540" y="702" text-anchor="middle" class="eventZh">位于 assistant/message 内</text>
+  <text x="540" y="730" text-anchor="middle" class="eventZh">不在 tool/call 事件中</text>
+
+  <rect x="403" y="817" width="274" height="170" rx="14" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="540" y="851" text-anchor="middle" class="outTitle" fill="#1e40af">消费者：Agent Loop</text>
+  <text x="540" y="884" text-anchor="middle" class="out">驱动 Turn 和 Step</text>
+  <text x="540" y="914" text-anchor="middle" class="out">审计、恢复、请求重组</text>
+  <text x="540" y="952" text-anchor="middle" class="eventZh">模型不直接读取这一路</text>
+
+  <rect x="730" y="245" width="310" height="790" rx="20" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="885" y="286" text-anchor="middle" class="head">3. 请求元数据</text>
+  <text x="885" y="311" text-anchor="middle" class="eng" fill="#b45309">REQUEST METADATA</text>
+  <rect x="755" y="330" width="260" height="36" rx="18" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="885" y="353" text-anchor="middle" class="tag" fill="#92400e">不变成聊天消息</text>
+
+  <text x="765" y="407" class="eventEn">request/header</text>
+  <text x="765" y="431" class="eventZh">模型配置、请求参数和工具 Schema</text>
+  <text x="765" y="477" class="eventEn">request/context</text>
+  <text x="765" y="501" class="eventZh">模型路由、上下文窗口等运行信息</text>
+
+  <rect x="755" y="548" width="260" height="215" rx="14" fill="#ffffff" stroke="#fde68a"/>
+  <text x="885" y="579" text-anchor="middle" class="eventEn">实际去向</text>
+  <text x="885" y="610" text-anchor="middle" class="eventZh">工具表与请求配置</text>
+  <text x="885" y="636" text-anchor="middle" class="eventZh">进入 Context Assembly</text>
+  <text x="885" y="670" text-anchor="middle" class="eventZh">路由和窗口信息</text>
+  <text x="885" y="696" text-anchor="middle" class="eventZh">用于容量判断和缓存分析</text>
+  <text x="885" y="733" text-anchor="middle" class="eventZh">事件本身不会成为消息</text>
+
+  <rect x="748" y="817" width="274" height="170" rx="14" fill="#ffffff" stroke="#fde68a"/>
+  <text x="885" y="851" text-anchor="middle" class="outTitle" fill="#92400e">消费者：Context Assembly</text>
+  <text x="885" y="884" text-anchor="middle" class="out">组装配置与工具表</text>
+  <text x="885" y="914" text-anchor="middle" class="out">服务 Model Request 和 Cache</text>
+  <text x="885" y="952" text-anchor="middle" class="eventZh">工具表会进入请求</text>
+
+  <rect x="1075" y="245" width="310" height="790" rx="20" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+  <text x="1230" y="286" text-anchor="middle" class="head">4. 业务状态</text>
+  <text x="1230" y="311" text-anchor="middle" class="eng" fill="#c2410c">DOMAIN STATE EVENTS</text>
+  <rect x="1100" y="330" width="260" height="36" rx="18" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="1230" y="353" text-anchor="middle" class="tag" fill="#9a3412">解释性功能归类</text>
+
+  <text x="1110" y="407" class="eventEn">todo/write</text>
+  <text x="1110" y="431" class="eventZh">保存 Todo 完整列表快照</text>
+  <text x="1110" y="477" class="eventEn">goal/change</text>
+  <text x="1110" y="501" class="eventZh">保存目标、阶段和 Round 状态</text>
+  <text x="1110" y="547" class="eventEn">agent/inbox/spliced</text>
+  <text x="1110" y="571" class="eventZh">记录待处理输入的增删和认领</text>
+  <text x="1110" y="617" class="eventEn">workflow/*</text>
+  <text x="1110" y="641" class="eventZh">保存工作流和子 Agent 生命周期</text>
+  <text x="1110" y="687" class="eventEn">job/registered · job/settled</text>
+  <text x="1110" y="711" class="eventZh">记录后台任务注册和结束</text>
+
+  <rect x="1093" y="817" width="274" height="170" rx="14" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="1230" y="851" text-anchor="middle" class="outTitle" fill="#9a3412">消费者：Projection</text>
+  <text x="1230" y="884" text-anchor="middle" class="out">计算当前业务状态</text>
+  <text x="1230" y="914" text-anchor="middle" class="out">供 UI、工具当前值和回放读取</text>
+  <text x="1230" y="952" text-anchor="middle" class="eventZh">通常不进入模型消息</text>
+
+  <rect x="70" y="1065" width="1260" height="40" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="700" y="1092" text-anchor="middle" class="foot" fill="#0f172a">判断事件属于哪类，看消费者：deriveMessages、Agent Loop、Context Assembly 或 Projection。</text>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+  <defs>
+    <marker id="arrowSimple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowSimplePurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowSimpleGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:30px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .panel{font-size:21px;font-weight:700;fill:#0f172a}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}
+      .body{font-size:15px;fill:#334155}
+      .small{font-size:14px;fill:#475569}
+      .label{font-size:14px;font-weight:600;fill:#475569}
+      .flow{stroke:#475569;stroke-width:2.2;fill:none;marker-end:url(#arrowSimple)}
+      .purple{stroke:#7c3aed;stroke-width:2.4;fill:none;marker-end:url(#arrowSimplePurple)}
+      .green{stroke:#059669;stroke-width:2.4;fill:none;marker-end:url(#arrowSimpleGreen)}
+    </style>
+  </defs>
+  <rect width="1500" height="1000" rx="22" fill="#ffffff"/>
+  <text x="48" y="52" class="title">示例：读取 config.yaml 的两次 Step 循环</text>
+  <text x="48" y="82" class="sub">用户请求：“读取 config.yaml，告诉我设置了哪些模型”。同一个 Turn 内运行了两次相同的 Step Loop。</text>
+  <text x="48" y="105" class="sub">第一次得到 null 后进入第二次；第二次得到 completed，且没有 next-step。</text>
+
+  <rect x="45" y="125" width="1410" height="730" rx="26" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.6"/>
+  <text x="750" y="162" text-anchor="middle" class="panel">Turn N：一个用户请求对应的外层处理容器</text>
+
+  <rect x="75" y="195" width="390" height="72" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="270" y="224" text-anchor="middle" class="head">Inbox user message</text>
+  <text x="270" y="251" text-anchor="middle" class="small">读取 config.yaml，告诉我设置了哪些模型</text>
+
+  <rect x="525" y="195" width="220" height="72" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="635" y="224" text-anchor="middle" class="head">turn/start</text>
+  <text x="635" y="251" text-anchor="middle" class="small">开启 Turn N</text>
+
+  <rect x="70" y="310" width="650" height="470" rx="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.5"/>
+  <text x="395" y="348" text-anchor="middle" class="panel">第 1 次 Step Loop</text>
+  <text x="395" y="374" text-anchor="middle" class="small">目标：读取配置文件并写回工具结果</text>
+
+  <rect x="280" y="405" width="270" height="82" rx="16" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+  <text x="415" y="435" text-anchor="middle" class="head">Context Assembly</text>
+  <text x="415" y="464" text-anchor="middle" class="small">user/message + System + Tools</text>
+
+  <rect x="535" y="520" width="155" height="95" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="612" y="551" text-anchor="middle" class="head">Model</text>
+  <text x="612" y="580" text-anchor="middle" class="small">判断需要读取文件</text>
+
+  <rect x="280" y="650" width="270" height="95" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="415" y="681" text-anchor="middle" class="head">Tool + Session</text>
+  <text x="415" y="710" text-anchor="middle" class="body">执行 read(config.yaml)</text>
+  <text x="415" y="732" text-anchor="middle" class="small">tool/result 写回 Session</text>
+
+  <rect x="105" y="520" width="160" height="185" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="185" y="551" text-anchor="middle" class="head">Step Result</text>
+  <text x="185" y="582" text-anchor="middle" class="body">null</text>
+  <text x="185" y="611" text-anchor="middle" class="small">工具结果已写回</text>
+  <text x="185" y="636" text-anchor="middle" class="small">需要再次组装上下文</text>
+  <text x="185" y="661" text-anchor="middle" class="small">进入下一次循环</text>
+
+  <rect x="780" y="310" width="650" height="470" rx="24" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+  <text x="1105" y="348" text-anchor="middle" class="panel">第 2 次 Step Loop</text>
+  <text x="1105" y="374" text-anchor="middle" class="small">目标：读取工具结果并回答用户</text>
+
+  <rect x="990" y="405" width="270" height="82" rx="16" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+  <text x="1125" y="435" text-anchor="middle" class="head">Context Assembly</text>
+  <text x="1125" y="464" text-anchor="middle" class="small">上一 Step 的 tool/result 已进入上下文</text>
+
+  <rect x="1245" y="520" width="155" height="95" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1322" y="551" text-anchor="middle" class="head">Model</text>
+  <text x="1322" y="580" text-anchor="middle" class="small">输出配置中的模型</text>
+
+  <rect x="990" y="650" width="270" height="95" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="1125" y="681" text-anchor="middle" class="head">Assistant + Session</text>
+  <text x="1125" y="710" text-anchor="middle" class="body">最终回答写入 assistant/message</text>
+  <text x="1125" y="732" text-anchor="middle" class="small">形成可见答复</text>
+
+  <rect x="815" y="520" width="160" height="185" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="895" y="551" text-anchor="middle" class="head">Step Result</text>
+  <text x="895" y="582" text-anchor="middle" class="body">{ kind: 'completed' }</text>
+  <text x="895" y="611" text-anchor="middle" class="small">没有 next-step</text>
+  <text x="895" y="636" text-anchor="middle" class="small">退出 Step Loop</text>
+  <text x="895" y="661" text-anchor="middle" class="small">进入 Turn 停止判断</text>
+
+  <rect x="815" y="790" width="280" height="58" rx="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2.2"/>
+  <text x="955" y="814" text-anchor="middle" class="head">turn/end</text>
+  <text x="955" y="837" text-anchor="middle" class="small">reason.kind = completed</text>
+
+  <rect x="865" y="905" width="180" height="58" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="955" y="929" text-anchor="middle" class="head">idle</text>
+  <text x="955" y="951" text-anchor="middle" class="small">没有 next-turn</text>
+
+  <path d="M465 231 L515 231" class="flow"/>
+  <path d="M635 267 L635 290 L415 290 L415 395" class="flow"/>
+
+  <path d="M550 455 C610 465 655 500 690 540" class="purple"/>
+  <path d="M690 575 C660 635 620 680 555 710" class="purple"/>
+  <path d="M280 670 L275 670" class="purple"/>
+  <path d="M185 515 C200 455 245 430 275 430" class="purple"/>
+
+  <path d="M720 545 L770 545" class="purple"/>
+  <text x="745" y="528" text-anchor="middle" class="label">null</text>
+
+  <path d="M1260 455 C1320 465 1365 500 1400 540" class="green"/>
+  <path d="M1400 575 C1370 635 1330 680 1265 710" class="green"/>
+  <path d="M990 670 L980 670" class="green"/>
+  <path d="M895 515 C910 455 955 430 985 430" class="green"/>
+
+  <path d="M895 705 L895 780" class="green"/>
+  <path d="M955 848 L955 895" class="flow"/>
+</svg>

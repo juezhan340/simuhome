@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1010" viewBox="0 0 1320 1010">
+  <defs>
+    <marker id="gc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <marker id="gcg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/></marker>
+    <marker id="gco" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#f97316"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}.sub{font-size:16px;fill:#475569}
+      .head{font-size:18px;font-weight:700;fill:#0f172a}.body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}.tiny{font-size:14px;fill:#64748b}.label{font-size:14px;font-weight:700;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1320" height="1010" rx="22" fill="#ffffff"/>
+  <text x="44" y="50" class="title">Goal 是单槽位持久状态</text>
+  <text x="44" y="80" class="sub">每个 Session 最多一条 current Goal；不同 Agent / Session 各自拥有独立槽位。</text>
+
+  <rect x="45" y="106" width="1230" height="46" rx="12" fill="#fffbeb" stroke="#eab308" stroke-width="3"/>
+  <text x="660" y="136" text-anchor="middle" class="head">0 或 1 条 current Goal　·　没有并行 Goal　·　没有子 Goal　·　不是 Goal Tree</text>
+
+  <rect x="45" y="176" width="420" height="540" rx="19" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="72" y="212" class="head">Goal 状态记录</text>
+  <text x="72" y="238" class="small">由 Session 中的 Goal 事件回放得到</text>
+
+  <rect x="72" y="258" width="365" height="54" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="90" y="282" class="head">目标内容</text>
+  <text x="90" y="303" class="small">长期要完成什么</text>
+  <rect x="72" y="324" width="365" height="54" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="90" y="348" class="head">Phase</text>
+  <text x="90" y="369" class="small">active / paused / blocked / complete</text>
+  <rect x="72" y="390" width="365" height="54" rx="10" fill="#ecfdf5" stroke="#86efac" stroke-width="1.8"/>
+  <text x="90" y="414" class="head">Round 进度</text>
+  <text x="90" y="435" class="small">roundsStarted / maxGoalRounds</text>
+  <rect x="72" y="456" width="365" height="54" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+  <text x="90" y="480" class="head">Revision</text>
+  <text x="90" y="501" class="small">旧修改被拒绝</text>
+  <rect x="72" y="522" width="365" height="54" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="90" y="546" class="head">Blocker</text>
+  <text x="90" y="567" class="small">仅 blocked 时记录原因</text>
+  <rect x="72" y="588" width="365" height="76" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="90" y="614" class="head">Activation（进程内）</text>
+  <text x="90" y="638" class="small">armed / disarmed</text>
+  <text x="90" y="657" class="tiny">不写入持久 Goal 状态</text>
+
+  <rect x="495" y="176" width="780" height="540" rx="19" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="525" y="212" class="head">Phase 状态迁移</text>
+  <text x="525" y="238" class="small">当前只有一个 Goal，所有迁移都作用于这条状态记录</text>
+  <line x1="525" y1="267" x2="560" y2="267" stroke="#f97316" stroke-width="2.2" marker-end="url(#gco)"/>
+  <text x="570" y="272" class="small">pause / block</text>
+  <line x1="525" y1="292" x2="560" y2="292" stroke="#16a34a" stroke-width="2.2" marker-end="url(#gcg)"/>
+  <text x="570" y="297" class="small">resume</text>
+
+  <rect x="735" y="250" width="300" height="54" rx="11" fill="#ecfdf5" stroke="#22c55e" stroke-width="2"/>
+  <text x="885" y="283" text-anchor="middle" class="body">create / replace：从空槽或 complete 创建</text>
+  <path d="M885 304 L885 343" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#gcg)"/>
+
+  <rect x="510" y="350" width="190" height="90" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="605" y="386" text-anchor="middle" class="head">paused</text>
+  <text x="605" y="414" text-anchor="middle" class="small">明确暂停</text>
+
+  <rect x="750" y="350" width="270" height="90" rx="14" fill="#dcfce7" stroke="#22c55e" stroke-width="2.4"/>
+  <text x="885" y="386" text-anchor="middle" class="head">active</text>
+  <text x="885" y="414" text-anchor="middle" class="small">目标继续推进</text>
+
+  <rect x="1080" y="350" width="165" height="90" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+  <text x="1162" y="386" text-anchor="middle" class="head">blocked</text>
+  <text x="1162" y="414" text-anchor="middle" class="small">存在阻塞</text>
+
+  <path d="M750 374 L710 374" stroke="#f97316" stroke-width="2.2" fill="none" marker-end="url(#gco)"/>
+  <path d="M700 414 L740 414" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#gcg)"/>
+
+  <path d="M1020 374 L1070 374" stroke="#f97316" stroke-width="2.2" fill="none" marker-end="url(#gco)"/>
+  <path d="M1080 414 L1030 414" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#gcg)"/>
+
+  <rect x="750" y="505" width="270" height="90" rx="14" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="885" y="541" text-anchor="middle" class="head">complete</text>
+  <text x="885" y="569" text-anchor="middle" class="small">目标完成，续行停止</text>
+  <path d="M885 440 L885 495" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#gc)"/>
+  <text x="910" y="474" class="label">complete（任何非 complete 阶段）</text>
+
+  <rect x="525" y="626" width="720" height="52" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="885" y="658" text-anchor="middle" class="body">clear（任意 Phase）→ current Goal = null；停止续行，历史事件仍保留</text>
+
+  <rect x="495" y="735" width="780" height="64" rx="14" fill="#fffbeb" stroke="#eab308" stroke-width="2"/>
+  <text x="885" y="761" text-anchor="middle" class="small">Session 恢复或 fork：Goal 记录保留，activation 变为 disarmed</text>
+  <text x="885" y="785" text-anchor="middle" class="tiny">明确 resume 后重新 armed；无 Goal 时 current = null</text>
+
+  <rect x="45" y="825" width="1230" height="155" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="72" y="860" class="head">为什么会变成 disarmed？</text>
+  <text x="72" y="886" class="small">disarmed 是“禁止自动续行”的安全锁；Phase 可能仍是 active。</text>
+
+  <rect x="72" y="905" width="370" height="55" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="90" y="928" class="head">用户或阶段操作</text>
+  <text x="90" y="949" class="small">pause / block / complete / clear</text>
+  <rect x="474" y="905" width="370" height="55" rx="11" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="492" y="928" class="head">运行边界重建</text>
+  <text x="492" y="949" class="small">Session resume / fork / 新 Driver 装载</text>
+  <rect x="876" y="905" width="376" height="55" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="894" y="928" class="head">运行时故障或停止</text>
+  <text x="894" y="949" class="small">max-token / 持久化失败 / 取消 / 卸载 / 错误</text>
+
+  <text x="660" y="983" text-anchor="middle" class="tiny">多数 runtime 故障只 disarm、Phase 仍 active；需要用户明确 resume 后才重新允许自动续行。</text>
+</svg>

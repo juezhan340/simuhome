@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1120" viewBox="0 0 1280 1120">
+  <defs>
+    <marker id="a11" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <marker id="a11blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="a11orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f97316"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .title{font-size:29px;font-weight:700;fill:#0f172a}
+      .sub{font-size:16px;fill:#475569}
+      .lane{font-size:19px;font-weight:700;fill:#0f172a}
+      .laneSub{font-size:14px;fill:#64748b}
+      .head{font-size:19px;font-weight:700;fill:#0f172a}
+      .body{font-size:16px;fill:#334155}
+      .small{font-size:15px;fill:#475569}
+      .tiny{font-size:14px;fill:#64748b}
+      .label{font-size:14px;font-weight:600;fill:#64748b}
+    </style>
+  </defs>
+
+  <rect width="1280" height="1120" rx="22" fill="#ffffff"/>
+  <text x="44" y="52" class="title">DSH Sandbox：从 Scope 到两类执行</text>
+  <text x="44" y="82" class="sub">Scope 先决定当前 Agent 看得见哪些工具；工具进入执行后，Sandbox 才按 Session 策略限制实际文件效果。</text>
+
+  <rect x="42" y="104" width="1196" height="190" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="64" y="139" class="lane">① 能力可见性</text>
+  <text x="64" y="164" class="laneSub">Scope：注册、路由与清理</text>
+
+  <rect x="282" y="126" width="274" height="126" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="419" y="158" text-anchor="middle" class="head">Agent Scope</text>
+  <text x="304" y="187" class="small">局部工具与提示词注册</text>
+  <text x="304" y="211" class="small">监听器与插件能力</text>
+  <text x="304" y="235" class="small">在线 Agent 销毁时统一清理</text>
+
+  <rect x="622" y="126" width="244" height="126" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.2"/>
+  <text x="744" y="158" text-anchor="middle" class="head">Tool Registry</text>
+  <text x="644" y="187" class="small">沿 Scope 链合并工具</text>
+  <text x="644" y="211" class="small">应用 allow / deny 限制</text>
+  <text x="644" y="235" class="small">计算当前可见工具集合</text>
+
+  <rect x="932" y="126" width="268" height="126" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="1066" y="158" text-anchor="middle" class="head">Model Request</text>
+  <text x="954" y="187" class="small">Tool Schema：工具名与参数</text>
+  <text x="954" y="211" class="small">System Prompt：使用规则</text>
+  <text x="954" y="235" class="small">模型只会看到已准入的工具</text>
+
+  <path d="M556 189 L612 189" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#a11blue)"/>
+  <path d="M866 189 L922 189" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11)"/>
+  <text x="590" y="174" text-anchor="middle" class="label">解析</text>
+  <text x="894" y="174" text-anchor="middle" class="label">投影</text>
+  <text x="600" y="276" text-anchor="middle" class="small">Scope 决定“工具是否存在”；它不保存 Sandbox mode、workspace root 或审批结果。</text>
+
+  <rect x="42" y="316" width="1196" height="284" rx="20" fill="#fffdf7" stroke="#e7c66a" stroke-width="2"/>
+  <text x="64" y="351" class="lane">② 策略解析</text>
+  <text x="64" y="376" class="laneSub">工具先解析 Policy，Preset 提供长期输入</text>
+
+  <rect x="250" y="334" width="220" height="104" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="360" y="367" text-anchor="middle" class="head">Model Tool Call</text>
+  <text x="360" y="397" text-anchor="middle" class="small">工具名 + JSON 参数</text>
+  <text x="360" y="420" text-anchor="middle" class="small">例如 pwsh / write</text>
+
+  <rect x="520" y="334" width="220" height="104" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="630" y="367" text-anchor="middle" class="head">工具层</text>
+  <text x="630" y="397" text-anchor="middle" class="small">参数校验 · 发起策略解析</text>
+  <text x="630" y="420" text-anchor="middle" class="small">仅限有副作用的工具</text>
+
+  <rect x="790" y="334" width="250" height="104" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>
+  <text x="915" y="367" text-anchor="middle" class="head">Sandbox Policy Resolver</text>
+  <text x="812" y="397" class="small">Session 标准策略 + 一次性覆盖</text>
+  <text x="812" y="420" class="small">输出本次调用最终 Policy</text>
+
+  <rect x="1090" y="334" width="140" height="104" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2"/>
+  <text x="1160" y="367" text-anchor="middle" class="head">进入执行</text>
+  <text x="1160" y="397" text-anchor="middle" class="small">最终 Policy</text>
+  <text x="1160" y="420" text-anchor="middle" class="small">分为两类执行器</text>
+
+  <path d="M470 386 L510 386" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#a11blue)"/>
+  <path d="M740 386 L780 386" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11)"/>
+  <path d="M1040 386 L1080 386" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11)"/>
+
+  <rect x="510" y="482" width="240" height="88" rx="15" fill="#fefce8" stroke="#eab308" stroke-width="2.2"/>
+  <text x="630" y="512" text-anchor="middle" class="head">Permission Preset</text>
+  <text x="630" y="540" text-anchor="middle" class="small">用户长期选择写入 Session mode</text>
+  <text x="630" y="561" text-anchor="middle" class="tiny">作为 Policy 的长期输入</text>
+
+  <rect x="790" y="482" width="250" height="88" rx="15" fill="#fff7ed" stroke="#f97316" stroke-width="2.2"/>
+  <text x="915" y="512" text-anchor="middle" class="head">Approval：一次性覆盖</text>
+  <text x="915" y="540" text-anchor="middle" class="small">只有请求严格更宽模式才进入</text>
+  <text x="915" y="561" text-anchor="middle" class="tiny">allowed-once 回灌当前调用</text>
+
+  <path d="M630 482 L630 452 L770 452 L770 420 L780 420" stroke="#eab308" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a11)"/>
+  <text x="646" y="470" class="label">长期输入</text>
+  <path d="M895 438 L895 472" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a11orange)"/>
+  <text x="755" y="459" class="label">发起更宽请求</text>
+  <path d="M955 482 L955 438" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a11orange)"/>
+  <text x="970" y="462" class="label">批准后回灌</text>
+
+  <rect x="42" y="622" width="1196" height="235" rx="20" fill="#f7fcf9" stroke="#b9dfca" stroke-width="2"/>
+  <text x="64" y="657" class="lane">③ 强制路径</text>
+  <text x="64" y="682" class="laneSub">同一份 Policy 交给不同执行器</text>
+
+  <rect x="282" y="648" width="390" height="176" rx="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2.3"/>
+  <text x="477" y="682" text-anchor="middle" class="head">进程执行</text>
+  <rect x="302" y="700" width="154" height="92" rx="13" fill="#dcfce7" stroke="#34d399"/>
+  <text x="379" y="730" text-anchor="middle" class="body">受限 Shell</text>
+  <text x="379" y="755" text-anchor="middle" class="small">原始 argv</text>
+  <text x="379" y="777" text-anchor="middle" class="small">runner 先准备隔离</text>
+  <rect x="482" y="700" width="168" height="92" rx="13" fill="#f0fdf4" stroke="#34d399"/>
+  <text x="566" y="730" text-anchor="middle" class="body">平台后端</text>
+  <text x="566" y="755" text-anchor="middle" class="small">bwrap / Landlock</text>
+  <text x="566" y="777" text-anchor="middle" class="small">Seatbelt / ACL</text>
+  <path d="M456 746 L472 746" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a11)"/>
+  <text x="477" y="815" text-anchor="middle" class="tiny">准备完成后 spawn；运行期由系统内核对进程文件访问持续检查</text>
+
+  <rect x="730" y="648" width="470" height="176" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2.3"/>
+  <text x="965" y="682" text-anchor="middle" class="head">文件系统变更</text>
+  <rect x="750" y="700" width="170" height="92" rx="13" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="835" y="730" text-anchor="middle" class="body">文件工具</text>
+  <text x="835" y="755" text-anchor="middle" class="small">write / edit / patch</text>
+  <text x="835" y="777" text-anchor="middle" class="small">delete / move</text>
+  <rect x="946" y="700" width="224" height="92" rx="13" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="1058" y="730" text-anchor="middle" class="body">规范化路径围栏</text>
+  <text x="1058" y="755" text-anchor="middle" class="small">工作区 / 额外根 / 临时目录</text>
+  <text x="1058" y="777" text-anchor="middle" class="small">只拦截变更，不拦读取</text>
+  <path d="M920 746 L936 746" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a11)"/>
+  <text x="965" y="815" text-anchor="middle" class="tiny">先规范化并检查目标路径，再执行这一次文件操作</text>
+
+  <path d="M1160 438 L1160 600 L477 600 L477 638" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11)"/>
+  <path d="M965 600 L965 638" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#a11)"/>
+  <text x="840" y="615" text-anchor="middle" class="label">最终 Policy 按工具类型进入进程或文件路径</text>
+
+  <rect x="42" y="876" width="1196" height="106" rx="20" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="64" y="911" class="lane">④ 结果归档</text>
+  <rect x="282" y="892" width="710" height="68" rx="15" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="637" y="920" text-anchor="middle" class="head">tool/result → Session → 下一 Step</text>
+  <text x="637" y="944" text-anchor="middle" class="small">成功、普通失败、策略拒绝和 runner 失败都形成可解释结果</text>
+  <path d="M477 824 L477 852 L965 852" stroke="#475569" stroke-width="2.2" fill="none"/>
+  <path d="M965 824 L965 852" stroke="#475569" stroke-width="2.2" fill="none"/>
+  <path d="M637 852 L637 882" stroke="#3b82f6" stroke-width="2.2" fill="none" marker-end="url(#a11blue)"/>
+
+  <rect x="42" y="1002" width="1196" height="92" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="66" y="1034" class="head">当前 Sandbox 的公开边界</text>
+  <text x="66" y="1062" class="small">约束文件写入效果　·　不限制网络访问　·　不统一承诺读取隔离　·　full / partial 强制执行必须如实报告</text>
+  <text x="66" y="1083" class="tiny">Agent Scope 只负责能力可见性与生命周期，不能被当作 Sandbox 或权限边界。</text>
+</svg>
