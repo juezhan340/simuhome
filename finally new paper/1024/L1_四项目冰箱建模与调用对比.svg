@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1840" viewBox="0 0 2400 1840" role="img" aria-labelledby="title desc">
+  <title id="title">四个项目如何建模和调用一台冰箱</title>
+  <desc id="desc">四列对比 PersonalHomeBench、SMH-Bench、SimuHome 与 Miloco 的家庭建模、冰箱内部建模、调用链和实例。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: #24303A; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #596673; }
+      .column-name { font-size: 26px; font-weight: 700; fill: #FFFFFF; }
+      .column-sub { font-size: 14px; fill: #FFFFFF; opacity: .9; }
+      .section { font-size: 17px; font-weight: 700; fill: #566370; letter-spacing: .3px; }
+      .root { font-size: 21px; font-weight: 700; fill: #1E2933; }
+      .branch { font-family: "Consolas", monospace; font-size: 18px; font-weight: 600; fill: #62707C; }
+      .tree { font-size: 17px; font-weight: 600; fill: #25313D; }
+      .tree-sub { font-size: 15.5px; fill: #3A4652; }
+      .note { font-size: 13.5px; font-weight: 600; fill: #566370; }
+      .alert { font-size: 13.5px; font-weight: 700; fill: #A34F3C; }
+      .mono { font-family: "Consolas", monospace; font-size: 14px; font-weight: 600; fill: #263340; }
+      .mono-small { font-family: "Consolas", monospace; font-size: 12.8px; font-weight: 600; fill: #263340; }
+      .code { font-family: "Consolas", monospace; font-size: 13.2px; fill: #E7EEF4; }
+      .legend { font-size: 13px; fill: #596673; }
+      .pill { font-size: 12px; font-weight: 700; }
+      .rule { stroke: #E2E7EB; stroke-width: 1.2; }
+      .lane-personal { fill: #FBFCFA; stroke: #D9E3D4; }
+      .lane-smh { fill: #F9FBFD; stroke: #D5E1EA; }
+      .lane-simu { fill: #FDFAF7; stroke: #E6D8CA; }
+      .lane-miloco { fill: #FCFAFD; stroke: #E1D6E6; }
+    </style>
+  </defs>
+
+  <rect width="2400" height="1840" fill="#F3F5F7"/>
+  <rect x="30" y="24" width="2340" height="1792" rx="22" fill="#FFFFFF" stroke="#DFE4E8"/>
+
+  <text x="66" y="76" class="title">四个项目如何建模和调用一台冰箱</text>
+  <text x="66" y="108" class="subtitle">上半部分比较家庭对象与冰箱内部树；下半部分比较定位链与一次具体调用</text>
+  <text x="2318" y="69" text-anchor="end" class="legend">依据 L1 对照稿、论文与本地实现</text>
+  <text x="2318" y="94" text-anchor="end" class="legend">2026-11-21</text>
+
+  <g>
+    <line x1="1740" y1="123" x2="1772" y2="123" stroke="#61707C" stroke-width="2"/>
+    <text x="1782" y="128" class="legend">论文/实现明确</text>
+    <rect x="1935" y="114" width="40" height="18" rx="5" fill="#FFFFFF" stroke="#AEB9C3" stroke-dasharray="4 3"/>
+    <text x="1985" y="128" class="legend">按公开 schema 推得</text>
+  </g>
+
+  <!-- Column headers -->
+  <rect x="50" y="150" width="555" height="78" rx="14" fill="#63805F"/>
+  <text x="76" y="184" class="column-name">PersonalHomeBench</text>
+  <text x="76" y="209" class="column-sub">Household → ApplianceObject → feature</text>
+
+  <rect x="625" y="150" width="555" height="78" rx="14" fill="#4E7397"/>
+  <text x="651" y="184" class="column-name">SMH-Bench</text>
+  <text x="651" y="209" class="column-sub">Home → Device → Component / Attribute / Service</text>
+
+  <rect x="1200" y="150" width="555" height="78" rx="14" fill="#A66B3D"/>
+  <text x="1226" y="184" class="column-name">SimuHome</text>
+  <text x="1226" y="209" class="column-sub">Device → Endpoint → Cluster / Attribute / Command</text>
+
+  <rect x="1775" y="150" width="555" height="78" rx="14" fill="#806190"/>
+  <text x="1801" y="184" class="column-name">Miloco</text>
+  <text x="1801" y="209" class="column-sub">MIoT Device → Service → Property / Action</text>
+
+  <!-- Lane backgrounds -->
+  <rect x="50" y="238" width="555" height="1548" rx="16" class="lane-personal"/>
+  <rect x="625" y="238" width="555" height="1548" rx="16" class="lane-smh"/>
+  <rect x="1200" y="238" width="555" height="1548" rx="16" class="lane-simu"/>
+  <rect x="1775" y="238" width="555" height="1548" rx="16" class="lane-miloco"/>
+
+  <!-- Section separators -->
+  <g>
+    <line x1="70" y1="555" x2="585" y2="555" class="rule"/>
+    <line x1="645" y1="555" x2="1160" y2="555" class="rule"/>
+    <line x1="1220" y1="555" x2="1735" y2="555" class="rule"/>
+    <line x1="1795" y1="555" x2="2310" y2="555" class="rule"/>
+
+    <line x1="70" y1="1085" x2="585" y2="1085" class="rule"/>
+    <line x1="645" y1="1085" x2="1160" y2="1085" class="rule"/>
+    <line x1="1220" y1="1085" x2="1735" y2="1085" class="rule"/>
+    <line x1="1795" y1="1085" x2="2310" y2="1085" class="rule"/>
+
+    <line x1="70" y1="1395" x2="585" y2="1395" class="rule"/>
+    <line x1="645" y1="1395" x2="1160" y2="1395" class="rule"/>
+    <line x1="1220" y1="1395" x2="1735" y2="1395" class="rule"/>
+    <line x1="1795" y1="1395" x2="2310" y2="1395" class="rule"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 1. Household / room model -->
+  <!-- ========================================================= -->
+  <g>
+    <text x="74" y="288" class="section">1  家庭与房间建模</text>
+    <text x="90" y="330" class="root" fill="#4E704C">Household</text>
+    <text x="96" y="365" class="branch">├─</text><text x="125" y="365" class="tree">appliances[]</text>
+    <text x="121" y="395" class="branch">│  └─</text><text x="156" y="395" class="tree" fill="#355E33">refrigerator_01 : ApplianceObject</text>
+    <text x="147" y="425" class="branch">│</text><text x="171" y="425" class="tree-sub">name · location = kitchen</text>
+    <text x="96" y="461" class="branch">└─</text><text x="125" y="461" class="tree">sensors[]</text>
+    <text x="121" y="491" class="branch">   └─</text><text x="156" y="491" class="tree-sub">独立温湿度、门磁、人体传感器</text>
+    <text x="74" y="531" class="alert">冰箱内部温度留在 ApplianceObject，不提升到 sensors[]。</text>
+
+    <rect x="459" y="266" width="126" height="24" rx="12" fill="#E8F0E4" stroke="#B8CAB0"/>
+    <text x="522" y="283" text-anchor="middle" class="pill" fill="#4E704C">对象归属明确</text>
+  </g>
+
+  <g>
+    <text x="649" y="288" class="section">1  家庭与房间建模</text>
+    <text x="665" y="330" class="root" fill="#355F83">Home</text>
+    <text x="671" y="365" class="branch">├─</text><text x="700" y="365" class="tree">rooms[]</text>
+    <text x="696" y="395" class="branch">│  └─</text><text x="731" y="395" class="tree-sub">kitchen</text>
+    <text x="671" y="431" class="branch">└─</text><text x="700" y="431" class="tree">devices[]</text>
+    <text x="696" y="461" class="branch">   └─</text><text x="731" y="461" class="tree" fill="#355F83">kitchen_refrigerator : Device</text>
+    <text x="721" y="491" class="branch">      ├─</text><text x="756" y="491" class="tree-sub">did = fridge_01</text>
+    <text x="721" y="521" class="branch">      └─</text><text x="756" y="521" class="tree-sub">room = kitchen</text>
+
+    <rect x="1025" y="266" width="131" height="24" rx="12" fill="#E6EFF6" stroke="#B5CADB"/>
+    <text x="1090" y="283" text-anchor="middle" class="pill" fill="#355F83">顶层 schema 明确</text>
+  </g>
+
+  <g>
+    <text x="1224" y="288" class="section">1  家庭与房间建模</text>
+    <text x="1240" y="330" class="root" fill="#87512D">家庭环境 + devices[]</text>
+    <text x="1246" y="365" class="branch">├─</text><text x="1275" y="365" class="tree">environment state</text>
+    <text x="1271" y="395" class="branch">│  └─</text><text x="1306" y="395" class="tree-sub">温度 / 湿度 / 光照 / 空气质量...</text>
+    <text x="1246" y="431" class="branch">└─</text><text x="1275" y="431" class="tree">devices[]</text>
+    <text x="1271" y="461" class="branch">   ├─</text><text x="1306" y="461" class="tree" fill="#87512D">kitchen_fridge : Refrigerator</text>
+    <text x="1271" y="491" class="branch">   └─</text><text x="1306" y="491" class="tree" fill="#87512D">kitchen_freezer : Freezer</text>
+    <text x="1224" y="531" class="alert">一台物理冰箱被拆成两个逻辑 Device。</text>
+
+    <rect x="1614" y="266" width="117" height="24" rx="12" fill="#F5E8DC" stroke="#D7B795"/>
+    <text x="1672" y="283" text-anchor="middle" class="pill" fill="#87512D">实现事实</text>
+  </g>
+
+  <g>
+    <text x="1799" y="288" class="section">1  家庭与房间建模</text>
+    <text x="1815" y="330" class="root" fill="#694E78">Xiaomi Home</text>
+    <text x="1821" y="365" class="branch">├─</text><text x="1850" y="365" class="tree">rooms[]</text>
+    <text x="1846" y="395" class="branch">│  └─</text><text x="1881" y="395" class="tree-sub">kitchen</text>
+    <text x="1821" y="431" class="branch">└─</text><text x="1850" y="431" class="tree">devices[]</text>
+    <text x="1846" y="461" class="branch">   └─</text><text x="1881" y="461" class="tree" fill="#694E78">refrigerator_01</text>
+    <text x="1871" y="491" class="branch">      └─</text><text x="1906" y="491" class="tree-sub">Device Type = fridge</text>
+    <text x="1799" y="531" class="note">整台冰箱保留为一个 MIoT Device。</text>
+
+    <rect x="2180" y="266" width="116" height="24" rx="12" fill="#F0E8F4" stroke="#CDBBD6"/>
+    <text x="2238" y="283" text-anchor="middle" class="pill" fill="#694E78">源码结构</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 2. Refrigerator internal model -->
+  <!-- ========================================================= -->
+  <g>
+    <text x="74" y="612" class="section">2  冰箱内部建模</text>
+    <text x="90" y="654" class="root" fill="#4E704C">refrigerator_01 : ApplianceObject</text>
+    <text x="96" y="688" class="branch">├─</text><text x="125" y="688" class="tree">identity</text>
+    <text x="121" y="718" class="branch">│  ├─</text><text x="152" y="718" class="tree-sub">name</text>
+    <text x="121" y="748" class="branch">│  └─</text><text x="152" y="748" class="tree-sub">location = kitchen</text>
+    <text x="96" y="784" class="branch">├─</text><text x="125" y="784" class="tree">state</text>
+    <text x="198" y="784" class="note" fill="#A66B3D">按 ApplianceObject 职责推得</text>
+    <text x="121" y="814" class="branch">│  ├─</text><text x="152" y="814" class="tree-sub">fresh</text>
+    <text x="147" y="844" class="branch">│  │  ├─</text><text x="181" y="844" class="tree-sub">current_temperature</text>
+    <text x="147" y="874" class="branch">│  │  └─</text><text x="181" y="874" class="tree-sub">target_temperature</text>
+    <text x="121" y="910" class="branch">│  └─</text><text x="152" y="910" class="tree-sub">freezer</text>
+    <text x="147" y="940" class="branch">│     ├─</text><text x="181" y="940" class="tree-sub">current_temperature</text>
+    <text x="147" y="970" class="branch">│     └─</text><text x="181" y="970" class="tree-sub">target_temperature</text>
+    <text x="96" y="1006" class="branch">└─</text><text x="125" y="1006" class="tree">features</text>
+    <text x="218" y="1006" class="note" fill="#A66B3D">论文公开示例</text>
+    <text x="121" y="1030" class="branch">   ├─</text><text x="152" y="1030" class="tree-sub">fridge_diagnostics · check_inventory</text>
+    <text x="121" y="1058" class="branch">   └─</text><text x="152" y="1058" class="tree-sub">control_ice_maker · view_contents</text>
+    <text x="74" y="1076" class="alert">公开 feature 表没有温度读取或设置项。</text>
+  </g>
+
+  <g>
+    <text x="649" y="612" class="section">2  冰箱内部建模</text>
+    <text x="665" y="654" class="root" fill="#355F83">kitchen_refrigerator : Device</text>
+    <text x="671" y="688" class="branch">├─</text><text x="700" y="688" class="tree">userdata</text>
+    <text x="696" y="718" class="branch">│  ├─</text><text x="727" y="718" class="tree-sub">did = fridge_01</text>
+    <text x="696" y="748" class="branch">│  ├─</text><text x="727" y="748" class="tree-sub">category = refrigerator</text>
+    <text x="696" y="778" class="branch">│  └─</text><text x="727" y="778" class="tree-sub">room = kitchen</text>
+    <text x="671" y="814" class="branch">├─</text><text x="700" y="814" class="tree">components.fresh</text>
+    <text x="696" y="844" class="branch">│  ├─</text><text x="727" y="844" class="tree-sub">attribute current_temperature</text>
+    <text x="696" y="874" class="branch">│  ├─</text><text x="727" y="874" class="tree-sub">attribute target_temperature</text>
+    <text x="696" y="904" class="branch">│  └─</text><text x="727" y="904" class="tree-sub">service set_target_temperature</text>
+    <text x="671" y="940" class="branch">├─</text><text x="700" y="940" class="tree">components.freezer</text>
+    <text x="696" y="970" class="branch">│  └─</text><text x="727" y="970" class="tree-sub">同一组 Attribute / Service</text>
+    <text x="671" y="1006" class="branch">└─</text><text x="700" y="1006" class="tree">device-level state</text>
+    <text x="696" y="1036" class="branch">   └─</text><text x="727" y="1036" class="tree-sub">door_state · fault_state</text>
+    <text x="649" y="1076" class="alert">论文没有官方冰箱 JSON；Component 落位由 schema 推得。</text>
+  </g>
+
+  <g>
+    <text x="1224" y="612" class="section">2  冰箱内部建模</text>
+    <text x="1240" y="654" class="root" fill="#87512D">devices[]</text>
+    <text x="1246" y="688" class="branch">├─</text><text x="1275" y="688" class="tree" fill="#87512D">kitchen_fridge : Refrigerator</text>
+    <text x="1271" y="718" class="branch">│  └─</text><text x="1302" y="718" class="tree-sub">Endpoint 1</text>
+    <text x="1297" y="748" class="branch">│     ├─</text><text x="1331" y="748" class="tree-sub">TemperatureMeasurement.MeasuredValue [RO]</text>
+    <text x="1297" y="778" class="branch">│     └─</text><text x="1331" y="778" class="tree-sub">TemperatureControl</text>
+    <text x="1323" y="808" class="branch">│        ├─</text><text x="1357" y="808" class="tree-sub">TemperatureSetpoint</text>
+    <text x="1323" y="838" class="branch">│        ├─</text><text x="1357" y="838" class="tree-sub">MinTemperature / MaxTemperature</text>
+    <text x="1323" y="868" class="branch">│        └─</text><text x="1357" y="868" class="tree-sub">Command: SetTemperature</text>
+    <text x="1246" y="904" class="branch">└─</text><text x="1275" y="904" class="tree" fill="#87512D">kitchen_freezer : Freezer</text>
+    <text x="1271" y="934" class="branch">   └─</text><text x="1302" y="934" class="tree-sub">Endpoint 1</text>
+    <text x="1297" y="964" class="branch">      └─</text><text x="1331" y="964" class="tree-sub">同一组 Measurement / Control Cluster</text>
+    <text x="1224" y="1005" class="alert">目标温度不能直接 write_attribute。</text>
+    <text x="1224" y="1035" class="tree-sub">Agent 必须调用 SetTemperature Command；</text>
+    <text x="1224" y="1065" class="tree-sub">上层还要恢复“两个温区属于同一台冰箱”。</text>
+  </g>
+
+  <g>
+    <text x="1799" y="612" class="section">2  冰箱内部建模</text>
+    <text x="1815" y="654" class="root" fill="#694E78">MIoT Device · refrigerator_01</text>
+    <text x="1821" y="688" class="branch">├─</text><text x="1850" y="688" class="tree">Service fridge</text>
+    <text x="1846" y="718" class="branch">│  └─</text><text x="1881" y="718" class="tree-sub">整机 on / mode / fault...</text>
+    <text x="1821" y="754" class="branch">├─</text><text x="1850" y="754" class="tree">Service fridge-chamber</text>
+    <text x="2190" y="754" class="note" fill="#694E78">fresh</text>
+    <text x="1846" y="784" class="branch">│  ├─</text><text x="1877" y="784" class="tree-sub">siid = s1</text>
+    <text x="1846" y="814" class="branch">│  ├─</text><text x="1877" y="814" class="tree-sub">Property temperature</text>
+    <text x="1846" y="844" class="branch">│  └─</text><text x="1877" y="844" class="tree-sub">Property target-temperature</text>
+    <text x="1821" y="880" class="branch">├─</text><text x="1850" y="880" class="tree">Service fridge-chamber</text>
+    <text x="2190" y="880" class="note" fill="#694E78">freezer</text>
+    <text x="1846" y="910" class="branch">│  ├─</text><text x="1877" y="910" class="tree-sub">siid = s2</text>
+    <text x="1846" y="940" class="branch">│  └─</text><text x="1877" y="940" class="tree-sub">同一组 Property</text>
+    <text x="1821" y="976" class="branch">└─</text><text x="1850" y="976" class="tree">model projection</text>
+    <text x="1846" y="1006" class="branch">   └─</text><text x="1881" y="1006" class="tree-sub">MIoT-SPEC → lite spec → whitelist</text>
+    <text x="1799" y="1048" class="note">温区名称来自服务实例描述或用户别名。</text>
+    <text x="1799" y="1076" class="alert">SPEC、白名单、实例真实能力是三层。</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 3. Invocation chain -->
+  <!-- ========================================================= -->
+  <g>
+    <text x="74" y="1140" class="section">3  如何调用</text>
+    <text x="74" y="1180" class="mono">get_appliance_features(appliance_names)</text>
+    <text x="74" y="1206" class="tree-sub">先拿到该设备的 feature 与参数</text>
+    <text x="74" y="1246" class="mono">run_appliance_feature(</text>
+    <text x="94" y="1272" class="mono">appliance_name, feature_method, feature_kwargs</text>
+    <text x="74" y="1298" class="mono">)</text>
+    <text x="74" y="1346" class="tree-sub">定位顺序：设备名 → feature 名 → kwargs</text>
+    <text x="74" y="1374" class="note">固定外层参数：list / string / string / dict。</text>
+  </g>
+
+  <g>
+    <text x="649" y="1140" class="section">3  如何调用</text>
+    <text x="649" y="1180" class="mono">query_device(what, did, room, tags)</text>
+    <text x="649" y="1206" class="tree-sub">what ∈ {brief, spec, status, spec_status}</text>
+    <text x="649" y="1246" class="mono">control_device(did, locator, arguments)</text>
+    <text x="649" y="1272" class="tree-sub">locator = component.service</text>
+    <text x="649" y="1312" class="mono">create_automation(conditions, actions[])</text>
+    <text x="649" y="1338" class="tree-sub">只用于持久规则，不用于一次即时调温。</text>
+    <text x="649" y="1374" class="note">立即动作靠 control_device。</text>
+  </g>
+
+  <g>
+    <text x="1224" y="1140" class="section">3  如何调用</text>
+    <text x="1224" y="1180" class="mono">execute_command(</text>
+    <text x="1244" y="1206" class="mono">device_id, endpoint_id, cluster_id,</text>
+    <text x="1244" y="1232" class="mono">command_id, args</text>
+    <text x="1224" y="1258" class="mono">)</text>
+    <text x="1224" y="1300" class="tree-sub">五个字段分别定位：</text>
+    <text x="1224" y="1328" class="tree-sub">逻辑设备 → 端点 → 能力组 → 命令 → 参数</text>
+    <text x="1224" y="1374" class="note">参数最多，但 Matter 结构最完整。</text>
+  </g>
+
+  <g>
+    <text x="1799" y="1140" class="section">3  如何调用</text>
+    <text x="1799" y="1180" class="mono">get_device_spec(did)</text>
+    <text x="1799" y="1206" class="tree-sub">拿到温区实例、siid、piid、range</text>
+    <text x="1799" y="1246" class="mono">send_ctrl_rpc(did, iid, value)</text>
+    <text x="1799" y="1272" class="tree-sub">iid = prop.{siid}.{piid}</text>
+    <text x="1799" y="1312" class="mono">miloco-cli device control</text>
+    <text x="1799" y="1338" class="mono">fridge_01 target-temperature 5</text>
+    <text x="1799" y="1374" class="note">模型先读人可理解描述，再按稳定 iid 执行。</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 4. Concrete example -->
+  <!-- ========================================================= -->
+  <g>
+    <text x="74" y="1450" class="section">4  示例与边界</text>
+    <rect x="74" y="1472" width="507" height="148" rx="10" fill="#202A33"/>
+    <text x="94" y="1500" class="code">run_appliance_feature({</text>
+    <text x="114" y="1526" class="code">"appliance_name": "kitchen refrigerator",</text>
+    <text x="114" y="1552" class="code">"feature_method": "fridge_diagnostics",</text>
+    <text x="114" y="1578" class="code">"feature_kwargs": {}</text>
+    <text x="94" y="1604" class="code">})</text>
+    <text x="74" y="1654" class="tree">能确认的冰箱示例：诊断。</text>
+    <text x="74" y="1684" class="tree-sub">论文没有公开温度设置 feature，</text>
+    <text x="74" y="1714" class="alert">因此不能编造一个 5°C 的官方调用。</text>
+  </g>
+
+  <g>
+    <text x="649" y="1450" class="section">4  示例与边界</text>
+    <rect x="649" y="1472" width="507" height="148" rx="10" fill="#202A33"/>
+    <text x="669" y="1500" class="code">control_device({</text>
+    <text x="689" y="1526" class="code">"did": "fridge_101",</text>
+    <text x="689" y="1552" class="code">"locator": "fresh.set_target_temperature",</text>
+    <text x="689" y="1578" class="code">"arguments": {"temperature": 5}</text>
+    <text x="669" y="1604" class="code">})</text>
+    <text x="649" y="1654" class="tree">执行后检查 fresh.target_temperature。</text>
+    <text x="649" y="1684" class="tree-sub">目标温度从 6 变成 5；参数名有论文实例支撑。</text>
+    <text x="649" y="1714" class="note">成功条件还包括无关设备状态保持不变。</text>
+  </g>
+
+  <g>
+    <text x="1224" y="1450" class="section">4  示例与边界</text>
+    <rect x="1224" y="1472" width="507" height="148" rx="10" fill="#202A33"/>
+    <text x="1244" y="1500" class="code">execute_command({</text>
+    <text x="1264" y="1526" class="code">"device_id": "kitchen_fridge", "endpoint_id": 1,</text>
+    <text x="1264" y="1552" class="code">"cluster_id": "TemperatureControl",</text>
+    <text x="1264" y="1578" class="code">"command_id": "SetTemperature",</text>
+    <text x="1264" y="1604" class="code">"args": {"target_temperature": 600}</text>
+    <text x="1244" y="1616" class="code">})</text>
+    <text x="1224" y="1654" class="tree">600 = 6.00°C；500 → 600。</text>
+    <text x="1224" y="1684" class="tree-sub">返回 old_setpoint / new_setpoint / Celsius。</text>
+    <text x="1224" y="1714" class="alert">冷藏与冷冻是两个 device_id。</text>
+  </g>
+
+  <g>
+    <text x="1799" y="1450" class="section">4  示例与边界</text>
+    <rect x="1799" y="1472" width="507" height="148" rx="10" fill="#202A33"/>
+    <text x="1819" y="1500" class="code">get_device_spec({"did": "fridge_01"})</text>
+    <text x="1819" y="1526" class="code">→ prop.3.2 = fresh.target-temperature</text>
+    <text x="1819" y="1552" class="code">send_ctrl_rpc({</text>
+    <text x="1839" y="1578" class="code">"did": "fridge_01", "iid": "prop.3.2", "value": 5</text>
+    <text x="1819" y="1604" class="code">})</text>
+    <text x="1799" y="1654" class="tree">真实 siid / piid 必须来自该设备 SPEC。</text>
+    <text x="1799" y="1684" class="tree-sub">prop.3.2 是图示占位，不应写死。</text>
+    <text x="1799" y="1714" class="note">完整 SPEC → lite spec / whitelist 才进模型面。</text>
+  </g>
+
+  <!-- Bottom takeaway -->
+  <rect x="70" y="1762" width="2260" height="34" rx="17" fill="#E7ECEF"/>
+  <text x="95" y="1784" class="note">共同调用骨架：定位设备 → 定位能力 → 填写参数 → 执行 → 回读验证</text>
+  <text x="1200" y="1784" class="note">对本课题最自然的结构：1 个物理 Device + fresh / freezer zone + Observe / Control + target 回读</text>
+</svg>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" data-version="v1-20261124-2250">
+  <title>SMH-Bench TC4 与 HomeGenii 增强 TAP 对比</title>
+  <desc>左侧是 SMH-Bench 的固定规则对象和工具调用；右侧是 HomeGenii 的检索增强生成流程，以及包含 Python 脚本的增强 TAP。</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#243b53" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#3975d5"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#c77b16"/>
+    </marker>
+  </defs>
+
+  <rect width="1800" height="1280" fill="#f4f7fb"/>
+  <text x="70" y="70" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="36" font-weight="700" fill="#172b4d">
+    SMH-Bench TC4 与 HomeGenii 增强 TAP 对比
+  </text>
+  <text x="70" y="108" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="20" fill="#52667a">
+    左侧在固定 schema 中组装规则；右侧先生成带脚本的增强 TAP，再校验并执行。
+  </text>
+
+  <!-- SMH-Bench -->
+  <rect x="45" y="145" width="820" height="900" rx="22" fill="#ffffff" stroke="#b8cae2" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="45" y="145" width="820" height="92" rx="22" fill="#e8f0ff"/>
+  <rect x="45" y="215" width="820" height="22" fill="#e8f0ff"/>
+  <text x="82" y="187" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="29" font-weight="700" fill="#214b8f">
+    SMH-Bench：固定规则对象
+  </text>
+  <text x="82" y="218" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#4d6685">
+    EIA 模式通过 create_automation 提交；DR 模式直接输出 automations JSON
+  </text>
+
+  <rect x="82" y="265" width="746" height="104" rx="14" fill="#f8fbff" stroke="#d2deec" stroke-width="2"/>
+  <text x="105" y="296" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#20395c">
+    用户请求
+  </text>
+  <text x="105" y="328" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" fill="#425a73">
+    每天下午 2 点，如果厨房温度仍高于 35°C，
+  </text>
+  <text x="105" y="353" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" fill="#425a73">
+    启动客厅扫地机，并把卧室风扇调到高档。
+  </text>
+
+  <line x1="455" y1="369" x2="455" y2="401" stroke="#3975d5" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <rect x="82" y="408" width="746" height="78" rx="14" fill="#edf4ff" stroke="#3975d5" stroke-width="2"/>
+  <text x="455" y="437" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#214b8f">
+    模型可见工具：query_device / control_device / create_automation
+  </text>
+  <text x="455" y="466" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="16" fill="#5f738a">
+    规则任务最终必须调用 create_automation，不能只执行一次 control_device
+  </text>
+
+  <line x1="455" y1="486" x2="455" y2="518" stroke="#3975d5" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <rect x="82" y="525" width="746" height="330" rx="16" fill="#f7faff" stroke="#86a8dd" stroke-width="2"/>
+  <text x="108" y="556" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#20395c">
+    提交的固定规则
+  </text>
+  <g font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace" font-size="16" font-weight="600">
+    <text x="110" y="590" fill="#214b8f">create_automation</text>
+    <text x="110" y="620" fill="#20395c">├─ conditions</text>
+    <text x="130" y="648" fill="#1d674b">│  ├─ time_cron = "0 0 14 * * ? *"</text>
+    <text x="130" y="676" fill="#1d674b">│  └─ state_expr = "device('8666')... &gt; 35.0"</text>
+    <text x="110" y="704" fill="#20395c">└─ actions</text>
+    <text x="130" y="732" fill="#79540f">   ├─ did=3607, locator=start_cleaning</text>
+    <text x="130" y="760" fill="#79540f">   └─ did=2194, locator=set_fan_speed("high")</text>
+    <text x="110" y="798" fill="#6a7c90">两个条件为 AND；两个动作均须生效</text>
+    <text x="110" y="826" fill="#6a7c90">不能生成循环、变量、外部 API 或任意代码</text>
+  </g>
+
+  <rect x="82" y="878" width="746" height="125" rx="14" fill="#eef9f3" stroke="#43a878" stroke-width="2"/>
+  <text x="108" y="909" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#1d674b">
+    判定：触发器语义 + 动作最终状态 + 无关设备不变
+  </text>
+  <text x="108" y="941" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#507565">
+    Cron 必须匹配；状态表达式必须成立；设备、Service、参数和最终状态都要正确。
+  </text>
+  <text x="108" y="971" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#507565">
+    论文报告 TC4 完整任务成功率，没有单列 Cron 或参数槽位准确率。
+  </text>
+
+  <!-- HomeGenii -->
+  <rect x="935" y="145" width="820" height="900" rx="22" fill="#ffffff" stroke="#e2c28a" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="935" y="145" width="820" height="92" rx="22" fill="#fff4de"/>
+  <rect x="935" y="215" width="820" height="22" fill="#fff4de"/>
+  <text x="972" y="187" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="29" font-weight="700" fill="#875511">
+    HomeGenii：增强 TAP
+  </text>
+  <text x="972" y="218" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#786348">
+    检索专家规则与家庭上下文，生成包含脚本代码的可执行 TAP
+  </text>
+
+  <rect x="972" y="265" width="746" height="75" rx="14" fill="#fff8eb" stroke="#d9a34f" stroke-width="2"/>
+  <text x="997" y="296" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#704711">
+    用户请求
+  </text>
+  <text x="997" y="325" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#74634d">
+    晚上 11 点关闭所有非必要电器，同时保持夜灯和安防设备开启。
+  </text>
+
+  <line x1="1345" y1="340" x2="1345" y2="369" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <rect x="972" y="376" width="746" height="62" rx="12" fill="#fffdf8" stroke="#e6cf9d" stroke-width="2"/>
+  <text x="1345" y="414" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#704711">
+    检索增强 TAP + 设备能力与环境上下文 → 压缩 Prompt
+  </text>
+
+  <line x1="1345" y1="438" x2="1345" y2="467" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <rect x="972" y="474" width="746" height="62" rx="12" fill="#fff4de" stroke="#c77b16" stroke-width="2"/>
+  <text x="1345" y="512" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#875511">
+    LLM 生成增强 TAP → Schema 校验 → 沙箱单测 → 用户确认
+  </text>
+
+  <line x1="1345" y1="536" x2="1345" y2="565" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <rect x="972" y="572" width="746" height="344" rx="16" fill="#fffdf8" stroke="#d9a34f" stroke-width="2"/>
+  <text x="997" y="603" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#704711">
+    生成的增强 TAP：Trigger + Action + Python Script
+  </text>
+  <g font-family="Cascadia Mono, Consolas, Microsoft YaHei, monospace" font-size="15" font-weight="600">
+    <text x="1000" y="636" fill="#79540f">- trigger:</text>
+    <text x="1020" y="663" fill="#79540f">    platform: time</text>
+    <text x="1020" y="690" fill="#79540f">    at: "23:00:00"</text>
+    <text x="1000" y="717" fill="#79540f">- action:</text>
+    <text x="1020" y="744" fill="#79540f">    service: python_script</text>
+    <text x="1000" y="779" fill="#214b8f">entities_to_turn_off = [lamp, TV, coffee_maker, ...]</text>
+    <text x="1000" y="806" fill="#1d674b">entities_to_keep = [night_light, camera, door_sensor, ...]</text>
+    <text x="1000" y="838" fill="#704711">for entity_id in entities_to_turn_off:</text>
+    <text x="1020" y="865" fill="#704711">    hass.turn_off(entity_id)</text>
+    <text x="1000" y="892" fill="#704711">for entity_id in entities_to_keep:</text>
+    <text x="1020" y="906" fill="#704711">    hass.turn_on(entity_id)</text>
+  </g>
+
+  <rect x="972" y="942" width="746" height="61" rx="12" fill="#fff8eb" stroke="#d9a34f" stroke-width="2"/>
+  <text x="1345" y="979" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" font-weight="700" fill="#704711">
+    判定：代码可解析、符合 schema、通过单元测试并端到端执行
+  </text>
+
+  <!-- Bottom comparison -->
+  <rect x="45" y="1080" width="1710" height="155" rx="20" fill="#172b4d"/>
+  <text x="80" y="1122" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="25" font-weight="700" fill="#ffffff">
+    核心区别
+  </text>
+  <g font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#ffffff">
+    <text x="80" y="1161">规则表达</text>
+    <text x="240" y="1161">固定 Cron / 状态表达式 / Service 调用</text>
+    <text x="815" y="1161">增强 TAP，可嵌入变量、循环、条件、计算与 API</text>
+
+    <text x="80" y="1194">调用方式</text>
+    <text x="240" y="1194">模型看到 create_automation 等工具并提交对象</text>
+    <text x="815" y="1194">模型接收 RAG Prompt，直接生成目标平台代码</text>
+
+    <text x="80" y="1227">成功标准</text>
+    <text x="240" y="1227">触发器、动作和最终环境状态正确</text>
+    <text x="815" y="1227">代码通过 Schema、单元测试和沙箱执行</text>
+  </g>
+</svg>

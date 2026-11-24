@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
+  <title id="title">Home Assistant 当前实际提供的聚合结果</title>
+  <desc id="desc">展示 HA Device、Entity、Area Registry 的实际索引，以及 Assist 和 MCP 按 entity_id 返回实时上下文的方式。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#65737F"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #25313D; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #596673; }
+      .section { font-size: 18px; font-weight: 700; fill: #50606C; }
+      .box-title { font-size: 19px; font-weight: 700; }
+      .body { font-size: 14.5px; }
+      .small { font-size: 12.8px; fill: #53616D; }
+      .mono { font-family: "Consolas", monospace; font-size: 13px; font-weight: 600; }
+      .card { fill: #FFFFFF; stroke: #D9E0E5; stroke-width: 1.2; }
+      .registry { fill: #F7FAFC; stroke: #C9DAE7; }
+      .assist { fill: #F4F8F2; stroke: #C7D8C0; }
+      .output { fill: #FAF6F0; stroke: #DDCBB8; }
+      .not { fill: #FBF1EF; stroke: #E2C4BE; }
+    </style>
+  </defs>
+  <rect width="1800" height="980" fill="#F3F5F7"/>
+  <rect x="28" y="24" width="1744" height="932" rx="22" fill="#FFFFFF" stroke="#DEE4E8"/>
+
+  <text x="64" y="72" class="title">HA 当前的“聚合”是注册表索引 + 实体级实时上下文</text>
+  <text x="64" y="103" class="sub">源码能证明的是 Config Entry、Device、Entity、Area 之间的索引，以及 Assist / MCP 输出 Entity 列表</text>
+
+  <text x="64" y="150" class="section">1 · Registry 实际结构</text>
+  <text x="650" y="150" class="section">2 · Assist / MCP 实际输出</text>
+  <text x="1230" y="150" class="section">3 · 实际能看到与看不到</text>
+
+  <rect x="54" y="178" width="555" height="660" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+
+  <rect x="78" y="204" width="507" height="104" rx="10" class="registry"/>
+  <text x="96" y="234" class="box-title">Config Entry</text>
+  <text x="96" y="260" class="small">一个集成实例，记录账号、连接和配置。</text>
+  <text x="96" y="284" class="mono">DeviceRegistry.get_devices_for_config_entry_id()</text>
+
+  <rect x="78" y="330" width="507" height="151" rx="10" class="registry"/>
+  <text x="96" y="360" class="box-title">Device Registry</text>
+  <text x="96" y="386" class="small">DeviceEntry 保存 area_id、config_entries、identifiers、connections、manufacturer、model、labels。</text>
+  <text x="96" y="416" class="mono">get_devices_for_area_id()</text>
+  <text x="96" y="440" class="mono">get_devices_for_config_entry_id()</text>
+  <text x="96" y="464" class="mono">get_devices_for_label()</text>
+
+  <rect x="78" y="503" width="507" height="182" rx="10" class="registry"/>
+  <text x="96" y="533" class="box-title">Entity Registry</text>
+  <text x="96" y="559" class="small">EntityEntry 保存 entity_id、device_id、area_id、config_entry_id、platform、unique_id 等。</text>
+  <text x="96" y="589" class="mono">get_entries_for_device_id()</text>
+  <text x="96" y="613" class="mono">get_entries_for_area_id()</text>
+  <text x="96" y="637" class="mono">get_entries_for_config_entry_id()</text>
+  <text x="96" y="661" class="small">内部按 device_id、area_id、config_entry_id、label 建索引。</text>
+
+  <rect x="78" y="707" width="507" height="101" rx="10" class="registry"/>
+  <text x="96" y="737" class="box-title">Area Registry</text>
+  <text x="96" y="763" class="small">Area 保存 floor_id、aliases、labels，并可关联面积温度/湿度 Entity。</text>
+  <text x="96" y="787" class="small">Device 和 Entity 通过自己的 area_id 指向 Area。</text>
+
+  <path d="M610 508 H645" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="650" y="178" width="550" height="660" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+
+  <rect x="674" y="204" width="502" height="166" rx="10" class="assist"/>
+  <text x="692" y="234" class="box-title">AssistAPI 生成 exposed entities</text>
+  <text x="692" y="260" class="small">遍历已暴露给 Assist 的 Entity；通过 Entity Registry 查 device_id，再查 Device 和 Area。</text>
+  <text x="692" y="286" class="mono">_get_exposed_entities(hass, assistant)</text>
+  <text x="692" y="312" class="small">每个 Entity 输出：names、domain、state、areas。</text>
+  <text x="692" y="336" class="small">attributes 只保留 temperature、current_temperature、brightness、humidity 等固定字段。</text>
+
+  <rect x="674" y="393" width="502" height="167" rx="10" class="assist"/>
+  <text x="692" y="423" class="box-title">GetLiveContext</text>
+  <text x="692" y="449" class="small">可选 name、area、domain 过滤；结果是每个 Entity 的信息，不是设备能力树。</text>
+  <text x="692" y="475" class="mono">GetLiveContext(name?, area?, domain?)</text>
+  <text x="692" y="501" class="small">先调用 intent.async_match_targets() 匹配 Entity。</text>
+  <text x="692" y="525" class="small">再把匹配到的 Entity 信息 YAML dump 成 live context。</text>
+
+  <rect x="674" y="583" width="502" height="225" rx="10" class="assist"/>
+  <text x="692" y="613" class="box-title">MCP Server 只是包装层</text>
+  <text x="692" y="639" class="small">mcp_server 从选中的 LLM API 读取 prompt 和 tools。</text>
+  <text x="692" y="663" class="small">Resource:</text>
+  <text x="713" y="685" class="mono">homeassistant://assist/context-snapshot</text>
+  <text x="692" y="709" class="small">读取时调用 GetLiveContext，因此与工具输出使用同一份 Entity 上下文。</text>
+  <text x="692" y="735" class="small">MCP 不负责任何冰箱温区聚合。</text>
+  <text x="692" y="759" class="mono">/api/mcp</text>
+
+  <path d="M1210 508 H1245" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="1250" y="178" width="505" height="660" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+
+  <rect x="1274" y="204" width="457" height="280" rx="10" class="output"/>
+  <text x="1292" y="234" class="box-title">实际输出形态</text>
+  <text x="1292" y="260" class="mono">entities: {</text>
+  <text x="1312" y="284" class="mono">"sensor.fridge_temperature": {</text>
+  <text x="1332" y="308" class="mono">names: "...", domain: "sensor",</text>
+  <text x="1332" y="332" class="mono">state: "4", areas: "Kitchen"</text>
+  <text x="1312" y="356" class="mono">},</text>
+  <text x="1312" y="380" class="mono">"number.fridge_setpoint": {</text>
+  <text x="1332" y="404" class="mono">names: "...", domain: "number",</text>
+  <text x="1332" y="428" class="mono">state: "5", areas: "Kitchen"</text>
+  <text x="1312" y="452" class="mono">}</text>
+  <text x="1292" y="476" class="mono">}</text>
+
+  <rect x="1274" y="504" width="457" height="140" rx="10" class="output"/>
+  <text x="1292" y="534" class="box-title">源码明确能做的聚合</text>
+  <text x="1292" y="562" class="small">按 Entity / Device / Area 查关系。</text>
+  <text x="1292" y="588" class="small">按暴露设置、area、domain、name 过滤 Entity。</text>
+  <text x="1292" y="614" class="small">把多个 Entity 的 state 和少量 attributes 放进同一份上下文。</text>
+
+  <rect x="1274" y="664" width="457" height="144" rx="10" class="not"/>
+  <text x="1292" y="694" class="box-title">源码没有做的聚合</text>
+  <text x="1292" y="722" class="small">不是按“冰箱”生成温区和能力树。</text>
+  <text x="1292" y="748" class="small">不是把 climate、number、sensor 合并成一个设备能力。</text>
+  <text x="1292" y="774" class="small">不是统一推断可写性、参数范围或写入后回读验证。</text>
+
+  <rect x="60" y="865" width="1695" height="62" rx="12" fill="#F6F8FA" stroke="#D9E0E5"/>
+  <text x="84" y="899" class="body">当前可验证事实是“注册表关系 + 暴露 Entity 的实时值”；更高层的冰箱语义聚合不属于本次核验的 HA 原生能力。</text>
+</svg>

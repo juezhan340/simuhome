@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1550" viewBox="0 0 1800 1550" role="img" aria-labelledby="title desc">
+  <title id="title">从插件来源到 Home Assistant 状态与动作的一条主线</title>
+  <desc id="desc">纵向展示插件配置、设备注册、实体注册、当前状态和领域服务如何连接，并标明每一层的信息来源。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#65737F"/>
+    </marker>
+    <marker id="feedback" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63805F"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #25313D; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #596673; }
+      .box-title { font-size: 21px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; fill: #53616D; }
+      .mono { font-family: "Consolas", monospace; font-size: 13.5px; font-weight: 600; }
+      .source { font-size: 12px; font-weight: 700; }
+      .source-plugin { fill: #EAF2E7; stroke: #B9CDB3; }
+      .source-ha { fill: #E8F0F6; stroke: #B7CCDC; }
+      .source-runtime { fill: #FBF0E8; stroke: #DEC0A8; }
+      .card { fill: #FFFFFF; stroke: #D6DFE5; stroke-width: 1.2; }
+      .state { fill: #F8F4FA; stroke: #D5C4DE; }
+      .service { fill: #F2F7F0; stroke: #C1D3BA; }
+      .note { fill: #F7F9FA; stroke: #D8E1E6; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1550" fill="#F3F5F7"/>
+  <rect x="28" y="24" width="1744" height="1502" rx="22" fill="#FFFFFF" stroke="#DEE4E8"/>
+
+  <text x="64" y="72" class="title">从“谁提供”到“当前状态”和“可执行动作”的一条主线</text>
+  <text x="64" y="103" class="sub">HA 负责统一注册、状态保存和动作分发；具体设备信息、Entity、实时值与 Service 处理函数由插件和设备实例提供。</text>
+
+  <!-- Source layer -->
+  <rect x="250" y="132" width="1300" height="128" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+  <text x="280" y="166" class="box-title">插件 / 协议源</text>
+  <text x="280" y="192" class="small">不同插件先把厂商协议解释成 HA 能接收的对象。</text>
+  <rect x="280" y="211" width="145" height="32" rx="16" fill="#F2F7F0" stroke="#BFD0B8"/>
+  <text x="352" y="232" text-anchor="middle" class="small">Matter</text>
+  <rect x="440" y="211" width="185" height="32" rx="16" fill="#F5F0F8" stroke="#D4C4DD"/>
+  <text x="532" y="232" text-anchor="middle" class="small">Xiaomi MIoT-SPEC</text>
+  <rect x="640" y="211" width="190" height="32" rx="16" fill="#F8F3EE" stroke="#DEC9B6"/>
+  <text x="735" y="232" text-anchor="middle" class="small">SmartThings</text>
+  <rect x="845" y="211" width="250" height="32" rx="16" fill="#F3F5FA" stroke="#C9D2DF"/>
+  <text x="970" y="232" text-anchor="middle" class="small">hOn / Home Connect / Miele / LG</text>
+  <rect x="1110" y="211" width="410" height="32" rx="16" fill="#F7F7F7" stroke="#D6D6D6"/>
+  <text x="1315" y="232" text-anchor="middle" class="small">每个插件提供自己的 DeviceInfo、Entity 和读写处理</text>
+
+  <path d="M900 260 V286" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="918" y="279" class="small">建立接入实例</text>
+
+  <!-- Config Entry -->
+  <rect x="250" y="286" width="1300" height="104" rx="14" class="card"/>
+  <rect x="274" y="310" width="150" height="28" rx="14" class="source-plugin"/>
+  <text x="349" y="329" text-anchor="middle" class="source" fill="#4D704A">来源：插件</text>
+  <text x="454" y="323" class="box-title">Config Entry · 接入实例</text>
+  <text x="454" y="350" class="body">记录账号、局域网/云端连接方式、集成配置；同一集成实例可以创建多台 Device。</text>
+  <text x="454" y="374" class="small">这一层回答“设备属于哪个集成实例”，不描述冰箱当前温度。</text>
+
+  <path d="M900 390 V416" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Device -->
+  <rect x="250" y="416" width="1300" height="116" rx="14" class="card"/>
+  <rect x="274" y="440" width="205" height="28" rx="14" class="source-ha"/>
+  <text x="376" y="459" text-anchor="middle" class="source" fill="#426A8B">插件 DeviceInfo + HA Core</text>
+  <text x="500" y="453" class="box-title">Device Registry · 现实中的设备</text>
+  <text x="500" y="480" class="body">插件上报 manufacturer、model、identifiers、connections，HA 将其注册为 Device。</text>
+  <text x="500" y="504" class="mono">device_id · area_id · config_entries</text>
+  <text x="500" y="526" class="small">一台冰箱是一个 Device；Device 本身不保存温区能力列表。</text>
+
+  <path d="M900 532 V558" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Entity Registry -->
+  <rect x="250" y="558" width="1300" height="138" rx="14" class="card"/>
+  <rect x="274" y="582" width="230" height="28" rx="14" class="source-ha"/>
+  <text x="389" y="601" text-anchor="middle" class="source" fill="#426A8B">插件创建 Entity + HA Core</text>
+  <text x="524" y="595" class="box-title">Entity Registry · 设备功能身份</text>
+  <text x="524" y="622" class="body">插件按协议和型号生成多个 Entity；HA 记录它们的稳定身份与 Device、Area 关系。</text>
+  <text x="524" y="648" class="mono">entity_id · unique_id · device_id · platform · area_id</text>
+  <text x="524" y="676" class="small">米家冰箱在这里表现为 sensor、number、select、event、button 等多个 Entity。</text>
+
+  <path d="M900 696 V722" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- State machine -->
+  <rect x="250" y="722" width="1300" height="218" rx="14" class="state"/>
+  <rect x="274" y="746" width="245" height="28" rx="14" class="source-plugin"/>
+  <text x="396" y="765" text-anchor="middle" class="source" fill="#4D704A">插件/设备值 + HA State Machine</text>
+  <text x="539" y="759" class="box-title">当前状态 · State Machine</text>
+  <text x="539" y="787" class="body">插件读取设备后，按 entity_id 发布当前状态；HA 保存最新快照和更新时间。</text>
+  <text x="539" y="817" class="mono">state</text>
+  <text x="607" y="817" class="body">当前主值：例如 5、on、cool</text>
+  <text x="539" y="845" class="mono">attributes</text>
+  <text x="639" y="845" class="body">附加当前信息：min、max、step、options、unit 等，可以为空</text>
+  <text x="539" y="873" class="mono">last_changed / last_updated / context</text>
+  <text x="539" y="903" class="small">State Machine 只保存当前状态；它不负责把 5 写进设备。</text>
+  <text x="539" y="925" class="small">同一个 Entity 只有一个当前 State，但 attributes 可以没有字段，也可以有多个字段。</text>
+
+  <path d="M900 940 V966" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Service registry -->
+  <rect x="250" y="966" width="1300" height="190" rx="14" class="service"/>
+  <rect x="274" y="990" width="285" height="28" rx="14" class="source-ha"/>
+  <text x="416" y="1009" text-anchor="middle" class="source" fill="#4D704A">HA Domain + 插件注册处理函数</text>
+  <text x="579" y="1003" class="box-title">动作入口 · Service Registry</text>
+  <text x="579" y="1031" class="body">HA 按 domain + service 找到动作，再根据 entity_id 选择目标 Entity。</text>
+  <text x="579" y="1059" class="mono">number.set_value · climate.set_temperature · select.select_option</text>
+  <text x="579" y="1088" class="body">参数来自调用方，合法范围和枚举来自 Entity 的当前 attributes 或平台约束。</text>
+  <text x="579" y="1117" class="small">Service 负责动作分发，不是当前状态，也不等同于一个可写 attribute。</text>
+  <text x="579" y="1140" class="small">某些 Service 产生动作但没有持久可读 state，例如 button.press。</text>
+
+  <path d="M900 1156 V1182" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Plugin execution -->
+  <rect x="250" y="1182" width="1300" height="112" rx="14" class="card"/>
+  <rect x="274" y="1206" width="150" height="28" rx="14" class="source-plugin"/>
+  <text x="349" y="1225" text-anchor="middle" class="source" fill="#4D704A">来源：插件</text>
+  <text x="454" y="1219" class="box-title">插件或 Entity 处理函数执行动作</text>
+  <text x="454" y="1247" class="body">参数校验、协议编码、云端/局域网调用和错误处理都在具体插件或 Entity 实现中完成。</text>
+  <text x="454" y="1272" class="small">例如米家插件最终调用 number.set_value 对应的 MIoT 写入，再等待设备状态更新。</text>
+
+  <path d="M900 1294 V1320" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Device effect and feedback -->
+  <rect x="250" y="1320" width="1300" height="92" rx="14" fill="#FBF5EF" stroke="#E0C9B2"/>
+  <rect x="274" y="1344" width="225" height="28" rx="14" class="source-runtime"/>
+  <text x="386" y="1363" text-anchor="middle" class="source" fill="#955A2E">来源：真实设备 / 仿真器</text>
+  <text x="519" y="1357" class="box-title">设备状态发生变化</text>
+  <text x="519" y="1385" class="body">插件回读或收到推送后，把新的 state / attributes 写回 State Machine。</text>
+
+  <path d="M1550 1366 H1630 V831 H1550" fill="none" stroke="#63805F" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#feedback)"/>
+  <text x="1644" y="1080" class="small" fill="#4D704A" transform="rotate(90 1644 1080)">状态更新回流</text>
+
+  <rect x="250" y="1442" width="1300" height="58" rx="12" class="note"/>
+  <text x="276" y="1468" class="body"><tspan font-weight="700">来源划分：</tspan>插件/协议提供设备身份、Entity、实时值、可写 Service 与设备执行；HA 提供 Registry、State Machine、Service Registry 和调用分发。</text>
+  <text x="276" y="1490" class="small">State / attributes 是当前可读快照；Service 是动作入口；两者通过 entity_id 和 domain 发生联系。</text>
+</svg>

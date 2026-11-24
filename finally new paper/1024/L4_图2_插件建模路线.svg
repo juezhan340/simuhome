@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
+  <title id="title">44 个本地插件目录中的冰箱建模路线</title>
+  <desc id="desc">按标准协议、厂商规格、固定设备类型、能力平台和通用字段分类展示存在冰箱建模证据的插件。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #25313D; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #596673; }
+      .group { font-size: 18px; font-weight: 700; }
+      .chip { font-size: 14px; font-weight: 600; }
+      .body { font-size: 14px; }
+      .small { font-size: 12.5px; fill: #52606C; }
+      .stat { font-size: 28px; font-weight: 700; }
+      .card { fill: #FFFFFF; stroke: #D9E0E5; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect width="1800" height="980" fill="#F3F5F7"/>
+  <rect x="28" y="24" width="1744" height="932" rx="22" fill="#FFFFFF" stroke="#DEE4E8"/>
+
+  <text x="64" y="72" class="title">本地插件里的冰箱建模路线</text>
+  <text x="64" y="103" class="sub">扫描 44 个集成目录；排除索引、翻译和 Dreame 的清洁对象枚举后，确认 13 条路线具有冰箱相关证据</text>
+
+  <rect x="60" y="133" width="250" height="95" rx="12" fill="#EEF4EB" stroke="#BFCFB7"/>
+  <text x="185" y="179" text-anchor="middle" class="stat" fill="#4D704A">44</text>
+  <text x="185" y="208" text-anchor="middle" class="small">本地集成目录</text>
+  <rect x="330" y="133" width="250" height="95" rx="12" fill="#EEF4F8" stroke="#BED0DD"/>
+  <text x="455" y="179" text-anchor="middle" class="stat" fill="#426A8B">13</text>
+  <text x="455" y="208" text-anchor="middle" class="small">出现冰箱相关证据</text>
+  <rect x="600" y="133" width="250" height="95" rx="12" fill="#FBF4ED" stroke="#E2CDB8"/>
+  <text x="725" y="179" text-anchor="middle" class="stat" fill="#9B6033">5</text>
+  <text x="725" y="208" text-anchor="middle" class="small">主要建模范式</text>
+  <rect x="870" y="133" width="250" height="95" rx="12" fill="#F4F0F7" stroke="#D4C5DD"/>
+  <text x="995" y="179" text-anchor="middle" class="stat" fill="#765185">8</text>
+  <text x="995" y="208" text-anchor="middle" class="small">常见 HA Entity 平台</text>
+
+  <rect x="60" y="265" width="535" height="185" rx="14" class="card" fill="#F7FAFD"/>
+  <text x="84" y="298" class="group" fill="#426A8B">标准协议模型</text>
+  <rect x="84" y="320" width="142" height="36" rx="18" fill="#E6EFF6" stroke="#B6CBDA"/>
+  <text x="155" y="343" text-anchor="middle" class="chip">Matter Core</text>
+  <text x="244" y="343" class="body">Device Type → Endpoint → Cluster</text>
+  <text x="84" y="383" class="small">能力来自标准 Cluster、Attribute、Command 和 Feature；约束最正式。</text>
+  <text x="84" y="414" class="small">冰箱目标温度最终仍投影为 HA number / select。</text>
+
+  <rect x="620" y="265" width="535" height="185" rx="14" class="card" fill="#FAF7FC"/>
+  <text x="644" y="298" class="group" fill="#765185">厂商 SPEC / 数字模型</text>
+  <rect x="644" y="320" width="152" height="36" rx="18" fill="#F0E8F4" stroke="#CDBBD6"/>
+  <text x="720" y="343" text-anchor="middle" class="chip">Xiaomi Home</text>
+  <rect x="810" y="320" width="143" height="36" rx="18" fill="#F0E8F4" stroke="#CDBBD6"/>
+  <text x="881" y="343" text-anchor="middle" class="chip">Haier Uhome</text>
+  <text x="644" y="383" class="small">运行时读取设备实例与 SPEC / attributes，再动态生成 Entity。</text>
+  <text x="644" y="414" class="small">源码提供解释规则，真实能力需要结合设备实例。</text>
+
+  <rect x="1180" y="265" width="565" height="185" rx="14" class="card" fill="#FCF8F4"/>
+  <text x="1204" y="298" class="group" fill="#9B6033">固定设备类型 / Service</text>
+  <rect x="1204" y="320" width="116" height="36" rx="18" fill="#F7E8DB" stroke="#DAB99B"/>
+  <text x="1262" y="343" text-anchor="middle" class="chip">Midea</text>
+  <rect x="1334" y="320" width="190" height="36" rx="18" fill="#F7E8DB" stroke="#DAB99B"/>
+  <text x="1429" y="343" text-anchor="middle" class="chip">Home Connect</text>
+  <rect x="1538" y="320" width="174" height="36" rx="18" fill="#F7E8DB" stroke="#DAB99B"/>
+  <text x="1625" y="343" text-anchor="middle" class="chip">hOn / Miele / GE</text>
+  <text x="1204" y="383" class="small">设备类型、serviceType 或固定字段决定温区、门状态和目标温度。</text>
+  <text x="1204" y="414" class="small">不同插件可能分别选择 number、climate、select 或 sensor。</text>
+
+  <rect x="60" y="475" width="825" height="205" rx="14" class="card" fill="#F8FAFB"/>
+  <text x="84" y="508" class="group">Capability / Component 平台</text>
+  <rect x="84" y="530" width="190" height="36" rx="18" fill="#EAF0F3" stroke="#C4D1D9"/>
+  <text x="179" y="553" text-anchor="middle" class="chip">SmartThings</text>
+  <rect x="290" y="530" width="132" height="36" rx="18" fill="#EAF0F3" stroke="#C4D1D9"/>
+  <text x="356" y="553" text-anchor="middle" class="chip">LG ThinQ</text>
+  <rect x="438" y="530" width="205" height="36" rx="18" fill="#EAF0F3" stroke="#C4D1D9"/>
+  <text x="540" y="553" text-anchor="middle" class="chip">smartthinq_sensors</text>
+  <rect x="660" y="530" width="150" height="36" rx="18" fill="#EAF0F3" stroke="#C4D1D9"/>
+  <text x="735" y="553" text-anchor="middle" class="chip">Whirlpool</text>
+  <text x="84" y="602" class="small">同一个目标温度可能由 number、climate 或 select 承载。</text>
+  <text x="84" y="632" class="small">component 名和 capability 组合决定 cooler、freezer、icemaker 等子功能。</text>
+  <text x="84" y="661" class="small">这是最适合借鉴“整机 → 部件 → 能力”的云端路线。</text>
+
+  <rect x="920" y="475" width="825" height="205" rx="14" class="card" fill="#FAFAF8"/>
+  <text x="944" y="508" class="group">类别 / DP 通用映射</text>
+  <rect x="944" y="530" width="135" height="36" rx="18" fill="#F1F2EE" stroke="#CFD5CA"/>
+  <text x="1011" y="553" text-anchor="middle" class="chip">Tuya Core</text>
+  <text x="1105" y="553" class="body">category = bx（Refrigerator）</text>
+  <text x="944" y="604" class="small">本地快照只有冰箱类别枚举，没有冰箱专用 Entity 表。</text>
+  <text x="944" y="634" class="small">真实温区、目标和模式仍取决于运行时 DPCode 与 status_range。</text>
+  <rect x="1490" y="584" width="220" height="52" rx="10" fill="#FBF2EF" stroke="#E0C3B8"/>
+  <text x="1600" y="607" text-anchor="middle" class="small" fill="#9D4C3A">Dreame REFRIGERATOR = 清洁对象</text>
+  <text x="1600" y="626" text-anchor="middle" class="tiny">不是冰箱设备支持</text>
+
+  <rect x="60" y="725" width="1685" height="188" rx="14" fill="#F6F8FA" stroke="#D9E0E5"/>
+  <text x="84" y="758" class="group">最终都落到同一组 HA Entity 平台，但能力语义并不一致</text>
+  <rect x="84" y="786" width="194" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="181" y="816" text-anchor="middle" class="mono">sensor</text>
+  <text x="181" y="840" text-anchor="middle" class="small">当前温度 / 设定值 / 故障</text>
+  <rect x="294" y="786" width="194" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="391" y="816" text-anchor="middle" class="mono">number</text>
+  <text x="391" y="840" text-anchor="middle" class="small">精确目标温度</text>
+  <rect x="504" y="786" width="194" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="601" y="816" text-anchor="middle" class="mono">climate</text>
+  <text x="601" y="840" text-anchor="middle" class="small">温区 + 当前 + 目标</text>
+  <rect x="714" y="786" width="194" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="811" y="816" text-anchor="middle" class="mono">select</text>
+  <text x="811" y="840" text-anchor="middle" class="small">模式 / 离散温度档</text>
+  <rect x="924" y="786" width="210" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="1029" y="816" text-anchor="middle" class="mono">binary_sensor</text>
+  <text x="1029" y="840" text-anchor="middle" class="small">门状态 / 告警</text>
+  <rect x="1150" y="786" width="164" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="1232" y="816" text-anchor="middle" class="mono">switch</text>
+  <text x="1232" y="840" text-anchor="middle" class="small">速冷 / 速冻 / 模式</text>
+  <rect x="1330" y="786" width="150" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="1405" y="816" text-anchor="middle" class="mono">button</text>
+  <text x="1405" y="840" text-anchor="middle" class="small">一次性动作</text>
+  <rect x="1496" y="786" width="223" height="74" rx="10" fill="#FFFFFF" stroke="#D8E0E6"/>
+  <text x="1607" y="816" text-anchor="middle" class="mono">event</text>
+  <text x="1607" y="840" text-anchor="middle" class="small">门开 / 故障事件</text>
+</svg>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" role="img" aria-labelledby="title desc">
+  <title id="title">Home Assistant 对象层级与 Endpoint 的位置</title>
+  <desc id="desc">展示 Matter、MIoT、SmartThings 等插件内部模型如何投影为 HA 的 Config Entry、Device、Entity 和 Service。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#65737F"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #25313D; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #596673; }
+      .section { font-size: 18px; font-weight: 700; fill: #51606D; letter-spacing: .4px; }
+      .box-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; fill: #52606C; }
+      .mono { font-family: "Consolas", monospace; font-size: 14px; font-weight: 600; }
+      .tiny { font-size: 12px; fill: #65717C; }
+      .card { fill: #FFFFFF; stroke: #D8E0E6; stroke-width: 1.2; }
+      .matter { fill: #F3F7FA; stroke: #BFD1DF; }
+      .miot { fill: #F8F4FA; stroke: #D6C5DF; }
+      .st { fill: #FBF6F0; stroke: #E2CEB8; }
+      .ha { fill: #EFF5ED; stroke: #BFD0B8; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="900" fill="#F3F5F7"/>
+  <rect x="28" y="24" width="1744" height="852" rx="22" fill="#FFFFFF" stroke="#DEE4E8"/>
+  <text x="64" y="72" class="title">HA 的稳定对象是 Device 和 Entity，不是 Endpoint</text>
+  <text x="64" y="103" class="sub">Endpoint、Cluster、Service、Property 属于插件内部协议模型，最后由插件投影为 HA 运行时对象</text>
+
+  <text x="64" y="153" class="section">协议内部模型</text>
+  <text x="735" y="153" class="section">Home Assistant 统一运行模型</text>
+
+  <rect x="54" y="180" width="590" height="142" rx="12" class="matter"/>
+  <text x="76" y="210" class="box-title">Matter</text>
+  <text x="76" y="241" class="mono">Node → Endpoint → Cluster → Attribute / Command</text>
+  <text x="76" y="272" class="body">例如冰箱温控：</text>
+  <text x="76" y="299" class="small">TemperatureControl | TemperatureMeasurement | RefrigeratorAlarm</text>
+
+  <rect x="54" y="340" width="590" height="142" rx="12" class="miot"/>
+  <text x="76" y="370" class="box-title">Xiaomi MIoT / MIoT-SPEC</text>
+  <text x="76" y="401" class="mono">Device → Service → Property / Action / Event</text>
+  <text x="76" y="432" class="body">温区实例和属性由运行时 SPEC 决定。</text>
+  <text x="76" y="459" class="small">可写数值通常生成 number，只读数值生成 sensor。</text>
+
+  <rect x="54" y="500" width="590" height="142" rx="12" class="st"/>
+  <text x="76" y="530" class="box-title">SmartThings / 其他云端能力模型</text>
+  <text x="76" y="561" class="mono">Device → Component → Capability → Attribute / Command</text>
+  <text x="76" y="592" class="body">component 常用于区分 cooler、freezer、onedoor。</text>
+  <text x="76" y="619" class="small">同一 capability 在不同 component 上生成不同 Entity。</text>
+
+  <path d="M655 438 H735" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="665" y="420" class="small">插件翻译</text>
+
+  <rect x="745" y="180" width="990" height="462" rx="14" fill="#F7FAF6" stroke="#C7D5C2"/>
+  <rect x="798" y="212" width="884" height="56" rx="9" class="ha"/>
+  <text x="1240" y="247" text-anchor="middle" class="box-title">Config Entry · 一个集成实例</text>
+
+  <path d="M1240 268 V293" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="798" y="293" width="884" height="72" rx="9" class="ha"/>
+  <text x="1240" y="322" text-anchor="middle" class="box-title">Device Registry · 现实中的设备</text>
+  <text x="1240" y="346" text-anchor="middle" class="small">manufacturer · model · area_id · identifiers · config_entry_id</text>
+
+  <path d="M1240 365 V390" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="798" y="390" width="884" height="72" rx="9" class="ha"/>
+  <text x="1240" y="419" text-anchor="middle" class="box-title">Entity Registry · 设备功能面</text>
+  <text x="1240" y="443" text-anchor="middle" class="small">entity_id · unique_id · device_id · platform · entity_category</text>
+
+  <path d="M1240 462 V487" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="798" y="487" width="884" height="126" rx="9" class="ha"/>
+  <text x="1240" y="516" text-anchor="middle" class="box-title">State Machine + Service</text>
+  <text x="1240" y="543" text-anchor="middle" class="body">state · attributes · min / max · options · unit · supported_features</text>
+  <text x="1240" y="570" text-anchor="middle" class="mono">number.set_value · climate.set_temperature · select.select_option</text>
+  <text x="1240" y="595" text-anchor="middle" class="small">写成功后由 Service 改变真实设备状态，再更新 State</text>
+
+  <rect x="54" y="680" width="1680" height="132" rx="12" fill="#F7F9FA" stroke="#D7E0E6"/>
+  <text x="78" y="712" class="box-title">对统一语义层的直接含义</text>
+  <text x="78" y="744" class="body">可执行事实来自 device_id、entity、state、attributes 和 service；Endpoint / Cluster / Service / Property 只保留为来源链。</text>
+  <text x="78" y="774" class="body">不要假设 HA Core 会保存 Matter Endpoint，也不要假设一个 Entity 等于一个 Capability。</text>
+  <text x="78" y="798" class="small">Matter Endpoint 可能投影为 HA Device 的一部分、多个 Entity，或在组合设备中形成多个 HA Device。</text>
+<!-- cache key: 20261121-2144 -->
+</svg>

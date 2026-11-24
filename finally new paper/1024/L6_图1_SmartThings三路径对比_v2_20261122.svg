@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1500" viewBox="0 0 1800 1500" data-version="L6-v2-20261122">
+  <title>SmartThings 接入 Home Assistant 的三条解耦路径</title>
+  <desc>对比官方 Cloud 集成、独立 MQTT Bridge 和自定义 HA 集成三条路线。</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#243b53" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#3975d5"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#c77b16"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#26855f"/>
+    </marker>
+  </defs>
+
+  <rect width="1800" height="1500" fill="#f4f7fb"/>
+  <text x="70" y="72" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="36" font-weight="700" fill="#172b4d">
+    SmartThings 接入 Home Assistant：三条解耦路径
+  </text>
+  <text x="70" y="110" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="20" fill="#52667a">
+    只共享实验记录字段；设备实例、运行进程、Broker、Topic 与 Dashboard 保持独立。
+  </text>
+
+  <!-- Column 1 -->
+  <rect x="45" y="145" width="555" height="1190" rx="22" fill="#ffffff" stroke="#b8cae2" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="45" y="145" width="555" height="96" rx="22" fill="#e8f0ff"/>
+  <rect x="45" y="219" width="555" height="22" fill="#e8f0ff"/>
+  <text x="78" y="187" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#214b8f">
+    路线 1｜官方 Cloud 集成
+  </text>
+  <text x="78" y="218" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" fill="#4d6685">
+    设备来源相同，改用官方 HA 集成
+  </text>
+  <rect x="425" y="166" width="140" height="40" rx="20" fill="#3975d5"/>
+  <text x="495" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#ffffff">
+    已实现
+  </text>
+
+  <g font-family="Microsoft YaHei, Noto Sans SC, Arial">
+    <rect x="115" y="270" width="415" height="70" rx="14" fill="#f7faff" stroke="#86a8dd" stroke-width="2"/>
+    <text x="322" y="300" text-anchor="middle" font-size="21" font-weight="700" fill="#20395c">SmartThings CLI（创建阶段）</text>
+    <text x="322" y="326" text-anchor="middle" font-size="16" fill="#5f738a">5 台云端虚拟设备</text>
+    <line x1="322" y1="340" x2="322" y2="365" stroke="#3975d5" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+    <rect x="115" y="371" width="415" height="76" rx="14" fill="#edf4ff" stroke="#3975d5" stroke-width="2"/>
+    <text x="322" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#214b8f">SmartThings Cloud</text>
+    <text x="322" y="428" text-anchor="middle" font-size="16" fill="#516984">设备、状态与控制命令的共用真值</text>
+    <line x1="322" y1="447" x2="322" y2="478" stroke="#3975d5" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+    <rect x="115" y="486" width="415" height="76" rx="14" fill="#f7faff" stroke="#86a8dd" stroke-width="2"/>
+    <text x="322" y="517" text-anchor="middle" font-size="21" font-weight="700" fill="#20395c">HA smartthings 集成</text>
+    <text x="322" y="543" text-anchor="middle" font-size="16" fill="#5f738a">官方 OAuth + cloud_push</text>
+    <line x1="322" y1="562" x2="322" y2="602" stroke="#3975d5" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+    <rect x="115" y="608" width="415" height="82" rx="14" fill="#e8f7ef" stroke="#43a878" stroke-width="2"/>
+    <text x="322" y="639" text-anchor="middle" font-size="21" font-weight="700" fill="#1d674b">HA Entity</text>
+    <text x="322" y="666" text-anchor="middle" font-size="16" fill="#507565">climate / number / sensor / switch</text>
+  </g>
+
+  <rect x="78" y="778" width="489" height="176" rx="16" fill="#f7faff" stroke="#c6d7eb"/>
+  <text x="98" y="812" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#20395c">本机结果</text>
+  <text x="98" y="846" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#3f566e">5 台设备：冰箱、空调、洗衣机、烘干机、洗碗机</text>
+  <text x="98" y="878" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#3f566e">28 个 Entity；独立 SmartThings Dashboard</text>
+  <text x="98" y="910" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#3f566e">HA 自动完成大部分 Capability 映射</text>
+  <text x="98" y="938" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="16" fill="#7a6570">注意：新增设备后通常要重启 HA 才会全量发现</text>
+
+  <rect x="78" y="978" width="489" height="144" rx="16" fill="#fff8e8" stroke="#e4c27a"/>
+  <text x="98" y="1012" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#79540f">取舍</text>
+  <text x="98" y="1045" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">优势：实现最快、设备语义来自官方平台</text>
+  <text x="98" y="1076" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">限制：映射粒度由官方集成决定，依赖 Cloud</text>
+  <text x="98" y="1105" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">适合作官方生态基线，不代表自定义方法贡献</text>
+
+  <rect x="78" y="1148" width="489" height="145" rx="16" fill="#eef7f2" stroke="#9fcbb7"/>
+  <text x="98" y="1182" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#245c47">隔离状态</text>
+  <text x="98" y="1215" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">source: smartthings_cloud</text>
+  <text x="98" y="1246" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">不依赖 C-Home / SimuHome 进程和设备</text>
+  <text x="98" y="1275" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">无共享 Broker、Topic 或状态真值</text>
+
+  <!-- Column 2 -->
+  <rect x="622" y="145" width="555" height="1190" rx="22" fill="#ffffff" stroke="#e2c28a" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="622" y="145" width="555" height="96" rx="22" fill="#fff4de"/>
+  <rect x="622" y="219" width="555" height="22" fill="#fff4de"/>
+  <text x="655" y="187" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#875511">
+    路线 2｜独立 MQTT 桥
+  </text>
+  <text x="655" y="218" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" fill="#786348">
+    设备来源相同，改走独立 MQTT 接入
+  </text>
+  <rect x="1002" y="166" width="140" height="40" rx="20" fill="#c77b16"/>
+  <text x="1072" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#ffffff">
+    工程备选
+  </text>
+
+  <g font-family="Microsoft YaHei, Noto Sans SC, Arial">
+    <rect x="692" y="270" width="415" height="70" rx="14" fill="#fff8eb" stroke="#d9a34f" stroke-width="2"/>
+    <text x="899" y="300" text-anchor="middle" font-size="21" font-weight="700" fill="#704711">SmartThings CLI（创建阶段）</text>
+    <text x="899" y="326" text-anchor="middle" font-size="16" fill="#74634d">相同设备，独立命名空间</text>
+    <line x1="899" y1="340" x2="899" y2="365" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+
+    <rect x="692" y="371" width="415" height="76" rx="14" fill="#fff4de" stroke="#c77b16" stroke-width="2"/>
+    <text x="899" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#875511">SmartThings Cloud</text>
+    <text x="899" y="428" text-anchor="middle" font-size="16" fill="#74634d">设备、状态与控制命令的共用真值</text>
+    <line x1="899" y1="447" x2="899" y2="478" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+
+    <rect x="692" y="486" width="415" height="72" rx="14" fill="#fff4de" stroke="#c77b16" stroke-width="2"/>
+    <text x="899" y="516" text-anchor="middle" font-size="21" font-weight="700" fill="#875511">smartthings_mqtt_bridge</text>
+    <text x="899" y="542" text-anchor="middle" font-size="16" fill="#74634d">读取 · 归一化 · Discovery · Command</text>
+    <line x1="899" y1="558" x2="899" y2="580" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+
+    <rect x="692" y="586" width="415" height="68" rx="14" fill="#fffaf2" stroke="#ddb573" stroke-width="2"/>
+    <text x="899" y="615" text-anchor="middle" font-size="21" font-weight="700" fill="#704711">Mosquitto-ST :1884</text>
+    <text x="899" y="640" text-anchor="middle" font-size="16" fill="#74634d">独立 Broker · smartthings/...</text>
+    <line x1="899" y1="654" x2="899" y2="676" stroke="#c77b16" stroke-width="3" marker-end="url(#arrowAmber)"/>
+
+    <rect x="692" y="682" width="415" height="68" rx="14" fill="#e8f7ef" stroke="#43a878" stroke-width="2"/>
+    <text x="899" y="711" text-anchor="middle" font-size="21" font-weight="700" fill="#1d674b">HA MQTT 集成（实例 2）</text>
+    <text x="899" y="736" text-anchor="middle" font-size="16" fill="#507565">Discovery → HA Entity</text>
+  </g>
+
+  <rect x="655" y="778" width="489" height="176" rx="16" fill="#fffaf2" stroke="#e8d1a9"/>
+  <text x="675" y="812" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#704711">工程边界</text>
+  <text x="675" y="846" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">新进程：smartthings_mqtt_bridge</text>
+  <text x="675" y="878" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">新 Broker：127.0.0.1:1884</text>
+  <text x="675" y="910" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">新 Topic：smartthings/...</text>
+  <text x="675" y="938" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="16" fill="#7a6570">不连接 SimuHome Publisher、1883 或 simuhome/...</text>
+
+  <rect x="655" y="978" width="489" height="144" rx="16" fill="#fff8e8" stroke="#e4c27a"/>
+  <text x="675" y="1012" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#79540f">取舍</text>
+  <text x="675" y="1045" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">优势：Entity 粒度、单位、命令与 Trace 可自行控制</text>
+  <text x="675" y="1076" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">代价：新增 Bridge、Broker、映射与断线恢复逻辑</text>
+  <text x="675" y="1105" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">适合作“自定义归一化接入”的方法贡献</text>
+
+  <rect x="655" y="1148" width="489" height="145" rx="16" fill="#eef7f2" stroke="#9fcbb7"/>
+  <text x="675" y="1182" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#245c47">隔离状态</text>
+  <text x="675" y="1215" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">source: smartthings_mqtt</text>
+  <text x="675" y="1246" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">只复制架构方法，不复用现有实现</text>
+  <text x="675" y="1275" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">可独立启停、重置、记录和复现实验</text>
+
+  <!-- Column 3 -->
+  <rect x="1199" y="145" width="555" height="1190" rx="22" fill="#ffffff" stroke="#9fcbb7" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="1199" y="145" width="555" height="96" rx="22" fill="#e8f7ef"/>
+  <rect x="1199" y="219" width="555" height="22" fill="#e8f7ef"/>
+  <text x="1232" y="187" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#1d674b">
+    路线 3｜自定义 HA 集成
+  </text>
+  <text x="1232" y="218" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" fill="#4d6f61">
+    设备来源相同，改用自定义 HA 集成
+  </text>
+  <rect x="1579" y="166" width="140" height="40" rx="20" fill="#26855f"/>
+  <text x="1649" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#ffffff">
+    深度备选
+  </text>
+
+  <g font-family="Microsoft YaHei, Noto Sans SC, Arial">
+    <rect x="1269" y="270" width="415" height="70" rx="14" fill="#eef9f3" stroke="#6cb493" stroke-width="2"/>
+    <text x="1476" y="300" text-anchor="middle" font-size="21" font-weight="700" fill="#245c47">SmartThings CLI（创建阶段）</text>
+    <text x="1476" y="326" text-anchor="middle" font-size="16" fill="#557266">相同设备，独立命名空间</text>
+    <line x1="1476" y1="340" x2="1476" y2="365" stroke="#26855f" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+    <rect x="1269" y="371" width="415" height="76" rx="14" fill="#e8f7ef" stroke="#26855f" stroke-width="2"/>
+    <text x="1476" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#1d674b">SmartThings Cloud</text>
+    <text x="1476" y="428" text-anchor="middle" font-size="16" fill="#557266">设备、状态与控制命令的共用真值</text>
+    <line x1="1476" y1="447" x2="1476" y2="478" stroke="#26855f" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+    <rect x="1269" y="486" width="415" height="76" rx="14" fill="#e8f7ef" stroke="#26855f" stroke-width="2"/>
+    <text x="1476" y="517" text-anchor="middle" font-size="21" font-weight="700" fill="#1d674b">smartthings_bridge</text>
+    <text x="1476" y="543" text-anchor="middle" font-size="16" fill="#557266">Config Flow · Coordinator · Subscription</text>
+    <line x1="1476" y1="562" x2="1476" y2="602" stroke="#26855f" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+    <rect x="1269" y="608" width="415" height="76" rx="14" fill="#f4fbf7" stroke="#9fcbb7" stroke-width="2"/>
+    <text x="1476" y="639" text-anchor="middle" font-size="21" font-weight="700" fill="#245c47">HA Entity 平台</text>
+    <text x="1476" y="666" text-anchor="middle" font-size="16" fill="#557266">climate · number · sensor · binary_sensor</text>
+  </g>
+
+  <rect x="1232" y="778" width="489" height="176" rx="16" fill="#f4fbf7" stroke="#b6d9c8"/>
+  <text x="1252" y="812" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#245c47">工程边界</text>
+  <text x="1252" y="846" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#47685b">Config Entry：独立 OAuth 与刷新令牌</text>
+  <text x="1252" y="878" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#47685b">DataUpdateCoordinator：状态与重连</text>
+  <text x="1252" y="910" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#47685b">Entity：自定义能力边界与单位</text>
+  <text x="1252" y="938" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="16" fill="#6a7e75">不使用官方 smartthings 插件，也不使用 MQTT</text>
+
+  <rect x="1232" y="978" width="489" height="144" rx="16" fill="#fff8e8" stroke="#e4c27a"/>
+  <text x="1252" y="1012" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#79540f">取舍</text>
+  <text x="1252" y="1045" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">优势：不经过 MQTT，能力约束最可控</text>
+  <text x="1252" y="1076" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">代价：开发量最大，需要维护 OAuth、订阅和平台</text>
+  <text x="1252" y="1105" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#5e5237">适合作“HA 原生自定义感知与执行”的深度实验</text>
+
+  <rect x="1232" y="1148" width="489" height="145" rx="16" fill="#eef7f2" stroke="#9fcbb7"/>
+  <text x="1252" y="1182" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" font-weight="700" fill="#245c47">隔离状态</text>
+  <text x="1252" y="1215" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">source: smartthings_direct</text>
+  <text x="1252" y="1246" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">独立 Config Entry 和 Entity 平台</text>
+  <text x="1252" y="1275" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="17" fill="#416a5a">不依赖官方集成或 MQTT Broker</text>
+
+  <!-- Footer -->
+  <rect x="45" y="1362" width="1709" height="105" rx="18" fill="#172b4d"/>
+  <text x="78" y="1398" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#ffffff">
+    可以统一：Trace 字段、指标定义、HA / MCP 命令接口
+  </text>
+  <text x="78" y="1433" font-family="Microsoft YaHei, Noto Sans SC, Arial" font-size="19" fill="#d6e3f2">
+    禁止耦合：设备实例、运行进程、Broker、Topic、状态真值、场景轨迹、Dashboard 内容
+  </text>
+</svg>

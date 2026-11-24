@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Home Assistant 的对象层、状态层与动作层</title>
+  <desc id="desc">展示 Entity Registry、State Machine 和 Service Registry 是三个并列逻辑平面，并通过 entity_id 和 domain 建立关系。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#65737F"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63805F"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #25313D; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #596673; }
+      .section { font-size: 18px; font-weight: 700; fill: #50606C; }
+      .box-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; fill: #53616D; }
+      .mono { font-family: "Consolas", monospace; font-size: 13.5px; font-weight: 600; }
+      .tiny { font-size: 12px; fill: #65717C; }
+      .registry { fill: #F3F7FA; stroke: #C4D6E3; }
+      .state { fill: #F8F4FA; stroke: #D6C7DF; }
+      .service { fill: #F2F7F0; stroke: #C5D7BE; }
+      .example { fill: #FFFFFF; stroke: #D9E0E5; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1000" fill="#F3F5F7"/>
+  <rect x="28" y="24" width="1744" height="952" rx="22" fill="#FFFFFF" stroke="#DEE4E8"/>
+
+  <text x="64" y="72" class="title">HA 的对象层、状态层与动作层</text>
+  <text x="64" y="103" class="sub">Entity Registry 只描述身份和归属；当前值在 State Machine；可执行动作在 Service Registry。</text>
+
+  <text x="64" y="150" class="section">1 · 身份与归属</text>
+  <text x="635" y="150" class="section">2 · 当前状态</text>
+  <text x="1210" y="150" class="section">3 · 动作执行</text>
+
+  <rect x="54" y="178" width="540" height="424" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+  <rect x="78" y="204" width="492" height="74" rx="9" class="registry"/>
+  <text x="324" y="235" text-anchor="middle" class="box-title">Config Entry</text>
+  <text x="324" y="260" text-anchor="middle" class="small">一个集成实例：账号、连接方式、配置</text>
+  <path d="M324 278 V303" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="78" y="303" width="492" height="88" rx="9" class="registry"/>
+  <text x="324" y="334" text-anchor="middle" class="box-title">Device Registry</text>
+  <text x="324" y="360" text-anchor="middle" class="small">现实中一台设备：model、manufacturer、area_id、identifiers</text>
+  <text x="324" y="380" text-anchor="middle" class="small">不等于一个 Entity，也不等于一个 Capability</text>
+  <path d="M324 391 V416" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="78" y="416" width="492" height="155" rx="9" class="registry"/>
+  <text x="324" y="447" text-anchor="middle" class="box-title">Entity Registry</text>
+  <text x="324" y="474" text-anchor="middle" class="small">设备功能身份和归属关系</text>
+  <text x="324" y="502" class="mono">entity_id · unique_id · device_id</text>
+  <text x="324" y="527" class="mono">platform · area_id · entity_category</text>
+  <text x="98" y="552" class="tiny">这里保存“谁是谁”，不保存当前温湿度或目标温度。</text>
+
+  <path d="M602 494 H630" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="606" y="476" class="tiny">entity_id</text>
+
+  <rect x="635" y="178" width="540" height="424" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+  <rect x="659" y="204" width="492" height="62" rx="9" class="state"/>
+  <text x="905" y="231" text-anchor="middle" class="box-title">Entity 发布当前状态</text>
+  <text x="905" y="255" text-anchor="middle" class="small">插件读设备后，更新对应 entity_id 的状态</text>
+  <path d="M905 266 V291" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="659" y="291" width="492" height="280" rx="9" class="state"/>
+  <text x="905" y="323" text-anchor="middle" class="box-title">State Machine</text>
+  <text x="681" y="350" class="mono">state</text>
+  <text x="748" y="350" class="body">当前主值或主状态，例如 5、on、cool</text>
+  <text x="681" y="382" class="mono">attributes</text>
+  <text x="771" y="382" class="body">补充当前信息，例如 min、max、unit</text>
+  <text x="681" y="414" class="tiny">attributes 可以只有一个 dict，也可以为空；不是固定字段表</text>
+  <text x="681" y="449" class="mono">last_changed / last_updated</text>
+  <text x="914" y="449" class="body">状态变化时间</text>
+  <text x="681" y="481" class="mono">context</text>
+  <text x="760" y="481" class="body">触发此状态的上下文</text>
+  <text x="681" y="516" class="small">State 是当前快照，不是写入动作，也不是长期配置。</text>
+  <text x="681" y="544" class="small">同一个 Entity 只有一个当前 State。</text>
+
+  <path d="M1183 494 H1205" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1188" y="476" class="tiny">target</text>
+
+  <rect x="1210" y="178" width="535" height="424" rx="14" fill="#F8FAFB" stroke="#D7E0E6"/>
+  <rect x="1234" y="204" width="487" height="62" rx="9" class="service"/>
+  <text x="1477" y="231" text-anchor="middle" class="box-title">Service Registry</text>
+  <text x="1477" y="255" text-anchor="middle" class="small">动作注册表：按 domain + service 找到处理函数</text>
+  <path d="M1477 266 V291" stroke="#65737F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1234" y="291" width="487" height="280" rx="9" class="service"/>
+  <text x="1477" y="323" text-anchor="middle" class="box-title">Domain Service</text>
+  <text x="1256" y="350" class="mono">number.set_value</text>
+  <text x="1256" y="382" class="mono">climate.set_temperature</text>
+  <text x="1256" y="414" class="mono">select.select_option</text>
+  <text x="1256" y="449" class="small">请求需要 domain、service、参数和目标 entity_id。</text>
+  <text x="1256" y="481" class="small">Service 不是 state 或 attribute。</text>
+  <text x="1256" y="516" class="small">它可以修改设备，也可以只产生动作或事件。</text>
+  <text x="1256" y="544" class="small">执行后是否改变 State，由具体插件实现决定。</text>
+
+  <path d="M1477 571 V590" stroke="#63805F" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="1234" y="590" width="487" height="58" rx="9" fill="#EEF4EB" stroke="#C2D1BC"/>
+  <text x="1477" y="616" text-anchor="middle" class="body">插件/Entity 执行动作，设备状态变化后再更新 State</text>
+  <text x="1477" y="638" text-anchor="middle" class="small">State 与 Service 通过 entity_id / domain 发生联系</text>
+
+  <rect x="54" y="650" width="1691" height="250" rx="14" fill="#F7F9FA" stroke="#D7E0E6"/>
+  <text x="78" y="684" class="section">冰箱示例：同一台设备，三个平面分别发生什么</text>
+
+  <rect x="78" y="704" width="530" height="160" rx="10" class="example"/>
+  <text x="98" y="733" class="box-title">Entity Registry</text>
+  <text x="98" y="760" class="mono">number.midjd6_target_temperature</text>
+  <text x="98" y="787" class="mono">device_id = refrigerator_device</text>
+  <text x="98" y="814" class="mono">area_id = kitchen</text>
+  <text x="98" y="841" class="small">这里只有身份和归属。</text>
+
+  <rect x="630" y="704" width="520" height="160" rx="10" class="state"/>
+  <text x="650" y="733" class="box-title">State Machine</text>
+  <text x="650" y="760" class="mono">state = 5</text>
+  <text x="650" y="787" class="mono">attributes = {min: 2, max: 8, step: 1, unit: °C}</text>
+  <text x="650" y="814" class="small">这里保存当前读到的值和范围信息。</text>
+  <text x="650" y="841" class="small">attributes 是当前信息，不是写入动作。</text>
+
+  <rect x="1172" y="704" width="550" height="160" rx="10" class="service"/>
+  <text x="1192" y="733" class="box-title">Service Registry</text>
+  <text x="1192" y="760" class="mono">number.set_value(value = 6)</text>
+  <text x="1192" y="787" class="small">写操作先进入 Service，之后由 number 插件落实到设备。</text>
+  <text x="1192" y="814" class="small">设备落定后，插件把新的 6 写回 State Machine；</text>
+  <text x="1192" y="841" class="small">State 本身不负责执行写入。</text>
+
+  <rect x="54" y="920" width="1691" height="38" rx="9" fill="#EDF2F4" stroke="#D2DDE3"/>
+  <text x="78" y="944" class="small">核心关系：Registry 管“有哪些 Entity”，State Machine 管“现在是什么值”，Service Registry 管“能执行什么动作”。</text>
+</svg>
