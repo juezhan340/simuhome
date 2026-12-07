@@ -1,0 +1,18 @@
+{
+  "initialization": {
+    "svg": "4_SAGE简版初始化_v2_20261207_203015.svg",
+    "png": "4_SAGE简版初始化_v2_20261207_203015_preview.png"
+  },
+  "clip": {
+    "svg": "4_SAGE本例CLIP_v2_20261207_203015.svg",
+    "png": "4_SAGE本例CLIP_v2_20261207_203015_preview.png"
+  },
+  "notification": {
+    "svg": "4_SAGE本例通知_v2_20261207_203015.svg",
+    "png": "4_SAGE本例通知_v2_20261207_203015_preview.png"
+  },
+  "evaluation": {
+    "svg": "4_评分_v3_20261207_203015.svg",
+    "png": "4_评分_v3_20261207_203015_preview.png"
+  }
+}

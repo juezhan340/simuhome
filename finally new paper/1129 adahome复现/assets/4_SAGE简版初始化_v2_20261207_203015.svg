@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>SAGE冰箱开门开餐厅灯：正式轨迹实例</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="900" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">本机接入：保留原SAGE工具循环，只替换运行依赖</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">本例frige_door_light：当我打开冰箱时，打开餐厅的灯；这一步只准备运行环境。</text>
+<rect x="32" y="108" width="1536" height="232" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">A｜run_validation.py先接好四类依赖</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">①②③④的语言决策：原GPTConfig.instantiate接到DeepSeekChat，统一使用deepseek-flash。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">设备状态：原Mongo客户端接到SQLite，设备工具与后台条件进程读取同一份状态。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">②偏好检索：保留真实MiniLM，将向量索引换成本地精确余弦检索；按用户隔离历史。</text>
+<text x="54" y="299" font-size="24" font-weight="400" fill="#24374d">③a图片消歧：保留原VlmDeviceDetector和CLIP，只适配Windows图片路径及权重加载。</text>
+<path d="M800 340V370" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="376" width="1536" height="232" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="412" font-size="28" font-weight="700" fill="#24374d">B｜原测试setup()为这道题建立独立家庭状态</text>
+<text x="54" y="453" font-size="24" font-weight="400" fill="#24374d">分配test_id，创建原SAGECoordinator；写入10台设备的原始快照，重置条件服务。</text>
+<text x="54" y="491" font-size="24" font-weight="400" fill="#24374d">冰箱设备ID：51f02f33-4b43-11bf-2a6d-e7b5cf5be0ee；main.contactSensor.contact.value=closed。</text>
+<text x="54" y="529" font-size="24" font-weight="400" fill="#24374d">餐厅灯设备ID：c4b4a179-6f75-48ed-a6b3-95080be6afc6；switch=off，switchLevel.level=0。</text>
+<text x="54" y="567" font-size="24" font-weight="400" fill="#24374d">⑤条件注册与⑥后台监控仍用原组件，共享本题数据库；没有预先手写本题执行结果。</text>
+<path d="M800 608V638" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="644" width="1536" height="232" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="680" font-size="28" font-weight="700" fill="#24374d">C｜把真实请求交给①主Agent，后续工具由模型选择</text>
+<text x="54" y="721" font-size="24" font-weight="400" fill="#24374d">abhisek : turn on the light in the dining room when the I open the fridge</text>
+<text x="54" y="759" font-size="24" font-weight="400" fill="#24374d">本轮实际先查②偏好，再让③定位设备，随后④写条件函数、⑤登记条件、⑥等待事件。</text>
+<text x="54" y="797" font-size="24" font-weight="400" fill="#24374d">这是封存轨迹中发生的调用顺序；外围程序只初始化工具与状态，没有按题目写死这条工具序列。</text>
+<text x="54" y="835" font-size="24" font-weight="400" fill="#24374d">原Agent继续使用Thought／Action／Action Input和Observation文本循环；本轮没有改成原生API tools协议。</text>
+</g></svg>

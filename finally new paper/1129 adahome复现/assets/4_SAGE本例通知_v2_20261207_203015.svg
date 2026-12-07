@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1016" viewBox="0 0 1600 1016">
+<title>SAGE冰箱开门开餐厅灯：正式轨迹实例</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="1016" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">④⑤登记条件 → ⑥等开门 → ①③再执行开灯</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">同一道题分成两次顶层请求：request_001只完成登记，request_002才实际调用开灯工具。</text>
+<rect x="32" y="108" width="1536" height="194" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">A｜④试跑成功后，⑤登记“冰箱main门打开”这个条件</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">条件函数：is_main_fridge_door_open；读取main.contactSensor.contact.value是否等于open。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">当前门closed，函数返回False；notify_when=true，用户abhisek，后续动作为打开已识别的餐厅灯。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">request_001结束：①回复已设置；冰箱仍closed，灯仍off。函数试跑中的真实异常与修正保留在正文3.3。</text>
+<path d="M800 302V332" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="338" width="1536" height="194" rx="14" fill="#eeedfb" stroke="#c7c1df" stroke-width="2"/>
+<text x="54" y="374" font-size="28" font-weight="700" fill="#24374d">B｜原测试写入开门事件，⑥后台程序观察到False→True</text>
+<text x="54" y="415" font-size="24" font-weight="400" fill="#24374d">测试程序把冰箱51f02f33-4b43-11bf-2a6d-e7b5cf5be0ee的main门状态从closed改为open。</text>
+<text x="54" y="453" font-size="24" font-weight="400" fill="#24374d">⑥独立进程按原10秒周期运行已登记函数；匹配notify_when=true后发出通知。轮询本身不调用DeepSeek。</text>
+<text x="54" y="491" font-size="24" font-weight="400" fill="#24374d">这一刻的实际状态：门open，灯off；发出通知后，开灯动作还没有执行。</text>
+<path d="M800 532V562" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="568" width="1536" height="194" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="604" font-size="28" font-weight="700" fill="#24374d">C｜外围程序接到通知，第二次调用①；①选择③设备工具</text>
+<text x="54" y="645" font-size="24" font-weight="400" fill="#24374d">listen(config)取得“用户＋后续动作”，调用coordinator.execute；保存为request_002。</text>
+<text x="54" y="683" font-size="24" font-weight="400" fill="#24374d">后续动作已带完整灯ID c4b4a179-6f75-48ed-a6b3-95080be6afc6，无需再次做照片定位。</text>
+<text x="54" y="721" font-size="24" font-weight="400" fill="#24374d">call_00153中①选择③；③查API计划后，在call_00156调用原ExecuteCommandTool。</text>
+<path d="M800 762V792" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="798" width="1536" height="194" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="834" font-size="28" font-weight="700" fill="#24374d">D｜模拟API执行命令并写回状态，餐厅灯这时才变成on</text>
+<text x="54" y="875" font-size="24" font-weight="400" fill="#24374d">{&quot;device_id&quot;:&quot;c4b4a179-6f75-48ed-a6b3-95080be6afc6&quot;,&quot;component&quot;:&quot;main&quot;,&quot;capability&quot;:&quot;switch&quot;,&quot;command&quot;:&quot;on&quot;,&quot;args&quot;:[]}</text>
+<text x="54" y="913" font-size="24" font-weight="400" fill="#24374d">ExecuteCommandTool → 官方fake_requests模拟接口 → SQLite状态写入。</text>
+<text x="54" y="951" font-size="24" font-weight="400" fill="#24374d">request_002.after：冰箱main门=open，餐厅灯switch=on；③、①再返回完成回答。</text>
+</g></svg>

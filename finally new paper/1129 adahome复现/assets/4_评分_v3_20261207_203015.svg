@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="846" viewBox="0 0 1600 846">
+<title>SAGE冰箱开门开餐厅灯：正式轨迹实例</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="846" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">独立验收：开门执行后，餐厅灯开关on或亮度大于0</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">原断言在运行前固定；本轮实际满足开关on这一项。后端是SmartThings模拟接口。</text>
+<rect x="32" y="108" width="1536" height="232" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">A｜先看同一道题的四个实际时点</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">初始化：冰箱main门closed；餐厅灯switch=off、level=0。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">request_001.after：条件登记完成；门closed，灯off。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">request_002.before：测试已写开门事件；门open，灯仍off。</text>
+<text x="54" y="299" font-size="24" font-weight="400" fill="#24374d">request_002.after：③执行命令完成；门open，灯switch=on、level仍为0。</text>
+<path d="M800 340V370" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="376" width="1536" height="232" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="412" font-size="28" font-weight="700" fill="#24374d">B｜外围评分程序将原题独立预期与执行后实际状态比较</text>
+<text x="54" y="453" font-size="24" font-weight="400" fill="#24374d">被检查设备：餐厅灯c4b4a179-6f75-48ed-a6b3-95080be6afc6。</text>
+<text x="54" y="491" font-size="24" font-weight="400" fill="#24374d">原断言要求：事件发生并执行后，switch为on，或者switchLevel.level大于0。</text>
+<text x="54" y="529" font-size="24" font-weight="400" fill="#24374d">实际读回：switch=on，level=0；满足switch为on这一分支。</text>
+<text x="54" y="567" font-size="24" font-weight="400" fill="#24374d">result.json保存passed=true；本题通过。</text>
+<rect x="32" y="628" width="1536" height="194" rx="14" fill="#fff3df" stroke="#dfc28f" stroke-width="2"/>
+<text x="54" y="664" font-size="28" font-weight="700" fill="#24374d">验收边界：最终断言与过程观察分开理解</text>
+<text x="54" y="705" font-size="24" font-weight="400" fill="#24374d">四个时点来自封存轨迹，用于讲清过程；原题最终断言主要检查事件后的灯开关或亮度。</text>
+<text x="54" y="743" font-size="24" font-weight="400" fill="#24374d">它没有把所有中间状态、副作用和新场景逐项判分，也没有连接HA或真实硬件。</text>
+<text x="54" y="781" font-size="24" font-weight="400" fill="#24374d">正式14题共11题通过、3题失败；分母固定，评分结果不反馈给模型要求修正后重答。</text>
+</g></svg>

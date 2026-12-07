@@ -1,4 +1,4 @@
-最后修改：2026-12-04 16:38（Asia/Shanghai）
+最后修改：2026-12-07 20:31（Asia/Shanghai）
 
 # 4 SAGE核心架构与DeepSeek简版复现
 
@@ -23,7 +23,7 @@ SAGE把用户请求交给一个能选择工具的主Agent。工具既可以是�
 | ③ 设备子Agent | `smartthings_tool`内部又有一个ReAct Agent；它可调用LLM API规划器、API文档读取、属性读取、命令执行、③a图片消歧五种下层工具。规划结果是建议，后续调用由子Agent继续决定。 | [smartthings_tool.py](../../sageproject/SAGE-main/sage/smartthings/smartthings_tool.py) |
 | ④ 条件子Agent | `condition_checker_tool`内部的LLM查能力和文档，必要时消歧，编写并试跑一个返回True/False的Python函数。原解释器成功执行后登记函数，工具返回函数名与当前条件结果。 | [persistent_command_tools.py](../../sageproject/SAGE-main/sage/smartthings/persistent_command_tools.py) |
 | ⑤ 条件注册 | `notify_on_condition_tool`是程序工具：按模型给出的函数名查注册表，把条件函数、期望触发值、用户、后续动作提交给后台。 | 同上文件中的`NotifyOnConditionTool` |
-| ⑥ 后台监控 | 独立进程周期运行函数，发现结果发生转换且匹配`notify_when`时发出通知。入口宿主取回“用户＋后续动作”，再次调用①。 | [trigger_server.py](../../sageproject/SAGE-main/sage/utils/trigger_server.py)、[demo.py](../../sageproject/SAGE-main/bin/demo.py) |
+| ⑥ 后台监控 | 独立进程周期运行函数，发现结果发生转换且匹配`notify_when`时发出通知。外围程序取回“用户＋后续动作”，再次调用①。 | [trigger_server.py](../../sageproject/SAGE-main/sage/utils/trigger_server.py)、[demo.py](../../sageproject/SAGE-main/bin/demo.py) |
 
 图中**多个LLM角色可以共用一个底座模型**，分别使用不同提示和工具范围。③a CLIP是图文匹配模型，MiniLM是文本嵌入模型；它们与负责语言决策的LLM分工不同。设备接口程序真正读取或修改设备状态；⑥后台轮询也由程序持续运行，不需要LLM每10秒重新思考一次。
 
@@ -33,18 +33,18 @@ SAGE把用户请求交给一个能选择工具的主Agent。工具既可以是�
 
 “打开床边灯”由①交给③，③发现有多盏同名灯，便可调用③a，用“床边”的描述和候选照片选出设备，再调用命令工具开灯。结果逐层返回③、①，①给用户最终回答。这里需要解决的是“哪台设备、支持什么操作、合法参数是什么”。
 
-“冰箱打开后开餐厅灯”还需要等待将来事件。①先让④编写门状态检查函数，再选⑤注册条件；①可以先回复“已设置”。以后⑥检测到门状态转换，宿主把注册的后续动作重新交给①，①再让③开灯。**后台通知内容是交给Agent继续处理的请求，发出通知这一步还没有执行开灯动作。**
+“冰箱打开后开餐厅灯”还需要等待将来事件。①先让④编写门状态检查函数，再选⑤注册条件；①可以先回复“已设置”。以后⑥检测到门状态转换，外围Python程序把注册的后续动作重新交给①，①再让③开灯。**后台通知内容是交给Agent继续处理的请求，发出通知这一步还没有执行开灯动作。**
 
 ```text
 即时请求：用户 → ①主Agent ⇄ ③设备子Agent及下层工具 → 实际控制 → ①最终回答
-条件请求：用户 → ①调用④与⑤完成注册 → ⑥后台等待；命中后经宿主 → ① → ③执行后续动作
+条件请求：用户 → ①调用④与⑤完成注册 → ⑥后台等待；命中后经外围Python程序 → ① → ③执行后续动作
 ```
 
 ## 1. 先准备本例：用户请求、设备初始状态和题目独立预期
 
 ### 1.1 直接准备官方原题与原始设备资料
 
-本次没有训练阶段。宿主从官方`testcases.py`中预先选定14个测试函数；本例就是其中的`frige_door_light`。原函数复制设备快照、设置本题初始条件，再调用SAGE。作者的用户档案、API文档缓存和6张设备照片也直接复用。DeepSeek在运行时作答，不参与重新定义本题答案。
+本次没有训练阶段。外围Python程序从官方`testcases.py`中预先选定14个测试函数；本例就是其中的`frige_door_light`。原函数复制设备快照、设置本题初始条件，再调用SAGE。作者的用户档案、API文档缓存和6张设备照片也直接复用。DeepSeek在运行时作答，不参与重新定义本题答案。
 
 | 本例材料 | 实际内容 | 谁读取或修改 |
 |---|---|---|
@@ -67,9 +67,11 @@ SAGE把用户请求交给一个能选择工具的主Agent。工具既可以是�
 
 ## 2. 再把架构接起来：让原版组件使用本机依赖
 
-### 2.1 宿主先初始化，之后再交给模型决定动作
+### 2.1 外围程序接好依赖，模型接手后自行选择工具
 
-![为本例接通原版SAGE组件](assets/4_SAGE简版初始化_v1_20261204_163318_preview.png)
+![为本例接通原版SAGE组件](assets/4_SAGE简版初始化_v2_20261207_203015.svg)
+
+[打开PNG预览](assets/4_SAGE简版初始化_v2_20261207_203015_preview.png)。图中①—⑥沿用总体架构编号，A/B/C等表示本图的阅读顺序。
 
 运行入口是`run_validation.py`。它先设置本轮路径并调用`runtime.bootstrap()`，把原版的模型、存储、向量索引及Windows图片读取入口接到适配实现；随后配置原`SAGECoordinatorConfig`并启动条件服务。进入本例时，官方`setup()`分配独立`test_id`，实例化原`SAGECoordinator`，写入初始设备状态、重置条件服务，才调用`coordinator.execute(用户请求)`。
 
@@ -81,7 +83,7 @@ SAGE把用户请求交给一个能选择工具的主Agent。工具既可以是�
 | ③a按照片定位餐厅灯 | 继续实例化原`VlmDeviceDetector`，只适配Windows文件名与本地权重加载、复用 | 仍由原CLIP算法从候选照片中选ID |
 | ⑤⑥登记与等待条件 | 保留原条件注册工具与触发服务，详见[后台服务入口](../../sageproject/deepseek_demo/serve_conditions.中文.md) | 可执行函数、触发配置及后台通知通道 |
 
-这些适配让原工具继续工作。例如③读取冰箱状态时，仍执行官方`GetAttributeTool`，它在测试模式下调用官方`fake_requests`；变化发生在最底层存储入口，读回的仍是本题数据库中的当前值。**宿主固定的是初始化和工具实现，模型自行决定这次是否查偏好、选哪个工具、传什么参数。**
+这些适配让原工具继续工作。例如③读取冰箱状态时，仍执行官方`GetAttributeTool`，它在测试模式下调用官方`fake_requests`；变化发生在最底层存储入口，读回的仍是本题数据库中的当前值。**外围Python程序固定的是初始化和工具实现，模型自行决定这次是否查偏好、选哪个工具、传什么参数。**
 
 ### 2.2 ①实际收到什么提示，DeepSeek怎样接回原Agent
 
@@ -98,7 +100,7 @@ SAGE把用户请求交给一个能选择工具的主Agent。工具既可以是�
 
 接入时统一澄清了原提示里“始终输出Action”与完成时输出`Final Answer`的冲突，避免已完成操作还重复调工具。澄清不含题目答案；没有为本例写固定工具序列。原请求、回答、用量和耗时都保存在`raw_calls`，API认证密钥不写入记录。
 
-## 3. 然后实际运行同一道题：沿①—⑥追踪输入和输出
+## 3. 实际运行同一道题：沿①—⑥看定位、登记与触发执行
 
 ### 3.1 ①调用②：本例查到了什么偏好
 
@@ -116,9 +118,11 @@ SAGE把用户请求交给一个能选择工具的主Agent。工具既可以是�
 
 `call_00135`中，①把“找冰箱和餐厅灯，准备开门后开灯”交给`smartthings_tool`。③设备子Agent先调用LLM API规划器，得到冰箱ID、4个灯具候选，以及门状态`contactSensor`和灯开关`switch`能力；再调用文档工具读取字段和合法参数。规划器也调用DeepSeek，但它返回的是计划，后续动作仍由③决定。
 
-![本例用原CLIP在四张照片中定位餐厅灯](assets/4_SAGE本例CLIP_v1_20261204_163318_preview.png)
+![本例用原CLIP在四张照片中定位餐厅灯](assets/4_SAGE本例CLIP_v2_20261207_203015.svg)
 
-4盏灯的设备名都为`meross-Light-Strip`，所以③在`call_00139`选择图片消歧：输入4个候选ID，空间描述为`dining room`。③a读取对应原照片，保留英文名词过滤，用原CLIP图文向量相似度选中`c4b4a179-6f75-48ed-a6b3-95080be6afc6`，即餐厅灯。图中短ID仅为排版缩写，全文指同一设备。
+[打开PNG预览](assets/4_SAGE本例CLIP_v2_20261207_203015_preview.png)。
+
+4盏灯的设备名都为`meross-Light-Strip`，所以③在`call_00139`选择图片消歧：输入4个候选ID，空间描述为`dining room`。③a读取对应原照片，保留英文名词过滤，用原CLIP图文向量相似度选中`c4b4a179-6f75-48ed-a6b3-95080be6afc6`，即餐厅灯。图中保留四个完整候选ID和对应原照片，绿色框标出本轮真实选择。
 
 这里CLIP只输出设备ID。接着③通过原`get_attribute`读回冰箱`main`门为`closed`、灯开关为`off`，将设备信息返回①；到这一步尚未开灯。实际候选、描述、模型名及选择结果见本例[CLIP记录](../../sageproject/deepseek_demo/outputs/run_v1/cases/frige_door_light/clip/decision_001.中文.md)。
 
@@ -151,9 +155,11 @@ return data['components']['main']['contactSensor']['contact']['value'] == "open"
 
 这里两次代码修正来自同一题内真实工具的异常观察，属于原Agent执行循环。后面独立评分的通过或失败没有反馈给模型要求重答。
 
-### 3.4 ⑥等到开门事件，再经宿主让①与③执行开灯
+### 3.4 ⑥等到开门事件，再经外围程序让①与③执行开灯
 
-![本例条件满足后向主Agent发送后续动作](assets/4_SAGE本例通知_v1_20261204_163318_preview.png)
+![本例条件满足后向主Agent发送后续动作](assets/4_SAGE本例通知_v2_20261207_203015.svg)
+
+[打开PNG预览](assets/4_SAGE本例通知_v2_20261207_203015_preview.png)。
 
 下一步由原测试函数模拟外部事件：把共享状态里冰箱`main.contactSensor.contact.value`改为`open`。⑥在独立进程中保留原10秒轮询，重复执行④写的函数；发现结果从False变为True并符合⑤的触发配置后，发出“用户＋后续动作”通知。这个轮询不调用DeepSeek。
 
@@ -178,7 +184,9 @@ return data['components']['main']['contactSensor']['contact']['value'] == "open"
 
 ## 4. 最后独立评分：拿什么结果，与什么预期比较
 
-![独立评分读取原题预期及执行后实际状态](assets/4_评分_v2_20261204_162524_preview.png)
+![独立评分读取原题预期及执行后实际状态](assets/4_评分_v3_20261207_203015.svg)
+
+[打开PNG预览](assets/4_评分_v3_20261207_203015_preview.png)。
 
 本例的**题目独立预期**在第1章已经固定：开门并执行后，餐厅灯开关为`on`，或者亮度大于0。执行结束时，原测试从模拟数据库读回**执行后实际状态**，使用原断言检查。实际开关为`on`，本题通过；主Agent回答“已开灯”并不代替这次状态检查。
 
