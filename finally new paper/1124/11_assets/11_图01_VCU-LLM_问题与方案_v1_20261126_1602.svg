@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">资源有限的家居端侧，怎样理解模糊指令并及时生成合理控制计划？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">按需筛选家居知识</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">句子分类判断信息需求</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">调控因素映射候选设备</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">减少无关上下文与幻觉</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">合成数据与领域微调</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">构造多家庭指令—计划对</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">微调轻量模型理解意图</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">同时稳定控制计划格式</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">复用前缀与约束输出</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">管理可复用的KV缓存</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">限制无关的生成内容</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">降低端侧计划生成开销</text>
+</g></svg>

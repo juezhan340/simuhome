@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270">
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#17324a}.title{font-size:37px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:30px}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#597a9b"/></marker></defs>
+<rect width="1200" height="270" fill="#f2f6fa"/>
+<text x="22" y="47" class="title">论文①：先解释事件，推断潜在需求</text>
+<rect x="20" y="75" width="350" height="175" rx="16" fill="#ffffff" stroke="#9ab1c7" stroke-width="2"/>
+<text x="38" y="120" class="head">输入</text>
+<text x="38" y="170" class="body">用户或传感器消息</text>
+<text x="38" y="214" class="body">共享短期记忆</text>
+<rect x="425" y="75" width="350" height="175" rx="16" fill="#dcecff" stroke="#9ab1c7" stroke-width="2"/>
+<text x="443" y="120" class="head">Message Handler</text>
+<text x="443" y="170" class="body">评估事件紧急度</text>
+<text x="443" y="214" class="body">结合上下文理解</text>
+<rect x="830" y="75" width="350" height="175" rx="16" fill="#ffffff" stroke="#9ab1c7" stroke-width="2"/>
+<text x="848" y="120" class="head">输出</text>
+<text x="848" y="170" class="body">现实活动的解释</text>
+<text x="848" y="214" class="body">潜在用户需求</text>
+<path d="M380 183H412" stroke="#597a9b" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M785 183H817" stroke="#597a9b" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "intent": {
+    "is_query": true,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": false,
+    "action_explicit": false,
+    "target_types": [],
+    "room": "living",
+    "goal": "查询当前客厅温度"
+  },
+  "predicted_category": "e"
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="930" viewBox="0 0 1280 930" role="img" aria-labelledby="title description">
+  <title id="title">步骤6与7：格式检查、需求核对、部署和执行验收</title>
+  <desc id="description">流程分为6a本地结构与API检查、6b HA容器编译检查、7a需求核对与批准、7b原生部署、7c触发与执行、7d将实际状态与需求预期比较。7a只实现批准开关，没有自动语义审查器或逐条审阅记录。验收预期根据需求写入测试程序，独立于候选脚本output。前一张脚本返回与双端验收图只展开7c与7d。</desc>
+  <!-- 中文：六个子步骤沿箭头顺序流转，蓝色为程序检查与部署，橙色标明语义核对的实现边界。 -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#65758b"/></marker>
+    <marker id="expected-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7d937e"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','SimHei',sans-serif;font-size:17px;fill:#25334b}
+      .title{font-size:25px;font-weight:700}
+      .head{font-size:19px;font-weight:700}
+      .small{font-size:15.5px;fill:#506079}
+      .flow{fill:none;stroke:#65758b;stroke-width:1.7;marker-end:url(#arrow)}
+      .expected{fill:none;stroke:#7d937e;stroke-width:1.7;stroke-dasharray:6 5;marker-end:url(#expected-arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="930" fill="white"/>
+  <text class="title" x="28" y="38">步骤6＋7：能运行、符合需求、实际达标，分别怎样确认？</text>
+  <text class="small" x="28" y="72">依据当前夜间Demo代码与既有验收记录；橙色框明确标出尚未自动化的语义审阅。</text>
+  <text class="head" x="48" y="116">步骤6：程序检查候选是否符合平台与本例约束</text>
+  <rect x="48" y="140" width="540" height="106" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="64" y="169">6a 结构、实体、服务与语法限制检查</text>
+  <text x="64" y="197">检查字段类型、固定触发器、实体ID和允许的服务</text>
+  <text class="small" x="64" y="223">intent与plan只检查类型；此处不判断其内容是否满足原句</text>
+  <path class="flow" d="M588,193 H692"/>
+  <rect x="692" y="140" width="540" height="106" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="708" y="169">6b HA容器内的RestrictedPython编译检查</text>
+  <text x="708" y="197">确认脚本可通过当前HA版本使用的受限编译器</text>
+  <text class="small" x="708" y="223">编译通过只说明语言规则允许，尚未执行设备动作</text>
+  <text class="small" x="48" y="278">6a／6b失败：把错误交回步骤5，最多生成三轮；本次首轮通过。</text>
+  <path class="flow" d="M962,246 V302 H318 V350"/>
+  <text class="head" x="692" y="328">步骤7：需求核对、批准、部署与行为验收</text>
+  <rect x="48" y="350" width="540" height="125" rx="9" fill="#fff3e7" stroke="#dfbb8e"/>
+  <text class="head" x="64" y="379">7a 需求核对与批准：语义审阅未自动化</text>
+  <text x="64" y="407">供操作者对照原句查看intent、plan、配置与源码</text>
+  <text class="small" x="64" y="433">代码仅用 --approve 放行，记录批准、范围和脚本哈希</text>
+  <text class="small" x="64" y="458">无独立语义判定器；现存批准记录没有逐条审阅结论</text>
+  <path class="flow" d="M588,412 H692"/>
+  <text class="small" x="608" y="400">批准后</text>
+  <rect x="692" y="350" width="540" height="125" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="708" y="379">7b 将两份产物部署到官方HA</text>
+  <text x="708" y="407">写Python文件、reload发现服务、保存automation</text>
+  <text class="small" x="708" y="433">复查静态约束并回读服务与配置；配置加载后才继续</text>
+  <text class="small" x="708" y="458">部署成功证明产物已被加载，需求正确性仍需后续核验</text>
+  <path class="flow" d="M962,475 V494 H640 V620 H318 V650"/>
+
+  <!-- 中文：验收预期从本例需求人工编写到测试程序中，不能取候选脚本的output作为正确答案。 -->
+  <rect x="692" y="520" width="540" height="80" rx="9" fill="#f1f7ee" stroke="#bdd0b6"/>
+  <text class="head" x="708" y="546">需求 → 测试程序预先写好的验收预期</text>
+  <text class="small" x="708" y="571">电视关、主灯关、侧灯开；净化器按PM10严格大于阈值控制</text>
+  <text class="small" x="708" y="591">预期独立于候选脚本的output；尚无通用原句自动判分器</text>
+  <path class="expected" d="M962,600 V650"/>
+  <text class="small" x="982" y="629">作为判分依据</text>
+
+  <!-- 中文：虚线框对应前一张图的覆盖范围，展示运行证据与有限场景下的需求行为核验。 -->
+  <rect x="34" y="635" width="1212" height="169" rx="12" fill="none" stroke="#7b927e" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <rect x="48" y="650" width="540" height="135" rx="9" fill="#edf6ee" stroke="#adc9b1"/>
+  <text class="head" x="64" y="680">7c HA触发并执行脚本</text>
+  <text x="64" y="709">事件触发4轮；另临时设近期时刻测试真实时钟触发</text>
+  <text class="small" x="64" y="736">automation → python_script → MQTT → SimuHome</text>
+  <text class="small" x="64" y="762">脚本output返回native_result，自动化再发送完成事件</text>
+  <path class="flow" d="M588,717 H692"/>
+  <rect x="692" y="650" width="540" height="135" rx="9" fill="#edf6ee" stroke="#adc9b1"/>
+  <text class="head" x="708" y="680">7d 按需求预期检查返回值与双端实际状态</text>
+  <text x="708" y="709">收到事件，检查output，独立回读HA与SimuHome</text>
+  <text class="small" x="708" y="736">仅两端一致不够；四个开关都要符合预先设定的目标</text>
+  <text class="small" x="708" y="762">记录通过或失败，并恢复设备、停用演示规则</text>
+  <text class="head" x="48" y="837">虚线框＝前一张“脚本返回与双端验收”图展开的范围，仅覆盖7c＋7d。</text>
+  <text class="small" x="48" y="873">本次证据：首轮静态与编译通过、批准记录、原生部署、4轮事件验收、1轮真实时钟验收。</text>
+  <text class="small" x="48" y="902">结论限于这一个任务的已测场景；完整需求语义、异常与其他情境的正确性，仍需进一步审查和测试。</text>
+</svg>

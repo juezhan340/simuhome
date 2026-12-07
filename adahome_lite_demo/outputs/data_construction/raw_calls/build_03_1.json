@@ -1,0 +1,57 @@
+{
+  "backend": "deepseek",
+  "label": "build_03_1",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n你是智能家居数据编写员。根据预先指定的类别与目标，每条只写一条自然中文用户指令，保留语义，不增加设备或条件。DIRECT明确设备与动作，INDIRECT表达可推断的环境问题而不直接命令设备，AMBIGUOUS表达主观目标和习惯。不要出现分类标签、评分标准或JSON设备ID。返回{\"items\":[{\"id\":\"...\",\"command\":\"...\"}]}，保留每个id。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"id\": \"D021\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"on\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将空气净化器设为off，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"air_purifier\": \"off\"}], \"allowed_changes\": {\"air_purifier\": [\"off\"]}}, {\"id\": \"D022\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将卧室窗帘设为off，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"bedroom_blinds\": \"off\"}], \"allowed_changes\": {\"bedroom_blinds\": [\"off\"]}}, {\"id\": \"D023\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"on\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将扫地机器人设为off，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"robot_vacuum\": \"off\"}], \"allowed_changes\": {\"robot_vacuum\": [\"off\"]}}, {\"id\": \"D024\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"on\"}}, \"goal\": \"明确要求将入户门锁设为off，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"front_door_lock\": \"off\"}], \"allowed_changes\": {\"front_door_lock\": [\"off\"]}}, {\"id\": \"D025\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将客厅灯设为on，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"living_room_light\": \"on\"}], \"allowed_changes\": {\"living_room_light\": [\"on\"]}}, {\"id\": \"D026\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将卧室灯设为on，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"bedroom_light\": \"on\"}], \"allowed_changes\": {\"bedroom_light\": [\"on\"]}}, {\"id\": \"D027\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将客厅取暖器设为on，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"living_room_heater\": \"on\"}], \"allowed_changes\": {\"living_room_heater\": [\"on\"]}}, {\"id\": \"D028\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将卧室取暖器设为on，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"bedroom_heater\": \"on\"}], \"allowed_changes\": {\"bedroom_heater\": [\"on\"]}}, {\"id\": \"D029\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将客厅空调设为on，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"living_room_ac\": \"on\"}], \"allowed_changes\": {\"living_room_ac\": [\"on\"]}}, {\"id\": \"D030\", \"category\": \"DIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"明确要求将卧室空调设为on，二元含义按设备定义；不要增加其他操作\", \"alternatives\": [{\"bedroom_ac\": \"on\"}], \"allowed_changes\": {\"bedroom_ac\": [\"on\"]}}]\n上次问题："
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 2200,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "time": "2026-11-29 21:44",
+  "http_status": 200,
+  "response": {
+    "id": "28c4e891-8c96-467b-88dd-593ce67bea99",
+    "object": "chat.completion",
+    "created": 1795959880,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\":[{\"id\":\"D021\",\"command\":\"把空气净化器关掉\"},{\"id\":\"D022\",\"command\":\"把卧室窗帘关掉\"},{\"id\":\"D023\",\"command\":\"把扫地机器人关掉\"},{\"id\":\"D024\",\"command\":\"把入户门锁关掉\"},{\"id\":\"D025\",\"command\":\"打开客厅灯\"},{\"id\":\"D026\",\"command\":\"打开卧室灯\"},{\"id\":\"D027\",\"command\":\"打开客厅取暖器\"},{\"id\":\"D028\",\"command\":\"打开卧室取暖器\"},{\"id\":\"D029\",\"command\":\"打开客厅空调\"},{\"id\":\"D030\",\"command\":\"打开卧室空调\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2357,
+      "completion_tokens": 137,
+      "total_tokens": 2494,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2357
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "seconds": 1.3018
+}

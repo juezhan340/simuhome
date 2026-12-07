@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="218" viewBox="0 0 1040 218">
+<rect width="1040" height="218" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="8" width="1008" height="54" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="41" text-anchor="middle" font-size="20" fill="#17365c">组合控制已经部分执行时，用户补充或改口怎样及时准确生效？</text>
+<path d="M520 62V82M180 82H860M180 82V101M520 82V101M860 82V101" fill="none" stroke="#879bb2" stroke-width="1.6"/>
+<rect x="20" y="101" width="320" height="102" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">结构化记录意图版本</text>
+<text x="180" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">目标、例外与临时条件</text>
+<text x="180" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">结合已经执行的实际状态</text>
+<rect x="360" y="101" width="320" height="102" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">阻止过时动作继续提交</text>
+<text x="520" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">取消待发动作并核对在途项</text>
+<text x="520" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">可恢复时补偿并局部重规划</text>
+<rect x="700" y="101" width="320" height="102" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">纠正时机训练与评测</text>
+<text x="860" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">同一纠正在不同阶段到达</text>
+<text x="860" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">测误动作、恢复与重说负担</text>
+</g></svg>

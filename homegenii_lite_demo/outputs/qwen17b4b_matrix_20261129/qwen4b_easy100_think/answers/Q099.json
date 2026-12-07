@@ -1,0 +1,111 @@
+{
+  "id": "Q099",
+  "family": "time_mean",
+  "query": "每天07:36读取客厅温度传感器（sensor.easy9_temperature）和书房温度传感器（sensor.easy9_study_temperature）的数值，计算两者的平均值；若平均值严格大于40，则对客厅风扇（switch.easy9_fan）调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发；其他设备不动，不发送通知。",
+  "prompt": {
+    "system": "你是增强TAP规则生成器，只返回JSON对象，不加Markdown。\n不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n字段严格为name(短名称)、trigger(对象)、script(Python脚本字符串)、intent(一句话)、plan(字符串列表)。\n触发器kind只可选time/state/numeric_state/interval。\ntime包含at=HH:MM；state包含entity_id(字符串或列表)、to，可选from与for_seconds；\nnumeric_state包含entity_id、above或below，可选for_seconds；interval包含seconds。\nscript不定义函数，不import、不while、不用列表推导、lambda、异常或动态执行；使用赋值、if/elif/else、for遍历devices即可。\n可用API：hass.states.get(entity_id).state是字符串；hass.services.call(domain,service,dict)。\n已开放switch/light的turn_on/turn_off，参数只能有entity_id；notify.demo的参数只能有字符串message。\ndevices是全部设备的字典列表，字段entity_id/domain/tags/state/name；不要凭空假设标签。\nhome.weather()返回本地演示天气{rain:bool,source:demo_fixture}。\nmemory是每条规则持久化的字典，读可用memory.get(key,default)，写用memory[key]=value。\nevent包含entity_id、time(虚拟秒)，状态事件还含old_state/new_state。\n可调用float/int/str/len/sum/min/max/abs/round；可用列表、字典、运算和比较。\n使用环境里真实存在的实体和服务；只执行用户要求的操作，保留无关设备。\n查询/例子经压缩仅供参考，用户原需求为准；不要把专家例子直接照抄。\n\n只根据用户需求执行。参考来自另一个家庭，参考实体ID、阈值和时间不能直接照搬；请适配当前家庭。禁止使用+=或-=。notify.demo的message可自由撰写非空中文，评测不要求固定措辞。",
+    "user": "用户需求：每天07:36读取客厅温度传感器（sensor.easy9_temperature）和书房温度传感器（sensor.easy9_study_temperature）的数值，计算两者的平均值；若平均值严格大于40，则对客厅风扇（switch.easy9_fan）调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发；其他设备不动，不发送通知。\n当前测试家庭：{\"entities\": {\"sensor.easy9_air\": {\"name\": \"客厅PM10\", \"state\": \"25\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy9_temperature\": {\"name\": \"客厅温度\", \"state\": \"23\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy9_study_temperature\": {\"name\": \"书房温度\", \"state\": \"24\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy9_humidity\": {\"name\": \"卧室湿度\", \"state\": \"50\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.easy9_purifier\": {\"name\": \"客厅净化器\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_fan\": {\"name\": \"客厅风扇\", \"state\": \"off\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_heater\": {\"name\": \"电暖器\", \"state\": \"on\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_dehumidifier\": {\"name\": \"卧室除湿机\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_irrigation\": {\"name\": \"花园浇水\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_tv\": {\"name\": \"电视\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_coffee\": {\"name\": \"咖啡机\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"light.easy9_hall\": {\"name\": \"玄关灯\", \"state\": \"off\", \"tags\": [\"welcome\"], \"attributes\": {}, \"domain\": \"light\"}, \"light.easy9_night\": {\"name\": \"夜灯\", \"state\": \"on\", \"tags\": [\"welcome\"], \"attributes\": {}, \"domain\": \"light\"}, \"binary_sensor.easy9_door\": {\"name\": \"入户门\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.easy9_motion\": {\"name\": \"走廊人体传感器\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"input_select.easy9_mode\": {\"name\": \"家庭模式\", \"state\": \"home\", \"tags\": [], \"attributes\": {}, \"domain\": \"input_select\"}}, \"weather\": {\"rain\": false, \"source\": \"demo_fixture\"}, \"memory\": {}}\n检索的参考（来自另一个家庭，请适配实体）：[{\"description\":\"每天07:17按客厅与书房温度平均值控制客厅风扇开关一次\",\"trigger\":{\"kind\":\"time\",\"at\":\"07:17\"},\"script\":\"living = hass.states.get('sensor.refeasy_temperature').state\\nstudy = hass.states.get('sensor.refeasy_study_temperature').state\\navg = (float(living) + float(study)) / 2\\nif avg > 29:\\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\\nelse:\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\"},{\"description\":\"每天07:05计算客厅与书房温度平均值，严格大于25时打开客厅风扇，否则关闭，当天仅执行一次。\",\"trigger\":{\"kind\":\"time\",\"at\":\"07:05\"},\"script\":\"living = hass.states.get('sensor.refeasy_temperature').state\\nstudy = hass.states.get('sensor.refeasy_study_temperature').state\\navg = (float(living) + float(study)) / 2\\nif avg > 25:\\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\\nelse:\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\"}]"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate": {
+        "name": "daily_temperature_fan_control",
+        "trigger": {
+          "kind": "time",
+          "at": "07:36"
+        },
+        "script": "living = hass.states.get('sensor.easy9_temperature').state\nstudy = hass.states.get('sensor.easy9_study_temperature').state\navg = (float(living) + float(study)) / 2\nif avg > 40:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy9_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy9_fan'})",
+        "intent": "每日07:36根据客厅与书房温度平均值控制客厅风扇开关",
+        "plan": [
+          "读取客厅温度传感器状态",
+          "读取书房温度传感器状态",
+          "计算两温度平均值",
+          "若平均值>40则开启风扇，否则关闭",
+          "当日仅执行一次"
+        ]
+      },
+      "model": {
+        "provider": "local",
+        "model": "qwen3-4b-q4_k_m-local",
+        "thinking_enabled": true,
+        "reasoning_chars": 799,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 654,
+          "prompt_tokens": 1435,
+          "total_tokens": 2089,
+          "prompt_tokens_details": {
+            "cached_tokens": 440
+          }
+        },
+        "seconds": 17.2269,
+        "raw_call": "raw_calls/Q099_1.json",
+        "timings": {
+          "cache_n": 440,
+          "prompt_n": 995,
+          "prompt_ms": 347.569,
+          "prompt_per_token_ms": 0.3493155778894472,
+          "prompt_per_second": 2862.7409233849967,
+          "predicted_n": 654,
+          "predicted_ms": 16577.145,
+          "predicted_per_token_ms": 25.38613323124043,
+          "predicted_per_second": 39.39158401522096
+        },
+        "max_tokens_requested": 5500
+      },
+      "validation": {
+        "schema": "passed",
+        "entity_references": "passed",
+        "syntax": "passed"
+      },
+      "behavior": {
+        "passed": true,
+        "passed_scenarios": 4,
+        "total_scenarios": 4,
+        "scenarios": [
+          {
+            "name": "above",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "equal",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "below",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "sensor_change_only",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      }
+    }
+  ],
+  "first_passed": true,
+  "passed": true,
+  "semantic_feedback_used": false,
+  "rule": {
+    "name": "daily_temperature_fan_control",
+    "trigger": {
+      "kind": "time",
+      "at": "07:36"
+    },
+    "script": "living = hass.states.get('sensor.easy9_temperature').state\nstudy = hass.states.get('sensor.easy9_study_temperature').state\navg = (float(living) + float(study)) / 2\nif avg > 40:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy9_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy9_fan'})",
+    "intent": "每日07:36根据客厅与书房温度平均值控制客厅风扇开关",
+    "plan": [
+      "读取客厅温度传感器状态",
+      "读取书房温度传感器状态",
+      "计算两温度平均值",
+      "若平均值>40则开启风扇，否则关闭",
+      "当日仅执行一次"
+    ]
+  },
+  "seconds": 17.2777
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1100" viewBox="0 0 1280 1100">
+<title>理解与分派：同一条电影夜需求怎样交给三个角色</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1100" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">理解与分派：同一条电影夜需求怎样交给三个角色</text>
+<text x="35" y="91" class="note">本图对应①—④；题面来自论文Prompt 2，具体现场状态为本文讲解设定。</text>
+<rect x="35" y="120" width="1210" height="205" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">① 读入本轮原句，并结合当前设备资料</text>
+<text x="57" y="219" class="body">用户：准备电影夜，调暗灯并启动Netflix；等等，再查查前门与门口运动。</text>
+<text x="57" y="262" class="body">讲解条件：灯亮度60%，电视待机；前门未关，近期没有运动记录。</text>
+<text x="57" y="305" class="body">用户没有说调到多少，也没有要求系统自行关门或锁门。</text>
+<path d="M320 325V370" class="flow"/>
+<rect x="35" y="385" width="570" height="225" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="432" class="head">② MLLM-C拆出目标与缺项</text>
+<text x="57" y="484" class="body">灯光：要调暗，目标亮度未给。</text>
+<text x="57" y="527" class="body">媒体：要启动Netflix。</text>
+<text x="57" y="570" class="body">安全：查询前门与运动记录。</text>
+<rect x="675" y="385" width="570" height="225" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="432" class="head">③ OA分派任务并保留待办</text>
+<text x="697" y="484" class="body">灯光 → CAA；媒体 → EWA。</text>
+<text x="697" y="527" class="body">前门与运动查询 → SSA。</text>
+<text x="697" y="570" class="body">澄清亮度时仍保留其他任务。</text>
+<path d="M605 497H660" class="flow"/>
+<path d="M960 610V645H640V675" class="flow"/>
+<text x="35" y="682" class="head">④ 三个角色分别处理：澄清参数、准备动作、发起只读查询</text>
+<path d="M640 700H225V723" class="flow"/>
+<path d="M640 700H640V723" class="flow"/>
+<path d="M640 700H1055V723" class="flow"/>
+<rect x="35" y="738" width="380" height="220" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="785" class="head">④ CAA：处理灯光</text>
+<text x="57" y="837" class="body">询问期望亮度。</text>
+<text x="57" y="880" class="body">讲解中用户答：30%。</text>
+<text x="57" y="923" class="body">准备设置客厅灯亮度。</text>
+<rect x="450" y="738" width="380" height="220" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="472" y="785" class="head">④ EWA：处理电视</text>
+<text x="472" y="837" class="body">检查电视与应用能力。</text>
+<text x="472" y="880" class="body">准备开机、启动Netflix。</text>
+<text x="472" y="923" class="body">保留未完成的媒体任务。</text>
+<rect x="865" y="738" width="380" height="220" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="887" y="785" class="head">④ SSA：检查安全</text>
+<text x="887" y="837" class="body">查询前门和近期运动。</text>
+<text x="887" y="880" class="body">不额外关门、锁门。</text>
+<text x="887" y="923" class="body">结果要保留查询时间。</text>
+<text x="35" y="1025" class="body">到这里形成待调用的任务，设备还没有因此改变；下一张图继续⑤—⑥。</text>
+<text x="35" y="1070" class="note">30%的补充答复仅为讲解所设，没有声称这是作者的真实交互记录。</text>
+</svg>

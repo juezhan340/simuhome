@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">非程序员怎样用自然语言创建含条件、计算和外部API的增强TAP？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">有代表性的专家规则库</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">分层分类组织家居需求</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">抽取可复用的设计模式</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">形成参数化增强规则</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">先聚类再检索示例</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">联合行为与词汇语义</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">先找相关规则簇</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">再排序规则并补家居上下文</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">压缩示例并验证生成</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">保留语义锚点减少token</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">平台结构校验与自纠错</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">结合用户核对实际意图</text>
+</g></svg>

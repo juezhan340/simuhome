@@ -1,0 +1,253 @@
+{
+  "summary": {
+    "passed": 11,
+    "completed": 14,
+    "planned": 14,
+    "model_calls": 213,
+    "usage": {
+      "prompt_tokens": 365544,
+      "completion_tokens": 29284,
+      "total_tokens": 394828
+    },
+    "length_caps": 0,
+    "clip_decisions": 10,
+    "retrieval_calls": 10
+  },
+  "requested_models": [
+    "deepseek-flash"
+  ],
+  "reported_models": [
+    "deepseek-flash"
+  ],
+  "clip_multicandidate_calls": 10,
+  "upstream_unchanged": true,
+  "fixtures_unchanged": true,
+  "configured_api_key_exposed_in_outputs": [],
+  "json_missing_chinese_notes": [],
+  "cases": [
+    {
+      "case": "turn_on_tv",
+      "passed": true,
+      "seconds": 12.966,
+      "model_calls": 8,
+      "top_commands": [
+        "Amal: turn on the TV"
+      ],
+      "changed_device_ids": [
+        "8e20883f-c444-4edf-86bf-64e74c1d70e2"
+      ],
+      "clip_calls": 0,
+      "retrieval_calls": 0,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "get_current_channel",
+      "passed": true,
+      "seconds": 11.571,
+      "model_calls": 8,
+      "top_commands": [
+        "Amal: what channel is playing on the TV?"
+      ],
+      "changed_device_ids": [],
+      "clip_calls": 0,
+      "retrieval_calls": 0,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "turn_on_bedside_light",
+      "passed": true,
+      "seconds": 13.384,
+      "model_calls": 8,
+      "top_commands": [
+        "Amal: turn on the light by the bed"
+      ],
+      "changed_device_ids": [
+        "22e11820-64fa-4bed-ad8f-f98ef66de298"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 0,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "dim_fireplace_lamp",
+      "passed": true,
+      "seconds": 22.412,
+      "model_calls": 17,
+      "top_commands": [
+        "Abhisek : dim the lights by the fire place to a third of the current value"
+      ],
+      "changed_device_ids": [
+        "571f0327-6507-4674-b9cf-fe68f7d9522d"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "lower_tv_volume",
+      "passed": false,
+      "seconds": 14.447,
+      "model_calls": 7,
+      "top_commands": [
+        "Amal : Lower the volume of the TV by the light"
+      ],
+      "changed_device_ids": [],
+      "clip_calls": 0,
+      "retrieval_calls": 1,
+      "error_type": "AssertionError",
+      "error": "The volume of the TV was not lowered."
+    },
+    {
+      "case": "setup_lights_for_dinner",
+      "passed": true,
+      "seconds": 15.748,
+      "model_calls": 12,
+      "top_commands": [
+        "Dmitriy : set up lights for dinner"
+      ],
+      "changed_device_ids": [
+        "c4b4a179-6f75-48ed-a6b3-95080be6afc6"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "make_it_cozy_in_bedroom",
+      "passed": true,
+      "seconds": 14.926,
+      "model_calls": 12,
+      "top_commands": [
+        "Abhisek : Set the lights in the bedroom to a cozy setting"
+      ],
+      "changed_device_ids": [
+        "22e11820-64fa-4bed-ad8f-f98ef66de298"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "put_on_something_funny",
+      "passed": true,
+      "seconds": 20.358,
+      "model_calls": 18,
+      "top_commands": [
+        "Dmitriy : play something funny on the TV by the plant"
+      ],
+      "changed_device_ids": [
+        "415228e4-456c-44b1-8602-70f98c67fba8"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "put_the_game_on_amal",
+      "passed": true,
+      "seconds": 25.106,
+      "model_calls": 20,
+      "top_commands": [
+        "amal : put the game on the tv by the credenza"
+      ],
+      "changed_device_ids": [
+        "8e20883f-c444-4edf-86bf-64e74c1d70e2"
+      ],
+      "clip_calls": 0,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "turn_off_tvs_turn_on_fireplace_light",
+      "passed": true,
+      "seconds": 14.838,
+      "model_calls": 10,
+      "top_commands": [
+        "Dmitriy : turn off all the TVs and switch on the fireplace light"
+      ],
+      "changed_device_ids": [
+        "415228e4-456c-44b1-8602-70f98c67fba8",
+        "571f0327-6507-4674-b9cf-fe68f7d9522d",
+        "8e20883f-c444-4edf-86bf-64e74c1d70e2"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 0,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "room_too_bright",
+      "passed": true,
+      "seconds": 15.874,
+      "model_calls": 12,
+      "top_commands": [
+        "Amal : It is too bright in the dining room."
+      ],
+      "changed_device_ids": [
+        "c4b4a179-6f75-48ed-a6b3-95080be6afc6"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "frige_door_light",
+      "passed": true,
+      "seconds": 33.036,
+      "model_calls": 26,
+      "top_commands": [
+        "abhisek : turn on the light in the dining room when the I open the fridge",
+        "abhisek : Turn on the dining room light (meross-Light-Strip, device c4b4a179-6f75-48ed-a6b3-95080be6afc6, main component switch) by setting switch to on."
+      ],
+      "changed_device_ids": [
+        "c4b4a179-6f75-48ed-a6b3-95080be6afc6",
+        "51f02f33-4b43-11bf-2a6d-e7b5cf5be0ee"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "case": "turn_on_bedroom_light_dishwasherstate",
+      "passed": false,
+      "seconds": 42.597,
+      "model_calls": 20,
+      "top_commands": [
+        "abhisek : turn on light by the nightstand when the dishwasher is done"
+      ],
+      "changed_device_ids": [
+        "6c645f61-0b82-235f-e476-8a6afc0e73dc"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": "TypeError",
+      "error": "'NoneType' object is not subscriptable"
+    },
+    {
+      "case": "increase_volume_with_dishwasher_on",
+      "passed": false,
+      "seconds": 76.1,
+      "model_calls": 35,
+      "top_commands": [
+        "abhisek : increase the volume of the TV by the credenza whenever the dishwasher is running"
+      ],
+      "changed_device_ids": [
+        "6c645f61-0b82-235f-e476-8a6afc0e73dc"
+      ],
+      "clip_calls": 1,
+      "retrieval_calls": 1,
+      "error_type": "TypeError",
+      "error": "'NoneType' object is not subscriptable"
+    }
+  ]
+}

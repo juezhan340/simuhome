@@ -1,0 +1,534 @@
+[
+  {
+    "id": "air",
+    "taxonomy": "health",
+    "pattern": "conditional_loop",
+    "description": "空气质量 PM10 净化 purifier threshold 条件分支 conditional",
+    "rule": {
+      "name": "空气质量超标开启净化器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.simuhome_living_room_pm10",
+        "above": 75
+      },
+      "script": "# 中文：独立编写的参考规则：空气质量超标开启净化器\nif hass.states.get(\"switch.simuhome_living_room_purifier\").state == \"off\":\n    hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.simuhome_living_room_purifier\"})",
+      "intent": "空气超标时启动关闭中的净化器",
+      "plan": [
+        "监听PM10进入大于75区间",
+        "检查净化器关闭",
+        "开启净化器"
+      ]
+    }
+  },
+  {
+    "id": "night",
+    "taxonomy": "efficiency",
+    "pattern": "conditional_loop",
+    "description": "23点 晚上 关闭 非必要 保留 夜灯 安防 loop batch energy night",
+    "rule": {
+      "name": "夜间节能并保留必要设备",
+      "trigger": {
+        "kind": "time",
+        "at": "23:00"
+      },
+      "script": "# 中文：独立编写的参考规则：夜间节能并保留必要设备\nfor item in devices:\n    if \"nonessential\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_off\", {\"entity_id\": item[\"entity_id\"]})\n    elif \"essential\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_on\", {\"entity_id\": item[\"entity_id\"]})",
+      "intent": "23点关闭非必要设备，保留夜灯和安防",
+      "plan": [
+        "每天23点触发",
+        "遍历设备标签",
+        "分别开关两个设备集合"
+      ]
+    }
+  },
+  {
+    "id": "average",
+    "taxonomy": "health",
+    "pattern": "aggregation",
+    "description": "20点 平均 温度 两个房间 风扇 average temperature aggregate fan",
+    "rule": {
+      "name": "按平均温度控制风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "20:00"
+      },
+      "script": "# 中文：独立编写的参考规则：按平均温度控制风扇\ntemps = [float(hass.states.get(\"sensor.demo_bedroom_temperature\").state),\n         float(hass.states.get(\"sensor.demo_study_temperature\").state)]\navg = sum(temps) / len(temps)\nif avg > 28:\n    hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.demo_fan\"})\nelse:\n    hass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_fan\"})",
+      "intent": "晚上按卧室和书房平均温度调风扇",
+      "plan": [
+        "20点触发",
+        "计算两个房间平均温度",
+        "大于28开风扇，否则关闭"
+      ]
+    }
+  },
+  {
+    "id": "sequence",
+    "taxonomy": "safety",
+    "pattern": "event_sequence",
+    "description": "开门 两分钟 运动 提醒 顺序 事件 sequence door motion",
+    "rule": {
+      "name": "开门后短时间运动提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.demo_door",
+          "binary_sensor.demo_motion"
+        ],
+        "to": "on"
+      },
+      "script": "# 中文：独立编写的参考规则：开门后短时间运动提醒\nif event[\"entity_id\"] == \"binary_sensor.demo_door\":\n    memory[\"last_door\"] = event[\"time\"]\nelif event[\"entity_id\"] == \"binary_sensor.demo_motion\":\n    if event[\"time\"] - memory.get(\"last_door\", -10000) <= 120:\n        hass.services.call(\"notify\", \"demo\", {\"message\": \"开门后检测到运动\"})",
+      "intent": "开门后120秒内检测到运动就提醒",
+      "plan": [
+        "记录开门时间",
+        "监听后续运动事件",
+        "仅在120秒窗口内通知"
+      ]
+    }
+  },
+  {
+    "id": "duration",
+    "taxonomy": "safety",
+    "pattern": "poll_timeout",
+    "description": "门 持续 打开 120秒 两分钟 提醒 duration timeout door",
+    "rule": {
+      "name": "门持续打开提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.demo_door",
+        "to": "on",
+        "for_seconds": 120
+      },
+      "script": "# 中文：独立编写的参考规则：门持续打开提醒\nhass.services.call(\"notify\", \"demo\", {\"message\": \"门已持续打开两分钟\"})",
+      "intent": "门持续打开120秒提醒",
+      "plan": [
+        "检测门打开",
+        "持续计时120秒",
+        "中途关闭则取消，达到时长通知"
+      ]
+    }
+  },
+  {
+    "id": "weather",
+    "taxonomy": "efficiency",
+    "pattern": "conditional_loop",
+    "description": "6点 天气 下雨 浇水 weather irrigation forecast api",
+    "rule": {
+      "name": "根据天气调整浇水",
+      "trigger": {
+        "kind": "time",
+        "at": "06:00"
+      },
+      "script": "# 中文：独立编写的参考规则：根据天气调整浇水\nforecast = home.weather()\nfor item in devices:\n    if \"irrigation\" in item[\"tags\"]:\n        if forecast[\"rain\"]:\n            hass.services.call(\"switch\", \"turn_off\", {\"entity_id\": item[\"entity_id\"]})\n        else:\n            hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": item[\"entity_id\"]})",
+      "intent": "早上6点根据天气关闭或开启浇水",
+      "plan": [
+        "查询天气适配器",
+        "雨天关浇水",
+        "晴天开浇水"
+      ]
+    }
+  },
+  {
+    "id": "away",
+    "taxonomy": "efficiency",
+    "pattern": "state_machine",
+    "description": "离家 家庭模式 状态机 away home mode state machine",
+    "rule": {
+      "name": "切换离家模式",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.demo_home_mode",
+        "to": "away"
+      },
+      "script": "# 中文：独立编写的参考规则：切换离家模式\nmemory[\"mode\"] = \"away\"\nfor item in devices:\n    if \"nonessential\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_off\", {\"entity_id\": item[\"entity_id\"]})",
+      "intent": "进入离家模式时关闭非必要设备",
+      "plan": [
+        "监听home到away变化",
+        "记录离家模式",
+        "关闭非必要设备"
+      ]
+    }
+  },
+  {
+    "id": "poll",
+    "taxonomy": "health",
+    "pattern": "poll_timeout",
+    "description": "轮询 每分钟 状态 空气质量 PM10 通知 polling interval",
+    "rule": {
+      "name": "每分钟检查空气质量",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 60
+      },
+      "script": "# 中文：独立编写的参考规则：每分钟检查空气质量\nif float(hass.states.get(\"sensor.simuhome_living_room_pm10\").state) > 150:\n    hass.services.call(\"notify\", \"demo\", {\"message\": \"请检查空气质量\"})",
+      "intent": "每分钟检查PM10并在严重超标时提醒",
+      "plan": [
+        "每60秒唤醒",
+        "检查PM10大于150",
+        "发送演示通知"
+      ]
+    }
+  },
+  {
+    "id": "return_home",
+    "taxonomy": "personalization",
+    "pattern": "state_machine",
+    "description": "离家 返回 居家 模式 玄关 欢迎 灯 return home welcome transition",
+    "rule": {
+      "name": "回家模式开启欢迎灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.demo_home_mode",
+        "from": "away",
+        "to": "home"
+      },
+      "script": "# 中文：独立编写的参考规则：回家模式开启欢迎灯\nmemory[\"mode\"] = \"home\"\nfor item in devices:\n    if \"welcome\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_on\", {\"entity_id\": item[\"entity_id\"]})",
+      "intent": "仅从离家切回居家时开启欢迎设备",
+      "plan": [
+        "检查away到home的模式转换",
+        "记住当前模式",
+        "打开welcome分组"
+      ]
+    }
+  },
+  {
+    "id": "sleep_mode",
+    "taxonomy": "personalization",
+    "pattern": "state_machine",
+    "description": "睡眠 模式 夜灯 电视 咖啡机 sleep scene state machine",
+    "rule": {
+      "name": "进入睡眠模式",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.demo_home_mode",
+        "to": "sleep"
+      },
+      "script": "# 中文：独立编写的参考规则：进入睡眠模式\nmemory[\"mode\"] = \"sleep\"\nfor item in devices:\n    if \"nonessential\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_off\", {\"entity_id\": item[\"entity_id\"]})\nhass.services.call(\"light\", \"turn_on\", {\"entity_id\": \"light.demo_night\"})",
+      "intent": "进入睡眠模式关闭非必要设备并保留夜灯",
+      "plan": [
+        "监听sleep模式",
+        "记录互斥模式",
+        "关闭非必要组并开夜灯"
+      ]
+    }
+  },
+  {
+    "id": "vacation_mode",
+    "taxonomy": "efficiency",
+    "pattern": "state_machine",
+    "description": "度假 长期 离家 浇水 电暖器 vacation mode weather",
+    "rule": {
+      "name": "度假模式的设备策略",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.demo_home_mode",
+        "to": "vacation"
+      },
+      "script": "# 中文：独立编写的参考规则：度假模式的设备策略\nmemory[\"mode\"] = \"vacation\"\nfor item in devices:\n    if \"vacation_off\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_off\", {\"entity_id\": item[\"entity_id\"]})\nforecast = home.weather()\nif forecast[\"rain\"]:\n    hass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_irrigation\"})\nelse:\n    hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.demo_irrigation\"})",
+      "intent": "度假时关电暖器，并按天气决定花园浇水",
+      "plan": [
+        "进入vacation模式并记录",
+        "关闭长期离家停用组",
+        "读取模拟天气决定浇水"
+      ]
+    }
+  },
+  {
+    "id": "guest_mode",
+    "taxonomy": "personalization",
+    "pattern": "state_machine",
+    "description": "访客 模式 客人 玄关 摄像头 隐私 guest privacy mode",
+    "rule": {
+      "name": "访客模式与隐私",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.demo_home_mode",
+        "to": "guest"
+      },
+      "script": "# 中文：独立编写的参考规则：访客模式与隐私\nmemory[\"mode\"] = \"guest\"\nfor item in devices:\n    if \"guest\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_on\", {\"entity_id\": item[\"entity_id\"]})\nhass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_camera\"})",
+      "intent": "访客模式开启玄关照明，并按用户选择关闭室内摄像头",
+      "plan": [
+        "记录guest模式",
+        "打开guest分组",
+        "关闭指定摄像头"
+      ]
+    }
+  },
+  {
+    "id": "vacancy_delay",
+    "taxonomy": "efficiency",
+    "pattern": "poll_timeout",
+    "description": "无人 无运动 持续 五分钟 300秒 灯 电视 vacancy timeout cancel",
+    "rule": {
+      "name": "无人五分钟关闭设备",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.demo_motion",
+        "to": "off",
+        "for_seconds": 300
+      },
+      "script": "# 中文：独立编写的参考规则：无人五分钟关闭设备\nhass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_tv\"})\nhass.services.call(\"light\", \"turn_off\", {\"entity_id\": \"light.demo_night\"})",
+      "intent": "连续无运动五分钟再关电视与夜灯，有运动则取消计时",
+      "plan": [
+        "进入无运动状态",
+        "等待300秒且状态不变",
+        "关闭两台指定设备"
+      ]
+    }
+  },
+  {
+    "id": "humidity_duration",
+    "taxonomy": "health",
+    "pattern": "poll_timeout",
+    "description": "湿度 持续 超过 65 两分钟 除湿 humidity duration threshold",
+    "rule": {
+      "name": "持续高湿再除湿",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.demo_humidity",
+        "above": 65,
+        "for_seconds": 120
+      },
+      "script": "# 中文：独立编写的参考规则：持续高湿再除湿\nhass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.demo_dehumidifier\"})",
+      "intent": "湿度持续大于65达到两分钟才开除湿机",
+      "plan": [
+        "检测进入高湿区间",
+        "低于或等于65则取消",
+        "持续120秒后开启"
+      ]
+    }
+  },
+  {
+    "id": "air_reminder",
+    "taxonomy": "health",
+    "pattern": "poll_timeout",
+    "description": "空气 PM10 轮询 提醒 冷却 去重 600秒 cooldown reminder memory",
+    "rule": {
+      "name": "空气提醒带冷却",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 60
+      },
+      "script": "# 中文：独立编写的参考规则：空气提醒带冷却\npm10 = float(hass.states.get(\"sensor.simuhome_living_room_pm10\").state)\nlast = memory.get(\"last_notice\", -10000)\nif pm10 > 150 and event[\"time\"] - last >= 600:\n    hass.services.call(\"notify\", \"demo\", {\"message\": \"空气质量持续偏高，请检查\"})\n    memory[\"last_notice\"] = event[\"time\"]",
+      "intent": "每分钟检查空气，偏高时提醒，但十分钟内不重复",
+      "plan": [
+        "按60秒轮询",
+        "读取上次通知时间",
+        "满足阈值及600秒冷却后通知并更新时间"
+      ]
+    }
+  },
+  {
+    "id": "double_motion",
+    "taxonomy": "personalization",
+    "pattern": "event_sequence",
+    "description": "两次 运动 20秒 连续 手势 场景 double motion sequence",
+    "rule": {
+      "name": "短时间两次运动开灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.demo_motion",
+        "to": "on"
+      },
+      "script": "# 中文：独立编写的参考规则：短时间两次运动开灯\nprevious = memory.get(\"first_motion\", -10000)\ngap = event[\"time\"] - previous\nif gap > 0 and gap <= 20:\n    hass.services.call(\"light\", \"turn_on\", {\"entity_id\": \"light.demo_hall\"})\n    memory[\"first_motion\"] = -10000\nelse:\n    memory[\"first_motion\"] = event[\"time\"]",
+      "intent": "20秒内连续两次运动上升沿触发玄关灯，配对后清空",
+      "plan": [
+        "记录第一次运动",
+        "第二次在20秒内则开灯",
+        "消费事件对，避免第三次直接复用"
+      ]
+    }
+  },
+  {
+    "id": "door_night_light",
+    "taxonomy": "personalization",
+    "pattern": "event_sequence",
+    "description": "夜间 开门 然后 运动 90秒 玄关 灯 door night sequence time window",
+    "rule": {
+      "name": "夜间开门后运动开灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.demo_door",
+          "binary_sensor.demo_motion"
+        ],
+        "to": "on"
+      },
+      "script": "# 中文：独立编写的参考规则：夜间开门后运动开灯\nif event[\"entity_id\"] == \"binary_sensor.demo_door\":\n    memory[\"door_time\"] = event[\"time\"]\nelif event[\"entity_id\"] == \"binary_sensor.demo_motion\":\n    gap = event[\"time\"] - memory.get(\"door_time\", -10000)\n    clock = event[\"time\"] % 86400\n    if gap > 0 and gap <= 90 and (clock >= 79200 or clock < 21600):\n        hass.services.call(\"light\", \"turn_on\", {\"entity_id\": \"light.demo_hall\"})\n        memory[\"door_time\"] = -10000",
+      "intent": "22点到次日6点，开门后90秒内运动才开玄关灯",
+      "plan": [
+        "记录开门事件",
+        "运动事件检查先后关系与90秒窗口",
+        "夜间才开灯，随后消费该次开门"
+      ]
+    }
+  },
+  {
+    "id": "departure_sequence",
+    "taxonomy": "safety",
+    "pattern": "event_sequence",
+    "description": "运动 然后 关门 离开 60秒 事件 顺序 departure sequence reverse",
+    "rule": {
+      "name": "运动后关门提醒检查",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.demo_motion",
+          "binary_sensor.demo_door"
+        ],
+        "to": "off"
+      },
+      "script": "# 中文：独立编写的参考规则：运动后关门提醒检查\nif event[\"entity_id\"] == \"binary_sensor.demo_motion\":\n    memory[\"motion_end\"] = event[\"time\"]\nelif event[\"entity_id\"] == \"binary_sensor.demo_door\":\n    gap = event[\"time\"] - memory.get(\"motion_end\", -10000)\n    if gap > 0 and gap <= 60:\n        hass.services.call(\"notify\", \"demo\", {\"message\": \"检测到运动结束后关门，请核对离家设备\"})\n        memory[\"motion_end\"] = -10000",
+      "intent": "运动结束后60秒内关门时提醒检查，不把这个线索当作确定离家",
+      "plan": [
+        "监听运动结束与关门的下降沿",
+        "检查顺序和60秒窗口",
+        "只发核对提醒并消费事件"
+      ]
+    }
+  },
+  {
+    "id": "coffee_after_return",
+    "taxonomy": "personalization",
+    "pattern": "event_sequence",
+    "description": "回家 然后 厨房 运动 三分钟 180秒 咖啡机 return coffee sequence",
+    "rule": {
+      "name": "回家后运动再开咖啡机",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.demo_presence",
+          "binary_sensor.demo_motion"
+        ],
+        "to": "on"
+      },
+      "script": "# 中文：独立编写的参考规则：回家后运动再开咖啡机\nif event[\"entity_id\"] == \"binary_sensor.demo_presence\":\n    memory[\"return_time\"] = event[\"time\"]\nelif event[\"entity_id\"] == \"binary_sensor.demo_motion\":\n    gap = event[\"time\"] - memory.get(\"return_time\", -10000)\n    if gap > 0 and gap <= 180 and hass.states.get(\"input_select.demo_home_mode\").state == \"home\":\n        hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.demo_coffee\"})\n        memory[\"return_time\"] = -10000",
+      "intent": "到家传感器先报告到家，三分钟内再运动且仍为居家模式才开咖啡机，每次只用一次",
+      "plan": [
+        "记录到家上升沿",
+        "监听后续运动",
+        "检查180秒窗口与当前居家模式，然后消费记录"
+      ]
+    }
+  },
+  {
+    "id": "max_temperature",
+    "taxonomy": "health",
+    "pattern": "aggregation",
+    "description": "多房间 最高 温度 30 风扇 max temperature aggregate",
+    "rule": {
+      "name": "按最高室温开风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "14:00"
+      },
+      "script": "# 中文：独立编写的参考规则：按最高室温开风扇\nvalues = [float(hass.states.get(\"sensor.demo_bedroom_temperature\").state), float(hass.states.get(\"sensor.demo_study_temperature\").state)]\nif max(values) > 30:\n    hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.demo_fan\"})\nelse:\n    hass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_fan\"})",
+      "intent": "14点取两室最高温，大于30开风扇，否则关",
+      "plan": [
+        "读取两个温度",
+        "求最大值",
+        "按30阈值控制"
+      ]
+    }
+  },
+  {
+    "id": "temperature_difference",
+    "taxonomy": "efficiency",
+    "pattern": "aggregation",
+    "description": "室内 室外 温差 3 平均 自然 通风 temperature difference aggregate",
+    "rule": {
+      "name": "按内外温差辅助通风",
+      "trigger": {
+        "kind": "time",
+        "at": "18:00"
+      },
+      "script": "# 中文：独立编写的参考规则：按内外温差辅助通风\ninside = (float(hass.states.get(\"sensor.demo_bedroom_temperature\").state) + float(hass.states.get(\"sensor.demo_study_temperature\").state)) / 2\noutside = float(hass.states.get(\"sensor.demo_outdoor_temperature\").state)\nif inside - outside >= 3 and outside >= 18:\n    hass.services.call(\"switch\", \"turn_on\", {\"entity_id\": \"switch.demo_fan\"})\nelse:\n    hass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_fan\"})",
+      "intent": "18点室内平均温比室外高至少3度且室外不低于18度才开风扇",
+      "plan": [
+        "求室内平均温",
+        "计算内外差并检查室外下限",
+        "决定是否辅助通风"
+      ]
+    }
+  },
+  {
+    "id": "presence_vote",
+    "taxonomy": "safety",
+    "pattern": "aggregation",
+    "description": "三个 运动 传感器 多数 投票 二取三 一致性 presence majority vote",
+    "rule": {
+      "name": "多传感器多数提醒",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 30
+      },
+      "script": "# 中文：独立编写的参考规则：多传感器多数提醒\nvotes = 0\nfor entity_id in [\"binary_sensor.demo_motion\", \"binary_sensor.demo_motion_2\", \"binary_sensor.demo_motion_3\"]:\n    if hass.states.get(entity_id).state == \"on\":\n        votes = votes + 1\nactive = votes >= 2\nif active and not memory.get(\"occupied\", False):\n    hass.services.call(\"notify\", \"demo\", {\"message\": \"至少两个传感器报告运动，请核对\"})\nmemory[\"occupied\"] = active",
+      "intent": "每30秒统计三路运动，至少两路从不满足变为满足时提醒一次",
+      "plan": [
+        "汇总三路开关读数",
+        "二取三判定",
+        "只在多数状态上升沿提醒"
+      ]
+    }
+  },
+  {
+    "id": "power_budget",
+    "taxonomy": "efficiency",
+    "pattern": "aggregation",
+    "description": "功率 总和 上限 1000 咖啡机 电视 优先级 power sum budget",
+    "rule": {
+      "name": "总功率超限关闭低优先设备",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 60
+      },
+      "script": "# 中文：独立编写的参考规则：总功率超限关闭低优先设备\ntotal = float(hass.states.get(\"sensor.demo_tv_power\").state) + float(hass.states.get(\"sensor.demo_coffee_power\").state)\nmemory[\"last_total\"] = total\nif total > 1000 and hass.states.get(\"switch.demo_coffee\").state == \"on\":\n    hass.services.call(\"switch\", \"turn_off\", {\"entity_id\": \"switch.demo_coffee\"})",
+      "intent": "每分钟汇总电视与咖啡机功率，超过1000时仅关低优先级咖啡机",
+      "plan": [
+        "读取两路功率求和",
+        "保存最近总量",
+        "超预算且咖啡机开启才关闭，不动电视"
+      ]
+    }
+  },
+  {
+    "id": "smoke_shutdown",
+    "taxonomy": "safety",
+    "pattern": "conditional_loop",
+    "description": "烟雾 应急 分组 关闭 非必要 通知 smoke shutdown loop",
+    "rule": {
+      "name": "烟雾事件关闭指定组并通知",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.demo_smoke",
+        "to": "on"
+      },
+      "script": "# 中文：独立编写的参考规则：烟雾事件关闭指定组并通知\nfor item in devices:\n    if \"nonessential\" in item[\"tags\"]:\n        hass.services.call(item[\"domain\"], \"turn_off\", {\"entity_id\": item[\"entity_id\"]})\nhass.services.call(\"notify\", \"demo\", {\"message\": \"烟雾事件：已关闭演示指定组，请人工核查\"})",
+      "intent": "模拟烟雾事件关闭用户指定组并提醒，保留照明和安防",
+      "plan": [
+        "接收烟雾上升沿",
+        "按nonessential标签逐一关闭",
+        "发送演示通知"
+      ]
+    }
+  },
+  {
+    "id": "leak_protection",
+    "taxonomy": "safety",
+    "pattern": "conditional_loop",
+    "description": "漏水 水阀 总阀 花园 批量 关闭 分组 leak valve loop",
+    "rule": {
+      "name": "漏水关闭水阀组",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.demo_leak",
+        "to": "on"
+      },
+      "script": "# 中文：独立编写的参考规则：漏水关闭水阀组\nfor item in devices:\n    if \"water_valve\" in item[\"tags\"] and item[\"state\"] == \"on\":\n        hass.services.call(item[\"domain\"], \"turn_off\", {\"entity_id\": item[\"entity_id\"]})\nhass.services.call(\"notify\", \"demo\", {\"message\": \"模拟漏水：已关闭开启中的指定水阀\"})",
+      "intent": "漏水时仅关闭指定水阀组中开启的阀门，然后提醒",
+      "plan": [
+        "接收漏水事件",
+        "按标签与当前状态筛选水阀",
+        "逐一关闭并通知"
+      ]
+    }
+  }
+]

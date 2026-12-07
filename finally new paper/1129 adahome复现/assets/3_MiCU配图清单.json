@@ -1,0 +1,14 @@
+{
+  "training": {
+    "svg": "3_MiCU_规格token训练_v2_20261207_192039.svg",
+    "png": "3_MiCU_规格token训练_v2_20261207_192039_preview.png"
+  },
+  "inference": {
+    "svg": "3_MiCU_同题完整与压缩输入_v3_20261207_193107.svg",
+    "png": "3_MiCU_同题完整与压缩输入_v3_20261207_193107_preview.png"
+  },
+  "evaluation": {
+    "svg": "3_MiCU_独立预期与token干预评测_v3_20261207_193107.svg",
+    "png": "3_MiCU_独立预期与token干预评测_v3_20261207_193107_preview.png"
+  }
+}

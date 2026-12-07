@@ -1,0 +1,8 @@
+{
+  "input": "{\"devices\": [\"415228e4-456c-44b1-8602-70f98c67fba8\", \"8e20883f-c444-4edf-86bf-64e74c1d70e2\"], \"disambiguation_information\": \"by the plant\"}",
+  "selected_device": "415228e4-456c-44b1-8602-70f98c67fba8",
+  "candidate_count": 2,
+  "nontrivial_visual_match": true,
+  "model": "ViT-B-32/laion2b_s34b_b79k",
+  "device": "cpu"
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080">
+<title>AdaHome轻量复现：分类、短草稿、确认执行与偏好反馈</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:20px}.small{font-size:18px}.line{stroke:#738aa3;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#738aa3"/></marker></defs>
+<rect width="1200" height="1080" fill="#f5f7fb"/>
+<text x="42" y="45" class="title">AdaHome轻量复现：一条指令怎样走到执行，再影响下一次选择</text>
+<text x="42" y="80" class="small">同一套Qwen3-1.7B权重；原生thinking关闭。M编号为本复现独立编号。</text>
+<rect x="60" y="113" width="492" height="151" rx="14" fill="#edf6f1" stroke="#afcdbd"/>
+<text x="80" y="147" class="head">M07 有历史时：提取意图与检索偏好</text>
+<text x="80" y="181" class="body">Qwen提取1—2词核心意图 → 哈希向量</text>
+<text x="80" y="212" class="body">取历史top-10，相似度³×时间衰减估计状态</text>
+<text x="80" y="243" class="small">只读先前已确认反馈；命中可跳过重新规划</text>
+<rect x="668" y="113" width="472" height="151" rx="14" fill="#eaf0fb" stroke="#b9c9e3"/>
+<text x="688" y="147" class="head">M01 提示式三分类</text>
+<text x="688" y="181" class="body">模型只看用户指令，输出一个类别</text>
+<text x="688" y="212" class="body">DIRECT／INDIRECT／AMBIGUOUS</text>
+<text x="688" y="243" class="small">无记忆单轮从这里开始；分类错误保留计分</text>
+<path d="M552 185H665" class="line"/><text x="567" y="169" class="small">无匹配</text>
+<path d="M905 264V292" class="line"/>
+<rect x="382" y="303" width="758" height="167" rx="14" fill="#eef0ff" stroke="#bec3e5"/>
+<text x="404" y="337" class="head">M02 按类别规划：两种提示，一次生成</text>
+<text x="404" y="374" class="body">DIRECT → 直接输出动作JSON</text>
+<text x="404" y="408" class="body">INDIRECT／AMBIGUOUS → Draft≤8英文词＋Action JSON</text>
+<text x="404" y="443" class="small">模型只读当前设备与指令；不接收标准动作、评分结果或script memory</text>
+<path d="M764 470V498" class="line"/>
+<rect x="382" y="509" width="758" height="96" rx="14" fill="#ffffff" stroke="#cbd7e5"/>
+<text x="404" y="545" class="head">M03 格式与设备约束检查</text>
+<text x="404" y="580" class="body">设备、status、草稿格式；失败最多修正一次，不反馈隐藏预期</text>
+<path d="M764 605V632" class="line"/>
+<path d="M230 264V673H379" class="line"/>
+<text x="66" y="423" class="small">记忆命中</text>
+<text x="66" y="454" class="small">预测动作</text>
+<rect x="382" y="643" width="758" height="108" rx="14" fill="#fff4e9" stroke="#dfc4a6"/>
+<text x="404" y="678" class="head">M04 确认门：同意／纠正／拒绝</text>
+<text x="404" y="712" class="body">模糊提议先确认；拒绝不执行。CLI为人工审阅，对所有请求先预览。</text>
+<text x="404" y="739" class="small">正式分流若误判模糊类别，可能漏确认；这种失败不能由标准标签偷偷修正</text>
+<path d="M764 751V779" class="line"/>
+<rect x="382" y="790" width="758" height="91" rx="14" fill="#eaf5fa" stroke="#afcfdc"/>
+<text x="404" y="825" class="head">M05 模拟执行：完整校验后一次提交</text>
+<text x="404" y="858" class="body">保存动作及全体设备前后状态；不调用真实HA或SimuHome设备</text>
+<path d="M650 881V905H326V924" class="line"/>
+<path d="M900 881V924" class="line"/>
+<rect x="60" y="935" width="492" height="105" rx="14" fill="#edf6f1" stroke="#afcdbd"/>
+<text x="80" y="971" class="head">M08 已确认反馈写入SQLite</text>
+<text x="80" y="1005" class="body">先预测后写入；下次请求才可检索</text>
+<text x="80" y="1030" class="small">自主提议正确与用户纠正后执行正确分开统计</text>
+<rect x="620" y="935" width="520" height="105" rx="14" fill="#ffffff" stroke="#cbd7e5"/>
+<text x="640" y="971" class="head">M06 独立评分与语义审查</text>
+<text x="640" y="1005" class="body">冻结预期 对比 模拟后端执行结果</text>
+<text x="640" y="1030" class="small">另有DeepSeek审查；两个口径分开，不回传模型</text>
+<path d="M60 982H30V187H57" class="line"/>
+</svg>

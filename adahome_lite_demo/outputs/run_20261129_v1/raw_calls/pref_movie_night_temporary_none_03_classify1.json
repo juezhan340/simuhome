@@ -1,0 +1,68 @@
+{
+  "backend": "local",
+  "label": "pref_movie_night_temporary_none_03_classify1",
+  "request": {
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "降低亮度"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 110,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42,
+    "top_p": 1,
+    "top_k": 1
+  },
+  "time": "2026-11-29 21:50",
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"category\":\"INDIRECT\"}"
+        }
+      }
+    ],
+    "created": 1795960256,
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 140,
+      "total_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 129
+      }
+    },
+    "id": "chatcmpl-zROymU1Rmta3ldnXs1iFCkcmnIiJQCDK",
+    "timings": {
+      "cache_n": 129,
+      "prompt_n": 11,
+      "prompt_ms": 50.355,
+      "prompt_per_token_ms": 4.577727272727272,
+      "prompt_per_second": 218.44901201469568,
+      "predicted_n": 7,
+      "predicted_ms": 80.645,
+      "predicted_per_token_ms": 13.440833333333332,
+      "predicted_per_second": 74.4001488002976
+    }
+  },
+  "seconds": 0.2841
+}

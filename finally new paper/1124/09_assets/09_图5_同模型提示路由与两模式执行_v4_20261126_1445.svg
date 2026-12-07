@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#566d87"/></marker></defs>
+<rect width="900" height="390" fill="#f7f9fc"/>
+<text x="20" y="32" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#20324b">4.3｜调整例子：让原有模型先回答“应该用哪种模式”</text>
+<text x="20" y="61" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">这里改的是分类提示：给出类别定义和少量示例；本例不更新主模型权重。</text>
+<rect x="20" y="95" width="290" height="192" rx="11" fill="#eaf3ff" stroke="#8eafe0" stroke-width="1.5"/>
+<text x="34" y="125" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324b">① 增加分类提示</text>
+<text x="34" y="160" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">FAST：基础工具可完成的请求</text>
+<text x="34" y="189" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">DEEP：需要额外资料／深入处理</text>
+<text x="34" y="218" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">只返回FAST或DEEP标签</text>
+<rect x="345" y="95" width="290" height="192" rx="11" fill="#fff4dc" stroke="#d6b677" stroke-width="1.5"/>
+<text x="359" y="125" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324b">② 在提示中放两条例子</text>
+<text x="359" y="160" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">“关闭卧室灯” → FAST</text>
+<text x="359" y="189" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">“读现有规则改周末例外”</text>
+<text x="359" y="218" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">                                  → DEEP</text>
+<text x="359" y="247" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">示例放在上下文里</text>
+<rect x="670" y="95" width="210" height="192" rx="11" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.5"/>
+<text x="684" y="125" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324b">③ 用新请求测试</text>
+<text x="684" y="160" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">“卧室灯开着吗？”</text>
+<text x="684" y="189" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">模型读取提示与请求</text>
+<text x="684" y="218" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">期望输出：FAST</text>
+<text x="684" y="247" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">尚未实际运行</text>
+<path d="M310 186H345" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M635 186H670" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="328" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">做了什么调整：增加“模式定义＋示例＋输出约束”；现有模型承担分类，程序读取标签。</text>
+<text x="20" y="360" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">这里的few-shot示例用于提示，并非权重训练；若另做分类SFT，需要再构造标注数据和实验。</text>
+</svg>

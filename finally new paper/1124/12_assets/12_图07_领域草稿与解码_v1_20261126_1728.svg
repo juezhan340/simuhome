@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="218" viewBox="0 0 1040 218">
+<rect width="1040" height="218" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="8" width="1008" height="54" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="41" text-anchor="middle" font-size="20" fill="#17365c">家居结构化输出何时值得使用领域DSpark与约束解码加速？</text>
+<path d="M520 62V82M180 82H860M180 82V101M520 82V101M860 82V101" fill="none" stroke="#879bb2" stroke-width="1.6"/>
+<rect x="20" y="101" width="320" height="102" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">适配目标与领域轨迹</text>
+<text x="180" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">目标模型匹配的草稿训练</text>
+<text x="180" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">覆盖真实短长输出和参数</text>
+<rect x="360" y="101" width="320" height="102" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">约束一致的目标验证</text>
+<text x="520" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">同一语法及有效参数处理</text>
+<text x="520" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">仅提交目标模型接受的内容</text>
+<rect x="700" y="101" width="320" height="102" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">按设备净收益启停</text>
+<text x="860" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">测草稿、验证及切换成本</text>
+<text x="860" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">短调用可关闭，长输出再开</text>
+</g></svg>

@@ -1,0 +1,1007 @@
+[
+  {
+    "wall_seconds": 0.12185729999328032,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nExtract the underlying core intent from the Chinese smart-home command in one or two English words. Normalize synonyms to the same intent, e.g. 电影之夜/看电影 -> movie night, 放松/休息一下 -> relax, 离家 -> leaving, 睡觉 -> bedtime. Return only {\"core_intent\":\"...\"}. Do not output devices, actions or commentary.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 100,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"core_intent\":\"movie night\"}"
+          }
+        }
+      ],
+      "created": 1796567373,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-vvyqobZfwlosi3oNA5q5dcZRxmC2WXvN",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 130,
+        "prompt_ms": 37.502,
+        "prompt_per_token_ms": 0.2884769230769231,
+        "prompt_per_second": 3466.481787637992,
+        "predicted_n": 8,
+        "predicted_ms": 68.9,
+        "predicted_per_token_ms": 9.842857142857143,
+        "predicted_per_second": 101.5965166908563
+      }
+    },
+    "trial": 1,
+    "stage": "extract"
+  },
+  {
+    "wall_seconds": 0.18652590000419877,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 110,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"category\":\"AMBIGUOUS\"}"
+          }
+        }
+      ],
+      "created": 1796567373,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 147,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-8poBMRsfCGsy9CvLkt3Ze6fb3Ole5zUu",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 41.211,
+        "prompt_per_token_ms": 0.2803469387755102,
+        "prompt_per_second": 3567.008808327874,
+        "predicted_n": 9,
+        "predicted_ms": 72.052,
+        "predicted_per_token_ms": 9.0065,
+        "predicted_per_second": 111.03092211180812
+      }
+    },
+    "trial": 1,
+    "stage": "classify1"
+  },
+  {
+    "wall_seconds": 0.30722110002534464,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou are the reasoning planner of a smart-home assistant. Available devices have only status on/off. Names: living_room_light, bedroom_light, living_room_heater, bedroom_heater, living_room_ac, bedroom_ac, living_room_television, coffee_maker, air_purifier, bedroom_blinds, robot_vacuum, front_door_lock.\non means activated: blinds open, lock locked, vacuum cleaning; off means blinds closed, lock unlocked, vacuum docked. Other devices on/off is normal power.\nInfer only necessary device state changes. Do not change unrelated devices, do not unlock doors without explicit request. Use only listed names and status. No scripts, memory variables, tools or explanations.\nThe action format is a JSON object like {\"living_room_light\":{\"status\":\"on\"}}. Empty action is invalid.\nThink step by step but retain only one minimal reasoning draft of at most 8 English words. Do not write long reasoning.\nReply strictly in this format in one response:\nDraft: <at most 8 English words>\nAction: <valid action JSON>"
+        },
+        {
+          "role": "user",
+          "content": "设备状态：{\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}\n用户指令：我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 900,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}"
+          }
+        }
+      ],
+      "created": 1796567373,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 408,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-8yzzovQZuAzuYM6C62Ywcaj1lxLIgLoH",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 408,
+        "prompt_ms": 76.146,
+        "prompt_per_token_ms": 0.18663235294117647,
+        "prompt_per_second": 5358.127807107398,
+        "predicted_n": 22,
+        "predicted_ms": 173.729,
+        "predicted_per_token_ms": 8.272809523809524,
+        "predicted_per_second": 120.87791905784296
+      }
+    },
+    "trial": 1,
+    "stage": "plan1"
+  },
+  {
+    "wall_seconds": 0.22404759997152723,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nExtract the underlying core intent from the Chinese smart-home command in one or two English words. Normalize synonyms to the same intent, e.g. 电影之夜/看电影 -> movie night, 放松/休息一下 -> relax, 离家 -> leaving, 睡觉 -> bedtime. Return only {\"core_intent\":\"...\"}. Do not output devices, actions or commentary.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 100,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"core_intent\":\"movie night\"}"
+          }
+        }
+      ],
+      "created": 1796567374,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-qKzkcowrJiqnyTvvqqHQfrTVcQcfkeja",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 130,
+        "prompt_ms": 38.635,
+        "prompt_per_token_ms": 0.2971923076923077,
+        "prompt_per_second": 3364.824640869678,
+        "predicted_n": 8,
+        "predicted_ms": 69.181,
+        "predicted_per_token_ms": 9.883,
+        "predicted_per_second": 101.18385105737124
+      }
+    },
+    "trial": 2,
+    "stage": "extract"
+  },
+  {
+    "wall_seconds": 0.15810959998634644,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 110,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"category\":\"AMBIGUOUS\"}"
+          }
+        }
+      ],
+      "created": 1796567374,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 147,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-xnGtMKKyA31QvEk6nSk10X3mnxPYkGID",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 39.689,
+        "prompt_per_token_ms": 0.2699931972789116,
+        "prompt_per_second": 3703.797021844844,
+        "predicted_n": 9,
+        "predicted_ms": 66.898,
+        "predicted_per_token_ms": 8.36225,
+        "predicted_per_second": 119.58503991150708
+      }
+    },
+    "trial": 2,
+    "stage": "classify1"
+  },
+  {
+    "wall_seconds": 0.29475790000287816,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou are the reasoning planner of a smart-home assistant. Available devices have only status on/off. Names: living_room_light, bedroom_light, living_room_heater, bedroom_heater, living_room_ac, bedroom_ac, living_room_television, coffee_maker, air_purifier, bedroom_blinds, robot_vacuum, front_door_lock.\non means activated: blinds open, lock locked, vacuum cleaning; off means blinds closed, lock unlocked, vacuum docked. Other devices on/off is normal power.\nInfer only necessary device state changes. Do not change unrelated devices, do not unlock doors without explicit request. Use only listed names and status. No scripts, memory variables, tools or explanations.\nThe action format is a JSON object like {\"living_room_light\":{\"status\":\"on\"}}. Empty action is invalid.\nThink step by step but retain only one minimal reasoning draft of at most 8 English words. Do not write long reasoning.\nReply strictly in this format in one response:\nDraft: <at most 8 English words>\nAction: <valid action JSON>"
+        },
+        {
+          "role": "user",
+          "content": "设备状态：{\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}\n用户指令：我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 900,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}"
+          }
+        }
+      ],
+      "created": 1796567374,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 408,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-IarQHXC2ihvTmJvRU2Ke94Vp34gDqZy5",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 408,
+        "prompt_ms": 65.585,
+        "prompt_per_token_ms": 0.16074754901960783,
+        "prompt_per_second": 6220.93466493863,
+        "predicted_n": 22,
+        "predicted_ms": 173.323,
+        "predicted_per_token_ms": 8.25347619047619,
+        "predicted_per_second": 121.16106921758796
+      }
+    },
+    "trial": 2,
+    "stage": "plan1"
+  },
+  {
+    "wall_seconds": 0.18052900000475347,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nExtract the underlying core intent from the Chinese smart-home command in one or two English words. Normalize synonyms to the same intent, e.g. 电影之夜/看电影 -> movie night, 放松/休息一下 -> relax, 离家 -> leaving, 睡觉 -> bedtime. Return only {\"core_intent\":\"...\"}. Do not output devices, actions or commentary.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 100,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"core_intent\":\"movie night\"}"
+          }
+        }
+      ],
+      "created": 1796567374,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-iGg1X9yAgSL2jo6Dy3r9zoLgR4RWlygy",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 130,
+        "prompt_ms": 37.615,
+        "prompt_per_token_ms": 0.28934615384615386,
+        "prompt_per_second": 3456.0680579556024,
+        "predicted_n": 8,
+        "predicted_ms": 60.849,
+        "predicted_per_token_ms": 8.692714285714285,
+        "predicted_per_second": 115.03886670282175
+      }
+    },
+    "trial": 3,
+    "stage": "extract"
+  },
+  {
+    "wall_seconds": 0.15164210001239553,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 110,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"category\":\"AMBIGUOUS\"}"
+          }
+        }
+      ],
+      "created": 1796567374,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 147,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-XTBdaBkGJNR3sdcoah2o7pHXLRcPUmwK",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 37.245,
+        "prompt_per_token_ms": 0.2533673469387755,
+        "prompt_per_second": 3946.838501812324,
+        "predicted_n": 9,
+        "predicted_ms": 66.97,
+        "predicted_per_token_ms": 8.37125,
+        "predicted_per_second": 119.45647304763327
+      }
+    },
+    "trial": 3,
+    "stage": "classify1"
+  },
+  {
+    "wall_seconds": 0.2991280000132974,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou are the reasoning planner of a smart-home assistant. Available devices have only status on/off. Names: living_room_light, bedroom_light, living_room_heater, bedroom_heater, living_room_ac, bedroom_ac, living_room_television, coffee_maker, air_purifier, bedroom_blinds, robot_vacuum, front_door_lock.\non means activated: blinds open, lock locked, vacuum cleaning; off means blinds closed, lock unlocked, vacuum docked. Other devices on/off is normal power.\nInfer only necessary device state changes. Do not change unrelated devices, do not unlock doors without explicit request. Use only listed names and status. No scripts, memory variables, tools or explanations.\nThe action format is a JSON object like {\"living_room_light\":{\"status\":\"on\"}}. Empty action is invalid.\nThink step by step but retain only one minimal reasoning draft of at most 8 English words. Do not write long reasoning.\nReply strictly in this format in one response:\nDraft: <at most 8 English words>\nAction: <valid action JSON>"
+        },
+        {
+          "role": "user",
+          "content": "设备状态：{\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}\n用户指令：我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 900,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}"
+          }
+        }
+      ],
+      "created": 1796567375,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 408,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ev51dr9oVIgHIn4QqwOf3Nhc1k2OcS5O",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 408,
+        "prompt_ms": 64.938,
+        "prompt_per_token_ms": 0.15916176470588236,
+        "prompt_per_second": 6282.916012196249,
+        "predicted_n": 22,
+        "predicted_ms": 180.91,
+        "predicted_per_token_ms": 8.614761904761904,
+        "predicted_per_second": 116.07981869437842
+      }
+    },
+    "trial": 3,
+    "stage": "plan1"
+  },
+  {
+    "wall_seconds": 0.17932620001374744,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nExtract the underlying core intent from the Chinese smart-home command in one or two English words. Normalize synonyms to the same intent, e.g. 电影之夜/看电影 -> movie night, 放松/休息一下 -> relax, 离家 -> leaving, 睡觉 -> bedtime. Return only {\"core_intent\":\"...\"}. Do not output devices, actions or commentary.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 100,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"core_intent\":\"movie night\"}"
+          }
+        }
+      ],
+      "created": 1796567375,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-D6LT5WnjrKQTLsXdOFAdgDiw7tRInuJa",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 130,
+        "prompt_ms": 37.072,
+        "prompt_per_token_ms": 0.2851692307692308,
+        "prompt_per_second": 3506.689684937419,
+        "predicted_n": 8,
+        "predicted_ms": 60.481,
+        "predicted_per_token_ms": 8.640142857142857,
+        "predicted_per_second": 115.73882706965823
+      }
+    },
+    "trial": 4,
+    "stage": "extract"
+  },
+  {
+    "wall_seconds": 0.1505124999966938,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 110,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"category\":\"AMBIGUOUS\"}"
+          }
+        }
+      ],
+      "created": 1796567375,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 147,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-NEJB3e6nq3FSg4e2agvGkY11hjjcDKdU",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 37.878,
+        "prompt_per_token_ms": 0.2576734693877551,
+        "prompt_per_second": 3880.8807223190242,
+        "predicted_n": 9,
+        "predicted_ms": 66.765,
+        "predicted_per_token_ms": 8.345625,
+        "predicted_per_second": 119.82326069048153
+      }
+    },
+    "trial": 4,
+    "stage": "classify1"
+  },
+  {
+    "wall_seconds": 0.3004683000035584,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou are the reasoning planner of a smart-home assistant. Available devices have only status on/off. Names: living_room_light, bedroom_light, living_room_heater, bedroom_heater, living_room_ac, bedroom_ac, living_room_television, coffee_maker, air_purifier, bedroom_blinds, robot_vacuum, front_door_lock.\non means activated: blinds open, lock locked, vacuum cleaning; off means blinds closed, lock unlocked, vacuum docked. Other devices on/off is normal power.\nInfer only necessary device state changes. Do not change unrelated devices, do not unlock doors without explicit request. Use only listed names and status. No scripts, memory variables, tools or explanations.\nThe action format is a JSON object like {\"living_room_light\":{\"status\":\"on\"}}. Empty action is invalid.\nThink step by step but retain only one minimal reasoning draft of at most 8 English words. Do not write long reasoning.\nReply strictly in this format in one response:\nDraft: <at most 8 English words>\nAction: <valid action JSON>"
+        },
+        {
+          "role": "user",
+          "content": "设备状态：{\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}\n用户指令：我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 900,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}"
+          }
+        }
+      ],
+      "created": 1796567375,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 408,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-xrPbTYDPZh51wEGGe1yKGf9l7KDp9fHx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 408,
+        "prompt_ms": 70.456,
+        "prompt_per_token_ms": 0.17268627450980392,
+        "prompt_per_second": 5790.848188940615,
+        "predicted_n": 22,
+        "predicted_ms": 175.975,
+        "predicted_per_token_ms": 8.379761904761905,
+        "predicted_per_second": 119.3351328313681
+      }
+    },
+    "trial": 4,
+    "stage": "plan1"
+  },
+  {
+    "wall_seconds": 0.16759739999542944,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nExtract the underlying core intent from the Chinese smart-home command in one or two English words. Normalize synonyms to the same intent, e.g. 电影之夜/看电影 -> movie night, 放松/休息一下 -> relax, 离家 -> leaving, 睡觉 -> bedtime. Return only {\"core_intent\":\"...\"}. Do not output devices, actions or commentary.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 100,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"core_intent\":\"movie night\"}"
+          }
+        }
+      ],
+      "created": 1796567375,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-13Vy6Wzi5jK837CF0pQ2BOewIlhLWDLF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 130,
+        "prompt_ms": 37.737,
+        "prompt_per_token_ms": 0.2902846153846154,
+        "prompt_per_second": 3444.894930704613,
+        "predicted_n": 8,
+        "predicted_ms": 59.55,
+        "predicted_per_token_ms": 8.507142857142856,
+        "predicted_per_second": 117.54827875734678
+      }
+    },
+    "trial": 5,
+    "stage": "extract"
+  },
+  {
+    "wall_seconds": 0.1654102000175044,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+        },
+        {
+          "role": "user",
+          "content": "我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 110,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"category\":\"AMBIGUOUS\"}"
+          }
+        }
+      ],
+      "created": 1796567376,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 147,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-LGu8wMboKPaqFFv0OQFJncQa9QqmM83z",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147,
+        "prompt_ms": 39.529,
+        "prompt_per_token_ms": 0.2689047619047619,
+        "prompt_per_second": 3718.7887373826807,
+        "predicted_n": 9,
+        "predicted_ms": 76.375,
+        "predicted_per_token_ms": 9.546875,
+        "predicted_per_second": 104.74631751227496
+      }
+    },
+    "trial": 5,
+    "stage": "classify1"
+  },
+  {
+    "wall_seconds": 0.31038149999221787,
+    "request": {
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "messages": [
+        {
+          "role": "system",
+          "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou are the reasoning planner of a smart-home assistant. Available devices have only status on/off. Names: living_room_light, bedroom_light, living_room_heater, bedroom_heater, living_room_ac, bedroom_ac, living_room_television, coffee_maker, air_purifier, bedroom_blinds, robot_vacuum, front_door_lock.\non means activated: blinds open, lock locked, vacuum cleaning; off means blinds closed, lock unlocked, vacuum docked. Other devices on/off is normal power.\nInfer only necessary device state changes. Do not change unrelated devices, do not unlock doors without explicit request. Use only listed names and status. No scripts, memory variables, tools or explanations.\nThe action format is a JSON object like {\"living_room_light\":{\"status\":\"on\"}}. Empty action is invalid.\nThink step by step but retain only one minimal reasoning draft of at most 8 English words. Do not write long reasoning.\nReply strictly in this format in one response:\nDraft: <at most 8 English words>\nAction: <valid action JSON>"
+        },
+        {
+          "role": "user",
+          "content": "设备状态：{\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}\n用户指令：我想准备看电影了，帮我弄一下。"
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 900,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 42,
+      "top_p": 1,
+      "top_k": 1,
+      "cache_prompt": false,
+      "id_slot": 0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}"
+          }
+        }
+      ],
+      "created": 1796567376,
+      "model": "adahome-qwen3-1.7b-q8_0",
+      "system_fingerprint": "b10991-930e2fa59",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 408,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-7jNG86ZVIiPAfiyGxSJ5eXxrWmy5OcGX",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 408,
+        "prompt_ms": 66.404,
+        "prompt_per_token_ms": 0.1627549019607843,
+        "prompt_per_second": 6144.208180230107,
+        "predicted_n": 22,
+        "predicted_ms": 189.232,
+        "predicted_per_token_ms": 9.01104761904762,
+        "predicted_per_second": 110.97488796820834
+      }
+    },
+    "trial": 5,
+    "stage": "plan1"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": true,
+    "action_explicit": true,
+    "target_types": [
+      "ac"
+    ],
+    "room": "bedroom",
+    "goal": "将所在房间的空调关闭。"
+  },
+  "predicted_category": "d"
+}

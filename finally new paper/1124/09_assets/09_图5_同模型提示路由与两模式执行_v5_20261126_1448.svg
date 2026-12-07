@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#566d87"/></marker></defs>
+<rect width="900" height="150" fill="#fff"/>
+<rect x="10" y="5" width="290" height="140" rx="9" fill="#eaf3ff" stroke="#8eafe0" stroke-width="1.4"/>
+<text x="22" y="31" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#20324b">① 增加分类提示</text>
+<text x="22" y="59" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">FAST：基础工具可完成的请求</text>
+<text x="22" y="82" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">DEEP：需要额外资料／深入处理</text>
+<text x="22" y="105" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">只返回FAST或DEEP标签</text>
+<rect x="335" y="5" width="300" height="140" rx="9" fill="#fff4dc" stroke="#d6b677" stroke-width="1.4"/>
+<text x="347" y="31" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#20324b">② 在提示中提供示例</text>
+<text x="347" y="59" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">关闭卧室灯 → FAST</text>
+<text x="347" y="82" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">读规则改周末例外 → DEEP</text>
+<text x="347" y="105" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">示例放入上下文，不更新权重</text>
+<rect x="670" y="5" width="220" height="140" rx="9" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.4"/>
+<text x="682" y="31" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#20324b">③ 判断新请求</text>
+<text x="682" y="59" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">“卧室灯开着吗？”</text>
+<text x="682" y="82" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">期望输出：FAST</text>
+<text x="682" y="105" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">仅作演示，尚未运行</text>
+<path d="M300 76H335" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M635 76H670" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+</svg>

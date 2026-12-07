@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080">
+<title>评测：先核对题目预期，再检查模型是否真的依赖token</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:18px}.code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:21px}.arrow{stroke:#8195ab;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker></defs>
+<rect width="1200" height="1080" fill="#f5f7fb"/>
+<text x="35" y="45" class="title">评测：先核对题目预期，再检查模型是否真的依赖token</text>
+<text x="35" y="80" class="small">独立预期在①出题时已冻结；评分发生在⑦模型回答之后，不把答案反馈回去修正。</text>
+<rect x="35" y="105" width="540" height="235" rx="14" fill="#eaf1fb" stroke="#bccdde"/>
+<text x="57" y="143" class="head">⑧ 从冻结题目读取独立预期</text>
+<text x="57" y="185" class="body">目标设备：dev_905（客厅阅读灯）</text>
+<text x="57" y="220" class="body">动作：brightness</text>
+<text x="57" y="255" class="body">参数：整数10</text>
+<text x="57" y="290" class="body">来源：题目要求“最高”＋该规格上限10。</text>
+<rect x="625" y="105" width="540" height="235" rx="14" fill="#edf6f1" stroke="#bccdde"/>
+<text x="647" y="143" class="head">⑦ 读取模型实际生成的回答</text>
+<text x="647" y="185" class="body">device：dev_905</text>
+<text x="647" y="220" class="body">action：brightness</text>
+<text x="647" y="255" class="body">value：10</text>
+<text x="647" y="290" class="body">这份回答是模型输出，不是后端回读状态。</text>
+<path d="M305 340V370H600V403" class="arrow"/>
+<path d="M895 340V370H600" class="arrow"/>
+<rect x="35" y="416" width="1130" height="135" rx="14" fill="#eaf5fa" stroke="#bccdde"/>
+<text x="57" y="454" class="head">⑨ 程序严格比较：字段、类型、设备、动作和值全部一致才通过</text>
+<text x="57" y="496" class="body">能解析成JSON只满足格式要求；选错房间、动作或参数仍算失败。</text>
+<text x="57" y="531" class="body">完整、压缩两组分别答同样128题；测试失败不重试、不把正确答案回传模型。</text>
+<path d="M600 551V589" class="arrow"/>
+<rect x="35" y="602" width="1130" height="235" rx="14" fill="#f0effc" stroke="#bccdde"/>
+<text x="57" y="640" class="head">⑩ 干预规格token：核对参数是否随规格改变</text>
+<text x="57" y="682" class="body">同一需求、设备ID和当前状态保持不变，只交换同类的两个规格token。</text>
+<text x="57" y="717" class="body">&lt;spec_token_7&gt;（范围1～10） → value=10</text>
+<text x="57" y="752" class="body">换成 &lt;spec_token_1&gt;（1～100）→ value=100；此时预期也必须改为100。</text>
+<text x="57" y="787" class="body">72道题的参数应当变化，72道全部跟随正确；全体按交换后预期为128/128。</text>
+<text x="35" y="890" class="head">同一训练后模型：完整 128/128；压缩 128/128；移除规格 94/128。</text>
+<text x="35" y="933" class="small">交换组与原答案仍匹配56/128，因为这56题答案本来不变；不能把它当作交换后正确率。</text>
+<text x="35" y="973" class="small">结论范围：8种已知规格、4种明确意图；没有测试未知规格或HA实际执行。</text>
+</svg>

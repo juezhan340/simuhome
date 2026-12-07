@@ -1,0 +1,80 @@
+{
+  "task": "Q089",
+  "attempt": 1,
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是增强TAP规则生成器，只返回JSON对象，不加Markdown。\n不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n字段严格为name(短名称)、trigger(对象)、script(Python脚本字符串)、intent(一句话)、plan(字符串列表)。\n触发器kind只可选time/state/numeric_state/interval。\ntime包含at=HH:MM；state包含entity_id(字符串或列表)、to，可选from与for_seconds；\nnumeric_state包含entity_id、above或below，可选for_seconds；interval包含seconds。\nscript不定义函数，不import、不while、不用列表推导、lambda、异常或动态执行；使用赋值、if/elif/else、for遍历devices即可。\n可用API：hass.states.get(entity_id).state是字符串；hass.services.call(domain,service,dict)。\n已开放switch/light的turn_on/turn_off，参数只能有entity_id；notify.demo的参数只能有字符串message。\ndevices是全部设备的字典列表，字段entity_id/domain/tags/state/name；不要凭空假设标签。\nhome.weather()返回本地演示天气{rain:bool,source:demo_fixture}。\nmemory是每条规则持久化的字典，读可用memory.get(key,default)，写用memory[key]=value。\nevent包含entity_id、time(虚拟秒)，状态事件还含old_state/new_state。\n可调用float/int/str/len/sum/min/max/abs/round；可用列表、字典、运算和比较。\n使用环境里真实存在的实体和服务；只执行用户要求的操作，保留无关设备。\n查询/例子经压缩仅供参考，用户原需求为准；不要把专家例子直接照抄。\n\n只根据用户需求执行。参考来自另一个家庭，参考实体ID、阈值和时间不能直接照搬；请适配当前家庭。禁止使用+=或-=。notify.demo的message可自由撰写非空中文，评测不要求固定措辞。"
+      },
+      {
+        "role": "user",
+        "content": "用户需求：从虚拟时间0开始，每67秒调用一次home.weather()检查天气；若rain为true，则对花园浇水设备switch.easy9_irrigation调用turn_off；若rain为false，则调用turn_on；每个检查时刻调用一次，检查间不动作；其他设备不动，不发送通知。\n当前测试家庭：{\"entities\": {\"sensor.easy9_air\": {\"name\": \"客厅PM10\", \"state\": \"25\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy9_temperature\": {\"name\": \"客厅温度\", \"state\": \"23\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy9_study_temperature\": {\"name\": \"书房温度\", \"state\": \"24\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy9_humidity\": {\"name\": \"卧室湿度\", \"state\": \"50\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.easy9_purifier\": {\"name\": \"客厅净化器\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_fan\": {\"name\": \"客厅风扇\", \"state\": \"off\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_heater\": {\"name\": \"电暖器\", \"state\": \"on\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_dehumidifier\": {\"name\": \"卧室除湿机\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_irrigation\": {\"name\": \"花园浇水\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_tv\": {\"name\": \"电视\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy9_coffee\": {\"name\": \"咖啡机\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"light.easy9_hall\": {\"name\": \"玄关灯\", \"state\": \"off\", \"tags\": [\"welcome\"], \"attributes\": {}, \"domain\": \"light\"}, \"light.easy9_night\": {\"name\": \"夜灯\", \"state\": \"on\", \"tags\": [\"welcome\"], \"attributes\": {}, \"domain\": \"light\"}, \"binary_sensor.easy9_door\": {\"name\": \"入户门\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.easy9_motion\": {\"name\": \"走廊人体传感器\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"input_select.easy9_mode\": {\"name\": \"家庭模式\", \"state\": \"home\", \"tags\": [], \"attributes\": {}, \"domain\": \"input_select\"}}, \"weather\": {\"rain\": false, \"source\": \"demo_fixture\"}, \"memory\": {}}\n检索的参考（来自另一个家庭，请适配实体）：[{\"description\":\"每25秒根据是否下雨切换花园浇水开关，其他设备不动且不发通知。\",\"trigger\":{\"kind\":\"interval\",\"seconds\":25},\"script\":\"weather = home.weather()\\nif weather['rain']:\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\\nelse:\\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\"},{\"description\":\"每35秒根据是否下雨切换花园浇水开关，其他设备不动且不通知。\",\"trigger\":{\"kind\":\"interval\",\"seconds\":35},\"script\":\"weather = home.weather()\\nif weather['rain']:\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\\nelse:\\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\"}]"
+      }
+    ],
+    "max_tokens": 5500,
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "thinking": false,
+  "prompt_template_tokens": null,
+  "concurrency_at_start": 5,
+  "http_status": 200,
+  "response": {
+    "id": "cbac0807-0969-42ac-b6d7-7232606dcb6f",
+    "object": "chat.completion",
+    "created": 1795887468,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"name\":\"每67秒按雨况切换花园浇水\",\"trigger\":{\"kind\":\"interval\",\"seconds\":67},\"script\":\"weather = home.weather()\\nif weather['rain']:\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy9_irrigation'})\\nelse:\\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy9_irrigation'})\",\"intent\":\"每67秒检查一次天气，下雨则关闭花园浇水，不下雨则开启。\",\"plan\":[\"以67秒为间隔触发\",\"调用home.weather()获取rain字段\",\"rain为true时对switch.easy9_irrigation调用turn_off\",\"rain为false时对switch.easy9_irrigation调用turn_on\",\"不操作其他设备，不发送通知\"]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1378,
+      "completion_tokens": 181,
+      "total_tokens": 1559,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1122
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinking_enabled": false,
+    "reasoning_chars": 0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1378,
+      "completion_tokens": 181,
+      "total_tokens": 1559,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1122
+    },
+    "seconds": 2.5809,
+    "raw_call": "raw_calls/Q089_1.json",
+    "timings": {},
+    "max_tokens_requested": 5500
+  },
+  "seconds": 2.581
+}

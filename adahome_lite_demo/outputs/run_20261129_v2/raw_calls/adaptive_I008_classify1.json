@@ -1,0 +1,68 @@
+{
+  "backend": "local",
+  "label": "adaptive_I008_classify1",
+  "request": {
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "客厅电视声音太吵了，吵得人心烦。"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 110,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42,
+    "top_p": 1,
+    "top_k": 1
+  },
+  "time": "2026-11-29 21:50",
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"category\":\"INDIRECT\"}"
+        }
+      }
+    ],
+    "created": 1795960234,
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 150,
+      "total_tokens": 157,
+      "prompt_tokens_details": {
+        "cached_tokens": 129
+      }
+    },
+    "id": "chatcmpl-YS8U4Ptj1xEbKoY1GUVOoThuO86SwHe7",
+    "timings": {
+      "cache_n": 129,
+      "prompt_n": 21,
+      "prompt_ms": 59.834,
+      "prompt_per_token_ms": 2.8492380952380953,
+      "prompt_per_second": 350.97101982150616,
+      "predicted_n": 7,
+      "predicted_ms": 86.627,
+      "predicted_per_token_ms": 14.437833333333332,
+      "predicted_per_second": 69.26247013055976
+    }
+  },
+  "seconds": 0.278
+}

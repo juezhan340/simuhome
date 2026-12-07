@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">多设备动态家庭中，怎样评测接地推理、行动及不应改变的状态？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">有状态HomeEnv执行</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">动作实际改变模拟状态</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">比较目标与实际结果</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">检查非目标设备保持不变</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">任务与家庭复杂度分层</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">7大类、22个细分类</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">覆盖自动化与个性化等</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">从小家庭到135台设备</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">双协议与混合验证</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">直接推理DR与工具式EIA</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">动作／触发条件程序核验</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">语言类结果结合评判协议</text>
+</g></svg>

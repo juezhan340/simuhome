@@ -1,0 +1,2802 @@
+{
+  "Q001": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.1501,
+      "1": 0.13192,
+      "2": 0.48743,
+      "3": 0.14387,
+      "4": 0.08667
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.34272
+      },
+      {
+        "id": "R004",
+        "cluster": 2,
+        "score": 0.33726
+      }
+    ]
+  },
+  "Q002": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.21551,
+      "1": 0.13331,
+      "2": 0.41609,
+      "3": 0.1457,
+      "4": 0.08939
+    },
+    "rules": [
+      {
+        "id": "R007",
+        "cluster": 2,
+        "score": 0.28034
+      },
+      {
+        "id": "R002",
+        "cluster": 2,
+        "score": 0.26578
+      }
+    ]
+  },
+  "Q003": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.14758,
+      "1": 0.13531,
+      "2": 0.4836,
+      "3": 0.14532,
+      "4": 0.08819
+    },
+    "rules": [
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.41476
+      },
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.38344
+      }
+    ]
+  },
+  "Q004": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.15198,
+      "1": 0.13352,
+      "2": 0.48336,
+      "3": 0.1438,
+      "4": 0.08734
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.34859
+      },
+      {
+        "id": "R004",
+        "cluster": 2,
+        "score": 0.32648
+      }
+    ]
+  },
+  "Q005": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.21233,
+      "1": 0.13477,
+      "2": 0.4085,
+      "3": 0.1532,
+      "4": 0.0912
+    },
+    "rules": [
+      {
+        "id": "R007",
+        "cluster": 2,
+        "score": 0.25255
+      },
+      {
+        "id": "R002",
+        "cluster": 2,
+        "score": 0.23509
+      }
+    ]
+  },
+  "Q006": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.14814,
+      "1": 0.13675,
+      "2": 0.48031,
+      "3": 0.14608,
+      "4": 0.08872
+    },
+    "rules": [
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.39211
+      },
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.38421
+      }
+    ]
+  },
+  "Q007": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.15057,
+      "1": 0.1317,
+      "2": 0.48854,
+      "3": 0.14261,
+      "4": 0.08658
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.34261
+      },
+      {
+        "id": "R004",
+        "cluster": 2,
+        "score": 0.31812
+      }
+    ]
+  },
+  "Q008": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.21536,
+      "1": 0.13392,
+      "2": 0.41318,
+      "3": 0.1477,
+      "4": 0.08983
+    },
+    "rules": [
+      {
+        "id": "R007",
+        "cluster": 2,
+        "score": 0.27827
+      },
+      {
+        "id": "R002",
+        "cluster": 2,
+        "score": 0.26039
+      }
+    ]
+  },
+  "Q009": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.14837,
+      "1": 0.13626,
+      "2": 0.48062,
+      "3": 0.14622,
+      "4": 0.08853
+    },
+    "rules": [
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.41998
+      },
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.38826
+      }
+    ]
+  },
+  "Q010": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.15063,
+      "1": 0.13229,
+      "2": 0.49521,
+      "3": 0.13555,
+      "4": 0.08633
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.36937
+      },
+      {
+        "id": "R004",
+        "cluster": 2,
+        "score": 0.33357
+      }
+    ]
+  },
+  "Q011": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.14791,
+      "1": 0.13219,
+      "2": 0.49555,
+      "3": 0.13775,
+      "4": 0.08661
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.39352
+      },
+      {
+        "id": "R006",
+        "cluster": 2,
+        "score": 0.33538
+      }
+    ]
+  },
+  "Q012": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.21004,
+      "1": 0.1366,
+      "2": 0.40795,
+      "3": 0.15336,
+      "4": 0.09205
+    },
+    "rules": [
+      {
+        "id": "R007",
+        "cluster": 2,
+        "score": 0.25484
+      },
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.23861
+      }
+    ]
+  },
+  "Q013": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.14634,
+      "1": 0.13662,
+      "2": 0.48138,
+      "3": 0.14681,
+      "4": 0.08885
+    },
+    "rules": [
+      {
+        "id": "R008",
+        "cluster": 2,
+        "score": 0.41595
+      },
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.38783
+      }
+    ]
+  },
+  "Q014": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.1504,
+      "1": 0.13475,
+      "2": 0.48167,
+      "3": 0.14521,
+      "4": 0.08798
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.38043
+      },
+      {
+        "id": "R006",
+        "cluster": 2,
+        "score": 0.31292
+      }
+    ]
+  },
+  "Q015": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.20958,
+      "1": 0.13607,
+      "2": 0.40778,
+      "3": 0.1547,
+      "4": 0.09188
+    },
+    "rules": [
+      {
+        "id": "R007",
+        "cluster": 2,
+        "score": 0.2504
+      },
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.23106
+      }
+    ]
+  },
+  "Q016": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.14704,
+      "1": 0.13814,
+      "2": 0.47783,
+      "3": 0.14762,
+      "4": 0.08937
+    },
+    "rules": [
+      {
+        "id": "R008",
+        "cluster": 2,
+        "score": 0.39062
+      },
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.38095
+      }
+    ]
+  },
+  "Q017": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.14913,
+      "1": 0.13303,
+      "2": 0.4923,
+      "3": 0.13855,
+      "4": 0.08698
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.378
+      },
+      {
+        "id": "R006",
+        "cluster": 2,
+        "score": 0.31853
+      }
+    ]
+  },
+  "Q018": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.21004,
+      "1": 0.1366,
+      "2": 0.40795,
+      "3": 0.15336,
+      "4": 0.09205
+    },
+    "rules": [
+      {
+        "id": "R007",
+        "cluster": 2,
+        "score": 0.25484
+      },
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.23861
+      }
+    ]
+  },
+  "Q019": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.14692,
+      "1": 0.13736,
+      "2": 0.47915,
+      "3": 0.14748,
+      "4": 0.08909
+    },
+    "rules": [
+      {
+        "id": "R008",
+        "cluster": 2,
+        "score": 0.4213
+      },
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.39282
+      }
+    ]
+  },
+  "Q020": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.14907,
+      "1": 0.13355,
+      "2": 0.49342,
+      "3": 0.13697,
+      "4": 0.08699
+    },
+    "rules": [
+      {
+        "id": "R009",
+        "cluster": 2,
+        "score": 0.40122
+      },
+      {
+        "id": "R006",
+        "cluster": 2,
+        "score": 0.31891
+      }
+    ]
+  },
+  "Q021": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17863,
+      "1": 0.15096,
+      "2": 0.21581,
+      "3": 0.35146,
+      "4": 0.10314
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.3268
+      },
+      {
+        "id": "R015",
+        "cluster": 3,
+        "score": 0.3155
+      }
+    ]
+  },
+  "Q022": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17542,
+      "1": 0.14236,
+      "2": 0.19965,
+      "3": 0.38579,
+      "4": 0.09678
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.40181
+      },
+      {
+        "id": "R012",
+        "cluster": 3,
+        "score": 0.38502
+      }
+    ]
+  },
+  "Q023": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17863,
+      "1": 0.15096,
+      "2": 0.21581,
+      "3": 0.35146,
+      "4": 0.10314
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.3268
+      },
+      {
+        "id": "R015",
+        "cluster": 3,
+        "score": 0.3155
+      }
+    ]
+  },
+  "Q024": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17488,
+      "1": 0.14206,
+      "2": 0.19758,
+      "3": 0.38851,
+      "4": 0.09697
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.47861
+      },
+      {
+        "id": "R012",
+        "cluster": 3,
+        "score": 0.30942
+      }
+    ]
+  },
+  "Q025": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17898,
+      "1": 0.15126,
+      "2": 0.2186,
+      "3": 0.34832,
+      "4": 0.10284
+    },
+    "rules": [
+      {
+        "id": "R015",
+        "cluster": 3,
+        "score": 0.37728
+      },
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.24456
+      }
+    ]
+  },
+  "Q026": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17488,
+      "1": 0.14206,
+      "2": 0.19758,
+      "3": 0.38851,
+      "4": 0.09697
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.47861
+      },
+      {
+        "id": "R012",
+        "cluster": 3,
+        "score": 0.30942
+      }
+    ]
+  },
+  "Q027": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17863,
+      "1": 0.15096,
+      "2": 0.21581,
+      "3": 0.35146,
+      "4": 0.10314
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.3268
+      },
+      {
+        "id": "R015",
+        "cluster": 3,
+        "score": 0.3155
+      }
+    ]
+  },
+  "Q028": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17542,
+      "1": 0.14236,
+      "2": 0.19965,
+      "3": 0.38579,
+      "4": 0.09678
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.40181
+      },
+      {
+        "id": "R012",
+        "cluster": 3,
+        "score": 0.38502
+      }
+    ]
+  },
+  "Q029": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17863,
+      "1": 0.15096,
+      "2": 0.21581,
+      "3": 0.35146,
+      "4": 0.10314
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.3268
+      },
+      {
+        "id": "R015",
+        "cluster": 3,
+        "score": 0.3155
+      }
+    ]
+  },
+  "Q030": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.17486,
+      "1": 0.1424,
+      "2": 0.20023,
+      "3": 0.38576,
+      "4": 0.09674
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.46133
+      },
+      {
+        "id": "R012",
+        "cluster": 3,
+        "score": 0.31245
+      }
+    ]
+  },
+  "Q031": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15422,
+      "1": 0.13572,
+      "2": 0.20386,
+      "3": 0.40774,
+      "4": 0.09846
+    },
+    "rules": [
+      {
+        "id": "R020",
+        "cluster": 3,
+        "score": 0.33567
+      },
+      {
+        "id": "R016",
+        "cluster": 3,
+        "score": 0.2963
+      }
+    ]
+  },
+  "Q032": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.14966,
+      "1": 0.12906,
+      "2": 0.19836,
+      "3": 0.42683,
+      "4": 0.0961
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.34956
+      },
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.34296
+      }
+    ]
+  },
+  "Q033": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15785,
+      "1": 0.13699,
+      "2": 0.20504,
+      "3": 0.40243,
+      "4": 0.09768
+    },
+    "rules": [
+      {
+        "id": "R016",
+        "cluster": 3,
+        "score": 0.34685
+      },
+      {
+        "id": "R019",
+        "cluster": 3,
+        "score": 0.29136
+      }
+    ]
+  },
+  "Q034": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15159,
+      "1": 0.12831,
+      "2": 0.18844,
+      "3": 0.43862,
+      "4": 0.09305
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.40284
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.39083
+      }
+    ]
+  },
+  "Q035": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15173,
+      "1": 0.13612,
+      "2": 0.2146,
+      "3": 0.39611,
+      "4": 0.10143
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.38852
+      },
+      {
+        "id": "R015",
+        "cluster": 3,
+        "score": 0.30564
+      }
+    ]
+  },
+  "Q036": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15511,
+      "1": 0.12951,
+      "2": 0.18952,
+      "3": 0.43348,
+      "4": 0.09237
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.40521
+      },
+      {
+        "id": "R019",
+        "cluster": 3,
+        "score": 0.3937
+      }
+    ]
+  },
+  "Q037": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15422,
+      "1": 0.13572,
+      "2": 0.20386,
+      "3": 0.40774,
+      "4": 0.09846
+    },
+    "rules": [
+      {
+        "id": "R020",
+        "cluster": 3,
+        "score": 0.33567
+      },
+      {
+        "id": "R016",
+        "cluster": 3,
+        "score": 0.2963
+      }
+    ]
+  },
+  "Q038": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15071,
+      "1": 0.12993,
+      "2": 0.19981,
+      "3": 0.4245,
+      "4": 0.09506
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.34424
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.34279
+      }
+    ]
+  },
+  "Q039": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15785,
+      "1": 0.13699,
+      "2": 0.20504,
+      "3": 0.40243,
+      "4": 0.09768
+    },
+    "rules": [
+      {
+        "id": "R016",
+        "cluster": 3,
+        "score": 0.34685
+      },
+      {
+        "id": "R019",
+        "cluster": 3,
+        "score": 0.29136
+      }
+    ]
+  },
+  "Q040": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15153,
+      "1": 0.12885,
+      "2": 0.19174,
+      "3": 0.43481,
+      "4": 0.09307
+    },
+    "rules": [
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.40024
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.38832
+      }
+    ]
+  },
+  "Q041": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      1
+    ],
+    "probabilities": {
+      "0": 0.23159,
+      "1": 0.23128,
+      "2": 0.26851,
+      "3": 0.16665,
+      "4": 0.10196
+    },
+    "rules": [
+      {
+        "id": "R025",
+        "cluster": 1,
+        "score": 0.22874
+      },
+      {
+        "id": "R030",
+        "cluster": 1,
+        "score": 0.21443
+      }
+    ]
+  },
+  "Q042": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.19439,
+      "1": 0.21705,
+      "2": 0.33091,
+      "3": 0.15919,
+      "4": 0.09847
+    },
+    "rules": [
+      {
+        "id": "R022",
+        "cluster": 1,
+        "score": 0.30718
+      },
+      {
+        "id": "R027",
+        "cluster": 1,
+        "score": 0.253
+      }
+    ]
+  },
+  "Q043": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      1,
+      2
+    ],
+    "probabilities": {
+      "0": 0.19686,
+      "1": 0.22603,
+      "2": 0.20236,
+      "3": 0.26985,
+      "4": 0.10489
+    },
+    "rules": [
+      {
+        "id": "R028",
+        "cluster": 1,
+        "score": 0.28731
+      },
+      {
+        "id": "R023",
+        "cluster": 1,
+        "score": 0.23692
+      }
+    ]
+  },
+  "Q044": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      1
+    ],
+    "probabilities": {
+      "0": 0.22433,
+      "1": 0.22065,
+      "2": 0.26723,
+      "3": 0.18036,
+      "4": 0.10744
+    },
+    "rules": [
+      {
+        "id": "R024",
+        "cluster": 1,
+        "score": 0.21689
+      },
+      {
+        "id": "R029",
+        "cluster": 1,
+        "score": 0.18899
+      }
+    ]
+  },
+  "Q045": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      1,
+      2
+    ],
+    "probabilities": {
+      "0": 0.31239,
+      "1": 0.21506,
+      "2": 0.21464,
+      "3": 0.16031,
+      "4": 0.0976
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.36355
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.35682
+      }
+    ]
+  },
+  "Q046": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      1
+    ],
+    "probabilities": {
+      "0": 0.23251,
+      "1": 0.21994,
+      "2": 0.27472,
+      "3": 0.16968,
+      "4": 0.10315
+    },
+    "rules": [
+      {
+        "id": "R022",
+        "cluster": 1,
+        "score": 0.2092
+      },
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.18226
+      }
+    ]
+  },
+  "Q047": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.19262,
+      "1": 0.21505,
+      "2": 0.33492,
+      "3": 0.15864,
+      "4": 0.09878
+    },
+    "rules": [
+      {
+        "id": "R022",
+        "cluster": 1,
+        "score": 0.24388
+      },
+      {
+        "id": "R039",
+        "cluster": 2,
+        "score": 0.20275
+      }
+    ]
+  },
+  "Q048": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      1,
+      2
+    ],
+    "probabilities": {
+      "0": 0.19428,
+      "1": 0.21138,
+      "2": 0.20925,
+      "3": 0.27947,
+      "4": 0.10563
+    },
+    "rules": [
+      {
+        "id": "R028",
+        "cluster": 1,
+        "score": 0.19775
+      },
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.18544
+      }
+    ]
+  },
+  "Q049": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.22602,
+      "1": 0.23318,
+      "2": 0.25693,
+      "3": 0.17755,
+      "4": 0.10633
+    },
+    "rules": [
+      {
+        "id": "R025",
+        "cluster": 1,
+        "score": 0.19952
+      },
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.18471
+      }
+    ]
+  },
+  "Q050": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.31103,
+      "1": 0.21063,
+      "2": 0.21865,
+      "3": 0.16148,
+      "4": 0.09821
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.35746
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.3508
+      }
+    ]
+  },
+  "Q051": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      1
+    ],
+    "probabilities": {
+      "0": 0.23182,
+      "1": 0.22897,
+      "2": 0.27949,
+      "3": 0.16181,
+      "4": 0.09791
+    },
+    "rules": [
+      {
+        "id": "R026",
+        "cluster": 1,
+        "score": 0.27038
+      },
+      {
+        "id": "R025",
+        "cluster": 1,
+        "score": 0.21759
+      }
+    ]
+  },
+  "Q052": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.16685,
+      "1": 0.19965,
+      "2": 0.40727,
+      "3": 0.13771,
+      "4": 0.08852
+    },
+    "rules": [
+      {
+        "id": "R027",
+        "cluster": 1,
+        "score": 0.37517
+      },
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.33555
+      }
+    ]
+  },
+  "Q053": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      1,
+      2
+    ],
+    "probabilities": {
+      "0": 0.1796,
+      "1": 0.21297,
+      "2": 0.18601,
+      "3": 0.3231,
+      "4": 0.09831
+    },
+    "rules": [
+      {
+        "id": "R028",
+        "cluster": 1,
+        "score": 0.33797
+      },
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.26074
+      }
+    ]
+  },
+  "Q054": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.21736,
+      "1": 0.22104,
+      "2": 0.28233,
+      "3": 0.17356,
+      "4": 0.10571
+    },
+    "rules": [
+      {
+        "id": "R029",
+        "cluster": 1,
+        "score": 0.28831
+      },
+      {
+        "id": "R024",
+        "cluster": 1,
+        "score": 0.20367
+      }
+    ]
+  },
+  "Q055": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.30196,
+      "1": 0.21427,
+      "2": 0.24336,
+      "3": 0.1485,
+      "4": 0.0919
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.34921
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.34299
+      }
+    ]
+  },
+  "Q056": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      1
+    ],
+    "probabilities": {
+      "0": 0.23335,
+      "1": 0.2208,
+      "2": 0.28453,
+      "3": 0.16298,
+      "4": 0.09834
+    },
+    "rules": [
+      {
+        "id": "R026",
+        "cluster": 1,
+        "score": 0.23484
+      },
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.20312
+      }
+    ]
+  },
+  "Q057": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.16648,
+      "1": 0.19868,
+      "2": 0.40956,
+      "3": 0.13682,
+      "4": 0.08847
+    },
+    "rules": [
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.33457
+      },
+      {
+        "id": "R027",
+        "cluster": 1,
+        "score": 0.33453
+      }
+    ]
+  },
+  "Q058": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      1,
+      2
+    ],
+    "probabilities": {
+      "0": 0.17702,
+      "1": 0.20101,
+      "2": 0.19154,
+      "3": 0.3318,
+      "4": 0.09864
+    },
+    "rules": [
+      {
+        "id": "R028",
+        "cluster": 1,
+        "score": 0.2636
+      },
+      {
+        "id": "R014",
+        "cluster": 3,
+        "score": 0.26339
+      }
+    ]
+  },
+  "Q059": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      1,
+      0
+    ],
+    "probabilities": {
+      "0": 0.21999,
+      "1": 0.23193,
+      "2": 0.27266,
+      "3": 0.17081,
+      "4": 0.10461
+    },
+    "rules": [
+      {
+        "id": "R029",
+        "cluster": 1,
+        "score": 0.23503
+      },
+      {
+        "id": "R025",
+        "cluster": 1,
+        "score": 0.19075
+      }
+    ]
+  },
+  "Q060": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.31261,
+      "1": 0.20465,
+      "2": 0.24407,
+      "3": 0.14706,
+      "4": 0.09161
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.35067
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.3449
+      }
+    ]
+  },
+  "Q061": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.15977,
+      "1": 0.14502,
+      "2": 0.25645,
+      "3": 0.25152,
+      "4": 0.18723
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.36095
+      },
+      {
+        "id": "R034",
+        "cluster": 4,
+        "score": 0.30642
+      }
+    ]
+  },
+  "Q062": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.17135,
+      "1": 0.15253,
+      "2": 0.24562,
+      "3": 0.24089,
+      "4": 0.18961
+    },
+    "rules": [
+      {
+        "id": "R033",
+        "cluster": 4,
+        "score": 0.29034
+      },
+      {
+        "id": "R035",
+        "cluster": 4,
+        "score": 0.24929
+      }
+    ]
+  },
+  "Q063": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.16764,
+      "1": 0.1455,
+      "2": 0.24671,
+      "3": 0.27351,
+      "4": 0.16664
+    },
+    "rules": [
+      {
+        "id": "R020",
+        "cluster": 3,
+        "score": 0.34337
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.33792
+      }
+    ]
+  },
+  "Q064": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.15981,
+      "1": 0.14477,
+      "2": 0.25603,
+      "3": 0.2519,
+      "4": 0.18749
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.36334
+      },
+      {
+        "id": "R034",
+        "cluster": 4,
+        "score": 0.30844
+      }
+    ]
+  },
+  "Q065": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.1713,
+      "1": 0.15281,
+      "2": 0.24605,
+      "3": 0.24049,
+      "4": 0.18935
+    },
+    "rules": [
+      {
+        "id": "R033",
+        "cluster": 4,
+        "score": 0.29321
+      },
+      {
+        "id": "R035",
+        "cluster": 4,
+        "score": 0.2523
+      }
+    ]
+  },
+  "Q066": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.16769,
+      "1": 0.1452,
+      "2": 0.24623,
+      "3": 0.27405,
+      "4": 0.16684
+    },
+    "rules": [
+      {
+        "id": "R020",
+        "cluster": 3,
+        "score": 0.34298
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.33323
+      }
+    ]
+  },
+  "Q067": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.15977,
+      "1": 0.14502,
+      "2": 0.25645,
+      "3": 0.25152,
+      "4": 0.18723
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.36095
+      },
+      {
+        "id": "R034",
+        "cluster": 4,
+        "score": 0.30642
+      }
+    ]
+  },
+  "Q068": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.17135,
+      "1": 0.15253,
+      "2": 0.24562,
+      "3": 0.24089,
+      "4": 0.18961
+    },
+    "rules": [
+      {
+        "id": "R033",
+        "cluster": 4,
+        "score": 0.29034
+      },
+      {
+        "id": "R035",
+        "cluster": 4,
+        "score": 0.24929
+      }
+    ]
+  },
+  "Q069": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      3,
+      2,
+      0
+    ],
+    "probabilities": {
+      "0": 0.16764,
+      "1": 0.1455,
+      "2": 0.24671,
+      "3": 0.27351,
+      "4": 0.16664
+    },
+    "rules": [
+      {
+        "id": "R020",
+        "cluster": 3,
+        "score": 0.34337
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.33792
+      }
+    ]
+  },
+  "Q070": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      4
+    ],
+    "probabilities": {
+      "0": 0.1595,
+      "1": 0.1448,
+      "2": 0.25779,
+      "3": 0.25096,
+      "4": 0.18695
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.36265
+      },
+      {
+        "id": "R034",
+        "cluster": 4,
+        "score": 0.30786
+      }
+    ]
+  },
+  "Q071": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15904,
+      "1": 0.13287,
+      "2": 0.40823,
+      "3": 0.20065,
+      "4": 0.09921
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.30119
+      },
+      {
+        "id": "R036",
+        "cluster": 2,
+        "score": 0.29073
+      }
+    ]
+  },
+  "Q072": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.21954,
+      "1": 0.13373,
+      "2": 0.32935,
+      "3": 0.21885,
+      "4": 0.09851
+    },
+    "rules": [
+      {
+        "id": "R037",
+        "cluster": 2,
+        "score": 0.3353
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.29104
+      }
+    ]
+  },
+  "Q073": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15397,
+      "1": 0.13563,
+      "2": 0.41493,
+      "3": 0.20085,
+      "4": 0.09462
+    },
+    "rules": [
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.43836
+      },
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.34236
+      }
+    ]
+  },
+  "Q074": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15923,
+      "1": 0.13459,
+      "2": 0.40595,
+      "3": 0.20068,
+      "4": 0.09955
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.29686
+      },
+      {
+        "id": "R036",
+        "cluster": 2,
+        "score": 0.28654
+      }
+    ]
+  },
+  "Q075": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.22125,
+      "1": 0.13376,
+      "2": 0.32896,
+      "3": 0.21757,
+      "4": 0.09846
+    },
+    "rules": [
+      {
+        "id": "R037",
+        "cluster": 2,
+        "score": 0.34097
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.29596
+      }
+    ]
+  },
+  "Q076": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15524,
+      "1": 0.13655,
+      "2": 0.41037,
+      "3": 0.20275,
+      "4": 0.09509
+    },
+    "rules": [
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.44221
+      },
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.34536
+      }
+    ]
+  },
+  "Q077": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15904,
+      "1": 0.13287,
+      "2": 0.40823,
+      "3": 0.20065,
+      "4": 0.09921
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.30119
+      },
+      {
+        "id": "R036",
+        "cluster": 2,
+        "score": 0.29073
+      }
+    ]
+  },
+  "Q078": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      0,
+      3
+    ],
+    "probabilities": {
+      "0": 0.22029,
+      "1": 0.13374,
+      "2": 0.32876,
+      "3": 0.21865,
+      "4": 0.09856
+    },
+    "rules": [
+      {
+        "id": "R037",
+        "cluster": 2,
+        "score": 0.33399
+      },
+      {
+        "id": "R017",
+        "cluster": 3,
+        "score": 0.2899
+      }
+    ]
+  },
+  "Q079": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.1574,
+      "1": 0.1394,
+      "2": 0.40689,
+      "3": 0.20066,
+      "4": 0.09564
+    },
+    "rules": [
+      {
+        "id": "R038",
+        "cluster": 2,
+        "score": 0.43444
+      },
+      {
+        "id": "R003",
+        "cluster": 2,
+        "score": 0.3393
+      }
+    ]
+  },
+  "Q080": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      2,
+      3,
+      0
+    ],
+    "probabilities": {
+      "0": 0.15872,
+      "1": 0.13467,
+      "2": 0.40782,
+      "3": 0.19949,
+      "4": 0.09929
+    },
+    "rules": [
+      {
+        "id": "R018",
+        "cluster": 3,
+        "score": 0.29433
+      },
+      {
+        "id": "R036",
+        "cluster": 2,
+        "score": 0.28937
+      }
+    ]
+  },
+  "Q081": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.42907,
+      "1": 0.14642,
+      "2": 0.19059,
+      "3": 0.13845,
+      "4": 0.09548
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.54041
+      },
+      {
+        "id": "R041",
+        "cluster": 0,
+        "score": 0.52948
+      }
+    ]
+  },
+  "Q082": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.4293,
+      "1": 0.14656,
+      "2": 0.19018,
+      "3": 0.13847,
+      "4": 0.09549
+    },
+    "rules": [
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.53841
+      },
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.5335
+      }
+    ]
+  },
+  "Q083": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.4293,
+      "1": 0.14656,
+      "2": 0.19018,
+      "3": 0.13847,
+      "4": 0.09549
+    },
+    "rules": [
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.53841
+      },
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.5335
+      }
+    ]
+  },
+  "Q084": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.43365,
+      "1": 0.14283,
+      "2": 0.19047,
+      "3": 0.13777,
+      "4": 0.09528
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.54107
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.53621
+      }
+    ]
+  },
+  "Q085": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.42792,
+      "1": 0.14688,
+      "2": 0.19073,
+      "3": 0.13879,
+      "4": 0.09567
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.53289
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.5281
+      }
+    ]
+  },
+  "Q086": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.42877,
+      "1": 0.14677,
+      "2": 0.1904,
+      "3": 0.13851,
+      "4": 0.09554
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.53625
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.53143
+      }
+    ]
+  },
+  "Q087": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.43228,
+      "1": 0.14276,
+      "2": 0.19205,
+      "3": 0.13765,
+      "4": 0.09527
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.54171
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.53684
+      }
+    ]
+  },
+  "Q088": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.42666,
+      "1": 0.14703,
+      "2": 0.19165,
+      "3": 0.1389,
+      "4": 0.09576
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.53289
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.5281
+      }
+    ]
+  },
+  "Q089": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.41502,
+      "1": 0.15073,
+      "2": 0.19596,
+      "3": 0.14107,
+      "4": 0.09722
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.51803
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.5129
+      }
+    ]
+  },
+  "Q090": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.41316,
+      "1": 0.15303,
+      "2": 0.19689,
+      "3": 0.14007,
+      "4": 0.09685
+    },
+    "rules": [
+      {
+        "id": "R042",
+        "cluster": 0,
+        "score": 0.51671
+      },
+      {
+        "id": "R044",
+        "cluster": 0,
+        "score": 0.51155
+      }
+    ]
+  },
+  "Q091": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.34615,
+      "1": 0.15126,
+      "2": 0.27416,
+      "3": 0.13968,
+      "4": 0.08875
+    },
+    "rules": [
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.42574
+      },
+      {
+        "id": "R046",
+        "cluster": 0,
+        "score": 0.40946
+      }
+    ]
+  },
+  "Q092": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.35009,
+      "1": 0.14671,
+      "2": 0.2685,
+      "3": 0.14501,
+      "4": 0.08968
+    },
+    "rules": [
+      {
+        "id": "R047",
+        "cluster": 0,
+        "score": 0.4271
+      },
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.39985
+      }
+    ]
+  },
+  "Q093": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.35584,
+      "1": 0.14908,
+      "2": 0.26897,
+      "3": 0.13724,
+      "4": 0.08887
+    },
+    "rules": [
+      {
+        "id": "R048",
+        "cluster": 0,
+        "score": 0.4464
+      },
+      {
+        "id": "R047",
+        "cluster": 0,
+        "score": 0.41636
+      }
+    ]
+  },
+  "Q094": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      3
+    ],
+    "probabilities": {
+      "0": 0.34751,
+      "1": 0.14305,
+      "2": 0.27367,
+      "3": 0.14581,
+      "4": 0.08996
+    },
+    "rules": [
+      {
+        "id": "R048",
+        "cluster": 0,
+        "score": 0.39986
+      },
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.38918
+      }
+    ]
+  },
+  "Q095": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.3503,
+      "1": 0.14722,
+      "2": 0.2682,
+      "3": 0.14475,
+      "4": 0.08953
+    },
+    "rules": [
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.41916
+      },
+      {
+        "id": "R046",
+        "cluster": 0,
+        "score": 0.40071
+      }
+    ]
+  },
+  "Q096": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.345,
+      "1": 0.14678,
+      "2": 0.27713,
+      "3": 0.1415,
+      "4": 0.08958
+    },
+    "rules": [
+      {
+        "id": "R047",
+        "cluster": 0,
+        "score": 0.4138
+      },
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.39596
+      }
+    ]
+  },
+  "Q097": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.34417,
+      "1": 0.14744,
+      "2": 0.27923,
+      "3": 0.13998,
+      "4": 0.08918
+    },
+    "rules": [
+      {
+        "id": "R048",
+        "cluster": 0,
+        "score": 0.41673
+      },
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.39013
+      }
+    ]
+  },
+  "Q098": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      3
+    ],
+    "probabilities": {
+      "0": 0.34753,
+      "1": 0.14286,
+      "2": 0.27464,
+      "3": 0.14534,
+      "4": 0.08964
+    },
+    "rules": [
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.39536
+      },
+      {
+        "id": "R047",
+        "cluster": 0,
+        "score": 0.39379
+      }
+    ]
+  },
+  "Q099": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.35121,
+      "1": 0.14709,
+      "2": 0.26812,
+      "3": 0.14431,
+      "4": 0.08927
+    },
+    "rules": [
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.42283
+      },
+      {
+        "id": "R046",
+        "cluster": 0,
+        "score": 0.40422
+      }
+    ]
+  },
+  "Q100": {
+    "library_size": 50,
+    "cluster_count": 5,
+    "selected_clusters": [
+      0,
+      2,
+      1
+    ],
+    "probabilities": {
+      "0": 0.35377,
+      "1": 0.14515,
+      "2": 0.27474,
+      "3": 0.13781,
+      "4": 0.08853
+    },
+    "rules": [
+      {
+        "id": "R047",
+        "cluster": 0,
+        "score": 0.44118
+      },
+      {
+        "id": "R050",
+        "cluster": 0,
+        "score": 0.41011
+      }
+    ]
+  }
+}

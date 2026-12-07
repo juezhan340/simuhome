@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="996" viewBox="0 0 1600 996">
+<title>MiCU材料编号与执行流程对齐图</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="996" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">核对前四组答案，再加移除／交换两组：共六组×128题</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">S08读取独立预期→S09比较回答；S10另加两组重新作答并评分，六组共768次作答。</text>
+<rect x="32" y="108" width="756" height="257" rx="14" fill="#eaf1ff" stroke="#becddd" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">S08｜读取⑥测试题保存的expected</text>
+<text x="54" y="186" font-size="22" font-weight="400" fill="#24374d">本题：test_light_max_00_1。</text>
+<text x="54" y="222" font-size="22" font-weight="400" fill="#24374d">题目独立预期expected：</text>
+<text x="54" y="253" font-size="22" font-weight="400" fill="#24374d">{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="54" y="289" font-size="22" font-weight="400" fill="#24374d">来源：target_room=客厅→dev_905→light_1上限10；intent=max。</text>
+<text x="54" y="325" font-size="22" font-weight="400" fill="#24374d">expected在S01出题时已冻结，只供评分。</text>
+<rect x="812" y="108" width="756" height="257" rx="14" fill="#e7f4ed" stroke="#becddd" stroke-width="2"/>
+<text x="834" y="144" font-size="28" font-weight="700" fill="#24374d">S07结果｜读取模型实际生成的回答</text>
+<text x="834" y="186" font-size="22" font-weight="400" fill="#24374d">前四组各保存128条回答，本例四组的brightness参数如下：</text>
+<text x="834" y="222" font-size="22" font-weight="400" fill="#24374d">原模型／完整：dev_624、100；原模型／token：dev_905、6。</text>
+<text x="834" y="258" font-size="22" font-weight="400" fill="#24374d">训练后／完整：dev_905、10；训练后／token：dev_905、10。</text>
+<text x="834" y="294" font-size="22" font-weight="400" fill="#24374d">完整JSON见上一图S07；本次没有HA设备执行或状态回读。</text>
+<path d="M800 365V395" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="401" width="1536" height="194" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="437" font-size="28" font-weight="700" fill="#24374d">S09｜外围Python程序严格比较：格式、字段、参数类型和值</text>
+<text x="54" y="478" font-size="24" font-weight="400" fill="#24374d">先检查JSON与device、action、value字段，再与expected逐项比较：dev_905、brightness、整数10。</text>
+<text x="54" y="516" font-size="24" font-weight="400" fill="#24374d">前四组通过数依次为48/128、2/128、128/128、128/128，分组顺序同上一图S07。</text>
+<text x="54" y="554" font-size="24" font-weight="400" fill="#24374d">每题每组只答一次，不将正确答案反馈模型修正；⑤验证材料不混入这128题。</text>
+<path d="M800 595V625" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="631" width="1536" height="341" rx="14" fill="#eeedfb" stroke="#c7c1df" stroke-width="2"/>
+<text x="54" y="667" font-size="28" font-weight="700" fill="#24374d">S10｜另加第5、6组：训练后模型各重新回答同一批128题</text>
+<text x="54" y="708" font-size="24" font-weight="400" fill="#24374d">第5组移除规格：拿掉规格信息，生成新回答，仍与原题独立预期比较；通过94/128。</text>
+<text x="54" y="746" font-size="24" font-weight="400" fill="#24374d">第6组交换规格token：同一需求、设备ID与当前状态不变，交换同类规格token；标准答案随新规格重算。</text>
+<text x="54" y="784" font-size="24" font-weight="400" fill="#24374d">本例客厅dev_905从&lt;spec_token_7&gt;改用&lt;spec_token_1&gt;，相当于使用light_0能力，亮度上限从10变为100。</text>
+<text x="54" y="822" font-size="24" font-weight="400" fill="#24374d">交换后独立预期：{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:100}；实际输出：{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value</text>
+<text x="54" y="855" font-size="24" font-weight="400" fill="#24374d">&quot;:100}。</text>
+<text x="54" y="893" font-size="24" font-weight="400" fill="#24374d">第6组按新预期通过128/128；72题应改变参数，72题全部跟随正确。与原答案仍匹配56/128。</text>
+<text x="54" y="931" font-size="24" font-weight="400" fill="#24374d">前四组512次＋新增两组256次＝六组768次；所有组都使用材料⑥的同一批128题。</text>
+</g></svg>

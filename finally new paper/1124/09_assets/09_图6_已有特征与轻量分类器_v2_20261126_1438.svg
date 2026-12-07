@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="365" viewBox="0 0 820 365">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#536983"/></marker></defs>
+<rect width="820" height="365" fill="#f7f9fc"/>
+<text x="20" y="32" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1c2e48">4.4｜已有数值特征 → 线性分类头 → 标签</text>
+<text x="20" y="61" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">以下用逻辑回归举例；小MLP可换成多层计算，但输入输出关系相同。</text>
+<rect x="20" y="90" width="205" height="164" rx="11" fill="#fff" stroke="#b5c6da" stroke-width="1.5"/>
+<text x="34" y="119" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="700" fill="#1c2e48">特征向量 x</text>
+<text x="34" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">x₁：规则资料需求</text>
+<text x="34" y="176" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">x₂：上下文缺项</text>
+<text x="34" y="203" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">x₃：剩余预算</text>
+<text x="34" y="230" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">来源：已有状态／提取</text>
+<rect x="260" y="90" width="315" height="164" rx="11" fill="#e7f4ec" stroke="#8dbba0" stroke-width="1.5"/>
+<text x="274" y="119" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="700" fill="#1c2e48">小分类器内部</text>
+<text x="274" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">z = w₁x₁ + w₂x₂ + w₃x₃ + b</text>
+<text x="274" y="176" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">p = sigmoid(z)</text>
+<text x="274" y="203" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">w、b：离线训练学到的参数</text>
+<text x="274" y="230" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">p：DEEP分类得分</text>
+<rect x="615" y="90" width="185" height="164" rx="11" fill="#f0eafa" stroke="#af9bd6" stroke-width="1.5"/>
+<text x="629" y="119" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="700" fill="#1c2e48">阈值判定</text>
+<text x="629" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">p ≥ 阈值 → DEEP</text>
+<text x="629" y="176" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">p &lt; 阈值 → FAST</text>
+<text x="629" y="203" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">之后只需选路径</text>
+<path d="M225 172H260" fill="none" stroke="#536983" stroke-width="2" marker-end="url(#a)"/>
+<path d="M575 172H615" fill="none" stroke="#536983" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="292" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#1c2e48">训练：历史特征x＋实际适合的模式标签y → 更新w、b；在线固定参数计算。</text>
+<text x="20" y="323" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#536983">特征已存在时分类很轻；若还需编码器或LLM提取特征，应计入完整成本。</text>
+<text x="20" y="350" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">RouteLLM支持表示＋分类头；这里的具体特征与两模式标签仍是项目候选。</text>
+</svg>

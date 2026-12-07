@@ -1,0 +1,18 @@
+{
+  "6_arch": {
+    "svg": "6_Harmony_论文整体架构_v2_20261205_230759.svg",
+    "png": "6_Harmony_论文整体架构_v2_20261205_230759_preview.png"
+  },
+  "6_plan": {
+    "svg": "6_Harmony_M01记忆与规划_v2_20261205_230759.svg",
+    "png": "6_Harmony_M01记忆与规划_v2_20261205_230759_preview.png"
+  },
+  "6_execute": {
+    "svg": "6_Harmony_M01命令修正与执行_v2_20261205_230759.svg",
+    "png": "6_Harmony_M01命令修正与执行_v2_20261205_230759_preview.png"
+  },
+  "6_grade": {
+    "svg": "6_Harmony_M01独立验收与干预_v2_20261205_230759.svg",
+    "png": "6_Harmony_M01独立验收与干预_v2_20261205_230759_preview.png"
+  }
+}

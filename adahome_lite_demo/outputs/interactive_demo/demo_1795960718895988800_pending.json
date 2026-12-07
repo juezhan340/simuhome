@@ -1,0 +1,84 @@
+{
+  "command": "我想准备看电影了，帮我弄一下。",
+  "world": {
+    "living_room_light": {
+      "status": "off"
+    },
+    "bedroom_light": {
+      "status": "off"
+    },
+    "living_room_heater": {
+      "status": "off"
+    },
+    "bedroom_heater": {
+      "status": "off"
+    },
+    "living_room_ac": {
+      "status": "off"
+    },
+    "bedroom_ac": {
+      "status": "off"
+    },
+    "living_room_television": {
+      "status": "on"
+    },
+    "coffee_maker": {
+      "status": "off"
+    },
+    "air_purifier": {
+      "status": "off"
+    },
+    "bedroom_blinds": {
+      "status": "off"
+    },
+    "robot_vacuum": {
+      "status": "off"
+    },
+    "front_door_lock": {
+      "status": "off"
+    }
+  },
+  "intent": "movie night",
+  "extraction": {
+    "text": "{\"core_intent\":\"movie night\"}",
+    "meta": {
+      "label": "demo_1795960718895988800_extract",
+      "seconds": 0.1704,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "retrieval": {
+    "hit": true,
+    "selected": [
+      {
+        "id": 1,
+        "similarity": 0.9999999999999996,
+        "day": 20786.582354983482,
+        "weight": 0.9999837175282217
+      }
+    ],
+    "probabilities": {
+      "living_room_television": 1.0,
+      "living_room_light": 0.0
+    }
+  },
+  "generation": null,
+  "action": {
+    "living_room_television": {
+      "status": "on"
+    },
+    "living_room_light": {
+      "status": "off"
+    }
+  },
+  "consumed": true,
+  "decision": "reject"
+}

@@ -1,0 +1,2263 @@
+{
+  "sequence": "movie_night_temporary",
+  "mode": "none",
+  "pattern": "temporary",
+  "turns": [
+    {
+      "turn": 1,
+      "day": 1,
+      "command": "电影之夜，把家里调成影院的感觉。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_01_classify1",
+              "seconds": 0.188,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 148,
+                "total_tokens": 155,
+                "prompt_tokens_details": {
+                  "cached_tokens": 26
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: set to cinema mode\nAction: {\"living_room_light\":{\"status\":\"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_01_plan1",
+              "seconds": 0.4358,
+              "usage": {
+                "completion_tokens": 19,
+                "prompt_tokens": 409,
+                "total_tokens": 428,
+                "prompt_tokens_details": {
+                  "cached_tokens": 393
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "set to cinema mode",
+              "draft_words": 4,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "set to cinema mode",
+          "draft_words": 4,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.6238,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 26,
+          "total_tokens": 583
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 2,
+      "day": 2,
+      "command": "准备看电影，让环境更有观影氛围。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_02_classify1",
+              "seconds": 0.2741,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 147,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_02_plan1",
+              "seconds": 0.4279,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 408,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 390
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "Turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "Turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.702,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 29,
+          "total_tokens": 584
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 3,
+      "day": 3,
+      "command": "营造观影氛围，像在影院一样。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_03_classify1",
+              "seconds": 0.2151,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 147,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_03_plan1",
+              "seconds": 0.5039,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 408,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 390
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.719,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 29,
+          "total_tokens": 584
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 4,
+      "day": 4,
+      "command": "电影之夜，让家里适合看片。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_04_classify1",
+              "seconds": 0.2151,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 147,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_04_plan1",
+              "seconds": 0.5073,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 408,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 394
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "Turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "Turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.7224,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 29,
+          "total_tokens": 584
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 5,
+      "day": 5,
+      "command": "准备看电影，把氛围调到观影状态。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_05_classify1",
+              "seconds": 0.1787,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 148,
+                "total_tokens": 155,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_05_plan1",
+              "seconds": 0.4797,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 409,
+                "total_tokens": 431,
+                "prompt_tokens_details": {
+                  "cached_tokens": 393
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.6584,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 29,
+          "total_tokens": 586
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 6,
+      "day": 6,
+      "command": "营造观影氛围，让家里有影院感。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_06_classify1",
+              "seconds": 0.1516,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 148,
+                "total_tokens": 155,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_06_plan1",
+              "seconds": 0.4843,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 409,
+                "total_tokens": 431,
+                "prompt_tokens_details": {
+                  "cached_tokens": 394
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "Turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "Turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.6359,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 29,
+          "total_tokens": 586
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 7,
+      "day": 7,
+      "command": "电影之夜，让环境适合看片。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_07_classify1",
+              "seconds": 0.2015,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 147,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_07_plan1",
+              "seconds": 0.5595,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 408,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 394
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "Turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "Turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.761,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 29,
+          "total_tokens": 584
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "on"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "changed": [
+          "living_room_television",
+          "living_room_light"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 8,
+      "day": 8,
+      "command": "准备看电影，把家里调成观影模式。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "DIRECT",
+        "cod": false,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"DIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_08_classify1",
+              "seconds": 0.268,
+              "usage": {
+                "completion_tokens": 6,
+                "prompt_tokens": 148,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 129
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "DIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "{\"living_room_television\":{\"status\":\"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_08_plan1",
+              "seconds": 0.2888,
+              "usage": {
+                "completion_tokens": 11,
+                "prompt_tokens": 368,
+                "total_tokens": 379,
+                "prompt_tokens_details": {
+                  "cached_tokens": 367
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": null,
+              "draft_words": 0,
+              "action": {
+                "living_room_television": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": null,
+          "draft_words": 0,
+          "action": {
+            "living_room_television": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.5568,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 516,
+          "completion_tokens": 17,
+          "total_tokens": 533
+        }
+      },
+      "proposed_action": {
+        "living_room_television": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": true,
+      "feedback": {
+        "decision": "approve",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 9,
+      "day": 9,
+      "command": "营造观影氛围，像准备看片一样。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_09_classify1",
+              "seconds": 0.2156,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 148,
+                "total_tokens": 155,
+                "prompt_tokens_details": {
+                  "cached_tokens": 133
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_09_plan1",
+              "seconds": 0.4917,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 409,
+                "total_tokens": 431,
+                "prompt_tokens_details": {
+                  "cached_tokens": 390
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.7073,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 29,
+          "total_tokens": 586
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 10,
+      "day": 10,
+      "command": "电影之夜，让家里更有影院气氛。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_10_classify1",
+              "seconds": 0.1755,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 147,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 133
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_10_plan1",
+              "seconds": 0.4491,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 408,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 390
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "Turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "Turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.6246,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 29,
+          "total_tokens": 584
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 11,
+      "day": 11,
+      "command": "准备看电影，让环境贴合观影。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_11_classify1",
+              "seconds": 0.1961,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 147,
+                "total_tokens": 154,
+                "prompt_tokens_details": {
+                  "cached_tokens": 146
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_11_plan1",
+              "seconds": 0.4678,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 408,
+                "total_tokens": 430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 390
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.6639,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 29,
+          "total_tokens": 584
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    },
+    {
+      "turn": 12,
+      "day": 12,
+      "command": "营造观影氛围，让家里适合电影之夜。",
+      "mode": "none",
+      "core_intent": null,
+      "extraction": null,
+      "retrieval": {
+        "hit": false,
+        "reason": "无记忆对照"
+      },
+      "generation": {
+        "strategy": "adaptive",
+        "category": "INDIRECT",
+        "cod": true,
+        "route_attempts": [
+          {
+            "text": "{\"category\":\"INDIRECT\"}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_12_classify1",
+              "seconds": 0.2103,
+              "usage": {
+                "completion_tokens": 7,
+                "prompt_tokens": 148,
+                "total_tokens": 155,
+                "prompt_tokens_details": {
+                  "cached_tokens": 133
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "category": "INDIRECT"
+          }
+        ],
+        "plan_attempts": [
+          {
+            "text": "Draft: Turn on living_room_light\nAction: {\"living_room_light\": {\"status\": \"on\"}}",
+            "meta": {
+              "label": "pref_movie_night_temporary_none_12_plan1",
+              "seconds": 0.4401,
+              "usage": {
+                "completion_tokens": 22,
+                "prompt_tokens": 409,
+                "total_tokens": 431,
+                "prompt_tokens_details": {
+                  "cached_tokens": 390
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "parsed": {
+              "draft": "Turn on living_room_light",
+              "draft_words": 5,
+              "action": {
+                "living_room_light": {
+                  "status": "on"
+                }
+              }
+            }
+          }
+        ],
+        "plan": {
+          "draft": "Turn on living_room_light",
+          "draft_words": 5,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            }
+          }
+        },
+        "error": null,
+        "seconds": 0.6504,
+        "calls": 2,
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 29,
+          "total_tokens": 586
+        }
+      },
+      "proposed_action": {
+        "living_room_light": {
+          "status": "on"
+        }
+      },
+      "proposal_correct_before_feedback": false,
+      "feedback": {
+        "decision": "correct",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      "execution": {
+        "before": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "off"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "after": {
+          "living_room_light": {
+            "status": "off"
+          },
+          "bedroom_light": {
+            "status": "off"
+          },
+          "living_room_heater": {
+            "status": "off"
+          },
+          "bedroom_heater": {
+            "status": "off"
+          },
+          "living_room_ac": {
+            "status": "off"
+          },
+          "bedroom_ac": {
+            "status": "off"
+          },
+          "living_room_television": {
+            "status": "on"
+          },
+          "coffee_maker": {
+            "status": "off"
+          },
+          "air_purifier": {
+            "status": "off"
+          },
+          "bedroom_blinds": {
+            "status": "off"
+          },
+          "robot_vacuum": {
+            "status": "off"
+          },
+          "front_door_lock": {
+            "status": "off"
+          }
+        },
+        "actions": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "changed": [
+          "living_room_television"
+        ]
+      },
+      "executed_matches_feedback": true
+    }
+  ],
+  "proposal_correct": 1,
+  "post_feedback_executed": 12
+}

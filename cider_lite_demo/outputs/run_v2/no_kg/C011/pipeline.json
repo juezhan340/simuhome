@@ -1,0 +1,1199 @@
+{
+  "mode": "no_kg",
+  "question": "我想在客厅放松一下，帮我弄个舒服的环境。",
+  "intent": {
+    "is_query": false,
+    "goal_driven": true,
+    "context_required": false,
+    "target_explicit": false,
+    "action_explicit": true,
+    "target_types": [
+      "ac",
+      "light"
+    ],
+    "room": "living",
+    "goal": "在客厅创造一个舒适的环境"
+  },
+  "predicted_category": "c",
+  "evidence": {
+    "devices": [
+      {
+        "id": "living.light",
+        "type": "light",
+        "room": "living",
+        "state": {
+          "power": false,
+          "brightness": 30,
+          "color_temp": 4000
+        },
+        "fields": {
+          "power": "bool",
+          "brightness": [
+            0,
+            100
+          ],
+          "color_temp": [
+            1500,
+            6500
+          ]
+        }
+      },
+      {
+        "id": "living.ac",
+        "type": "ac",
+        "room": "living",
+        "state": {
+          "power": false,
+          "temperature": 26
+        },
+        "fields": {
+          "power": "bool",
+          "temperature": [
+            16,
+            30
+          ]
+        }
+      },
+      {
+        "id": "living.heater",
+        "type": "heater",
+        "room": "living",
+        "state": {
+          "power": true
+        },
+        "fields": {
+          "power": "bool"
+        }
+      },
+      {
+        "id": "living.window",
+        "type": "window",
+        "room": "living",
+        "state": {
+          "open": false
+        },
+        "fields": {
+          "open": "bool"
+        }
+      },
+      {
+        "id": "living.blind",
+        "type": "blind",
+        "room": "living",
+        "state": {
+          "open": false
+        },
+        "fields": {
+          "open": "bool"
+        }
+      },
+      {
+        "id": "living.purifier",
+        "type": "purifier",
+        "room": "living",
+        "state": {
+          "power": false
+        },
+        "fields": {
+          "power": "bool"
+        }
+      },
+      {
+        "id": "living.tv",
+        "type": "tv",
+        "room": "living",
+        "state": {
+          "power": true,
+          "volume": 25
+        },
+        "fields": {
+          "power": "bool",
+          "volume": [
+            0,
+            100
+          ]
+        }
+      },
+      {
+        "id": "living.sensor",
+        "type": "sensor",
+        "room": "living",
+        "state": {
+          "temperature": 26,
+          "pm10": 25
+        },
+        "fields": {
+          "temperature": [
+            -30,
+            60
+          ],
+          "pm10": [
+            0,
+            1000
+          ]
+        }
+      }
+    ],
+    "context": {
+      "user": {
+        "id": "demo_user",
+        "room": "living",
+        "focus": "living.tv"
+      },
+      "environment": {
+        "outdoor_temperature": 22,
+        "outdoor_pm10": 20
+      }
+    },
+    "rules": [],
+    "retrieval": {
+      "hops": 0,
+      "knowledge_enabled": false,
+      "mode": "flat_device_catalogue",
+      "room": "living"
+    }
+  },
+  "plans": [
+    {
+      "actions": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "op": "set",
+          "value": true
+        },
+        {
+          "device": "living.light",
+          "field": "brightness",
+          "op": "set",
+          "value": 50
+        },
+        {
+          "device": "living.light",
+          "field": "color_temp",
+          "op": "set",
+          "value": 3000
+        },
+        {
+          "device": "living.ac",
+          "field": "power",
+          "op": "set",
+          "value": true
+        },
+        {
+          "device": "living.ac",
+          "field": "temperature",
+          "op": "set",
+          "value": 26
+        },
+        {
+          "device": "living.heater",
+          "field": "power",
+          "op": "set",
+          "value": false
+        },
+        {
+          "device": "living.window",
+          "field": "open",
+          "op": "set",
+          "value": false
+        },
+        {
+          "device": "living.blind",
+          "field": "open",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "op": "set",
+          "value": true
+        },
+        {
+          "device": "living.light",
+          "field": "brightness",
+          "op": "set",
+          "value": 70
+        },
+        {
+          "device": "living.light",
+          "field": "color_temp",
+          "op": "set",
+          "value": 2700
+        },
+        {
+          "device": "living.ac",
+          "field": "power",
+          "op": "set",
+          "value": true
+        },
+        {
+          "device": "living.ac",
+          "field": "temperature",
+          "op": "set",
+          "value": 26
+        },
+        {
+          "device": "living.heater",
+          "field": "power",
+          "op": "set",
+          "value": false
+        },
+        {
+          "device": "living.window",
+          "field": "open",
+          "op": "set",
+          "value": false
+        },
+        {
+          "device": "living.blind",
+          "field": "open",
+          "op": "set",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "valid": true,
+      "world": {
+        "devices": {
+          "living.light": {
+            "id": "living.light",
+            "type": "light",
+            "room": "living",
+            "state": {
+              "power": true,
+              "brightness": 50,
+              "color_temp": 3000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "bedroom.light": {
+            "id": "bedroom.light",
+            "type": "light",
+            "room": "bedroom",
+            "state": {
+              "power": true,
+              "brightness": 60,
+              "color_temp": 4000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "study.light": {
+            "id": "study.light",
+            "type": "light",
+            "room": "study",
+            "state": {
+              "power": false,
+              "brightness": 20,
+              "color_temp": 4000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "hall.light": {
+            "id": "hall.light",
+            "type": "light",
+            "room": "hall",
+            "state": {
+              "power": false,
+              "brightness": 10,
+              "color_temp": 4000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "living.ac": {
+            "id": "living.ac",
+            "type": "ac",
+            "room": "living",
+            "state": {
+              "power": true,
+              "temperature": 26
+            },
+            "fields": {
+              "power": "bool",
+              "temperature": [
+                16,
+                30
+              ]
+            }
+          },
+          "bedroom.ac": {
+            "id": "bedroom.ac",
+            "type": "ac",
+            "room": "bedroom",
+            "state": {
+              "power": false,
+              "temperature": 25
+            },
+            "fields": {
+              "power": "bool",
+              "temperature": [
+                16,
+                30
+              ]
+            }
+          },
+          "living.heater": {
+            "id": "living.heater",
+            "type": "heater",
+            "room": "living",
+            "state": {
+              "power": false
+            },
+            "fields": {
+              "power": "bool"
+            }
+          },
+          "living.window": {
+            "id": "living.window",
+            "type": "window",
+            "room": "living",
+            "state": {
+              "open": false
+            },
+            "fields": {
+              "open": "bool"
+            }
+          },
+          "bedroom.window": {
+            "id": "bedroom.window",
+            "type": "window",
+            "room": "bedroom",
+            "state": {
+              "open": false
+            },
+            "fields": {
+              "open": "bool"
+            }
+          },
+          "living.blind": {
+            "id": "living.blind",
+            "type": "blind",
+            "room": "living",
+            "state": {
+              "open": false
+            },
+            "fields": {
+              "open": "bool"
+            }
+          },
+          "living.purifier": {
+            "id": "living.purifier",
+            "type": "purifier",
+            "room": "living",
+            "state": {
+              "power": false
+            },
+            "fields": {
+              "power": "bool"
+            }
+          },
+          "living.tv": {
+            "id": "living.tv",
+            "type": "tv",
+            "room": "living",
+            "state": {
+              "power": true,
+              "volume": 25
+            },
+            "fields": {
+              "power": "bool",
+              "volume": [
+                0,
+                100
+              ]
+            }
+          },
+          "hall.camera": {
+            "id": "hall.camera",
+            "type": "camera",
+            "room": "hall",
+            "state": {
+              "power": false
+            },
+            "fields": {
+              "power": "bool"
+            }
+          },
+          "hall.lock": {
+            "id": "hall.lock",
+            "type": "lock",
+            "room": "hall",
+            "state": {
+              "locked": false
+            },
+            "fields": {
+              "locked": "bool"
+            }
+          },
+          "living.sensor": {
+            "id": "living.sensor",
+            "type": "sensor",
+            "room": "living",
+            "state": {
+              "temperature": 26,
+              "pm10": 25
+            },
+            "fields": {
+              "temperature": [
+                -30,
+                60
+              ],
+              "pm10": [
+                0,
+                1000
+              ]
+            }
+          }
+        },
+        "user": {
+          "id": "demo_user",
+          "room": "living",
+          "focus": "living.tv"
+        },
+        "environment": {
+          "outdoor_temperature": 22,
+          "outdoor_pm10": 20
+        },
+        "preferences": {
+          "normal_living_brightness": 37,
+          "morning_living_temperature": 24,
+          "last_study_brightness": 63,
+          "relax": {
+            "brightness": 25,
+            "color_temp": 2700,
+            "tv_volume": 12
+          },
+          "movie": {
+            "brightness": 15,
+            "blind_open": false
+          },
+          "energy_saving": true
+        }
+      },
+      "observations": [],
+      "events": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "before": false,
+          "after": true
+        },
+        {
+          "device": "living.light",
+          "field": "brightness",
+          "before": 30,
+          "after": 50
+        },
+        {
+          "device": "living.light",
+          "field": "color_temp",
+          "before": 4000,
+          "after": 3000
+        },
+        {
+          "device": "living.ac",
+          "field": "power",
+          "before": false,
+          "after": true
+        },
+        {
+          "device": "living.ac",
+          "field": "temperature",
+          "before": 26,
+          "after": 26
+        },
+        {
+          "device": "living.heater",
+          "field": "power",
+          "before": true,
+          "after": false
+        },
+        {
+          "device": "living.window",
+          "field": "open",
+          "before": false,
+          "after": false
+        },
+        {
+          "device": "living.blind",
+          "field": "open",
+          "before": false,
+          "after": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "world": {
+        "devices": {
+          "living.light": {
+            "id": "living.light",
+            "type": "light",
+            "room": "living",
+            "state": {
+              "power": true,
+              "brightness": 70,
+              "color_temp": 2700
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "bedroom.light": {
+            "id": "bedroom.light",
+            "type": "light",
+            "room": "bedroom",
+            "state": {
+              "power": true,
+              "brightness": 60,
+              "color_temp": 4000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "study.light": {
+            "id": "study.light",
+            "type": "light",
+            "room": "study",
+            "state": {
+              "power": false,
+              "brightness": 20,
+              "color_temp": 4000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "hall.light": {
+            "id": "hall.light",
+            "type": "light",
+            "room": "hall",
+            "state": {
+              "power": false,
+              "brightness": 10,
+              "color_temp": 4000
+            },
+            "fields": {
+              "power": "bool",
+              "brightness": [
+                0,
+                100
+              ],
+              "color_temp": [
+                1500,
+                6500
+              ]
+            }
+          },
+          "living.ac": {
+            "id": "living.ac",
+            "type": "ac",
+            "room": "living",
+            "state": {
+              "power": true,
+              "temperature": 26
+            },
+            "fields": {
+              "power": "bool",
+              "temperature": [
+                16,
+                30
+              ]
+            }
+          },
+          "bedroom.ac": {
+            "id": "bedroom.ac",
+            "type": "ac",
+            "room": "bedroom",
+            "state": {
+              "power": false,
+              "temperature": 25
+            },
+            "fields": {
+              "power": "bool",
+              "temperature": [
+                16,
+                30
+              ]
+            }
+          },
+          "living.heater": {
+            "id": "living.heater",
+            "type": "heater",
+            "room": "living",
+            "state": {
+              "power": false
+            },
+            "fields": {
+              "power": "bool"
+            }
+          },
+          "living.window": {
+            "id": "living.window",
+            "type": "window",
+            "room": "living",
+            "state": {
+              "open": false
+            },
+            "fields": {
+              "open": "bool"
+            }
+          },
+          "bedroom.window": {
+            "id": "bedroom.window",
+            "type": "window",
+            "room": "bedroom",
+            "state": {
+              "open": false
+            },
+            "fields": {
+              "open": "bool"
+            }
+          },
+          "living.blind": {
+            "id": "living.blind",
+            "type": "blind",
+            "room": "living",
+            "state": {
+              "open": false
+            },
+            "fields": {
+              "open": "bool"
+            }
+          },
+          "living.purifier": {
+            "id": "living.purifier",
+            "type": "purifier",
+            "room": "living",
+            "state": {
+              "power": false
+            },
+            "fields": {
+              "power": "bool"
+            }
+          },
+          "living.tv": {
+            "id": "living.tv",
+            "type": "tv",
+            "room": "living",
+            "state": {
+              "power": true,
+              "volume": 25
+            },
+            "fields": {
+              "power": "bool",
+              "volume": [
+                0,
+                100
+              ]
+            }
+          },
+          "hall.camera": {
+            "id": "hall.camera",
+            "type": "camera",
+            "room": "hall",
+            "state": {
+              "power": false
+            },
+            "fields": {
+              "power": "bool"
+            }
+          },
+          "hall.lock": {
+            "id": "hall.lock",
+            "type": "lock",
+            "room": "hall",
+            "state": {
+              "locked": false
+            },
+            "fields": {
+              "locked": "bool"
+            }
+          },
+          "living.sensor": {
+            "id": "living.sensor",
+            "type": "sensor",
+            "room": "living",
+            "state": {
+              "temperature": 26,
+              "pm10": 25
+            },
+            "fields": {
+              "temperature": [
+                -30,
+                60
+              ],
+              "pm10": [
+                0,
+                1000
+              ]
+            }
+          }
+        },
+        "user": {
+          "id": "demo_user",
+          "room": "living",
+          "focus": "living.tv"
+        },
+        "environment": {
+          "outdoor_temperature": 22,
+          "outdoor_pm10": 20
+        },
+        "preferences": {
+          "normal_living_brightness": 37,
+          "morning_living_temperature": 24,
+          "last_study_brightness": 63,
+          "relax": {
+            "brightness": 25,
+            "color_temp": 2700,
+            "tv_volume": 12
+          },
+          "movie": {
+            "brightness": 15,
+            "blind_open": false
+          },
+          "energy_saving": true
+        }
+      },
+      "observations": [],
+      "events": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "before": false,
+          "after": true
+        },
+        {
+          "device": "living.light",
+          "field": "brightness",
+          "before": 30,
+          "after": 70
+        },
+        {
+          "device": "living.light",
+          "field": "color_temp",
+          "before": 4000,
+          "after": 2700
+        },
+        {
+          "device": "living.ac",
+          "field": "power",
+          "before": false,
+          "after": true
+        },
+        {
+          "device": "living.ac",
+          "field": "temperature",
+          "before": 26,
+          "after": 26
+        },
+        {
+          "device": "living.heater",
+          "field": "power",
+          "before": true,
+          "after": false
+        },
+        {
+          "device": "living.window",
+          "field": "open",
+          "before": false,
+          "after": false
+        },
+        {
+          "device": "living.blind",
+          "field": "open",
+          "before": false,
+          "after": false
+        }
+      ]
+    }
+  ],
+  "selected_index": 0,
+  "result": {
+    "valid": true,
+    "world": {
+      "devices": {
+        "living.light": {
+          "id": "living.light",
+          "type": "light",
+          "room": "living",
+          "state": {
+            "power": true,
+            "brightness": 50,
+            "color_temp": 3000
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ],
+            "color_temp": [
+              1500,
+              6500
+            ]
+          }
+        },
+        "bedroom.light": {
+          "id": "bedroom.light",
+          "type": "light",
+          "room": "bedroom",
+          "state": {
+            "power": true,
+            "brightness": 60,
+            "color_temp": 4000
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ],
+            "color_temp": [
+              1500,
+              6500
+            ]
+          }
+        },
+        "study.light": {
+          "id": "study.light",
+          "type": "light",
+          "room": "study",
+          "state": {
+            "power": false,
+            "brightness": 20,
+            "color_temp": 4000
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ],
+            "color_temp": [
+              1500,
+              6500
+            ]
+          }
+        },
+        "hall.light": {
+          "id": "hall.light",
+          "type": "light",
+          "room": "hall",
+          "state": {
+            "power": false,
+            "brightness": 10,
+            "color_temp": 4000
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ],
+            "color_temp": [
+              1500,
+              6500
+            ]
+          }
+        },
+        "living.ac": {
+          "id": "living.ac",
+          "type": "ac",
+          "room": "living",
+          "state": {
+            "power": true,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "id": "bedroom.ac",
+          "type": "ac",
+          "room": "bedroom",
+          "state": {
+            "power": false,
+            "temperature": 25
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.heater": {
+          "id": "living.heater",
+          "type": "heater",
+          "room": "living",
+          "state": {
+            "power": false
+          },
+          "fields": {
+            "power": "bool"
+          }
+        },
+        "living.window": {
+          "id": "living.window",
+          "type": "window",
+          "room": "living",
+          "state": {
+            "open": false
+          },
+          "fields": {
+            "open": "bool"
+          }
+        },
+        "bedroom.window": {
+          "id": "bedroom.window",
+          "type": "window",
+          "room": "bedroom",
+          "state": {
+            "open": false
+          },
+          "fields": {
+            "open": "bool"
+          }
+        },
+        "living.blind": {
+          "id": "living.blind",
+          "type": "blind",
+          "room": "living",
+          "state": {
+            "open": false
+          },
+          "fields": {
+            "open": "bool"
+          }
+        },
+        "living.purifier": {
+          "id": "living.purifier",
+          "type": "purifier",
+          "room": "living",
+          "state": {
+            "power": false
+          },
+          "fields": {
+            "power": "bool"
+          }
+        },
+        "living.tv": {
+          "id": "living.tv",
+          "type": "tv",
+          "room": "living",
+          "state": {
+            "power": true,
+            "volume": 25
+          },
+          "fields": {
+            "power": "bool",
+            "volume": [
+              0,
+              100
+            ]
+          }
+        },
+        "hall.camera": {
+          "id": "hall.camera",
+          "type": "camera",
+          "room": "hall",
+          "state": {
+            "power": false
+          },
+          "fields": {
+            "power": "bool"
+          }
+        },
+        "hall.lock": {
+          "id": "hall.lock",
+          "type": "lock",
+          "room": "hall",
+          "state": {
+            "locked": false
+          },
+          "fields": {
+            "locked": "bool"
+          }
+        },
+        "living.sensor": {
+          "id": "living.sensor",
+          "type": "sensor",
+          "room": "living",
+          "state": {
+            "temperature": 26,
+            "pm10": 25
+          },
+          "fields": {
+            "temperature": [
+              -30,
+              60
+            ],
+            "pm10": [
+              0,
+              1000
+            ]
+          }
+        }
+      },
+      "user": {
+        "id": "demo_user",
+        "room": "living",
+        "focus": "living.tv"
+      },
+      "environment": {
+        "outdoor_temperature": 22,
+        "outdoor_pm10": 20
+      },
+      "preferences": {
+        "normal_living_brightness": 37,
+        "morning_living_temperature": 24,
+        "last_study_brightness": 63,
+        "relax": {
+          "brightness": 25,
+          "color_temp": 2700,
+          "tv_volume": 12
+        },
+        "movie": {
+          "brightness": 15,
+          "blind_open": false
+        },
+        "energy_saving": true
+      }
+    },
+    "observations": [],
+    "events": [
+      {
+        "device": "living.light",
+        "field": "power",
+        "before": false,
+        "after": true
+      },
+      {
+        "device": "living.light",
+        "field": "brightness",
+        "before": 30,
+        "after": 50
+      },
+      {
+        "device": "living.light",
+        "field": "color_temp",
+        "before": 4000,
+        "after": 3000
+      },
+      {
+        "device": "living.ac",
+        "field": "power",
+        "before": false,
+        "after": true
+      },
+      {
+        "device": "living.ac",
+        "field": "temperature",
+        "before": 26,
+        "after": 26
+      },
+      {
+        "device": "living.heater",
+        "field": "power",
+        "before": true,
+        "after": false
+      },
+      {
+        "device": "living.window",
+        "field": "open",
+        "before": false,
+        "after": false
+      },
+      {
+        "device": "living.blind",
+        "field": "open",
+        "before": false,
+        "after": false
+      }
+    ]
+  },
+  "selection": {
+    "selected_index": 0,
+    "reason": "更柔和的光线和适宜的温度更适合放松环境。"
+  }
+}

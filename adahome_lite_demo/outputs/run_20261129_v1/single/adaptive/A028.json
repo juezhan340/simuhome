@@ -1,0 +1,168 @@
+{
+  "id": "A028",
+  "command": "我出门了，家里帮我照看一下。",
+  "gold_category": "AMBIGUOUS",
+  "strategy": "adaptive",
+  "generation": {
+    "strategy": "adaptive",
+    "category": "INDIRECT",
+    "cod": true,
+    "route_attempts": [
+      {
+        "text": "{\"category\":\"INDIRECT\"}",
+        "meta": {
+          "label": "adaptive_A028_classify1",
+          "seconds": 0.3287,
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 147,
+            "total_tokens": 154,
+            "prompt_tokens_details": {
+              "cached_tokens": 129
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "category": "INDIRECT"
+      }
+    ],
+    "plan_attempts": [
+      {
+        "text": "Draft: lock front_door_lock\nAction: {\"front_door_lock\":{\"status\":\"on\"}}",
+        "meta": {
+          "label": "adaptive_A028_plan1",
+          "seconds": 0.5423,
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 408,
+            "total_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 391
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": "lock front_door_lock",
+          "draft_words": 4,
+          "action": {
+            "front_door_lock": {
+              "status": "on"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": "lock front_door_lock",
+      "draft_words": 4,
+      "action": {
+        "front_door_lock": {
+          "status": "on"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 0.871,
+    "calls": 2,
+    "usage": {
+      "prompt_tokens": 555,
+      "completion_tokens": 26,
+      "total_tokens": 581
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": true,
+    "targets_met": true,
+    "unrelated_changes": {},
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "on"
+        }
+      },
+      "actions": {
+        "front_door_lock": {
+          "status": "on"
+        }
+      },
+      "changed": [
+        "front_door_lock"
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1460" viewBox="0 0 1440 1460">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52647b"/></marker></defs>
+<rect width="1440" height="1460" fill="#f6f8fc"/>
+<text x="40" y="52" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="30" font-weight="700" fill="#172a45">4.4原理｜已有特征接小分类器，怎样训练、怎样决定模式</text>
+<text x="40" y="88" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#52647b">RouteLLM支持“表示＋分类头”的结构；下图手工／状态特征与FAST／DEEP标签属于本项目候选。</text>
+<rect x="40" y="130" width="400" height="180" rx="15" fill="#fff" stroke="#b9c8db" stroke-width="2"/>
+<text x="62" y="169" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">输入与现有状态</text>
+<text x="62" y="210" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">请求、当前对话阶段、家庭能力</text>
+<text x="62" y="244" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">已知信息缺项、剩余时间</text>
+<rect x="495" y="130" width="905" height="180" rx="15" fill="#eaf3ff" stroke="#84aee5" stroke-width="2"/>
+<text x="517" y="169" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">① 特征提取：把可用信息变成数值向量 x</text>
+<text x="517" y="210" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">示例字段：规则资料需求、上下文缺项、任务阶段、时间预算</text>
+<text x="517" y="244" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">可以来自规则或既有状态；若调用LLM提取，其成本也要计入。</text>
+<path d="M440 220 H495" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="40" y="373" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="25" font-weight="700" fill="#172a45">离线训练：学习“哪些特征对应哪种模式更有效”</text>
+<rect x="40" y="408" width="420" height="190" rx="15" fill="#fff" stroke="#b9c8db" stroke-width="2"/>
+<text x="62" y="447" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">历史样本与两模式运行结果</text>
+<text x="62" y="488" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">同一请求分别运行FAST、DEEP</text>
+<text x="62" y="522" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">记录正确性、用时和可用工具</text>
+<text x="62" y="556" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">保留当时的特征向量 x</text>
+<rect x="510" y="408" width="420" height="190" rx="15" fill="#fff4dc" stroke="#d5b267" stroke-width="2"/>
+<text x="532" y="447" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">② 构造监督标签 y</text>
+<text x="532" y="488" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">FAST正确且及时 → 优先FAST</text>
+<text x="532" y="522" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">仅DEEP可行 → DEEP</text>
+<text x="532" y="556" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">两者均失败 → 不当作DEEP正例</text>
+<rect x="980" y="408" width="420" height="190" rx="15" fill="#e7f4ec" stroke="#86bb99" stroke-width="2"/>
+<text x="1002" y="447" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">③ 训练小分类器</text>
+<text x="1002" y="488" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">输入x与标签y，学习参数 W</text>
+<text x="1002" y="522" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">可用逻辑回归／小MLP／树模型</text>
+<text x="1002" y="556" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">得到可用于在线推断的分类器</text>
+<path d="M460 505 H510" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M930 505 H980" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="40" y="673" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="25" font-weight="700" fill="#172a45">在线推断：已有特征向量 → 小分类器 → 分数 → 模式</text>
+<rect x="40" y="710" width="350" height="170" rx="15" fill="#eaf3ff" stroke="#84aee5" stroke-width="2"/>
+<text x="62" y="749" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">新请求的同类特征 x</text>
+<text x="62" y="790" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">使用与训练相同的字段与顺序</text>
+<text x="62" y="824" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">检查缺失项及当前工具能力</text>
+<rect x="445" y="710" width="400" height="170" rx="15" fill="#e7f4ec" stroke="#86bb99" stroke-width="2"/>
+<text x="467" y="749" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">④ 小分类器 fW(x)</text>
+<text x="467" y="790" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">读取训练得到的参数 W</text>
+<text x="467" y="824" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">不生成长文本，直接计算分数</text>
+<rect x="900" y="710" width="500" height="170" rx="15" fill="#f0eafa" stroke="#ad97d4" stroke-width="2"/>
+<text x="922" y="749" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">⑤ 阈值决策</text>
+<text x="922" y="790" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">例：DEEP分数0.82 ≥ 阈值0.60</text>
+<text x="922" y="824" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">本例选择DEEP；数值仅作演示</text>
+<path d="M390 795 H445" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M845 795 H900" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1190 598 V650 H645 V710" fill="none" stroke="#52647b" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#a)"/>
+<text x="915" y="647" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#52647b">训练参数传入在线分类器</text>
+<rect x="160" y="960" width="1120" height="130" rx="15" fill="#fff" stroke="#98add0" stroke-width="2"/>
+<text x="182" y="999" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">⑥ Harness绑定profile，主模型执行任务</text>
+<text x="182" y="1040" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">选择器本身只作决策；家居推理与工具执行仍由主模型和Harness完成。</text>
+<text x="182" y="1074" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">若必需工具不在FAST能力内，可先确定性选择DEEP，无需让分类器猜。</text>
+<path d="M1150 880 V920 H720 V960" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="1160" width="1360" height="112" rx="15" fill="#fff4dc" stroke="#d5b267" stroke-width="2"/>
+<text x="62" y="1199" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">为什么可能轻量，以及什么时候不轻量</text>
+<text x="62" y="1240" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">已有特征可复用时，额外成本主要是小分类器计算；</text>
+<text x="62" y="1274" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">若还需BERT编码器或LLM抽取特征，必须连同这些计算一起评价。</text>
+<rect x="40" y="1325" width="1360" height="95" rx="15" fill="#edf1f7" stroke="#cbd5e1" stroke-width="2"/>
+<text x="62" y="1364" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">原文证据与项目适配的界线</text>
+<text x="62" y="1405" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">RouteLLM原设定是强弱模型路由；本图改为两profile与上述特征，效果尚待验证。</text>
+</svg>

@@ -1,0 +1,624 @@
+{
+  "id": "Q079",
+  "family": "mode_branch",
+  "family_label": "模式切换加读数分支",
+  "variant": 8,
+  "contract": {
+    "family": "mode_branch",
+    "variant": 8,
+    "split": "question",
+    "distractor": "switch.easy9_coffee",
+    "at": "07:36",
+    "interval": 67,
+    "mode": "input_select.easy9_mode",
+    "to": "home",
+    "sensor": "sensor.easy9_humidity",
+    "target": "switch.easy9_dehumidifier",
+    "threshold": 75
+  },
+  "world_id": "easy9",
+  "world": {
+    "entities": {
+      "sensor.easy9_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy9_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy9_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy9_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy9_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy9_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy9_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy9_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy9_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy9_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "requirements": "仅当家庭模式（input_select.easy9_mode）新切换为home时，读取卧室湿度（sensor.easy9_humidity）；读数严格大于75则对卧室除湿机（switch.easy9_dehumidifier）调用turn_on，否则调用turn_off，每次切换只调用一次；初始已有该模式或传感器单独变化不触发。其他设备不动，不发送通知。",
+  "test_scenarios": [
+    {
+      "name": "above",
+      "initial": {
+        "input_select.easy9_mode": "guest",
+        "sensor.easy9_humidity": "76"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "76",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "on",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_on",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "76",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "on",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_on",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "equal",
+      "initial": {
+        "input_select.easy9_mode": "guest",
+        "sensor.easy9_humidity": "75"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "75",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_off",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "75",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_off",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "below",
+      "initial": {
+        "input_select.easy9_mode": "guest",
+        "sensor.easy9_humidity": "74"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "74",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_off",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "74",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_off",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sensor_change_only",
+      "initial": {
+        "input_select.easy9_mode": "home",
+        "sensor.easy9_humidity": "74"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "sensor.easy9_humidity": "76"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "76",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": []
+        }
+      ]
+    },
+    {
+      "name": "initial_mode",
+      "initial": {
+        "input_select.easy9_mode": "home",
+        "sensor.easy9_humidity": "76"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {},
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "76",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": []
+        }
+      ]
+    },
+    {
+      "name": "second_branch",
+      "initial": {
+        "input_select.easy9_mode": "guest",
+        "sensor.easy9_humidity": "76"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "76",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "on",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_on",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "states": {
+            "input_select.easy9_mode": "guest",
+            "sensor.easy9_humidity": "74"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "74",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "on",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "guest"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_on",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        },
+        {
+          "time": 3,
+          "states": {
+            "input_select.easy9_mode": "home"
+          },
+          "expected_states": {
+            "sensor.easy9_air": "25",
+            "sensor.easy9_temperature": "23",
+            "sensor.easy9_study_temperature": "24",
+            "sensor.easy9_humidity": "74",
+            "switch.easy9_purifier": "off",
+            "switch.easy9_fan": "off",
+            "switch.easy9_heater": "on",
+            "switch.easy9_dehumidifier": "off",
+            "switch.easy9_irrigation": "off",
+            "switch.easy9_tv": "on",
+            "switch.easy9_coffee": "on",
+            "light.easy9_hall": "off",
+            "light.easy9_night": "on",
+            "binary_sensor.easy9_door": "off",
+            "binary_sensor.easy9_motion": "off",
+            "input_select.easy9_mode": "home"
+          },
+          "expected_calls": [
+            [
+              1,
+              "switch",
+              "turn_on",
+              "switch.easy9_dehumidifier"
+            ],
+            [
+              3,
+              "switch",
+              "turn_off",
+              "switch.easy9_dehumidifier"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "accepted": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "question": "当家庭模式（input_select.easy9_mode）新切换为home时，读取卧室湿度（sensor.easy9_humidity）；若读数严格大于75，则对卧室除湿机（switch.easy9_dehumidifier）调用turn_on，否则调用turn_off，每次切换只调用一次；初始已有该模式或传感器单独变化不触发；其他设备不动，不发送通知。",
+        "requirements_echo": "仅当家庭模式（input_select.easy9_mode）新切换为home时，读取卧室湿度（sensor.easy9_humidity）；读数严格大于75则对卧室除湿机（switch.easy9_dehumidifier）调用turn_on，否则调用turn_off，每次切换只调用一次；初始已有该模式或传感器单独变化不触发。其他设备不动，不发送通知。"
+      },
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "thinking_enabled": false,
+        "reasoning_chars": 0,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 211,
+          "completion_tokens": 180,
+          "total_tokens": 391,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 211
+        },
+        "seconds": 2.3318,
+        "raw_call": "raw_calls/build_Q079_a1_1.json",
+        "timings": {},
+        "max_tokens_requested": 2200
+      },
+      "semantic_review": {
+        "response": {
+          "approved": true,
+          "issues": []
+        },
+        "model": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "thinking_enabled": false,
+          "reasoning_chars": 0,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 10,
+            "total_tokens": 282,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 272
+          },
+          "seconds": 1.942,
+          "raw_call": "raw_calls/review_Q079_a1_1.json",
+          "timings": {},
+          "max_tokens_requested": 2200
+        }
+      }
+    }
+  ],
+  "prompt": {
+    "system": "你编写智能家居任务，只返回JSON对象。不重复：每个信息只出现一次，不汇报步骤，不用emoji。返回question和requirements_echo两个字符串。question用自然中文准确完整表达输入要求，不增删约束，不写代码或标准答案；保留实体ID、阈值、时间、模式值和标签。requirements_echo原样复制输入要求。不要写成抽象模块说明。",
+    "user": "写一条独立可理解的家庭用户需求指令。\n完整要求：仅当家庭模式（input_select.easy9_mode）新切换为home时，读取卧室湿度（sensor.easy9_humidity）；读数严格大于75则对卧室除湿机（switch.easy9_dehumidifier）调用turn_on，否则调用turn_off，每次切换只调用一次；初始已有该模式或传感器单独变化不触发。其他设备不动，不发送通知。"
+  },
+  "question": "当家庭模式（input_select.easy9_mode）新切换为home时，读取卧室湿度（sensor.easy9_humidity）；若读数严格大于75，则对卧室除湿机（switch.easy9_dehumidifier）调用turn_on，否则调用turn_off，每次切换只调用一次；初始已有该模式或传感器单独变化不触发；其他设备不动，不发送通知。",
+  "pattern": "mode_branch",
+  "taxonomy": "easy_moderate"
+}

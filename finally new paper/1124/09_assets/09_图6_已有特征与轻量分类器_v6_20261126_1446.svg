@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#566d87"/></marker></defs>
+<rect width="900" height="420" fill="#f7f9fc"/>
+<text x="20" y="32" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#20324b">4.4｜训练例子：用标注样本教会一个小分类器</text>
+<text x="20" y="61" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">演示特征x＝(目标数，条件数，对话引用数)；下列标签仅为流程示例，尚未训练。</text>
+<rect x="20" y="95" width="310" height="213" rx="11" fill="#fff4dc" stroke="#d6b677" stroke-width="1.5"/>
+<text x="34" y="125" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324b">① 整理样本与监督标签</text>
+<text x="34" y="160" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">关卧室灯：(1,0,0) → FAST</text>
+<text x="34" y="189" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">关客厅和卧室灯：(2,0,0) → FAST</text>
+<text x="34" y="218" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">若太冷，按刚才设置调空调</text>
+<text x="34" y="247" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">(1,1,1) → DEEP</text>
+<text x="34" y="276" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">每条都保留对应特征x和标签y</text>
+<rect x="365" y="95" width="225" height="213" rx="11" fill="#eaf3ff" stroke="#8eafe0" stroke-width="1.5"/>
+<text x="379" y="125" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324b">② 训练小分类器</text>
+<text x="379" y="160" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">用x预测分类得分</text>
+<text x="379" y="189" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">与监督标签y比较</text>
+<text x="379" y="218" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">计算损失，更新W、b</text>
+<text x="379" y="247" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">反复使用训练样本</text>
+<text x="379" y="276" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">得到固定的分类参数</text>
+<rect x="625" y="95" width="255" height="213" rx="11" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.5"/>
+<text x="639" y="125" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324b">③ 判断新请求</text>
+<text x="639" y="160" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">“关书房灯和客厅灯”</text>
+<text x="639" y="189" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">提取特征x＝(2,0,0)</text>
+<text x="639" y="218" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">固定参数计算得分与标签</text>
+<text x="639" y="247" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">本例期望：FAST</text>
+<text x="639" y="276" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">尚未实际测试</text>
+<path d="M330 195H365" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M590 195H625" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="350" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#20324b">实际标签应由FAST／DEEP的完成结果与耗时构造；有条件或多轮引用，不必然就选DEEP。</text>
+<text x="20" y="384" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">本图只演示“样本→学习参数→新请求分类”；这三个特征是否足够、效果如何，仍需验证。</text>
+</svg>

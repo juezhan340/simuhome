@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": true,
+    "action_explicit": true,
+    "target_types": [
+      "light"
+    ],
+    "room": "bedroom",
+    "goal": "查询卧室灯的色温数值"
+  },
+  "predicted_category": "d"
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<title>第二次相同电影指令：读取已确认偏好并拒绝执行</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:18px}.code{font-family:Consolas,monospace;font-size:20px}.arrow{stroke:#8195ab;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker></defs>
+<rect width="1200" height="700" fill="#f5f7fb"/>
+<text x="35" y="45" class="title">第二次请求：复用同一流程，②b命中偏好历史后跳过③④</text>
+<text x="35" y="81" class="small">仍输入“我想准备看电影了，帮我弄一下。”；电视已on、客厅灯已off，数据库已有1条反馈。</text>
+<rect x="35" y="113" width="510" height="146" rx="14" fill="#edf6f1" stroke="#b0cfbe"/>
+<text x="57" y="151" class="head">②a 提取核心意图</text>
+<text x="57" y="194" class="code">{"core_intent":"movie night"}</text>
+<text x="57" y="231" class="body">模型本次只做了这一次提取调用。</text>
+<path d="M545 187H644" class="arrow"/>
+<rect x="655" y="113" width="510" height="146" rx="14" fill="#eaf1fb" stroke="#bacde4"/>
+<text x="677" y="151" class="head">②b 检索偏好历史</text>
+<text x="677" y="194" class="body">命中1条：电视on概率1、灯on概率0。</text>
+<text x="677" y="231" class="body">②c 加权预测设备状态</text>
+<path d="M910 259V290H600V310" class="arrow"/>
+<rect x="35" y="321" width="1130" height="111" rx="14" fill="#f0effc" stroke="#c8c1e7"/>
+<text x="57" y="360" class="head">⑤ 检查动作提议：电视on、客厅灯off</text>
+<text x="57" y="401" class="body">②c形成动作提议；本轮跳过③④，进入⑤⑥。</text>
+<path d="M600 432V465" class="arrow"/>
+<rect x="35" y="476" width="1130" height="111" rx="14" fill="#fff3e8" stroke="#dfc3a7"/>
+<text x="57" y="515" class="head">⑥ 确认、纠正或拒绝提议：本次reject，不进入⑦⑧</text>
+<text x="57" y="556" class="body">电视保持on、客厅灯保持off；数据库仍为1条反馈，待确认提议已消费，不能重复确认。</text>
+<text x="35" y="632" class="small">这里并没有第二次把关闭的电视打开；验收重点是“读取历史、产生提议、拒绝后不执行也不学习”。</text>
+<text x="35" y="666" class="small">本图是独立CLI验收记录；正式72轮偏好序列在文档第3章另行汇总，不与这两次交互混作同一次运行。</text>
+</svg>

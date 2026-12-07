@@ -1,0 +1,38 @@
+{
+  "living_room_light": {
+    "status": "off"
+  },
+  "bedroom_light": {
+    "status": "off"
+  },
+  "living_room_heater": {
+    "status": "off"
+  },
+  "bedroom_heater": {
+    "status": "off"
+  },
+  "living_room_ac": {
+    "status": "off"
+  },
+  "bedroom_ac": {
+    "status": "off"
+  },
+  "living_room_television": {
+    "status": "on"
+  },
+  "coffee_maker": {
+    "status": "off"
+  },
+  "air_purifier": {
+    "status": "off"
+  },
+  "bedroom_blinds": {
+    "status": "off"
+  },
+  "robot_vacuum": {
+    "status": "off"
+  },
+  "front_door_lock": {
+    "status": "off"
+  }
+}

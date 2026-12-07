@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": true,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": true,
+    "action_explicit": false,
+    "target_types": [
+      "light"
+    ],
+    "room": "living",
+    "goal": "询问书房当前灯光亮度"
+  },
+  "predicted_category": "e"
+}

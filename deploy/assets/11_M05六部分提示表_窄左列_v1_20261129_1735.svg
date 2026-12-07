@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="811" viewBox="0 0 1080 811">
+<title>M05：system三部分与user三部分，窄左列提示表</title>
+<desc>左列80像素，右列1000像素，左侧标签分行；右侧摘自Q001的实际提示。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#20344b}.body{font-size:17px}.label{font-size:14px;font-weight:600;fill:#294969}.head{font-size:17px;font-weight:700}.grid{stroke:#c5d2df;stroke-width:1;fill:none}</style>
+<rect width="1080" height="811" fill="#fff"/>
+<rect width="1080" height="42" fill="#e3ebf4"/>
+<text class="head" x="40" y="27" text-anchor="middle">组成</text>
+<text class="head" x="96" y="27">Q001实际提示中的代表性内容</text>
+<path d="M0 42H1080" class="grid"/>
+<rect x="0" y="42" width="80" height="96" fill="#edf3ff"/><rect x="80" y="42" width="1000" height="96" fill="#ffffff"/>
+<text class="label" x="40" y="75" text-anchor="middle">system</text>
+<text class="label" x="40" y="95" text-anchor="middle">① 输出</text>
+<text class="label" x="40" y="115" text-anchor="middle">格式</text>
+<text class="body" x="96" y="70" xml:space="preserve">只返回JSON对象，不加Markdown。</text>
+<text class="body" x="96" y="96" xml:space="preserve">字段：name（短名称）、trigger（对象）、script（Python脚本字符串）、</text>
+<text class="body" x="96" y="122" xml:space="preserve">intent（一句话）、plan（字符串列表）。</text>
+<path d="M0 138H1080" class="grid"/>
+<rect x="0" y="138" width="80" height="144" fill="#edf3ff"/><rect x="80" y="138" width="1000" height="144" fill="#fafcff"/>
+<text class="label" x="40" y="195" text-anchor="middle">system</text>
+<text class="label" x="40" y="215" text-anchor="middle">② 脚本</text>
+<text class="label" x="40" y="235" text-anchor="middle">API</text>
+<text class="body" x="96" y="166" xml:space="preserve">hass.states.get(entity_id).state 是字符串。</text>
+<text class="body" x="96" y="192" xml:space="preserve">hass.services.call(domain,service,dict) 调用服务。</text>
+<text class="body" x="96" y="218" xml:space="preserve">switch/light 开放 turn_on/turn_off，参数 entity_id；notify.demo 使用字符串 message。</text>
+<text class="body" x="96" y="244" xml:space="preserve">还提供 devices、memory、event、home.weather()；脚本不定义函数、不 import、不 while。</text>
+<path d="M0 282H1080" class="grid"/>
+<rect x="0" y="282" width="80" height="86" fill="#edf3ff"/><rect x="80" y="282" width="1000" height="86" fill="#ffffff"/>
+<text class="label" x="40" y="310" text-anchor="middle">system</text>
+<text class="label" x="40" y="330" text-anchor="middle">③ 参考</text>
+<text class="label" x="40" y="350" text-anchor="middle">适配</text>
+<text class="body" x="96" y="310" xml:space="preserve">只根据用户需求执行。参考来自另一个家庭，参考实体ID、阈值和时间不能直接照搬；</text>
+<text class="body" x="96" y="336" xml:space="preserve">请适配当前家庭。</text>
+<path d="M0 368H1080" class="grid"/>
+<rect x="0" y="368" width="80" height="112" fill="#eef8f3"/><rect x="80" y="368" width="1000" height="112" fill="#fafcff"/>
+<text class="label" x="40" y="409" text-anchor="middle">user</text>
+<text class="label" x="40" y="429" text-anchor="middle">④ Q001</text>
+<text class="label" x="40" y="449" text-anchor="middle">需求</text>
+<text class="body" x="96" y="396" xml:space="preserve">用户需求：当客厅PM10空气质量 air quality（sensor.test1_pm10）新进入严格大于75区间时，</text>
+<text class="body" x="96" y="422" xml:space="preserve">仅当客厅净化器 purifier（switch.test1_purifier）为off才对客厅净化器 purifier</text>
+<text class="body" x="96" y="448" xml:space="preserve">（switch.test1_purifier）调用turn_on；加载时已在区间内不算新事件，其他设备不动。</text>
+<path d="M0 480H1080" class="grid"/>
+<rect x="0" y="480" width="80" height="136" fill="#eef8f3"/><rect x="80" y="480" width="1000" height="136" fill="#ffffff"/>
+<text class="label" x="40" y="533" text-anchor="middle">user</text>
+<text class="label" x="40" y="553" text-anchor="middle">⑤ 家庭</text>
+<text class="label" x="40" y="573" text-anchor="middle">上下文</text>
+<text class="body" x="96" y="508" xml:space="preserve">当前测试家庭的JSON，共29个实体；这里摘出两条实体的部分字段：</text>
+<text class="body" x="96" y="534" xml:space="preserve">&quot;sensor.test1_pm10&quot;: {&quot;state&quot;: &quot;25&quot;, &quot;domain&quot;: &quot;sensor&quot;}</text>
+<text class="body" x="96" y="560" xml:space="preserve">&quot;switch.test1_purifier&quot;: {&quot;state&quot;: &quot;off&quot;, &quot;tags&quot;: [&quot;air&quot;], &quot;domain&quot;: &quot;switch&quot;}</text>
+<text class="body" x="96" y="586" xml:space="preserve">实际还包含 name、attributes、其他设备、weather、memory 等字段。</text>
+<path d="M0 616H1080" class="grid"/>
+<rect x="0" y="616" width="80" height="194" fill="#eef8f3"/><rect x="80" y="616" width="1000" height="194" fill="#fafcff"/>
+<text class="label" x="40" y="698" text-anchor="middle">user</text>
+<text class="label" x="40" y="718" text-anchor="middle">⑥ 压缩</text>
+<text class="label" x="40" y="738" text-anchor="middle">参考</text>
+<text class="body" x="96" y="644" xml:space="preserve">两条参考各保留 description + trigger + script。下面摘第一条：</text>
+<text class="body" x="96" y="670" xml:space="preserve">description：客厅PM10新进入严格大于60区间且净化器关闭时，开启净化器。</text>
+<text class="body" x="96" y="696" xml:space="preserve">trigger：{&quot;kind&quot;:&quot;numeric_state&quot;,&quot;entity_id&quot;:&quot;sensor.ref_pm10&quot;,&quot;above&quot;:60}</text>
+<text class="body" x="96" y="722" xml:space="preserve">script：if hass.states.get('switch.ref_purifier').state == 'off':</text>
+<text class="body" x="96" y="748" xml:space="preserve">            hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_purifier'})</text>
+<text class="body" x="96" y="774" xml:space="preserve">第二条参考：模式切换到vacation后，在脚本中比较PM10是否大于80，再决定净化器开关。</text>
+<path d="M0 810H1080" class="grid"/>
+<path d="M80 0V810" class="grid"/><rect x=".5" y=".5" width="1079" height="810" class="grid"/>
+</svg>

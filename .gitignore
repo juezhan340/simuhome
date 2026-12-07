@@ -13,12 +13,29 @@
 !/context/
 !/deploy/
 !/ha_integration_sources/
+# 独立实现的HomeGenii轻量Demo及其复现记录。
+!/homegenii_lite_demo/
+# 轻量论文复现：代码、冻结数据和评测证据入库，模型与缓存留在本机。
+!/adahome_lite_demo/
+!/micu_token_demo/
+!/cider_lite_demo/
+!/harmony_lite_demo/
+!/sageproject/
+/sageproject/*
+!/sageproject/deepseek_demo/
 
 # 通用排除
 __pycache__/
 *.pyc
 .env
+.env.*
 .venv/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.onnx
 
 # 体积大、不入库的内容（source.md 里有登记）
 *.pdf
@@ -61,7 +78,19 @@ __pycache__/
 /related paper/
 /milocoproject/
 /homebenchproject/
-/sageproject/
+# SAGE官方源码和下载材料仍忽略；只放行上面的独立适配目录。
 /qixuancai_papers/
 /agent_program/
 /s5hesproject/
+
+# 复现运行时产物：日志、下载缓存与训练检查点不进入Git。
+/adahome_lite_demo/**/*.log
+/homegenii_lite_demo/**/*.log
+/micu_token_demo/**/*.log
+/cider_lite_demo/**/*.log
+/harmony_lite_demo/**/*.log
+/sageproject/deepseek_demo/**/*.log
+/sageproject/deepseek_demo/cache/
+/micu_token_demo/outputs/**/mapping/
+/micu_token_demo/outputs/**/qa/
+/micu_token_demo/outputs/**/task_train/

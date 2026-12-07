@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">家居任务反复从头推理又慢又不稳定，怎样复用知识并保留个性？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">分解—推导—精炼</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">任务拆成设备相关子任务</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">先形成带占位符的命令</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">再填入情境与偏好参数</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">分层任务记忆与复用</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">任务、子任务和命令关联</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">跨请求复用已有子任务</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">减少重复的大模型调用</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">设备无关偏好与审核</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">偏好表达成环境属性</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">在不同设备间适配参数</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">用户审查反馈更新记忆</text>
+</g></svg>

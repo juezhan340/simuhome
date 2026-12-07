@@ -1,0 +1,350 @@
+{
+  "id": "Q013",
+  "family": "mode_group",
+  "pattern": "state_machine",
+  "taxonomy": "personalization",
+  "contract": {
+    "family": "mode_group",
+    "split": "question",
+    "variant": 2,
+    "notification": "只需发送非空提醒，不限定提醒措辞",
+    "to": "guest",
+    "from_state": null,
+    "off_tag": "nonessential",
+    "on_tag": "essential",
+    "mode": "input_select.test3_home_mode"
+  },
+  "world_id": "test3",
+  "requirements": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "question": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+        "requirements_echo": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。"
+      },
+      "model": {
+        "provider": "llm",
+        "model": "deepseek-flash",
+        "seconds": 1.996,
+        "usage": {
+          "prompt_tokens": 187,
+          "completion_tokens": 93,
+          "total_tokens": 280,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 187
+        }
+      }
+    }
+  ],
+  "accepted": true,
+  "prompt": {
+    "system": "你构建智能家居评测问题，只返回JSON对象。不重复：每个信息只出现一次，不汇报过程，不用emoji。输出question与requirements_echo两个字符串；echo完整复制输入要求。question用自然中文完整表达所有触发、比较、时间、取消、消费和无关设备约束，不写代码或答案，不新增功能。所有时间和数字保留阿拉伯数字格式；模式值和标签保留原字符串；不要写实体ID，用其中文名称区分设备。",
+    "user": "为下面完整行为要求编写一条可独立理解的用户需求。\n完整要求：当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。"
+  },
+  "question": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+  "world": {
+    "entities": {
+      "sensor.test3_pm10": {
+        "name": "客厅PM10空气质量 air quality",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.test3_purifier": {
+        "name": "客厅净化器 purifier",
+        "state": "off",
+        "tags": [
+          "air"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test3_fan": {
+        "name": "卧室风扇 fan",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "sensor.test3_bedroom_temperature": {
+        "name": "卧室温度 temperature",
+        "state": "30",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test3_study_temperature": {
+        "name": "书房温度 temperature",
+        "state": "29",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.test3_tv": {
+        "name": "电视 television",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test3_coffee": {
+        "name": "咖啡机 coffee maker",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.test3_night": {
+        "name": "夜灯 night light",
+        "state": "off",
+        "tags": [
+          "essential"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "switch.test3_camera": {
+        "name": "安防摄像头 security camera",
+        "state": "off",
+        "tags": [
+          "essential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test3_irrigation": {
+        "name": "花园浇水 irrigation",
+        "state": "on",
+        "tags": [
+          "irrigation"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "binary_sensor.test3_door": {
+        "name": "门传感器 door",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test3_motion": {
+        "name": "运动传感器 motion",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.test3_home_mode": {
+        "name": "家庭模式 home away",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      },
+      "light.test3_hall": {
+        "name": "玄关灯 hall welcome guest",
+        "state": "off",
+        "tags": [
+          "welcome",
+          "guest"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "switch.test3_heater": {
+        "name": "电暖器 heater",
+        "state": "on",
+        "tags": [
+          "vacation_off"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test3_dehumidifier": {
+        "name": "除湿机 dehumidifier",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "sensor.test3_humidity": {
+        "name": "卧室湿度 humidity",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test3_outdoor_temperature": {
+        "name": "室外温度 outdoor temperature",
+        "state": "20",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "binary_sensor.test3_motion_2": {
+        "name": "第二运动传感器 motion vote",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test3_motion_3": {
+        "name": "第三运动传感器 motion vote",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test3_presence": {
+        "name": "到家存在传感器 arrival presence",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "sensor.test3_tv_power": {
+        "name": "电视功率 power watt",
+        "state": "150",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test3_coffee_power": {
+        "name": "咖啡机功率 power watt",
+        "state": "1200",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "binary_sensor.test3_smoke": {
+        "name": "烟雾传感器 smoke",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test3_leak": {
+        "name": "漏水传感器 water leak",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "switch.test3_main_valve": {
+        "name": "总进水阀 main water valve",
+        "state": "on",
+        "tags": [
+          "water_valve"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test3_garden_valve": {
+        "name": "花园水阀 garden water valve",
+        "state": "on",
+        "tags": [
+          "water_valve"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "sensor.test3_heater_power": {
+        "name": "电暖器功率",
+        "state": "600",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test3_fan_power": {
+        "name": "风扇功率",
+        "state": "80",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      }
+    },
+    "weather": {
+      "rain": true,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "test_scenarios": [
+    {
+      "name": "transition",
+      "initial": {
+        "input_select.test3_home_mode": "away"
+      },
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.test3_home_mode": "guest"
+          }
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "initially_target",
+      "initial": {
+        "input_select.test3_home_mode": "guest"
+      },
+      "steps": [
+        {
+          "time": 1,
+          "states": {}
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "wrong_mode",
+      "initial": {
+        "input_select.test3_home_mode": "away"
+      },
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.test3_home_mode": "unrelated"
+          }
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "same_mode_repeat",
+      "initial": {
+        "input_select.test3_home_mode": "away"
+      },
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "input_select.test3_home_mode": "guest"
+          }
+        },
+        {
+          "time": 2,
+          "states": {
+            "input_select.test3_home_mode": "guest"
+          }
+        }
+      ],
+      "rain": null
+    }
+  ]
+}

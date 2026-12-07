@@ -1,0 +1,64 @@
+{
+  "id": "A005",
+  "command": "我要开始专注学习了。",
+  "gold_category": "AMBIGUOUS",
+  "strategy": "always_cod",
+  "generation": {
+    "strategy": "always_cod",
+    "category": null,
+    "cod": true,
+    "route_attempts": [],
+    "plan_attempts": [
+      {
+        "text": "Draft: {\"bedroom_blinds\":{\"status\":\"on\"}}",
+        "meta": {
+          "label": "always_cod_A005_plan1",
+          "seconds": 0.3115,
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 405,
+            "total_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 270
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "必须使用Draft:短草稿 换行 Action:JSON格式"
+      },
+      {
+        "text": "Draft: {\"bedroom_blinds\":{\"status\":\"on\"}}",
+        "meta": {
+          "label": "always_cod_A005_plan2",
+          "seconds": 0.2893,
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 454,
+            "total_tokens": 467,
+            "prompt_tokens_details": {
+              "cached_tokens": 401
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "必须使用Draft:短草稿 换行 Action:JSON格式"
+      }
+    ],
+    "plan": null,
+    "error": "planning_constraints_failed",
+    "seconds": 0.6008,
+    "calls": 2,
+    "usage": {
+      "prompt_tokens": 859,
+      "completion_tokens": 26,
+      "total_tokens": 885
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": false,
+    "error": "Action必须为非空设备状态JSON对象"
+  }
+}

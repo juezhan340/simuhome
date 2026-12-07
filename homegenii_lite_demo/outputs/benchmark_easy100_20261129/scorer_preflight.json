@@ -1,0 +1,1207 @@
+{
+  "specifications": 150,
+  "scenarios": 630,
+  "mutants_rejected": 450,
+  "records": [
+    {
+      "family": "numeric_above",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 0,
+      "reference": true,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 1,
+      "reference": true,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 2,
+      "reference": true,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 3,
+      "reference": true,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 4,
+      "reference": true,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_above",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "numeric_below",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_action",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "state_gate",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 5,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_single",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_pair",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_group",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "mode_branch",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 6,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "interval_weather",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 3,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 0,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 1,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 2,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 3,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 4,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 5,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 6,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 7,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 8,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    },
+    {
+      "family": "time_mean",
+      "variant": 9,
+      "reference": false,
+      "scenarios": 4,
+      "good_passed": true,
+      "mutants_rejected": 3
+    }
+  ]
+}

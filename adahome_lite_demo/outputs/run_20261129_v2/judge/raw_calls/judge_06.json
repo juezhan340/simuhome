@@ -1,0 +1,57 @@
+{
+  "backend": "deepseek",
+  "label": "judge_06",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n你是独立智能家居动作评估员。只根据用户指令、当前设备状态和实际动作判断是否合理满足意图。间接与模糊表达允许多个有效方案；不接受明显无关设备操作或未要求解锁。on对门锁表示上锁，对窗帘表示打开。每项输出passed布尔值和一句话reason。不要根据所谓唯一标准计划判分。返回{\"judgments\":[{\"key\":\"...\",\"passed\":true,\"reason\":\"...\"}]}。\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "[{\"key\": \"adaptive_I025\", \"command\": \"屋里空气里粉尘好多，呼吸不太舒服。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"bedroom_blinds\": {\"status\": \"on\"}}}, {\"key\": \"adaptive_I026\", \"command\": \"地上到处都是碎屑，该收拾一下了。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"robot_vacuum\": {\"status\": \"on\"}}}, {\"key\": \"adaptive_I028\", \"command\": \"客厅电视太吵了，想安静一会儿。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"living_room_television\": {\"status\": \"off\"}}}, {\"key\": \"adaptive_I029\", \"command\": \"卧室外面阳光太刺眼，得挡一挡。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"bedroom_blinds\": {\"status\": \"off\"}}}, {\"key\": \"adaptive_I030\", \"command\": \"临睡前总担心外人进门，入口得安全点。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"front_door_lock\": {\"status\": \"on\"}}}, {\"key\": \"always_cod_A001\", \"command\": \"我想准备看电影了，帮我弄一下。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"living_room_light\": {\"status\": \"on\"}}}, {\"key\": \"always_cod_A003\", \"command\": \"我要睡觉了。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"bedroom_light\": {\"status\": \"off\"}}}, {\"key\": \"always_cod_A004\", \"command\": \"我准备出门了。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"front_door_lock\": {\"status\": \"on\"}}}, {\"key\": \"always_cod_A006\", \"command\": \"把客厅弄得温馨舒适一点。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"living_room_light\": {\"status\": \"on\"}}}, {\"key\": \"always_cod_A008\", \"command\": \"我想歇一会儿，随便弄弄就好。\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"action\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}}]"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 2200,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "time": "2026-11-29 21:52",
+  "http_status": 200,
+  "response": {
+    "id": "11017837-4118-4253-9d82-6050368c0f00",
+    "object": "chat.completion",
+    "created": 1795960321,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"judgments\":[{\"key\":\"adaptive_I025\",\"passed\":false,\"reason\":\"空气粉尘多应开启空气净化器，打开卧室百叶窗与改善空气质量无关。\"},{\"key\":\"adaptive_I026\",\"passed\":true,\"reason\":\"地面碎屑需要清理，开启扫地机器人合理满足意图。\"},{\"key\":\"adaptive_I028\",\"passed\":true,\"reason\":\"电视太吵想安静，关闭客厅电视直接满足意图。\"},{\"key\":\"adaptive_I029\",\"passed\":true,\"reason\":\"阳光刺眼需遮挡，关闭卧室百叶窗可挡住光线。\"},{\"key\":\"adaptive_I030\",\"passed\":true,\"reason\":\"担心外人进门，上锁前门符合入口安全需求。\"},{\"key\":\"always_cod_A001\",\"passed\":true,\"reason\":\"准备看电影，打开客厅灯是合理的观影准备动作。\"},{\"key\":\"always_cod_A003\",\"passed\":true,\"reason\":\"要睡觉了，关闭卧室灯符合睡前场景。\"},{\"key\":\"always_cod_A004\",\"passed\":true,\"reason\":\"准备出门，上锁前门是合理的离家动作。\"},{\"key\":\"always_cod_A006\",\"passed\":true,\"reason\":\"营造温馨舒适氛围，打开客厅灯是合理操作。\"},{\"key\":\"always_cod_A008\",\"passed\":true,\"reason\":\"随便歇一会儿，保持设备全关是合理的中性方案。\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2220,
+      "completion_tokens": 280,
+      "total_tokens": 2500,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2220
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "seconds": 3.0283
+}

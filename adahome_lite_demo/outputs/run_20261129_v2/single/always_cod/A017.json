@@ -1,0 +1,194 @@
+{
+  "id": "A017",
+  "command": "帮我进入工作状态吧。",
+  "gold_category": "AMBIGUOUS",
+  "strategy": "always_cod",
+  "generation": {
+    "strategy": "always_cod",
+    "category": null,
+    "cod": true,
+    "route_attempts": [],
+    "plan_attempts": [
+      {
+        "text": "Draft: Enter work mode\nAction: {}",
+        "meta": {
+          "label": "always_cod_A017_plan1",
+          "seconds": 0.2372,
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 405,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 390
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "Action必须为非空设备状态JSON对象"
+      },
+      {
+        "text": "Draft: Enter work mode\nAction: {\"living_room_light\": {\"status\": \"on\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_television\": {\"status\": \"on\"}, \"bedroom_blinds\": {\"status\": \"on\"}}",
+        "meta": {
+          "label": "always_cod_A017_plan2",
+          "seconds": 0.9392,
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 445,
+            "total_tokens": 500,
+            "prompt_tokens_details": {
+              "cached_tokens": 401
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": "Enter work mode",
+          "draft_words": 3,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            },
+            "bedroom_light": {
+              "status": "on"
+            },
+            "living_room_television": {
+              "status": "on"
+            },
+            "bedroom_blinds": {
+              "status": "on"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": "Enter work mode",
+      "draft_words": 3,
+      "action": {
+        "living_room_light": {
+          "status": "on"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 1.1764,
+    "calls": 2,
+    "usage": {
+      "prompt_tokens": 850,
+      "completion_tokens": 65,
+      "total_tokens": 915
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": false,
+    "targets_met": false,
+    "unrelated_changes": {},
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "on"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "actions": {
+        "living_room_light": {
+          "status": "on"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        }
+      },
+      "changed": [
+        "living_room_light"
+      ]
+    }
+  }
+}

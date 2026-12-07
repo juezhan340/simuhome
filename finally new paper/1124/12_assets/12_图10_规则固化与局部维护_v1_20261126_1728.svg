@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="218" viewBox="0 0 1040 218">
+<rect width="1040" height="218" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="8" width="1008" height="54" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="41" text-anchor="middle" font-size="20" fill="#17365c">成功控制怎样变成可维护自动化，后续小改又不破坏已有行为？</text>
+<path d="M520 62V82M180 82H860M180 82V101M520 82V101M860 82V101" fill="none" stroke="#879bb2" stroke-width="1.6"/>
+<rect x="20" y="101" width="320" height="102" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">从轨迹抽取持久规则</text>
+<text x="180" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">分清一次执行与长期意图</text>
+<text x="180" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">补齐触发和适用条件</text>
+<rect x="360" y="101" width="320" height="102" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">范围明确的局部修改</text>
+<text x="520" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">读取旧版本及用户改动</text>
+<text x="520" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">区分临时例外和永久变更</text>
+<rect x="700" y="101" width="320" height="102" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">成对验证与行为差异</text>
+<text x="860" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">核对新目标及原有保留项</text>
+<text x="860" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">向用户展示变化后再部署</text>
+</g></svg>

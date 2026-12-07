@@ -1,0 +1,1778 @@
+[
+  {
+    "id": "R001",
+    "family": "numeric_above",
+    "pattern": "numeric_above",
+    "taxonomy": "easy_moderate",
+    "description": "客厅PM10新进入严格大于60区间且净化器关闭时开启净化器",
+    "rule": {
+      "name": "客厅PM10超60开净化器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_air",
+        "above": 60
+      },
+      "script": "# 客厅PM10新进入严格大于60区间时，仅当净化器关闭才开启\nif hass.states.get('switch.refeasy_purifier').state == 'off':\n    hass.services.call('switch','turn_on',{'entity_id':'switch.refeasy_purifier'})\n",
+      "intent": "客厅PM10新进入严格大于60区间且净化器关闭时开启净化器",
+      "plan": [
+        "监听客厅PM10数值状态变化",
+        "新进入严格大于60区间时检查净化器状态",
+        "净化器为off则调用turn_on，否则不动作"
+      ]
+    },
+    "contract": {
+      "family": "numeric_above",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "sensor": "sensor.refeasy_air",
+      "target": "switch.refeasy_purifier",
+      "threshold": 60,
+      "op": "above",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R002",
+    "family": "numeric_above",
+    "pattern": "numeric_above",
+    "taxonomy": "easy_moderate",
+    "description": "客厅温度新进入严格大于26区间且风扇开启时关闭风扇",
+    "rule": {
+      "name": "客厅高温关风扇",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_temperature",
+        "above": 26
+      },
+      "script": "# 温度新进入严格大于26区间时，仅当客厅风扇为on才关闭\nif hass.states.get('switch.refeasy_fan').state == 'on':\n    hass.services.call('switch','turn_off',{'entity_id':'switch.refeasy_fan'})",
+      "intent": "客厅温度新进入严格大于26区间且风扇开启时关闭风扇",
+      "plan": [
+        "监听客厅温度数值状态触发器，阈值above=26",
+        "检查客厅风扇当前状态是否为on",
+        "若为on则调用switch.turn_off关闭风扇",
+        "其他设备不动，不发送通知"
+      ]
+    },
+    "contract": {
+      "family": "numeric_above",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "sensor": "sensor.refeasy_temperature",
+      "target": "switch.refeasy_fan",
+      "threshold": 26,
+      "op": "above",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R003",
+    "family": "numeric_above",
+    "pattern": "numeric_above",
+    "taxonomy": "easy_moderate",
+    "description": "卧室湿度新进入严格大于57区间且除湿机为off时开启除湿机",
+    "rule": {
+      "name": "卧室湿度高自动除湿",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_humidity",
+        "above": 57
+      },
+      "script": "# 卧室湿度新进入严格大于57区间时，仅当除湿机为off才开启\nif hass.states.get('switch.refeasy_dehumidifier').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_dehumidifier'})\n",
+      "intent": "卧室湿度新进入严格大于57区间且除湿机为off时开启除湿机",
+      "plan": [
+        "监听卧室湿度数值状态触发器，阈值above=57",
+        "检查除湿机当前状态是否为off",
+        "仅当为off时调用switch.turn_on开启除湿机",
+        "不操作其他设备，不发送通知"
+      ]
+    },
+    "contract": {
+      "family": "numeric_above",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "sensor": "sensor.refeasy_humidity",
+      "target": "switch.refeasy_dehumidifier",
+      "threshold": 57,
+      "op": "above",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R004",
+    "family": "numeric_above",
+    "pattern": "numeric_above",
+    "taxonomy": "easy_moderate",
+    "description": "客厅PM10新进入严格大于63区间且净化器当时为on时关闭净化器",
+    "rule": {
+      "name": "客厅PM10超限关净化器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_air",
+        "above": 63
+      },
+      "script": "# 客厅PM10新进入严格大于63区间时，若净化器开启则关闭\nif hass.states.get('switch.refeasy_purifier').state == 'on':\n    hass.services.call('switch','turn_off',{'entity_id':'switch.refeasy_purifier'})",
+      "intent": "客厅PM10新进入严格大于63区间且净化器当时为on时关闭净化器",
+      "plan": [
+        "监听客厅PM10数值状态变化",
+        "仅在新进入严格大于63区间时触发",
+        "确认净化器当前为on后调用turn_off",
+        "不发送通知，不操作其他设备"
+      ]
+    },
+    "contract": {
+      "family": "numeric_above",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "sensor": "sensor.refeasy_air",
+      "target": "switch.refeasy_purifier",
+      "threshold": 63,
+      "op": "above",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R005",
+    "family": "numeric_above",
+    "pattern": "numeric_above",
+    "taxonomy": "easy_moderate",
+    "description": "客厅温度新进入严格大于29区间且风扇关闭时开启风扇",
+    "rule": {
+      "name": "客厅高温开风扇",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_temperature",
+        "above": 29
+      },
+      "script": "# 温度新进入严格大于29区间时，仅当风扇关闭才开启\nif hass.states.get('switch.refeasy_fan').state == 'off':\n    hass.services.call('switch','turn_on',{'entity_id':'switch.refeasy_fan'})\n",
+      "intent": "客厅温度新进入严格大于29区间且风扇关闭时开启风扇",
+      "plan": [
+        "监听客厅温度数值状态触发器，阈值above=29",
+        "检查客厅风扇当前状态是否为off",
+        "仅当风扇为off时调用switch.turn_on开启风扇",
+        "不操作其他设备，不发送通知"
+      ]
+    },
+    "contract": {
+      "family": "numeric_above",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "sensor": "sensor.refeasy_temperature",
+      "target": "switch.refeasy_fan",
+      "threshold": 29,
+      "op": "above",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R006",
+    "family": "numeric_below",
+    "pattern": "numeric_below",
+    "taxonomy": "easy_moderate",
+    "description": "客厅PM10新进入严格小于60区间且净化器关闭时开启净化器",
+    "rule": {
+      "name": "客厅PM10低值开启净化器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_air",
+        "below": 60
+      },
+      "script": "# 客厅PM10新进入严格小于60区间时，仅当净化器关闭才开启\npm = float(hass.states.get('sensor.refeasy_air').state)\npurifier = hass.states.get('switch.refeasy_purifier').state\nif pm < 60 and purifier == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_purifier'})\n",
+      "intent": "客厅PM10新进入严格小于60区间且净化器关闭时开启净化器",
+      "plan": [
+        "读取客厅PM10数值",
+        "判断是否严格小于60",
+        "读取净化器状态",
+        "净化器为off时调用turn_on"
+      ]
+    },
+    "contract": {
+      "family": "numeric_below",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "sensor": "sensor.refeasy_air",
+      "target": "switch.refeasy_purifier",
+      "threshold": 60,
+      "op": "below",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R007",
+    "family": "numeric_below",
+    "pattern": "numeric_below",
+    "taxonomy": "easy_moderate",
+    "description": "客厅温度新进入严格低于26区间时，仅在客厅风扇为on时关闭风扇。",
+    "rule": {
+      "name": "客厅温度低于26关风扇",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_temperature",
+        "below": 26
+      },
+      "script": "# 温度新进入严格低于26区间时，若客厅风扇开着则关闭\nif hass.states.get('switch.refeasy_fan').state == 'on':\n    hass.services.call('switch','turn_off',{'entity_id':'switch.refeasy_fan'})",
+      "intent": "客厅温度新进入严格低于26区间时，仅在客厅风扇为on时关闭风扇。",
+      "plan": [
+        "监听客厅温度数值状态触发器，阈值below=26，确保等于26不触发、加载时已在区间内不触发、区间内变化不重复触发。",
+        "触发后读取switch.refeasy_fan当前状态。",
+        "仅当状态为on时调用switch.turn_off关闭该风扇。",
+        "不操作其他设备，不发送通知。"
+      ]
+    },
+    "contract": {
+      "family": "numeric_below",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "sensor": "sensor.refeasy_temperature",
+      "target": "switch.refeasy_fan",
+      "threshold": 26,
+      "op": "below",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R008",
+    "family": "numeric_below",
+    "pattern": "numeric_below",
+    "taxonomy": "easy_moderate",
+    "description": "卧室湿度新进入严格小于57区间且除湿机为off时开启除湿机",
+    "rule": {
+      "name": "卧室湿度低自动除湿",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_humidity",
+        "below": 57
+      },
+      "script": "# 湿度新进入严格小于57区间时，仅当除湿机为off才开启\nif hass.states.get('switch.refeasy_dehumidifier').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_dehumidifier'})\n",
+      "intent": "卧室湿度新进入严格小于57区间且除湿机为off时开启除湿机",
+      "plan": [
+        "监听卧室湿度数值状态触发器，阈值below=57",
+        "检查卧室除湿机当前状态是否为off",
+        "仅当为off时调用switch.turn_on开启除湿机",
+        "不操作其他设备，不发送通知"
+      ]
+    },
+    "contract": {
+      "family": "numeric_below",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "sensor": "sensor.refeasy_humidity",
+      "target": "switch.refeasy_dehumidifier",
+      "threshold": 57,
+      "op": "below",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R009",
+    "family": "numeric_below",
+    "pattern": "numeric_below",
+    "taxonomy": "easy_moderate",
+    "description": "客厅PM10新进入严格小于63区间且净化器开启时关闭净化器",
+    "rule": {
+      "name": "客厅PM10低于63关闭净化器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_air",
+        "below": 63
+      },
+      "script": "# 读取客厅PM10当前值\npm10 = float(hass.states.get('sensor.refeasy_air').state)\n# 严格小于63才处理，等于阈值不算进入\nif pm10 < 63:\n    # 仅当净化器当时为on才关闭\n    if hass.states.get('switch.refeasy_purifier').state == 'on':\n        hass.services.call('switch','turn_off',{'entity_id':'switch.refeasy_purifier'})\n",
+      "intent": "客厅PM10新进入严格小于63区间且净化器开启时关闭净化器",
+      "plan": [
+        "读取客厅PM10数值",
+        "判断是否严格小于63",
+        "判断净化器是否为on",
+        "满足条件则关闭净化器"
+      ]
+    },
+    "contract": {
+      "family": "numeric_below",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "sensor": "sensor.refeasy_air",
+      "target": "switch.refeasy_purifier",
+      "threshold": 63,
+      "op": "below",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R010",
+    "family": "numeric_below",
+    "pattern": "numeric_below",
+    "taxonomy": "easy_moderate",
+    "description": "客厅温度新进入严格低于29区间且风扇关闭时开启风扇",
+    "rule": {
+      "name": "客厅温度低于29开风扇",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.refeasy_temperature",
+        "below": 29
+      },
+      "script": "# 温度新进入严格低于29区间时，仅当风扇关闭才开启\nif hass.states.get('switch.refeasy_fan').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\n",
+      "intent": "客厅温度新进入严格低于29区间且风扇关闭时开启风扇",
+      "plan": [
+        "监听客厅温度数值状态触发",
+        "判断风扇当前是否为off",
+        "仅当风扇为off时调用switch.turn_on"
+      ]
+    },
+    "contract": {
+      "family": "numeric_below",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "sensor": "sensor.refeasy_temperature",
+      "target": "switch.refeasy_fan",
+      "threshold": 29,
+      "op": "below",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R011",
+    "family": "state_action",
+    "pattern": "state_action",
+    "taxonomy": "easy_moderate",
+    "description": "入户门新变为on时打开玄关灯一次",
+    "rule": {
+      "name": "入户门开灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_door",
+        "to": "on"
+      },
+      "script": "# 入户门新变为on时打开玄关灯\nhass.services.call('light','turn_on',{'entity_id':'light.refeasy_hall'})\n",
+      "intent": "入户门新变为on时打开玄关灯一次",
+      "plan": [
+        "监听入户门状态变为on",
+        "调用light.turn_on打开玄关灯"
+      ]
+    },
+    "contract": {
+      "family": "state_action",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "entity": "binary_sensor.refeasy_door",
+      "target": "light.refeasy_hall",
+      "to": "on",
+      "service": "turn_on",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "home"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R012",
+    "family": "state_action",
+    "pattern": "state_action",
+    "taxonomy": "easy_moderate",
+    "description": "走廊人体传感器新变为off时关闭夜灯一次",
+    "rule": {
+      "name": "走廊无人关夜灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_motion",
+        "to": "off"
+      },
+      "script": "# 走廊人体传感器新变为off时关闭夜灯\nhass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_night'})\n",
+      "intent": "走廊人体传感器新变为off时关闭夜灯一次",
+      "plan": [
+        "监听走廊人体传感器状态变为off",
+        "调用light.turn_off关闭夜灯"
+      ]
+    },
+    "contract": {
+      "family": "state_action",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "entity": "binary_sensor.refeasy_motion",
+      "target": "light.refeasy_night",
+      "to": "off",
+      "service": "turn_off",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "away"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R013",
+    "family": "state_action",
+    "pattern": "state_action",
+    "taxonomy": "easy_moderate",
+    "description": "入户门新变为on时打开玄关灯一次",
+    "rule": {
+      "name": "入户门开灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_door",
+        "to": "on"
+      },
+      "script": "# 入户门新变为on时打开玄关灯\nhass.services.call('light', 'turn_on', {'entity_id': 'light.refeasy_hall'})\n",
+      "intent": "入户门新变为on时打开玄关灯一次",
+      "plan": [
+        "监听入户门状态变为on",
+        "调用light.turn_on打开玄关灯"
+      ]
+    },
+    "contract": {
+      "family": "state_action",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "entity": "binary_sensor.refeasy_door",
+      "target": "light.refeasy_hall",
+      "to": "on",
+      "service": "turn_on",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "sleep"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R014",
+    "family": "state_action",
+    "pattern": "state_action",
+    "taxonomy": "easy_moderate",
+    "description": "走廊人体传感器新变为on时关闭夜灯一次，加载时已为on不触发。",
+    "rule": {
+      "name": "走廊人体触发关夜灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_motion",
+        "to": "on"
+      },
+      "script": "# 走廊人体传感器新变为on时关闭夜灯\nif event.get('old_state') != 'on':\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_night'})\n",
+      "intent": "走廊人体传感器新变为on时关闭夜灯一次，加载时已为on不触发。",
+      "plan": [
+        "监听走廊人体传感器状态变化",
+        "仅当新状态为on且旧状态非on时调用light.turn_off关闭夜灯",
+        "不操作其他设备，不发送通知"
+      ]
+    },
+    "contract": {
+      "family": "state_action",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "entity": "binary_sensor.refeasy_motion",
+      "target": "light.refeasy_night",
+      "to": "on",
+      "service": "turn_off",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "home"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R015",
+    "family": "state_action",
+    "pattern": "state_action",
+    "taxonomy": "easy_moderate",
+    "description": "入户门新变为off时打开玄关灯一次",
+    "rule": {
+      "name": "入户门关闭开玄关灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_door",
+        "to": "off"
+      },
+      "script": "# 仅在入户门状态事件新变为off时打开玄关灯\nif event.get('entity_id') == 'binary_sensor.refeasy_door' and event.get('new_state') == 'off':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.refeasy_hall'})\n",
+      "intent": "入户门新变为off时打开玄关灯一次",
+      "plan": [
+        "监听入户门状态变化",
+        "确认新状态为off",
+        "调用light.turn_on打开玄关灯"
+      ]
+    },
+    "contract": {
+      "family": "state_action",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "entity": "binary_sensor.refeasy_door",
+      "target": "light.refeasy_hall",
+      "to": "off",
+      "service": "turn_on",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "away"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R016",
+    "family": "state_gate",
+    "pattern": "state_gate",
+    "taxonomy": "easy_moderate",
+    "description": "入户门新变为on且家庭模式为home时打开玄关灯一次。",
+    "rule": {
+      "name": "入户门回家开玄关灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_door",
+        "to": "on"
+      },
+      "script": "# 仅在门新变为on且家庭模式为home时开玄关灯\nif hass.states.get('input_select.refeasy_mode').state == 'home':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.refeasy_hall'})\n",
+      "intent": "入户门新变为on且家庭模式为home时打开玄关灯一次。",
+      "plan": [
+        "监听入户门状态变为on",
+        "检查家庭模式是否为home",
+        "满足条件则调用light.turn_on打开玄关灯"
+      ]
+    },
+    "contract": {
+      "family": "state_gate",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "entity": "binary_sensor.refeasy_door",
+      "target": "light.refeasy_hall",
+      "to": "on",
+      "service": "turn_on",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "home"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R017",
+    "family": "state_gate",
+    "pattern": "state_gate",
+    "taxonomy": "easy_moderate",
+    "description": "走廊人体传感器新变为off且家庭模式为away时关闭夜灯一次",
+    "rule": {
+      "name": "离家夜灯关闭",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_motion",
+        "to": "off"
+      },
+      "script": "# 仅在家庭模式为away时关闭夜灯\nif hass.states.get('input_select.refeasy_mode').state == 'away':\n    hass.services.call('light','turn_off',{'entity_id':'light.refeasy_night'})\n",
+      "intent": "走廊人体传感器新变为off且家庭模式为away时关闭夜灯一次",
+      "plan": [
+        "监听走廊人体传感器状态变为off",
+        "检查家庭模式是否为away",
+        "若为away则调用light.turn_off关闭夜灯"
+      ]
+    },
+    "contract": {
+      "family": "state_gate",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "entity": "binary_sensor.refeasy_motion",
+      "target": "light.refeasy_night",
+      "to": "off",
+      "service": "turn_off",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "away"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R018",
+    "family": "state_gate",
+    "pattern": "state_gate",
+    "taxonomy": "easy_moderate",
+    "description": "入户门新变为on且家庭模式为sleep时，打开玄关灯一次。",
+    "rule": {
+      "name": "睡眠模式开门亮玄关灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_door",
+        "to": "on"
+      },
+      "script": "# 仅在入户门新变为on且家庭模式为sleep时开玄关灯\nif hass.states.get('input_select.refeasy_mode').state == 'sleep':\n    hass.services.call('light','turn_on',{'entity_id':'light.refeasy_hall'})",
+      "intent": "入户门新变为on且家庭模式为sleep时，打开玄关灯一次。",
+      "plan": [
+        "监听入户门状态变为on",
+        "检查家庭模式是否为sleep",
+        "满足条件则调用light.turn_on打开玄关灯"
+      ]
+    },
+    "contract": {
+      "family": "state_gate",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "entity": "binary_sensor.refeasy_door",
+      "target": "light.refeasy_hall",
+      "to": "on",
+      "service": "turn_on",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "sleep"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R019",
+    "family": "state_gate",
+    "pattern": "state_gate",
+    "taxonomy": "easy_moderate",
+    "description": "走廊人体传感器新变为on且家庭模式为home时关闭夜灯一次",
+    "rule": {
+      "name": "走廊夜灯关闭",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_motion",
+        "to": "on"
+      },
+      "script": "# 仅在家庭模式为home时关闭夜灯\nif hass.states.get('input_select.refeasy_mode').state == 'home':\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_night'})\n",
+      "intent": "走廊人体传感器新变为on且家庭模式为home时关闭夜灯一次",
+      "plan": [
+        "监听走廊人体传感器状态变为on",
+        "检查家庭模式是否为home",
+        "若为home则调用light.turn_off关闭夜灯"
+      ]
+    },
+    "contract": {
+      "family": "state_gate",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "entity": "binary_sensor.refeasy_motion",
+      "target": "light.refeasy_night",
+      "to": "on",
+      "service": "turn_off",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "home"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R020",
+    "family": "state_gate",
+    "pattern": "state_gate",
+    "taxonomy": "easy_moderate",
+    "description": "入户门新变为off且家庭模式为away时，打开玄关灯一次。",
+    "rule": {
+      "name": "离家开门亮玄关灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.refeasy_door",
+        "to": "off"
+      },
+      "script": "# 仅在门新变为off且家庭模式为away时开玄关灯\nif hass.states.get('input_select.refeasy_mode').state == 'away':\n    hass.services.call('light','turn_on',{'entity_id':'light.refeasy_hall'})\n",
+      "intent": "入户门新变为off且家庭模式为away时，打开玄关灯一次。",
+      "plan": [
+        "监听入户门状态变为off",
+        "检查家庭模式是否为away",
+        "满足条件则调用light.turn_on打开玄关灯"
+      ]
+    },
+    "contract": {
+      "family": "state_gate",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "entity": "binary_sensor.refeasy_door",
+      "target": "light.refeasy_hall",
+      "to": "off",
+      "service": "turn_on",
+      "gate": "input_select.refeasy_mode",
+      "gate_state": "away"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R021",
+    "family": "time_single",
+    "pattern": "time_single",
+    "taxonomy": "easy_moderate",
+    "description": "每天07:05关闭客厅风扇一次，当天不重复执行。",
+    "rule": {
+      "name": "每日关闭客厅风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "07:05"
+      },
+      "script": "# 每天07:05仅关闭客厅风扇一次\nif memory.get('last_run_date') != event['time']:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\n    memory['last_run_date'] = event['time']",
+      "intent": "每天07:05关闭客厅风扇一次，当天不重复执行。",
+      "plan": [
+        "时间触发每天07:05",
+        "检查本次触发时间是否已执行过",
+        "未执行则调用switch.turn_off关闭switch.refeasy_fan",
+        "记录本次触发时间到memory"
+      ]
+    },
+    "contract": {
+      "family": "time_single",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "target": "switch.refeasy_fan",
+      "second": "switch.refeasy_heater",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R022",
+    "family": "time_single",
+    "pattern": "time_single",
+    "taxonomy": "easy_moderate",
+    "description": "每天08:08开启客厅净化器一次，当天不重复执行。",
+    "rule": {
+      "name": "每日净化器定时开启",
+      "trigger": {
+        "kind": "time",
+        "at": "08:08"
+      },
+      "script": "# 每天08:08触发，检查当天是否已执行\nif memory.get('last_run_date') != event['time']:\n    # 调用服务开启客厅净化器\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_purifier'})\n    # 记录本次触发时间，确保当天只执行一次\n    memory['last_run_date'] = event['time']",
+      "intent": "每天08:08开启客厅净化器一次，当天不重复执行。",
+      "plan": [
+        "在08:08时间触发时检查memory中记录的触发时间",
+        "若与本次触发时间不同则调用switch.turn_on开启switch.refeasy_purifier",
+        "更新memory记录本次触发时间，防止重复执行"
+      ]
+    },
+    "contract": {
+      "family": "time_single",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "target": "switch.refeasy_purifier",
+      "second": "switch.refeasy_dehumidifier",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R023",
+    "family": "time_single",
+    "pattern": "time_single",
+    "taxonomy": "easy_moderate",
+    "description": "每天09:11关闭玄关灯一次，当天不重复执行。",
+    "rule": {
+      "name": "每日关闭玄关灯",
+      "trigger": {
+        "kind": "time",
+        "at": "09:11"
+      },
+      "script": "# 每天09:11仅关闭玄关灯一次\nif memory.get('done_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['done_date'] = event['time']",
+      "intent": "每天09:11关闭玄关灯一次，当天不重复执行。",
+      "plan": [
+        "检查当天是否已执行",
+        "未执行则调用light.turn_off关闭玄关灯",
+        "记录当天已执行"
+      ]
+    },
+    "contract": {
+      "family": "time_single",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "target": "light.refeasy_hall",
+      "second": "light.refeasy_night",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R024",
+    "family": "time_single",
+    "pattern": "time_single",
+    "taxonomy": "easy_moderate",
+    "description": "每天10:14对电视执行一次turn_on，当天仅一次。",
+    "rule": {
+      "name": "每日电视开机",
+      "trigger": {
+        "kind": "time",
+        "at": "10:14"
+      },
+      "script": "# 每天10:14触发，检查当天是否已执行\nif memory.get('last_run_date') != event['time']:\n    # 调用电视开机服务\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_tv'})\n    # 记录本次执行时间\n    memory['last_run_date'] = event['time']",
+      "intent": "每天10:14对电视执行一次turn_on，当天仅一次。",
+      "plan": [
+        "时间触发10:14",
+        "检查memory中记录的执行时间",
+        "未执行则调用switch.turn_on",
+        "记录本次执行时间"
+      ]
+    },
+    "contract": {
+      "family": "time_single",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "target": "switch.refeasy_tv",
+      "second": "switch.refeasy_coffee",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R025",
+    "family": "time_single",
+    "pattern": "time_single",
+    "taxonomy": "easy_moderate",
+    "description": "每天07:17对花园浇水开关执行一次turn_off，当天仅一次。",
+    "rule": {
+      "name": "每日花园浇水关闭",
+      "trigger": {
+        "kind": "time",
+        "at": "07:17"
+      },
+      "script": "# 每天07:17关闭花园浇水，当天只执行一次\nif memory.get('last_run_date') != event['time']:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\n    memory['last_run_date'] = event['time']",
+      "intent": "每天07:17对花园浇水开关执行一次turn_off，当天仅一次。",
+      "plan": [
+        "检查memory中记录的执行时间是否与当前事件时间不同",
+        "若不同则调用switch.turn_off关闭switch.refeasy_irrigation",
+        "记录当前事件时间到memory"
+      ]
+    },
+    "contract": {
+      "family": "time_single",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "target": "switch.refeasy_irrigation",
+      "second": "switch.refeasy_fan",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R026",
+    "family": "time_pair",
+    "pattern": "time_pair",
+    "taxonomy": "easy_moderate",
+    "description": "每天07:05关闭客厅风扇并打开电暖器，当天仅执行一次。",
+    "rule": {
+      "name": "每日0705风扇关电暖开",
+      "trigger": {
+        "kind": "time",
+        "at": "07:05"
+      },
+      "script": "# 每天07:05执行一次，用memory记录当天日期避免重复\nif memory.get('last_run') != event['time']:\n    hass.services.call('switch','turn_off',{'entity_id':'switch.refeasy_fan'})\n    hass.services.call('switch','turn_on',{'entity_id':'switch.refeasy_heater'})\n    memory['last_run'] = event['time']",
+      "intent": "每天07:05关闭客厅风扇并打开电暖器，当天仅执行一次。",
+      "plan": [
+        "检查memory中记录的执行时间是否与本次事件时间相同",
+        "若不同则关闭风扇并打开电暖器",
+        "记录本次事件时间到memory"
+      ]
+    },
+    "contract": {
+      "family": "time_pair",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "target": "switch.refeasy_fan",
+      "second": "switch.refeasy_heater",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R027",
+    "family": "time_pair",
+    "pattern": "time_pair",
+    "taxonomy": "easy_moderate",
+    "description": "每天08:08开启客厅净化器并关闭卧室除湿机，当天仅执行一次。",
+    "rule": {
+      "name": "每日净化除湿控制",
+      "trigger": {
+        "kind": "time",
+        "at": "08:08"
+      },
+      "script": "# 每天08:08执行一次，当天已执行则跳过\nif memory.get('last_run_date') == event['time']:\n    pass\nelse:\n    # 开启客厅净化器\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_purifier'})\n    # 关闭卧室除湿机\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_dehumidifier'})\n    # 记录本次执行时间防止当天重复\n    memory['last_run_date'] = event['time']",
+      "intent": "每天08:08开启客厅净化器并关闭卧室除湿机，当天仅执行一次。",
+      "plan": [
+        "在08:08触发时检查memory中是否已记录当天执行时间",
+        "若未执行则调用switch.turn_on开启switch.refeasy_purifier",
+        "调用switch.turn_off关闭switch.refeasy_dehumidifier",
+        "将本次触发时间写入memory防止重复执行"
+      ]
+    },
+    "contract": {
+      "family": "time_pair",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "target": "switch.refeasy_purifier",
+      "second": "switch.refeasy_dehumidifier",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R028",
+    "family": "time_pair",
+    "pattern": "time_pair",
+    "taxonomy": "easy_moderate",
+    "description": "每天09:11关闭玄关灯并打开夜灯，当天只执行一次。",
+    "rule": {
+      "name": "每日0911玄关关夜灯开",
+      "trigger": {
+        "kind": "time",
+        "at": "09:11"
+      },
+      "script": "# 每天09:11仅执行一次：关闭玄关灯并打开夜灯\nif memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.refeasy_night'})\n    memory['last_run_date'] = event['time']\n",
+      "intent": "每天09:11关闭玄关灯并打开夜灯，当天只执行一次。",
+      "plan": [
+        "时间触发每天09:11",
+        "检查当天是否已执行",
+        "未执行则关闭玄关灯并打开夜灯",
+        "记录当天已执行"
+      ]
+    },
+    "contract": {
+      "family": "time_pair",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "target": "light.refeasy_hall",
+      "second": "light.refeasy_night",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R029",
+    "family": "time_pair",
+    "pattern": "time_pair",
+    "taxonomy": "easy_moderate",
+    "description": "每天10:14打开电视并关闭咖啡机，当天仅执行一次。",
+    "rule": {
+      "name": "每日电视开咖啡机关",
+      "trigger": {
+        "kind": "time",
+        "at": "10:14"
+      },
+      "script": "# 每天10:14执行一次，用memory记录当天是否已执行\nif memory.get('last_run_date') != event['time']:\n    # 打开电视\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_tv'})\n    # 关闭咖啡机\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_coffee'})\n    # 记录本次执行时间\n    memory['last_run_date'] = event['time']",
+      "intent": "每天10:14打开电视并关闭咖啡机，当天仅执行一次。",
+      "plan": [
+        "触发时间为每天10:14",
+        "检查memory中记录的执行时间是否与本次不同",
+        "未执行则打开电视、关闭咖啡机并记录时间"
+      ]
+    },
+    "contract": {
+      "family": "time_pair",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "target": "switch.refeasy_tv",
+      "second": "switch.refeasy_coffee",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R030",
+    "family": "time_pair",
+    "pattern": "time_pair",
+    "taxonomy": "easy_moderate",
+    "description": "每天07:17关闭花园浇水并开启客厅风扇，当天仅执行一次。",
+    "rule": {
+      "name": "每日花园关水与客厅风扇开启",
+      "trigger": {
+        "kind": "time",
+        "at": "07:17"
+      },
+      "script": "# 每天07:17执行一次，先检查当天是否已执行\nif memory.get('last_run_date') != event['time']:\n    # 关闭花园浇水\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\n    # 开启客厅风扇\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\n    # 记录本次执行时间\n    memory['last_run_date'] = event['time']",
+      "intent": "每天07:17关闭花园浇水并开启客厅风扇，当天仅执行一次。",
+      "plan": [
+        "检查memory中记录的执行时间是否与本次事件时间相同",
+        "若未执行，则调用switch.turn_off关闭switch.refeasy_irrigation",
+        "调用switch.turn_on开启switch.refeasy_fan",
+        "更新memory记录本次执行时间"
+      ]
+    },
+    "contract": {
+      "family": "time_pair",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "target": "switch.refeasy_irrigation",
+      "second": "switch.refeasy_fan",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R031",
+    "family": "mode_group",
+    "pattern": "mode_group",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为 away 时，关闭所有标记为非必要的设备。",
+    "rule": {
+      "name": "离家模式关闭非必要设备",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "away"
+      },
+      "script": "# 遍历所有设备，关闭标签含 nonessential 的设备\nfor d in devices:\n    if 'nonessential' in d.get('tags', []):\n        hass.services.call(d['domain'], 'turn_off', {'entity_id': d['entity_id']})\n",
+      "intent": "家庭模式切换为 away 时，关闭所有标记为非必要的设备。",
+      "plan": [
+        "监听家庭模式变为 away 的状态变化",
+        "遍历设备列表筛选 tags 含 nonessential 的设备",
+        "按各设备 domain 调用 turn_off"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "mode": "input_select.refeasy_mode",
+      "to": "away",
+      "tag": "nonessential",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R032",
+    "family": "mode_group",
+    "pattern": "mode_group",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为 sleep 时，逐个开启所有带 comfort 标签的设备。",
+    "rule": {
+      "name": "睡眠模式开启舒适设备",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "sleep"
+      },
+      "script": "# 遍历所有设备，找出带 comfort 标签的设备\nfor d in devices:\n    if 'comfort' in d.get('tags', []):\n        # 按设备自身 domain 调用 turn_on\n        hass.services.call(d['domain'], 'turn_on', {'entity_id': d['entity_id']})\n",
+      "intent": "家庭模式切换为 sleep 时，逐个开启所有带 comfort 标签的设备。",
+      "plan": [
+        "监听 input_select.refeasy_mode 状态变为 sleep",
+        "遍历 devices 筛选 tags 含 comfort 的设备",
+        "按各设备 domain 调用 turn_on"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "mode": "input_select.refeasy_mode",
+      "to": "sleep",
+      "tag": "comfort",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R033",
+    "family": "mode_group",
+    "pattern": "mode_group",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为guest时，关闭所有带welcome标签的设备。",
+    "rule": {
+      "name": "访客模式关闭迎宾设备",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "guest"
+      },
+      "script": "# 遍历所有设备，关闭带welcome标签的设备\nfor d in devices:\n    if 'welcome' in d['tags']:\n        hass.services.call(d['domain'], 'turn_off', {'entity_id': d['entity_id']})\n",
+      "intent": "家庭模式切换为guest时，关闭所有带welcome标签的设备。",
+      "plan": [
+        "监听家庭模式变为guest",
+        "遍历设备列表",
+        "对tags含welcome的设备按各自domain调用turn_off"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "mode": "input_select.refeasy_mode",
+      "to": "guest",
+      "tag": "welcome",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R034",
+    "family": "mode_group",
+    "pattern": "mode_group",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为 away 时，逐个开启所有带 nonessential 标签的设备。",
+    "rule": {
+      "name": "离家模式开启非必要设备",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "away"
+      },
+      "script": "# 遍历所有设备，仅对带 nonessential 标签的设备按各自 domain 开启\nfor d in devices:\n    if 'nonessential' in d['tags']:\n        hass.services.call(d['domain'], 'turn_on', {'entity_id': d['entity_id']})\n",
+      "intent": "家庭模式切换为 away 时，逐个开启所有带 nonessential 标签的设备。",
+      "plan": [
+        "监听家庭模式实体状态变化",
+        "仅当新状态为 away 时触发",
+        "遍历 devices 筛选 tags 含 nonessential 的设备",
+        "按设备自身 domain 调用 turn_on"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "mode": "input_select.refeasy_mode",
+      "to": "away",
+      "tag": "nonessential",
+      "service": "turn_on"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R035",
+    "family": "mode_group",
+    "pattern": "mode_group",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为sleep时，关闭所有带comfort标签的设备。",
+    "rule": {
+      "name": "睡眠模式关闭舒适设备",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "sleep"
+      },
+      "script": "# 遍历所有设备，关闭带 comfort 标签的设备\nfor d in devices:\n    if 'comfort' in d['tags']:\n        hass.services.call(d['domain'], 'turn_off', {'entity_id': d['entity_id']})\n",
+      "intent": "家庭模式切换为sleep时，关闭所有带comfort标签的设备。",
+      "plan": [
+        "监听家庭模式状态变化",
+        "仅当新状态为sleep时触发",
+        "遍历devices筛选tags含comfort的设备",
+        "按各自domain调用turn_off"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "mode": "input_select.refeasy_mode",
+      "to": "sleep",
+      "tag": "comfort",
+      "service": "turn_off"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R036",
+    "family": "mode_branch",
+    "pattern": "mode_branch",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式新切换为home时按客厅PM10是否大于65开启或关闭客厅净化器一次",
+    "rule": {
+      "name": "模式切换联动净化器",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "home"
+      },
+      "script": "# 仅在家庭模式切换为home时读取PM10并控制净化器\npm = float(hass.states.get('sensor.refeasy_air').state)\nif pm > 65:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_purifier'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_purifier'})\n",
+      "intent": "家庭模式新切换为home时按客厅PM10是否大于65开启或关闭客厅净化器一次",
+      "plan": [
+        "监听家庭模式状态变为home",
+        "读取客厅PM10数值",
+        "大于65则开启净化器，否则关闭净化器"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "mode": "input_select.refeasy_mode",
+      "to": "home",
+      "sensor": "sensor.refeasy_air",
+      "target": "switch.refeasy_purifier",
+      "threshold": 65
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R037",
+    "family": "mode_branch",
+    "pattern": "mode_branch",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为睡眠时按客厅温度开关风扇",
+    "rule": {
+      "name": "睡眠模式控风扇",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "sleep"
+      },
+      "script": "# 仅在家庭模式切换为 sleep 时读取客厅温度并控制风扇\nif hass.states.get('input_select.refeasy_mode').state == 'sleep':\n    temp = hass.states.get('sensor.refeasy_temperature').state\n    if float(temp) > 27:\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\n    else:\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\n",
+      "intent": "家庭模式切换为睡眠时按客厅温度开关风扇",
+      "plan": [
+        "监听家庭模式变为sleep",
+        "读取客厅温度",
+        "温度大于27开风扇否则关风扇"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "mode": "input_select.refeasy_mode",
+      "to": "sleep",
+      "sensor": "sensor.refeasy_temperature",
+      "target": "switch.refeasy_fan",
+      "threshold": 27
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R038",
+    "family": "mode_branch",
+    "pattern": "mode_branch",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为away时按卧室湿度决定卧室除湿机开关一次",
+    "rule": {
+      "name": "离家湿度控除湿机",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "away"
+      },
+      "script": "# 仅在家庭模式新切换为away时执行一次\nhumidity = float(hass.states.get('sensor.refeasy_humidity').state)\nif humidity > 62:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_dehumidifier'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_dehumidifier'})\n",
+      "intent": "家庭模式切换为away时按卧室湿度决定卧室除湿机开关一次",
+      "plan": [
+        "监听家庭模式状态变为away",
+        "读取卧室湿度数值",
+        "湿度大于62则开启除湿机，否则关闭除湿机"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "mode": "input_select.refeasy_mode",
+      "to": "away",
+      "sensor": "sensor.refeasy_humidity",
+      "target": "switch.refeasy_dehumidifier",
+      "threshold": 62
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R039",
+    "family": "mode_branch",
+    "pattern": "mode_branch",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为home时按客厅PM10读数开启或关闭客厅净化器一次",
+    "rule": {
+      "name": "模式切换联动净化器",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "home"
+      },
+      "script": "# 仅在家庭模式切换为home时读取PM10并控制净化器\npm = float(hass.states.get('sensor.refeasy_air').state)\nif pm > 68:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_purifier'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_purifier'})\n",
+      "intent": "家庭模式切换为home时按客厅PM10读数开启或关闭客厅净化器一次",
+      "plan": [
+        "监听家庭模式切换为home事件",
+        "读取客厅PM10传感器数值",
+        "大于68则开启净化器，否则关闭净化器"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "mode": "input_select.refeasy_mode",
+      "to": "home",
+      "sensor": "sensor.refeasy_air",
+      "target": "switch.refeasy_purifier",
+      "threshold": 68
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R040",
+    "family": "mode_branch",
+    "pattern": "mode_branch",
+    "taxonomy": "easy_moderate",
+    "description": "家庭模式切换为sleep时按客厅温度开关客厅风扇一次",
+    "rule": {
+      "name": "睡眠模式控风扇",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.refeasy_mode",
+        "to": "sleep"
+      },
+      "script": "# 模式已切换为 sleep，读取客厅温度\ntemp = float(hass.states.get('sensor.refeasy_temperature').state)\nif temp > 30:\n    hass.services.call('switch','turn_on',{'entity_id':'switch.refeasy_fan'})\nelse:\n    hass.services.call('switch','turn_off',{'entity_id':'switch.refeasy_fan'})\n",
+      "intent": "家庭模式切换为sleep时按客厅温度开关客厅风扇一次",
+      "plan": [
+        "监听家庭模式状态变为sleep",
+        "读取客厅温度传感器",
+        "温度大于30则开风扇，否则关风扇"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "mode": "input_select.refeasy_mode",
+      "to": "sleep",
+      "sensor": "sensor.refeasy_temperature",
+      "target": "switch.refeasy_fan",
+      "threshold": 30
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R041",
+    "family": "interval_weather",
+    "pattern": "interval_weather",
+    "taxonomy": "easy_moderate",
+    "description": "每20秒根据是否下雨切换花园浇水开关，其他设备不动。",
+    "rule": {
+      "name": "每20秒按天气浇水",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 20
+      },
+      "script": "# 每20秒检查一次天气并控制花园浇水\nweather = home.weather()\nif weather['rain']:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\nelse:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\n",
+      "intent": "每20秒根据是否下雨切换花园浇水开关，其他设备不动。",
+      "plan": [
+        "每20秒触发一次",
+        "调用home.weather()获取天气",
+        "rain为true时关闭switch.refeasy_irrigation",
+        "rain为false时打开switch.refeasy_irrigation"
+      ]
+    },
+    "contract": {
+      "family": "interval_weather",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "target": "switch.refeasy_irrigation"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R042",
+    "family": "interval_weather",
+    "pattern": "interval_weather",
+    "taxonomy": "easy_moderate",
+    "description": "每25秒根据是否下雨切换花园浇水开关，其他设备不动且不发通知。",
+    "rule": {
+      "name": "每25秒按天气浇水",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 25
+      },
+      "script": "# 每25秒检查一次天气并控制花园浇水\nweather = home.weather()\nif weather['rain']:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\nelse:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\n",
+      "intent": "每25秒根据是否下雨切换花园浇水开关，其他设备不动且不发通知。",
+      "plan": [
+        "每25秒触发一次",
+        "调用home.weather()获取rain",
+        "rain为true时关闭switch.refeasy_irrigation",
+        "rain为false时打开switch.refeasy_irrigation"
+      ]
+    },
+    "contract": {
+      "family": "interval_weather",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "target": "switch.refeasy_irrigation"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R043",
+    "family": "interval_weather",
+    "pattern": "interval_weather",
+    "taxonomy": "easy_moderate",
+    "description": "每30秒检查一次天气，下雨时关闭花园浇水，不下雨时开启花园浇水。",
+    "rule": {
+      "name": "每30秒按天气浇水",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 30
+      },
+      "script": "# 读取演示天气\nweather = home.weather()\n# 根据是否下雨切换花园浇水开关\nif weather.get('rain', False):\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\nelse:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\n",
+      "intent": "每30秒检查一次天气，下雨时关闭花园浇水，不下雨时开启花园浇水。",
+      "plan": [
+        "每30秒触发一次",
+        "调用home.weather()获取天气",
+        "rain为true时关闭switch.refeasy_irrigation",
+        "rain为false时开启switch.refeasy_irrigation"
+      ]
+    },
+    "contract": {
+      "family": "interval_weather",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "target": "switch.refeasy_irrigation"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R044",
+    "family": "interval_weather",
+    "pattern": "interval_weather",
+    "taxonomy": "easy_moderate",
+    "description": "每35秒根据是否下雨切换花园浇水开关，其他设备不动且不通知。",
+    "rule": {
+      "name": "每35秒按天气浇水",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 35
+      },
+      "script": "# 每35秒检查一次天气并控制花园浇水\nweather = home.weather()\nif weather['rain']:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\nelse:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\n",
+      "intent": "每35秒根据是否下雨切换花园浇水开关，其他设备不动且不通知。",
+      "plan": [
+        "每35秒触发一次",
+        "调用home.weather()获取天气",
+        "rain为true时关闭switch.refeasy_irrigation",
+        "rain为false时打开switch.refeasy_irrigation",
+        "不操作其他设备，不发送通知"
+      ]
+    },
+    "contract": {
+      "family": "interval_weather",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "target": "switch.refeasy_irrigation"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R045",
+    "family": "interval_weather",
+    "pattern": "interval_weather",
+    "taxonomy": "easy_moderate",
+    "description": "每40秒检查一次天气，下雨则关闭花园浇水，不下雨则开启。",
+    "rule": {
+      "name": "每40秒按天气浇水",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 40
+      },
+      "script": "# 读取当前天气\nweather = home.weather()\n# 根据是否下雨切换花园浇水开关\nif weather['rain']:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_irrigation'})\nelse:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_irrigation'})\n",
+      "intent": "每40秒检查一次天气，下雨则关闭花园浇水，不下雨则开启。",
+      "plan": [
+        "每40秒触发一次",
+        "调用home.weather()获取rain状态",
+        "rain为true时关闭switch.refeasy_irrigation",
+        "rain为false时开启switch.refeasy_irrigation"
+      ]
+    },
+    "contract": {
+      "family": "interval_weather",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "target": "switch.refeasy_irrigation"
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R046",
+    "family": "time_mean",
+    "pattern": "time_mean",
+    "taxonomy": "easy_moderate",
+    "description": "每天07:05计算客厅与书房温度平均值，严格大于25时打开客厅风扇，否则关闭，当天仅执行一次。",
+    "rule": {
+      "name": "每日温度均值控风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "07:05"
+      },
+      "script": "# 每天07:05读取客厅与书房温度，按平均值控制客厅风扇\nliving = hass.states.get('sensor.refeasy_temperature').state\nstudy = hass.states.get('sensor.refeasy_study_temperature').state\navg = (float(living) + float(study)) / 2\nif avg > 25:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\n",
+      "intent": "每天07:05计算客厅与书房温度平均值，严格大于25时打开客厅风扇，否则关闭，当天仅执行一次。",
+      "plan": [
+        "07:05定时触发",
+        "读取两个温度传感器数值",
+        "计算平均值",
+        "平均值大于25则打开风扇，否则关闭",
+        "不发送通知，不动其他设备"
+      ]
+    },
+    "contract": {
+      "family": "time_mean",
+      "variant": 0,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:05",
+      "interval": 20,
+      "sensors": [
+        "sensor.refeasy_temperature",
+        "sensor.refeasy_study_temperature"
+      ],
+      "target": "switch.refeasy_fan",
+      "threshold": 25
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R047",
+    "family": "time_mean",
+    "pattern": "time_mean",
+    "taxonomy": "easy_moderate",
+    "description": "每天08:08按客厅与书房温度平均值控制客厅风扇开关一次",
+    "rule": {
+      "name": "每日温度均值控风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "08:08"
+      },
+      "script": "# 每天08:08读取客厅与书房温度并计算平均值\nliving = hass.states.get('sensor.refeasy_temperature').state\nstudy = hass.states.get('sensor.refeasy_study_temperature').state\navg = (float(living) + float(study)) / 2\n# 平均值严格大于26则开风扇，否则关风扇\nif avg > 26:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})",
+      "intent": "每天08:08按客厅与书房温度平均值控制客厅风扇开关一次",
+      "plan": [
+        "定时08:08触发",
+        "读取两个温度传感器数值",
+        "计算平均值",
+        "平均值大于26开风扇，否则关风扇"
+      ]
+    },
+    "contract": {
+      "family": "time_mean",
+      "variant": 1,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "08:08",
+      "interval": 25,
+      "sensors": [
+        "sensor.refeasy_temperature",
+        "sensor.refeasy_study_temperature"
+      ],
+      "target": "switch.refeasy_fan",
+      "threshold": 26
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R048",
+    "family": "time_mean",
+    "pattern": "time_mean",
+    "taxonomy": "easy_moderate",
+    "description": "每天09:11按客厅与书房温度平均值控制客厅风扇开关一次",
+    "rule": {
+      "name": "每日温度均值控风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "09:11"
+      },
+      "script": "# 每天09:11读取客厅与书房温度并计算平均值\nliving = float(hass.states.get('sensor.refeasy_temperature').state)\nstudy = float(hass.states.get('sensor.refeasy_study_temperature').state)\navg = (living + study) / 2\n# 平均值严格大于27则开风扇，否则关风扇\nif avg > 27:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\n",
+      "intent": "每天09:11按客厅与书房温度平均值控制客厅风扇开关一次",
+      "plan": [
+        "09:11定时触发",
+        "读取两个温度传感器数值",
+        "计算平均值",
+        "平均值大于27开风扇，否则关风扇"
+      ]
+    },
+    "contract": {
+      "family": "time_mean",
+      "variant": 2,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "09:11",
+      "interval": 30,
+      "sensors": [
+        "sensor.refeasy_temperature",
+        "sensor.refeasy_study_temperature"
+      ],
+      "target": "switch.refeasy_fan",
+      "threshold": 27
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R049",
+    "family": "time_mean",
+    "pattern": "time_mean",
+    "taxonomy": "easy_moderate",
+    "description": "每天10:14按客厅与书房温度平均值控制客厅风扇开关，当天仅一次。",
+    "rule": {
+      "name": "每日均温控风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "10:14"
+      },
+      "script": "# 每天10:14读取客厅与书房温度并计算平均值\nliving = float(hass.states.get('sensor.refeasy_temperature').state)\nstudy = float(hass.states.get('sensor.refeasy_study_temperature').state)\navg = (living + study) / 2\n# 当天只执行一次，已执行则跳过\ntoday = int(event['time'] / 86400)\nif memory.get('last_run_date') != today:\n    if avg > 28:\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\n    else:\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\n    memory['last_run_date'] = today",
+      "intent": "每天10:14按客厅与书房温度平均值控制客厅风扇开关，当天仅一次。",
+      "plan": [
+        "定时10:14触发",
+        "读取两个温度传感器数值",
+        "计算平均值",
+        "判断是否严格大于28",
+        "调用风扇开或关",
+        "记录当天已执行"
+      ]
+    },
+    "contract": {
+      "family": "time_mean",
+      "variant": 3,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "10:14",
+      "interval": 35,
+      "sensors": [
+        "sensor.refeasy_temperature",
+        "sensor.refeasy_study_temperature"
+      ],
+      "target": "switch.refeasy_fan",
+      "threshold": 28
+    },
+    "world_id": "refeasy"
+  },
+  {
+    "id": "R050",
+    "family": "time_mean",
+    "pattern": "time_mean",
+    "taxonomy": "easy_moderate",
+    "description": "每天07:17按客厅与书房温度平均值控制客厅风扇开关一次",
+    "rule": {
+      "name": "每日温度均值控风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "07:17"
+      },
+      "script": "# 每天07:17读取客厅与书房温度并计算平均值\nliving = hass.states.get('sensor.refeasy_temperature').state\nstudy = hass.states.get('sensor.refeasy_study_temperature').state\navg = (float(living) + float(study)) / 2\n# 平均值严格大于29则开风扇，否则关风扇\nif avg > 29:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.refeasy_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.refeasy_fan'})\n",
+      "intent": "每天07:17按客厅与书房温度平均值控制客厅风扇开关一次",
+      "plan": [
+        "07:17定时触发",
+        "读取两个温度传感器数值",
+        "计算平均值",
+        "平均值大于29则开风扇，否则关风扇"
+      ]
+    },
+    "contract": {
+      "family": "time_mean",
+      "variant": 4,
+      "split": "reference",
+      "distractor": "switch.refeasy_coffee",
+      "at": "07:17",
+      "interval": 40,
+      "sensors": [
+        "sensor.refeasy_temperature",
+        "sensor.refeasy_study_temperature"
+      ],
+      "target": "switch.refeasy_fan",
+      "threshold": 29
+    },
+    "world_id": "refeasy"
+  }
+]

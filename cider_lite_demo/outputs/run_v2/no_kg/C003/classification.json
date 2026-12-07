@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": true,
+    "action_explicit": true,
+    "target_types": [
+      "tv"
+    ],
+    "room": "living",
+    "goal": "关闭客厅电视"
+  },
+  "predicted_category": "d"
+}

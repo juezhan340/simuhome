@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1025" viewBox="0 0 1280 1025" role="img" aria-labelledby="title description">
+<title id="title">Q001固定RAG生成与评测流程，模块M01到M11</title>
+<desc id="description">宿主先准备冻结数据与本地模型，再读取任务及家庭、检索、压缩并组装提示。Qwen生成规则后做格式接口检查，失败最多返回生成三轮。通过后准备测试场景并计算预期设备状态及动作，模拟后端按测试时刻执行并立即对比，最后记录整题结果及批量统计。本流程不含模型自主工具调用。</desc>
+<!-- 中文：编号按当前代码实际顺序安排，正文对每个编号以Q001展开说明。 -->
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7e96"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','SimHei',sans-serif;font-size:16px;fill:#25334b}.title{font-size:23px;font-weight:700}.head{font-size:18px;font-weight:700}.small{font-size:14px;fill:#506079}.flow{fill:none;stroke:#6b7e96;stroke-width:1.7;marker-end:url(#arr)}</style>
+<rect width="1280" height="1025" fill="white"/><text x="24" y="36" class="title">11的实际执行顺序：宿主准备材料 → Qwen作答 → 模拟后端执行与评测</text>
+<text x="24" y="66" class="small">M01—M11与正文模块编号逐一对应。宿主驱动全部流程，Qwen只在M06生成规则；请求中没有tools字段。</text>
+<rect x="24" y="90" width="1232" height="86" rx="10" fill="#f3f6fa" stroke="#b8c5d8"/>
+<text x="40" y="119" class="head">M01 准备冻结数据、本地模型与检索索引（整批一次）</text>
+<text x="40" y="145" class="">读取10的50题、50条检索参考规则与家庭数据；启动本地Qwen，验证关闭thinking，建立五簇索引。</text>
+<text x="40" y="166" class="small">隐藏测试输入和任务规格只留给后面的评测；生成阶段读取可见的用户需求指令与家庭快照。</text>
+<path d="M204,176 V228" class="flow"/>
+<text x="219" y="209" class="small">开始一题</text>
+<rect x="24" y="228" width="360" height="110" rx="10" fill="#eff5ff" stroke="#b5c9e8"/>
+<rect x="460" y="228" width="360" height="110" rx="10" fill="#eff5ff" stroke="#b5c9e8"/>
+<rect x="896" y="228" width="360" height="110" rx="10" fill="#eff5ff" stroke="#b5c9e8"/>
+<text x="40" y="256" class="head">M02 读取任务与家庭上下文</text>
+<text x="40" y="283" class="">Q001用户需求指令：阈值75</text>
+<text x="40" y="308" class="">test1可见快照：PM10=25</text>
+<text x="40" y="330" class="small">净化器off；隐藏测试输入不进入提示</text>
+<text x="476" y="256" class="head">M03 规则检索器</text>
+<text x="476" y="283" class="">宿主调用Retriever.search()</text>
+<text x="476" y="308" class="">取回R001与R018两条参考</text>
+<text x="476" y="330" class="small">R001触发阈值60；R018脚本比较80</text>
+<text x="912" y="256" class="head">M04 压缩增强器</text>
+<text x="912" y="283" class="">保留description、trigger、script</text>
+<text x="912" y="308" class="">脚本去注释，经AST重新输出</text>
+<text x="912" y="330" class="small">紧凑JSON封装；原参考参数仍保留</text>
+<path d="M384,283 H460" class="flow"/>
+<path d="M820,283 H896" class="flow"/>
+<path d="M1076,338 V374 H204 V420" class="flow"/>
+<rect x="24" y="420" width="360" height="130" rx="10" fill="#f4f7fb" stroke="#b5c9e8"/>
+<rect x="460" y="420" width="360" height="130" rx="10" fill="#eaf2ff" stroke="#b5c9e8"/>
+<rect x="896" y="420" width="360" height="130" rx="10" fill="#f4f7fb" stroke="#b5c9e8"/>
+<text x="40" y="448" class="head">M05 组装提示与请求</text>
+<text x="40" y="475" class="">system：格式、脚本API、适配要求</text>
+<text x="40" y="501" class="">user：Q001＋家庭＋压缩参考</text>
+<text x="40" y="526" class="small">LocalQwenProvider发送messages</text>
+<text x="40" y="545" class="small">首轮system／user与DeepSeek相同</text>
+<text x="476" y="448" class="head">M06 Qwen生成规则</text>
+<text x="476" y="475" class="">本地Qwen3-0.6B Q4_0</text>
+<text x="476" y="501" class="">Q001返回trigger above=60</text>
+<text x="476" y="526" class="small">同时返回script、intent、plan等</text>
+<text x="476" y="545" class="small">不自主调用检索、压缩或设备工具</text>
+<text x="912" y="448" class="head">M07 格式与接口检查</text>
+<text x="912" y="475" class="">检查字段、实体、服务与语法</text>
+<text x="912" y="501" class="">Q001首轮检查通过</text>
+<text x="912" y="526" class="small">检查失败：追加错误回M06，最多三轮</text>
+<text x="912" y="545" class="small">三轮仍失败：M11记错，不进入执行</text>
+<path d="M384,485 H460" class="flow"/>
+<path d="M820,485 H896" class="flow"/>
+<path d="M1076,550 V590 H204 V640" class="flow"/>
+<text x="744" y="579" class="small">检查通过后，才用隐藏测试输入准备评测</text>
+<rect x="24" y="640" width="360" height="140" rx="10" fill="#fff5e9" stroke="#dfbb8e"/>
+<rect x="460" y="640" width="360" height="140" rx="10" fill="#eef8f3" stroke="#a7d2bc"/>
+<rect x="896" y="640" width="360" height="140" rx="10" fill="#eef8f3" stroke="#a7d2bc"/>
+<text x="40" y="668" class="head">M08 准备测试场景与预期</text>
+<text x="40" y="696" class="">重置家庭初始状态与规则记忆</text>
+<text x="40" y="722" class="">oracle计算各测试时刻的预期</text>
+<text x="40" y="746" class="small">设备状态与动作：t=1净化器on</text>
+<text x="40" y="768" class="small">且应调用一次turn_on；不读生成规则</text>
+<text x="476" y="668" class="head">M09 模拟后端执行</text>
+<text x="476" y="696" class="">隐藏输入：初始73，t=1变为76</text>
+<text x="476" y="722" class="">按Qwen写的阈值60运行，未触发</text>
+<text x="476" y="746" class="small">模拟后端执行结果：t=1净化器off</text>
+<text x="476" y="768" class="small">没有turn_on调用；没有运行异常</text>
+<text x="912" y="668" class="head">M10 评测对比</text>
+<text x="912" y="696" class="">同一测试时刻比较状态与动作</text>
+<text x="912" y="722" class="">预期on／开启1次，实际off／0次</text>
+<text x="912" y="746" class="small">这个测试场景失败，在此停止</text>
+<text x="912" y="768" class="small">执行或对比失败只计错，不回送模型</text>
+<path d="M384,710 H460" class="flow"/>
+<path d="M820,710 H896" class="flow"/>
+<text x="24" y="812" class="small">M09→M10逐测试时刻交替：本时刻通过才推进下一时刻，失败则停止该测试场景。</text>
+<text x="24" y="840" class="small">还有测试场景则回M08；全部处理后进入M11。六个测试场景使用同一份模型生成的规则。</text>
+<path d="M1076,780 V875" class="flow"/>
+<text x="1091" y="834" class="small">场景全部处理后</text>
+<rect x="24" y="875" width="1232" height="90" rx="10" fill="#fff4f1" stroke="#d9b1a4"/>
+<text x="40" y="905" class="head">M11 保存整题结果、汇总50题并回收服务</text>
+<text x="40" y="932" class="">Q001原记录：6个测试场景通过4个、失败2个，整题失败；全部50题原记录为5/50通过。</text>
+<text x="40" y="953" class="small">每题M02—M10按五路并发执行；汇总后停止本轮模型服务。已发现评分系统缺陷，历史分数的限制见第5章。</text>
+<text x="24" y="1001" class="small">模型可见快照PM10=25，与M08/M09使用的隐藏测试输入73→76分属生成和评测两个阶段。t的单位为虚拟秒。</text></svg>

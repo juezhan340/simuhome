@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": false,
+    "target_explicit": true,
+    "action_explicit": true,
+    "target_types": [
+      "light"
+    ],
+    "room": "study",
+    "goal": "将书房灯的亮度调到40。"
+  },
+  "predicted_category": "a"
+}

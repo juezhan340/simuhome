@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": true,
+    "context_required": true,
+    "target_explicit": false,
+    "action_explicit": true,
+    "target_types": [
+      "ac"
+    ],
+    "room": "living",
+    "goal": "将客厅空调温度调回今天早上的设置。"
+  },
+  "predicted_category": "c"
+}

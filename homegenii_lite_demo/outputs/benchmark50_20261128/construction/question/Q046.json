@@ -1,0 +1,378 @@
+{
+  "id": "Q046",
+  "family": "power",
+  "pattern": "aggregation",
+  "taxonomy": "efficiency",
+  "contract": {
+    "family": "power",
+    "split": "question",
+    "variant": 0,
+    "notification": "只需发送非空提醒，不限定提醒措辞",
+    "sensors": [
+      "sensor.test1_coffee_power",
+      "sensor.test1_heater_power"
+    ],
+    "target": "switch.test1_heater",
+    "threshold": 900,
+    "interval": 30
+  },
+  "world_id": "test1",
+  "requirements": "每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）、电暖器功率（sensor.test1_heater_power）的功率；总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "question": "每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）和电暖器功率（sensor.test1_heater_power）的功率；当总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时，仅关闭该低优先设备；若该设备已关闭则不重复操作，其他设备保持原状。",
+        "requirements_echo": "每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）、电暖器功率（sensor.test1_heater_power）的功率；总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。"
+      },
+      "model": {
+        "provider": "llm",
+        "model": "deepseek-flash",
+        "seconds": 2.1628,
+        "usage": {
+          "prompt_tokens": 220,
+          "completion_tokens": 167,
+          "total_tokens": 387,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 220
+        }
+      }
+    }
+  ],
+  "accepted": true,
+  "prompt": {
+    "system": "你构建智能家居评测问题，只返回JSON对象。不重复：每个信息只出现一次，不汇报过程，不用emoji。输出question与requirements_echo两个字符串；echo完整复制输入要求。question用自然中文完整表达所有触发、比较、时间、取消、消费和无关设备约束，不写代码或答案，不新增功能。所有时间和数字保留阿拉伯数字格式；模式值和标签保留原字符串；不要写实体ID，用其中文名称区分设备。",
+    "user": "为下面完整行为要求编写一条可独立理解的用户需求。\n完整要求：每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）、电暖器功率（sensor.test1_heater_power）的功率；总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。"
+  },
+  "question": "每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）和电暖器功率（sensor.test1_heater_power）的功率；当总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时，仅关闭该低优先设备；若该设备已关闭则不重复操作，其他设备保持原状。",
+  "world": {
+    "entities": {
+      "sensor.test1_pm10": {
+        "name": "客厅PM10空气质量 air quality",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.test1_purifier": {
+        "name": "客厅净化器 purifier",
+        "state": "off",
+        "tags": [
+          "air"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test1_fan": {
+        "name": "卧室风扇 fan",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "sensor.test1_bedroom_temperature": {
+        "name": "卧室温度 temperature",
+        "state": "30",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test1_study_temperature": {
+        "name": "书房温度 temperature",
+        "state": "29",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.test1_tv": {
+        "name": "电视 television",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test1_coffee": {
+        "name": "咖啡机 coffee maker",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.test1_night": {
+        "name": "夜灯 night light",
+        "state": "off",
+        "tags": [
+          "essential"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "switch.test1_camera": {
+        "name": "安防摄像头 security camera",
+        "state": "off",
+        "tags": [
+          "essential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test1_irrigation": {
+        "name": "花园浇水 irrigation",
+        "state": "on",
+        "tags": [
+          "irrigation"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "binary_sensor.test1_door": {
+        "name": "门传感器 door",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test1_motion": {
+        "name": "运动传感器 motion",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.test1_home_mode": {
+        "name": "家庭模式 home away",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      },
+      "light.test1_hall": {
+        "name": "玄关灯 hall welcome guest",
+        "state": "off",
+        "tags": [
+          "welcome",
+          "guest"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "switch.test1_heater": {
+        "name": "电暖器 heater",
+        "state": "on",
+        "tags": [
+          "vacation_off"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test1_dehumidifier": {
+        "name": "除湿机 dehumidifier",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "sensor.test1_humidity": {
+        "name": "卧室湿度 humidity",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test1_outdoor_temperature": {
+        "name": "室外温度 outdoor temperature",
+        "state": "20",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "binary_sensor.test1_motion_2": {
+        "name": "第二运动传感器 motion vote",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test1_motion_3": {
+        "name": "第三运动传感器 motion vote",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test1_presence": {
+        "name": "到家存在传感器 arrival presence",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "sensor.test1_tv_power": {
+        "name": "电视功率 power watt",
+        "state": "150",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test1_coffee_power": {
+        "name": "咖啡机功率 power watt",
+        "state": "1200",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "binary_sensor.test1_smoke": {
+        "name": "烟雾传感器 smoke",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.test1_leak": {
+        "name": "漏水传感器 water leak",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "switch.test1_main_valve": {
+        "name": "总进水阀 main water valve",
+        "state": "on",
+        "tags": [
+          "water_valve"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.test1_garden_valve": {
+        "name": "花园水阀 garden water valve",
+        "state": "on",
+        "tags": [
+          "water_valve"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "sensor.test1_heater_power": {
+        "name": "电暖器功率",
+        "state": "600",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.test1_fan_power": {
+        "name": "风扇功率",
+        "state": "80",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      }
+    },
+    "weather": {
+      "rain": true,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "test_scenarios": [
+    {
+      "name": "above",
+      "initial": {
+        "sensor.test1_coffee_power": "901",
+        "sensor.test1_heater_power": "0",
+        "switch.test1_heater": "on"
+      },
+      "steps": [
+        {
+          "time": 30,
+          "states": {}
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "equal",
+      "initial": {
+        "sensor.test1_coffee_power": "900",
+        "sensor.test1_heater_power": "0",
+        "switch.test1_heater": "on"
+      },
+      "steps": [
+        {
+          "time": 30,
+          "states": {}
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "below",
+      "initial": {
+        "sensor.test1_coffee_power": "899",
+        "sensor.test1_heater_power": "0",
+        "switch.test1_heater": "on"
+      },
+      "steps": [
+        {
+          "time": 30,
+          "states": {}
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "already_off",
+      "initial": {
+        "sensor.test1_coffee_power": "901",
+        "sensor.test1_heater_power": "0",
+        "switch.test1_heater": "off"
+      },
+      "steps": [
+        {
+          "time": 30,
+          "states": {}
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "no_early_poll",
+      "initial": {},
+      "steps": [
+        {
+          "time": 29,
+          "states": {}
+        }
+      ],
+      "rain": null
+    },
+    {
+      "name": "no_repeat_after_off",
+      "initial": {
+        "sensor.test1_coffee_power": "901",
+        "sensor.test1_heater_power": "0",
+        "switch.test1_heater": "on"
+      },
+      "steps": [
+        {
+          "time": 30,
+          "states": {}
+        },
+        {
+          "time": 60,
+          "states": {}
+        }
+      ],
+      "rain": null
+    }
+  ]
+}

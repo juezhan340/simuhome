@@ -1,0 +1,80 @@
+{
+  "task": "build_Q023_a1",
+  "attempt": 1,
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你编写智能家居任务，只返回JSON对象。不重复：每个信息只出现一次，不汇报步骤，不用emoji。返回question和requirements_echo两个字符串。question用自然中文准确完整表达输入要求，不增删约束，不写代码或标准答案；保留实体ID、阈值、时间、模式值和标签。requirements_echo原样复制输入要求。不要写成抽象模块说明。"
+      },
+      {
+        "role": "user",
+        "content": "写一条独立可理解的家庭用户需求指令。\n完整要求：每当入户门（binary_sensor.easy3_door）新变为on，对玄关灯（light.easy3_hall）调用turn_on一次；加载时已为on不触发，其他实体变化不触发。其他设备不动，不发送通知。"
+      }
+    ],
+    "max_tokens": 2200,
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "thinking": false,
+  "prompt_template_tokens": null,
+  "concurrency_at_start": 5,
+  "http_status": 200,
+  "response": {
+    "id": "983a8612-e8ee-4409-84bb-800536a46cc0",
+    "object": "chat.completion",
+    "created": 1795887314,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"question\":\"每当入户门（binary_sensor.easy3_door）新变为on时，对玄关灯（light.easy3_hall）调用turn_on一次；加载时已为on不触发，其他实体变化不触发。其他设备不动，不发送通知。\",\"requirements_echo\":\"每当入户门（binary_sensor.easy3_door）新变为on，对玄关灯（light.easy3_hall）调用turn_on一次；加载时已为on不触发，其他实体变化不触发。其他设备不动，不发送通知。\"}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 182,
+      "completion_tokens": 122,
+      "total_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 182
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinking_enabled": false,
+    "reasoning_chars": 0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 182,
+      "completion_tokens": 122,
+      "total_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 182
+    },
+    "seconds": 2.4295,
+    "raw_call": "raw_calls/build_Q023_a1_1.json",
+    "timings": {},
+    "max_tokens_requested": 2200
+  },
+  "seconds": 2.4295
+}

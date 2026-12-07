@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="958" viewBox="0 0 1600 958">
+<title>MiCU材料编号与执行流程对齐图</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="958" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">答题：读取材料⑥，只替换spec字段，设备状态保留</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">与0.3同一道正式测试题：test_light_max_00_1；使用S04保存的同一份训练后权重。</text>
+<rect x="32" y="108" width="1536" height="232" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">S05｜外围Python程序读取⑥正式测试问题及①静态规格</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">用户指令：客厅的阅读灯，亮度调到最高。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">书房dev_624，阅读灯，power=true、brightness=1，spec_id=light_0。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">客厅dev_905，阅读灯，power=false、brightness=6，spec_id=light_1。</text>
+<text x="54" y="299" font-size="24" font-weight="400" fill="#24374d">由spec_id查材料①；编号light_0/light_1仅在程序内部使用。模型不接收本题expected、intent、target_room或phrase_template。</text>
+<path d="M800 340V370" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="376" width="756" height="252" rx="14" fill="#fff3e8" stroke="#becddd" stroke-width="2"/>
+<text x="54" y="412" font-size="28" font-weight="700" fill="#24374d">S06｜完整输入：spec填完整规格说明</text>
+<text x="54" y="454" font-size="22" font-weight="400" fill="#24374d">dev_624 → light_0的description：brightness整数1～100，支持</text>
+<text x="54" y="485" font-size="22" font-weight="400" fill="#24374d">power开关。</text>
+<text x="54" y="521" font-size="22" font-weight="400" fill="#24374d">dev_905 → light_1的description：brightness整数1～10，支持power</text>
+<text x="54" y="552" font-size="22" font-weight="400" fill="#24374d">开关。</text>
+<text x="54" y="588" font-size="22" font-weight="400" fill="#24374d">与0.3的B1／B2记录一致；此处节选，实际发送完整description。</text>
+<rect x="812" y="376" width="756" height="252" rx="14" fill="#e7f4ed" stroke="#becddd" stroke-width="2"/>
+<text x="834" y="412" font-size="28" font-weight="700" fill="#24374d">S06｜压缩输入：spec只填特殊token</text>
+<text x="834" y="454" font-size="22" font-weight="400" fill="#24374d">dev_624 → light_0 → &lt;spec_token_1&gt;。</text>
+<text x="834" y="490" font-size="22" font-weight="400" fill="#24374d">dev_905 → light_1 → &lt;spec_token_7&gt;。</text>
+<text x="834" y="526" font-size="22" font-weight="400" fill="#24374d">spec字段仅填对应token，不附内部spec_id、规格解释或标准答案。</text>
+<text x="32" y="662" font-size="24" font-weight="400" fill="#24374d">两种请求都保留用户需求、设备ID、房间、名称和当前状态；system输出约束也相同。</text>
+<path d="M800 671V696" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="702" width="1536" height="232" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="738" font-size="28" font-weight="700" fill="#24374d">S07｜训练后的Qwen分别作答：两种输入的实际回答相同</text>
+<text x="54" y="779" font-size="24" font-weight="400" fill="#24374d">{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="54" y="817" font-size="24" font-weight="400" fill="#24374d">选中客厅dev_905，brightness参数为整数10；当前power=false不妨碍设置目标值。</text>
+<text x="54" y="855" font-size="24" font-weight="400" fill="#24374d">模型在推理时使用通过材料②③④训练学到的规格知识；不再调用DeepSeek，也不更新权重。</text>
+<text x="54" y="893" font-size="24" font-weight="400" fill="#24374d">这是模型生成的动作JSON。本次没有HA或SimuHome执行及设备状态回读，后续评分见下一张图。</text>
+</g></svg>

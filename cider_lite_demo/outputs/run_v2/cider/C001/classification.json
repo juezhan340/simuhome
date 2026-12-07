@@ -1,0 +1,15 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": true,
+    "action_explicit": true,
+    "target_types": [
+      "light"
+    ],
+    "room": "living",
+    "goal": "打开客厅的灯"
+  },
+  "predicted_category": "d"
+}

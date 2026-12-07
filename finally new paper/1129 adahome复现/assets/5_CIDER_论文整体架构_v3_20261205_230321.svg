@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1380" viewBox="0 0 1280 1380">
+<title>CIDER整体架构：先建知识，再解析、规划、检查与执行</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1380" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">CIDER整体架构：先建知识，再解析、规划、检查与执行</text>
+<text x="35" y="91" class="note">①—③离线准备；④—⑧在线处理；⑨独立评分放在后面的专图。</text>
+<rect x="35" y="120" width="1210" height="150" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">① 家庭资料：设备、能力、状态、用户偏好与已有自动化</text>
+<text x="57" y="216" class="body">从家庭服务取得环境资料，为本体知识和在线推理提供依据。</text>
+<text x="57" y="258" class="body">用户当前请求与现场上下文随后进入④；测试答案不进入在线流程。</text>
+<path d="M320 270V307" class="flow"/>
+<rect x="35" y="320" width="570" height="180" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="367" class="head">② 云端知识构建</text>
+<text x="57" y="416" class="body">补充设备关系和协同、冲突规则。</text>
+<text x="57" y="458" class="body">将家庭事实组织成本体知识。</text>
+<rect x="675" y="320" width="570" height="180" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="367" class="head">③ 本体知识图谱</text>
+<text x="697" y="416" class="body">保存家庭、偏好、状态和规则。</text>
+<text x="697" y="458" class="body">为后续消解、检索和校验供资料。</text>
+<path d="M605 410H660" class="flow"/>
+<path d="M960 500V525H320V552" class="flow"/>
+<rect x="35" y="565" width="570" height="180" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="612" class="head">④ 本地模型解释意图</text>
+<text x="57" y="661" class="body">填语义模板，路由五类指令。</text>
+<text x="57" y="703" class="body">结合上下文澄清目标和参数。</text>
+<rect x="675" y="565" width="570" height="180" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="612" class="head">⑤ 检索任务相关知识</text>
+<text x="697" y="661" class="body">取得设备、偏好及适用规则。</text>
+<text x="697" y="703" class="body">向规划提供相关子图与上下文。</text>
+<path d="M605 655H660" class="flow"/>
+<path d="M960 745V775H320V802" class="flow"/>
+<rect x="35" y="815" width="570" height="195" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="862" class="head">⑥ 生成计划候选</text>
+<text x="57" y="911" class="body">结合设备能力与外部知识规划。</text>
+<text x="57" y="953" class="body">形成必需计划或候选计划。</text>
+<rect x="675" y="815" width="570" height="195" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="862" class="head">⑦ 检查、比较与选优</text>
+<text x="697" y="911" class="body">检查接口与计划冲突。</text>
+<text x="697" y="953" class="body">评价合法候选，选择执行方案。</text>
+<path d="M605 912H660" class="flow"/>
+<path d="M960 1010V1040H640V1068" class="flow"/>
+<rect x="35" y="1080" width="1210" height="170" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1127" class="head">⑧ 设备执行与状态反馈</text>
+<text x="57" y="1176" class="body">提交选中计划，将设备状态反馈到家庭知识和后续处理。</text>
+<text x="57" y="1218" class="body">论文描述冲突后⑦→⑥修订；本次简版没有接通这条修订回路。</text>
+<text x="35" y="1300" class="note">原论文：云端Gemini 2.5 Flash、本地Gemma-3-12B；下文再替换为本机简版。</text>
+<text x="35" y="1345" class="note">这张图画论文设计；RDF、Qwen4B和模拟执行器属于后面实例中的实现选择。</text>
+</svg>

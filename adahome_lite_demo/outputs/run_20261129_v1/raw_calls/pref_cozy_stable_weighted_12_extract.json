@@ -1,0 +1,68 @@
+{
+  "backend": "local",
+  "label": "pref_cozy_stable_weighted_12_extract",
+  "request": {
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nExtract the underlying core intent from the Chinese smart-home command in one or two English words. Normalize synonyms to the same intent, e.g. 电影之夜/看电影 -> movie night, 放松/休息一下 -> relax, 离家 -> leaving, 睡觉 -> bedtime. Return only {\"core_intent\":\"...\"}. Do not output devices, actions or commentary.\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "营造一种放松的暖意"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 100,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42,
+    "top_p": 1,
+    "top_k": 1
+  },
+  "time": "2026-11-29 21:51",
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"core_intent\":\"relax\"}"
+        }
+      }
+    ],
+    "created": 1795960279,
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 8,
+      "prompt_tokens": 127,
+      "total_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 113
+      }
+    },
+    "id": "chatcmpl-BM4qntKCtBz2zvku9RxLRRzVKpYMAW4f",
+    "timings": {
+      "cache_n": 113,
+      "prompt_n": 14,
+      "prompt_ms": 43.508,
+      "prompt_per_token_ms": 3.107714285714286,
+      "prompt_per_second": 321.7799025466581,
+      "predicted_n": 8,
+      "predicted_ms": 122.365,
+      "predicted_per_token_ms": 17.480714285714285,
+      "predicted_per_second": 57.20590038001063
+    }
+  },
+  "seconds": 0.2339
+}

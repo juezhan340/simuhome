@@ -1,0 +1,13 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": false,
+    "target_explicit": false,
+    "action_explicit": true,
+    "target_types": [],
+    "room": "living",
+    "goal": "打开设备"
+  },
+  "predicted_category": "b"
+}

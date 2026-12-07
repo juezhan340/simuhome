@@ -1,0 +1,1465 @@
+{
+  "refeasy": {
+    "entities": {
+      "sensor.refeasy_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.refeasy_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.refeasy_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.refeasy_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.refeasy_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.refeasy_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.refeasy_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.refeasy_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.refeasy_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.refeasy_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.refeasy_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.refeasy_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.refeasy_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.refeasy_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.refeasy_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.refeasy_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy1": {
+    "entities": {
+      "sensor.easy1_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy1_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy1_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy1_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy1_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy1_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy1_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy1_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy1_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy1_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy1_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy1_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy1_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy1_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy1_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy1_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy2": {
+    "entities": {
+      "sensor.easy2_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy2_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy2_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy2_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy2_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy2_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy2_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy2_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy2_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy2_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy2_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy2_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy2_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy2_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy2_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy2_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy3": {
+    "entities": {
+      "sensor.easy3_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy3_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy3_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy3_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy3_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy3_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy3_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy3_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy3_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy3_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy3_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy3_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy3_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy3_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy3_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy3_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy4": {
+    "entities": {
+      "sensor.easy4_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy4_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy4_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy4_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy4_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy4_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy4_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy4_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy4_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy4_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy5": {
+    "entities": {
+      "sensor.easy5_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy5_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy5_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy5_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy5_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy5_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy5_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy5_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy5_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy5_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy5_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy5_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy5_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy5_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy5_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy5_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy6": {
+    "entities": {
+      "sensor.easy6_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy6_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy6_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy6_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy6_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy6_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy6_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy6_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy6_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy6_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy6_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy6_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy6_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy6_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy6_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy6_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy8": {
+    "entities": {
+      "sensor.easy8_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy8_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy8_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy8_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy8_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy8_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy8_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy8_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy8_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy8_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy8_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy8_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy8_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy8_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy8_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy8_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy7": {
+    "entities": {
+      "sensor.easy7_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy7_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy7_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy7_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy7_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy7_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy7_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy7_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy7_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy7_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy7_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy7_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy7_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy7_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy7_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy7_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy9": {
+    "entities": {
+      "sensor.easy9_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy9_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy9_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy9_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy9_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy9_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy9_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy9_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy9_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy9_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy9_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "easy10": {
+    "entities": {
+      "sensor.easy10_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy10_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy10_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy10_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy10_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy10_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy10_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy10_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy10_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy10_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy10_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy10_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy10_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy10_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy10_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy10_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  }
+}

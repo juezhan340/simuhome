@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1070" viewBox="0 0 1280 1070">
+<title>⑤独立验收与记忆干预：预期37，实际是否真的到37</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1070" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">⑤独立验收与记忆干预：预期37，实际是否真的到37</text>
+<text x="35" y="91" class="note">预期在出题时确定；这一层评分不参与①②③的推理，也不反馈错误答案重试。</text>
+<rect x="35" y="120" width="570" height="210" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">题目独立预期</text>
+<text x="57" y="216" class="body">只设置living.light.brightness=37。</text>
+<text x="57" y="258" class="body">其余设备字段保持原值。</text>
+<text x="57" y="300" class="body">还要满足决定和记忆写入约束。</text>
+<rect x="675" y="120" width="570" height="210" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="167" class="head">④模拟执行后实际状态</text>
+<text x="697" y="216" class="body">客厅brightness=37。</text>
+<text x="697" y="258" class="body">power=false，其余字段未改。</text>
+<text x="697" y="300" class="body">本例评分通过。</text>
+<path d="M320 330V370H640V405" class="flow"/>
+<path d="M960 330V370H640V405" class="flow"/>
+<rect x="35" y="420" width="1210" height="155" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="467" class="head">⑤ 比较精确动作、类型、全部设备状态和记忆效果</text>
+<text x="57" y="516" class="body">格式合法、设备接口合法、语义满足需求分开判断；模型输出与宿主修正也分开记。</text>
+<text x="57" y="558" class="body">每轮只作答一次，失败不把正确参数回传给模型。</text>
+<path d="M640 575V620" class="flow"/>
+<rect x="35" y="635" width="570" height="235" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="682" class="head">保留记忆：M01第二轮</text>
+<text x="57" y="731" class="body">输入含偏好37和近期上下文。</text>
+<text x="57" y="773" class="body">Agent计划值为37，执行后37。</text>
+<text x="57" y="815" class="body">评分通过。</text>
+<rect x="675" y="635" width="570" height="235" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="682" class="head">屏蔽记忆：同一轮</text>
+<text x="697" y="731" class="body">输入不含偏好和近期对话。</text>
+<text x="697" y="773" class="body">Agent计划值为50，执行后50。</text>
+<text x="697" y="815" class="body">评分失败。</text>
+<text x="35" y="945" class="body">三组最终同题验证：三模块17/24；直接提示15/24；屏蔽记忆15/24。</text>
+<text x="35" y="1000" class="note">这是调试后的同题验证，包含结构约束和宿主修正，不是论文性能复现。</text>
+</svg>

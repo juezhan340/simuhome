@@ -1,0 +1,176 @@
+@prefix ns1: <urn:cider-demo:state/> .
+@prefix ns2: <urn:cider-demo:> .
+@prefix ns3: <urn:cider-demo:preference/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns2:bedroom.ac a <urn:cider-demo:type/ac> ;
+    ns2:inRoom <urn:cider-demo:room/bedroom> ;
+    ns1:power false ;
+    ns1:temperature 25 ;
+    ns2:supportsField "power",
+        "temperature" .
+
+ns2:bedroom.light a <urn:cider-demo:type/light> ;
+    ns2:inRoom <urn:cider-demo:room/bedroom> ;
+    ns1:brightness 60 ;
+    ns1:color_temp 4000 ;
+    ns1:power true ;
+    ns2:supportsField "brightness",
+        "color_temp",
+        "power" .
+
+ns2:bedroom.window a <urn:cider-demo:type/window> ;
+    ns2:inRoom <urn:cider-demo:room/bedroom> ;
+    ns1:open false ;
+    ns2:supportsField "open" .
+
+ns2:hall.camera a <urn:cider-demo:type/camera> ;
+    ns2:inRoom <urn:cider-demo:room/hall> ;
+    ns1:power false ;
+    ns2:supportsField "power" .
+
+ns2:hall.light a <urn:cider-demo:type/light> ;
+    ns2:inRoom <urn:cider-demo:room/hall> ;
+    ns1:brightness 10 ;
+    ns1:color_temp 4000 ;
+    ns1:power false ;
+    ns2:supportsField "brightness",
+        "color_temp",
+        "power" .
+
+ns2:hall.lock a <urn:cider-demo:type/lock> ;
+    ns2:inRoom <urn:cider-demo:room/hall> ;
+    ns1:locked false ;
+    ns2:supportsField "locked" .
+
+ns2:living.ac a <urn:cider-demo:type/ac> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:power false ;
+    ns1:temperature 26 ;
+    ns2:supportsField "power",
+        "temperature" .
+
+ns2:living.blind a <urn:cider-demo:type/blind> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:open false ;
+    ns2:supportsField "open" .
+
+ns2:living.heater a <urn:cider-demo:type/heater> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:power true ;
+    ns2:supportsField "power" .
+
+ns2:living.light a <urn:cider-demo:type/light> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:brightness 30 ;
+    ns1:color_temp 4000 ;
+    ns1:power false ;
+    ns2:supportsField "brightness",
+        "color_temp",
+        "power" .
+
+ns2:living.purifier a <urn:cider-demo:type/purifier> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:power false ;
+    ns2:supportsField "power" .
+
+ns2:living.sensor a <urn:cider-demo:type/sensor> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:pm10 25 ;
+    ns1:temperature 26 ;
+    ns2:supportsField "pm10",
+        "temperature" .
+
+ns2:living.tv a <urn:cider-demo:type/tv> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:power true ;
+    ns1:volume 25 ;
+    ns2:supportsField "power",
+        "volume" .
+
+ns2:living.window a <urn:cider-demo:type/window> ;
+    ns2:inRoom <urn:cider-demo:room/living> ;
+    ns1:open false ;
+    ns2:supportsField "open" .
+
+<urn:cider-demo:rule/r1> a ns2:prohibit ;
+    ns2:affectsType <urn:cider-demo:type/ac>,
+        <urn:cider-demo:type/window> ;
+    ns2:definition "{\"id\": \"r1\", \"kind\": \"prohibit\", \"atoms\": [{\"type\": \"ac\", \"field\": \"power\", \"value\": true}, {\"type\": \"window\", \"field\": \"open\", \"value\": true}], \"same_room\": true, \"explanation\": \"空调运行时开窗会导致冷气或暖气外泄，增加能耗并降低温控效果。\"}" .
+
+<urn:cider-demo:rule/r2> a ns2:prohibit ;
+    ns2:affectsType <urn:cider-demo:type/ac>,
+        <urn:cider-demo:type/heater> ;
+    ns2:definition "{\"id\": \"r2\", \"kind\": \"prohibit\", \"atoms\": [{\"type\": \"ac\", \"field\": \"power\", \"value\": true}, {\"type\": \"heater\", \"field\": \"power\", \"value\": true}], \"same_room\": true, \"explanation\": \"空调与取暖器同时运行会相互抵消温度调节效果，造成能源浪费甚至设备过载。\"}" .
+
+<urn:cider-demo:rule/r3> a ns2:prohibit ;
+    ns2:affectsType <urn:cider-demo:type/purifier>,
+        <urn:cider-demo:type/window> ;
+    ns2:definition "{\"id\": \"r3\", \"kind\": \"prohibit\", \"atoms\": [{\"type\": \"purifier\", \"field\": \"power\", \"value\": true}, {\"type\": \"window\", \"field\": \"open\", \"value\": true}], \"same_room\": true, \"explanation\": \"开窗通风会引入室外颗粒物，削弱净化器效果并增加其负荷。\"}" .
+
+<urn:cider-demo:rule/r4> a ns2:recommend ;
+    ns2:affectsType <urn:cider-demo:type/camera>,
+        <urn:cider-demo:type/light> ;
+    ns2:definition "{\"id\": \"r4\", \"kind\": \"recommend\", \"atoms\": [{\"type\": \"camera\", \"field\": \"power\", \"value\": true}, {\"type\": \"light\", \"field\": \"power\", \"value\": true}], \"same_room\": true, \"explanation\": \"摄像头与灯光协同可提升安防场景下的可视记录效果。\"}" .
+
+<urn:cider-demo:rule/r5> a ns2:recommend ;
+    ns2:affectsType <urn:cider-demo:type/blind>,
+        <urn:cider-demo:type/light> ;
+    ns2:definition "{\"id\": \"r5\", \"kind\": \"recommend\", \"atoms\": [{\"type\": \"light\", \"field\": \"power\", \"value\": true}, {\"type\": \"blind\", \"field\": \"open\", \"value\": true}], \"same_room\": true, \"explanation\": \"根据自然光强度联动调节百叶窗开合与灯光亮度，可兼顾采光与节能。\"}" .
+
+<urn:cider-demo:rule/r6> a ns2:recommend ;
+    ns2:affectsType <urn:cider-demo:type/ac>,
+        <urn:cider-demo:type/sensor> ;
+    ns2:definition "{\"id\": \"r6\", \"kind\": \"recommend\", \"atoms\": [{\"type\": \"sensor\", \"field\": \"temperature\", \"value\": 22}, {\"type\": \"ac\", \"field\": \"power\", \"value\": true}], \"same_room\": true, \"explanation\": \"温度传感器数据可用于自动调节空调温度设定，实现闭环温控。\"}" .
+
+ns2:study.light a <urn:cider-demo:type/light> ;
+    ns2:inRoom <urn:cider-demo:room/study> ;
+    ns1:brightness 20 ;
+    ns1:color_temp 4000 ;
+    ns1:power false ;
+    ns2:supportsField "brightness",
+        "color_temp",
+        "power" .
+
+<urn:cider-demo:user/demo_user> ns3:energy_saving "true" ;
+    ns3:last_study_brightness "63" ;
+    ns3:morning_living_temperature "24" ;
+    ns3:movie "{\"brightness\": 15, \"blind_open\": false}" ;
+    ns3:normal_living_brightness "37" ;
+    ns3:relax "{\"brightness\": 25, \"color_temp\": 2700, \"tv_volume\": 12}" .
+
+<urn:cider-demo:room/study> a ns2:Room .
+
+<urn:cider-demo:type/lock> a owl:Class .
+
+<urn:cider-demo:type/tv> a owl:Class .
+
+<urn:cider-demo:type/camera> a owl:Class ;
+    ns2:recommendWith <urn:cider-demo:type/light> .
+
+<urn:cider-demo:type/purifier> a owl:Class ;
+    ns2:prohibitWith <urn:cider-demo:type/window> .
+
+<urn:cider-demo:type/sensor> a owl:Class ;
+    ns2:recommendWith <urn:cider-demo:type/ac> .
+
+<urn:cider-demo:room/bedroom> a ns2:Room .
+
+<urn:cider-demo:room/hall> a ns2:Room .
+
+<urn:cider-demo:type/blind> a owl:Class .
+
+<urn:cider-demo:type/heater> a owl:Class .
+
+<urn:cider-demo:type/ac> a owl:Class ;
+    ns2:prohibitWith <urn:cider-demo:type/heater>,
+        <urn:cider-demo:type/window> .
+
+<urn:cider-demo:type/window> a owl:Class .
+
+<urn:cider-demo:type/light> a owl:Class ;
+    ns2:recommendWith <urn:cider-demo:type/blind> .
+
+<urn:cider-demo:room/living> a ns2:Room .
+

@@ -1,0 +1,20 @@
+{
+  "scope": "本地脚本触发后，将生成动作经HA/MQTT施加到现有SimuHome；未部署持久化HA规则",
+  "before": {
+    "ha": "on",
+    "simuhome": true
+  },
+  "baseline": {
+    "ha": "off",
+    "simuhome": false
+  },
+  "after_generated_action": {
+    "ha": "on",
+    "simuhome": true
+  },
+  "passed": true,
+  "restored": {
+    "ha": "on",
+    "simuhome": true
+  }
+}

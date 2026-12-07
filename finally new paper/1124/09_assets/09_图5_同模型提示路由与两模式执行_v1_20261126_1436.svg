@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1230" viewBox="0 0 1440 1230">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52647b"/></marker></defs>
+<rect width="1440" height="1230" fill="#f6f8fc"/>
+<text x="40" y="52" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="30" font-weight="700" fill="#172a45">4.3原理｜复用同一主模型，先选择profile，再执行任务</text>
+<text x="40" y="88" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#52647b">依据AdaHome、LocalIntent与Adaptive-GEPA重绘；图中的两profile是本项目适配示意。</text>
+<rect x="40" y="120" width="1360" height="112" rx="15" fill="#e8eef8" stroke="#98add0" stroke-width="2"/>
+<text x="62" y="159" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">共享资源：一份常驻主模型权重 θ</text>
+<text x="62" y="200" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">第一次调用负责路由，第二次调用负责任务；两次调用复用同一checkpoint。</text>
+<rect x="40" y="295" width="330" height="172" rx="15" fill="#fff" stroke="#b9c8db" stroke-width="2"/>
+<text x="62" y="334" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">输入请求与必要上下文</text>
+<text x="62" y="375" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">例：按照现有睡眠规则，</text>
+<text x="62" y="409" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">调整周末的触发条件。</text>
+<rect x="425" y="275" width="485" height="220" rx="15" fill="#eaf3ff" stroke="#84aee5" stroke-width="2"/>
+<text x="447" y="314" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">① 路由调用：同一主模型 θ</text>
+<text x="447" y="355" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">输入：短路由提示＋请求／上下文</text>
+<text x="447" y="389" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">任务：从FAST、DEEP中选择</text>
+<text x="447" y="423" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">输出：短标签；本例为DEEP</text>
+<text x="447" y="457" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">成本：prefill＋标签生成</text>
+<rect x="1000" y="310" width="400" height="150" rx="15" fill="#f0eafa" stroke="#ad97d4" stroke-width="2"/>
+<text x="1022" y="349" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">路由结果</text>
+<text x="1022" y="390" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">DEEP（本例）</text>
+<text x="1022" y="424" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">标签交给Harness处理</text>
+<path d="M370 381 H425" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M910 381 H1000" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="40" y="556" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="25" font-weight="700" fill="#172a45">② Harness应用选定配置：确定性组装，无需再让LLM生成配置代码</text>
+<rect x="40" y="590" width="650" height="174" rx="15" fill="#edf1f7" stroke="#cbd5e1" stroke-width="2"/>
+<text x="62" y="629" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#52647b">FAST：本例未选择</text>
+<text x="62" y="670" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">关闭thinking；五个基础工具</text>
+<text x="62" y="704" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">简短提示与必要家庭信息</text>
+<rect x="750" y="590" width="650" height="174" rx="15" fill="#f0eafa" stroke="#ad97d4" stroke-width="2"/>
+<text x="772" y="629" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">DEEP：本例选择</text>
+<text x="772" y="670" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">允许有限thinking；增加检索／read</text>
+<text x="772" y="704" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">按任务补资料，设置工具与总预算</text>
+<path d="M1200 460 V590" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="845" width="800" height="210" rx="15" fill="#eaf3ff" stroke="#84aee5" stroke-width="2"/>
+<text x="62" y="884" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">③ 任务调用：仍是同一主模型 θ</text>
+<text x="62" y="925" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">使用DEEP提示、工具schema和生成配置</text>
+<text x="62" y="959" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">模型按需查资料、推理、调用工具并产生结果</text>
+<text x="62" y="993" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">任务内部可以多轮；工具／提示改变时，可能重做prefill</text>
+<rect x="920" y="845" width="480" height="210" rx="15" fill="#e7f4ec" stroke="#86bb99" stroke-width="2"/>
+<text x="942" y="884" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">工具执行与结果校验</text>
+<text x="942" y="925" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">检索／read读取所需资料</text>
+<text x="942" y="959" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">执行已提供的任务工具</text>
+<text x="942" y="993" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">验证、记录并返回真实结果</text>
+<path d="M1075 764 V805 H440 V845" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M840 946 H920" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="1100" width="1360" height="90" rx="15" fill="#fff4dc" stroke="#d5b267" stroke-width="2"/>
+<text x="62" y="1139" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#172a45">应计入的总成本</text>
+<text x="62" y="1180" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="21" font-weight="400" fill="#172a45">路由调用＋配置重建＋任务推理＋工具与校验；复用权重不等于只调用一次。</text>
+</svg>

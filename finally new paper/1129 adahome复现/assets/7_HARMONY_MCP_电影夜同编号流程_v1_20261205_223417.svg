@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<title>同一例子：电影夜任务中途加入前门检查</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#17324a}.title{font-size:39px;font-weight:700}.head{font-size:32px;font-weight:700}.body{font-size:31px}.note{font-size:29px;fill:#584d82}.flow{stroke:#6386a6;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#6386a6"/></marker></defs>
+<rect width="1200" height="700" fill="#f1f5f9"/>
+<text x="24" y="50" class="title">同一例子：电影夜任务中途加入前门检查</text>
+<rect x="20" y="90" width="350" height="210" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="38" y="136" class="head">①本轮输入</text>
+<text x="38" y="188" class="body">调暗灯、开Netflix</text>
+<text x="38" y="232" class="body">等等，再检查门口</text>
+<rect x="425" y="90" width="350" height="210" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="443" y="136" class="head">②解释需求</text>
+<text x="443" y="188" class="body">灯光＋媒体＋安全</text>
+<text x="443" y="232" class="body">区分动作与查询</text>
+<rect x="830" y="90" width="350" height="210" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="848" y="136" class="head">③分派任务</text>
+<text x="848" y="188" class="body">灯光 → CAA</text>
+<text x="848" y="232" class="body">娱乐 → EWA</text>
+<text x="848" y="276" class="body">门口 → SSA</text>
+<rect x="20" y="390" width="350" height="210" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="38" y="436" class="head">④各角色处理</text>
+<text x="38" y="488" class="body">CAA确认亮度30</text>
+<text x="38" y="532" class="body">EWA启动Netflix</text>
+<text x="38" y="576" class="body">SSA只读安全状态</text>
+<rect x="425" y="390" width="350" height="210" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="443" y="436" class="head">⑤调用设备工具</text>
+<text x="443" y="488" class="body">发送各自工具请求</text>
+<text x="443" y="532" class="body">接收结构化回执</text>
+<rect x="830" y="390" width="350" height="210" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="848" y="436" class="head">⑥状态与结果</text>
+<text x="848" y="488" class="body">灯光30／Netflix</text>
+<text x="848" y="532" class="body">门未关／无运动</text>
+<text x="848" y="576" class="body">②据回执答复用户</text>
+<path d="M380 194H412" class="flow"/>
+<path d="M785 194H817" class="flow"/>
+<path d="M380 494H412" class="flow"/>
+<path d="M785 494H817" class="flow"/>
+<path d="M1005 300V345H195V377" class="flow"/>
+<text x="430" y="336" class="note">③将任务交给④的领域角色</text>
+<text x="24" y="646" class="body">⑥执行回执 → ②汇总答复；需要继续处理时交③协调。</text>
+<text x="24" y="686" class="note">题面取自Prompt 2；亮度30、门未关、无运动为本文讲解设定。</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="754" viewBox="0 0 1160 754">
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#23374d}.title{font-size:23px;font-weight:700}.head{font-size:18px;font-weight:700}.body{font-size:16px}.small{font-size:14px;fill:#45627e}.edge{fill:none;stroke:#7088a1;stroke-width:2;marker-end:url(#arrow)}.loop{fill:none;stroke:#a07645;stroke-width:2;stroke-dasharray:6 4;marker-end:url(#back)}</style><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="#7088a1"/></marker><marker id="back" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="#a07645"/></marker></defs><rect width="1160" height="754" fill="#fff"/>
+<text x="24" y="35" class="title">图1｜作答流程：宿主准备参考，Qwen生成规则（M01—M07）</text>
+<text x="24" y="65" class="small">本图只讲如何得到待评测的规则。测试场景、模拟执行与评分见图2；正文用同号解释Q001。</text>
+<rect x="24" y="88" width="1112" height="87" rx="11" fill="#f3f6fa" stroke="#bdcddd"/><text x="40" y="117" class="head">M01 准备冻结数据、本地模型与检索索引（整批一次）</text><text x="40" y="145" class="body">沿用10的50题、50条参考及家庭数据；验证本地Qwen关闭thinking，建立五簇索引。</text><text x="40" y="170" class="body">宿主固定调度；Qwen不自主调用检索器，HTTP请求没有tools字段。</text>
+<path d="M194 175 V218" class="edge"/>
+<rect x="24" y="220" width="340" height="135" rx="11" fill="#f0f5ff" stroke="#b3c9eb"/><text x="40" y="249" class="head">M02 读取任务与家庭上下文</text><text x="40" y="277" class="body">Q001要求：严格大于75的新跨越</text><text x="40" y="302" class="body">可见快照：PM10=25，净化器off</text><text x="40" y="327" class="small">只发送可见材料，不发送隐藏测试输入</text>
+<rect x="410" y="220" width="340" height="135" rx="11" fill="#f0f5ff" stroke="#b3c9eb"/><text x="426" y="249" class="head">M03 规则检索器</text><text x="426" y="277" class="body">宿主调用Retriever.search()</text><text x="426" y="302" class="body">取回R001与R018两条参考</text><text x="426" y="327" class="small">R001触发阈值60；R018脚本比较80</text>
+<rect x="796" y="220" width="340" height="135" rx="11" fill="#f0f5ff" stroke="#b3c9eb"/><text x="812" y="249" class="head">M04 压缩增强器</text><text x="812" y="277" class="body">保留description、trigger、script</text><text x="812" y="302" class="body">脚本去注释并经AST重新输出</text><text x="812" y="327" class="small">紧凑JSON封装；参考参数仍保留</text>
+<path d="M364 286 H408" class="edge"/><path d="M750 286 H794" class="edge"/>
+<path d="M966 355 V389 H194 V438" class="edge"/>
+<rect x="24" y="440" width="340" height="145" rx="11" fill="#f3f7fc" stroke="#b3c9eb"/><text x="40" y="469" class="head">M05 组装提示与请求</text><text x="40" y="497" class="body">system：格式、脚本API、适配要求</text><text x="40" y="522" class="body">user：Q001＋家庭＋压缩参考</text><text x="40" y="547" class="small">LocalQwenProvider发送messages</text><text x="40" y="572" class="small">首轮system／user与DeepSeek相同</text>
+<rect x="410" y="440" width="340" height="145" rx="11" fill="#eaf2ff" stroke="#b3c9eb"/><text x="426" y="469" class="head">M06 Qwen生成规则</text><text x="426" y="497" class="body">本地Qwen3-0.6B Q4_0作答</text><text x="426" y="522" class="body">Q001返回trigger above=60</text><text x="426" y="547" class="small">同时返回script、intent、plan等</text><text x="426" y="572" class="small">此时不执行script，不操作设备</text>
+<rect x="796" y="440" width="340" height="145" rx="11" fill="#f3f7fc" stroke="#b3c9eb"/><text x="812" y="469" class="head">M07 格式与接口检查</text><text x="812" y="497" class="body">宿主检查字段、实体、服务与语法</text><text x="812" y="522" class="body">Q001首轮通过，未核对75与60</text><text x="812" y="547" class="small">失败则回M06，最多生成三轮</text><text x="812" y="572" class="small">最终仍失败：M11记错，不执行测试</text>
+<path d="M364 512 H408" class="edge"/><path d="M750 512 H794" class="edge"/>
+<path d="M966 585 V621 H580 V587" class="loop"/>
+<text x="605" y="646" class="small">检查失败：追加上一版回答及错误；不重新检索或压缩</text>
+<path d="M1090 585 V682" class="edge"/>
+<rect x="24" y="684" width="1112" height="44" rx="9" fill="#edf8f2" stroke="#a7d4bc"/>
+<text x="40" y="712" class="body">检查通过 → 把同一份模型生成的规则交给图2的M08；Q001只调用模型一次。</text>
+</svg>

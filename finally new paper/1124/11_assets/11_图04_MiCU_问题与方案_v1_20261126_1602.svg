@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">家居数据稀缺、领域适配不足、设备描述冗长，怎样提升指令理解？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">真实日志驱动合成</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">简单样本采用模板扩展</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">困难日志结合RAG标注</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">自优化与投票提高质量</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">分阶段领域后训练</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">课程学习先易后难</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">推理轨迹监督与冷启动</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">再用强化学习提升理解</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">设备规格压缩成token</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">特殊token代表长规格</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">映射与问答训练学语义</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">形成MiCU-fast变体</text>
+</g></svg>

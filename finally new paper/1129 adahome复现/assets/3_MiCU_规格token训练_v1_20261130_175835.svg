@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960">
+<title>训练：先让一个token学会代表完整设备规格</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:18px}.code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:21px}.arrow{stroke:#8195ab;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker></defs>
+<rect width="1200" height="960" fill="#f5f7fb"/>
+<text x="35" y="45" class="title">训练：先让一个token学会代表完整设备规格</text>
+<text x="35" y="80" class="small">本图对应①—④；DeepSeek辅助离线出材料，本地Qwen3-0.6B实际更新参数。</text>
+<rect x="35" y="105" width="1130" height="145" rx="14" fill="#eaf1fb" stroke="#bccdde"/>
+<text x="57" y="143" class="head">① 准备并冻结数据：程序定能力，DeepSeek写中文表述</text>
+<text x="57" y="185" class="body">4类设备各两种范围，共8种规格；标准答案由程序根据规格、意图与目标房间计算。</text>
+<text x="57" y="220" class="body">924道训练题／64道验证题／128道测试题；指令句式去重，测试题不进入训练。</text>
+<path d="M305 250V285" class="arrow"/>
+<rect x="35" y="298" width="540" height="225" rx="14" fill="#f0effc" stroke="#bccdde"/>
+<text x="57" y="336" class="head">② 双向映射训练：192条，3轮</text>
+<text x="57" y="378" class="body">&lt;spec_token_7&gt; → 完整设备规格</text>
+<text x="57" y="413" class="body">brightness为整数1～10；power为布尔开关</text>
+<text x="57" y="448" class="body">完整设备规格 → &lt;spec_token_7&gt;</text>
+<text x="57" y="483" class="body">这个token从随机向量开始学习。</text>
+<path d="M575 410H613" class="arrow"/>
+<rect x="625" y="298" width="540" height="225" rx="14" fill="#edf6f1" stroke="#bccdde"/>
+<text x="647" y="336" class="head">③ 规格问答训练：512条，3轮</text>
+<text x="647" y="378" class="body">输入：&lt;spec_token_7&gt;＋规格问题</text>
+<text x="647" y="413" class="body">问：主要数值动作？  答：brightness</text>
+<text x="647" y="448" class="body">问：最大合法值？    答：10</text>
+<text x="647" y="483" class="body">检查模型能否使用规格中的具体约束。</text>
+<path d="M895 523V555H600V587" class="arrow"/>
+<rect x="35" y="600" width="1130" height="205" rx="14" fill="#eaf5fa" stroke="#bccdde"/>
+<text x="57" y="638" class="head">④ 指令训练与保存：同一题分别用完整、压缩输入</text>
+<text x="57" y="680" class="body">924题 × 两种输入＝1848条任务训练样本，训练2轮。</text>
+<text x="57" y="715" class="body">真实更新：LoRA r16权重＋8个新增token向量；原始基座文件保留。</text>
+<text x="57" y="750" class="body">保存：各阶段适配器、token向量、tokenizer；重新加载后核对向量哈希。</text>
+<text x="57" y="785" class="body">最终同一个模型支持完整规格和压缩规格，供后面的公平对比。</text>
+<text x="35" y="855" class="small">本机简化：0.6B＋LoRA适配8GB显存；论文采用4B全参数训练。</text>
+<text x="35" y="889" class="small">这次只验证规格token机制；课程学习、强化学习、FP8和推测解码不在本次范围。</text>
+</svg>

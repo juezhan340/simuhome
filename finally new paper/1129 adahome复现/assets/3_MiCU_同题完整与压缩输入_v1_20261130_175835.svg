@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000">
+<title>答题：同一需求只替换规格字段，动态状态保留</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:18px}.code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:21px}.arrow{stroke:#8195ab;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker></defs>
+<rect width="1200" height="1000" fill="#f5f7fb"/>
+<text x="35" y="45" class="title">答题：同一需求只替换规格字段，动态状态保留</text>
+<text x="35" y="80" class="small">实际冻结例题：test_light_max_00_1；两种输入使用同一份训练后权重。</text>
+<rect x="35" y="105" width="1130" height="185" rx="14" fill="#eaf1fb" stroke="#bccdde"/>
+<text x="57" y="143" class="head">⑤ 读取新需求和当前设备：名称相同，房间、ID、状态不同</text>
+<text x="57" y="185" class="body">用户：“客厅的阅读灯，亮度调到最高”</text>
+<text x="57" y="220" class="body">书房：dev_624，阅读灯，power=true，当前brightness=1。</text>
+<text x="57" y="255" class="body">客厅：dev_905，阅读灯，power=false，当前brightness=6。</text>
+<path d="M305 290V325" class="arrow"/>
+<path d="M895 290V325" class="arrow"/>
+<rect x="35" y="338" width="540" height="220" rx="14" fill="#fff3e8" stroke="#bccdde"/>
+<text x="57" y="376" class="head">⑥ 完整输入：spec写完整说明</text>
+<text x="57" y="418" class="body">dev_624：brightness范围1～100。</text>
+<text x="57" y="453" class="body">dev_905：brightness范围1～10。</text>
+<text x="57" y="488" class="body">另有power布尔开关、类型等完整说明。</text>
+<text x="57" y="523" class="body">这里为原规格文字的节选。</text>
+<rect x="625" y="338" width="540" height="220" rx="14" fill="#edf6f1" stroke="#bccdde"/>
+<text x="647" y="376" class="head">⑥ 压缩输入：spec只写特殊token</text>
+<text x="647" y="418" class="body">dev_624 → &lt;spec_token_1&gt;</text>
+<text x="647" y="453" class="body">dev_905 → &lt;spec_token_7&gt;</text>
+<text x="647" y="488" class="body">每个规格标记实际只占1个token。</text>
+<text x="647" y="523" class="body">标记后不附加规格解释或正确答案。</text>
+<path d="M305 558V590H600V624" class="arrow"/>
+<path d="M895 558V590H600" class="arrow"/>
+<rect x="35" y="637" width="1130" height="170" rx="14" fill="#eaf5fa" stroke="#bccdde"/>
+<text x="57" y="675" class="head">⑦ 本地Qwen真实生成：两种输入都选中客厅设备，输出相同动作</text>
+<text x="57" y="717" class="body">{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="57" y="752" class="body">该参数来自设备上限10，不能照搬另一盏灯的上限100。</text>
+<text x="57" y="787" class="body">这是动作解析结果，本次没有连接HA或执行物理设备。</text>
+<text x="35" y="857" class="small">宿主负责按注册规格选择token；模型负责理解token。推理时不再调用DeepSeek。</text>
+<text x="35" y="891" class="small">spec以外的设备ID、房间、名称、状态保持一致；完整与压缩请求用相同输出格式。</text>
+<text x="35" y="925" class="small">题目的expected、intent、target_room、spec_id都不发送给模型。</text>
+</svg>

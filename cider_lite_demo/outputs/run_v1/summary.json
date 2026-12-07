@@ -1,0 +1,643 @@
+{
+  "time": "2026-12-04 17:11",
+  "planned": 75,
+  "completed": 75,
+  "modes": {
+    "cider": {
+      "completed": 25,
+      "planned": 25,
+      "passed": 13,
+      "category_correct": 15,
+      "model_calls": 47,
+      "usage": {
+        "prompt_tokens": 39875,
+        "completion_tokens": 2377,
+        "total_tokens": 42252
+      },
+      "length_caps": 0,
+      "per_category": {
+        "a": {
+          "total": 5,
+          "passed": 4
+        },
+        "b": {
+          "total": 5,
+          "passed": 0
+        },
+        "c": {
+          "total": 5,
+          "passed": 0
+        },
+        "d": {
+          "total": 5,
+          "passed": 4
+        },
+        "e": {
+          "total": 5,
+          "passed": 5
+        }
+      },
+      "results": [
+        {
+          "id": "C001",
+          "passed": false,
+          "seconds": 2.5274,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C002",
+          "passed": true,
+          "seconds": 1.9137,
+          "category": "a",
+          "error": null
+        },
+        {
+          "id": "C003",
+          "passed": true,
+          "seconds": 1.8285,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C004",
+          "passed": true,
+          "seconds": 1.6768,
+          "category": "a",
+          "error": null
+        },
+        {
+          "id": "C005",
+          "passed": true,
+          "seconds": 2.6806,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C006",
+          "passed": false,
+          "seconds": 3.5358,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C007",
+          "passed": false,
+          "seconds": 2.64,
+          "category": null,
+          "error": ""
+        },
+        {
+          "id": "C008",
+          "passed": false,
+          "seconds": 1.6634,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C009",
+          "passed": false,
+          "seconds": 1.6636,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C010",
+          "passed": false,
+          "seconds": 2.9937,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C011",
+          "passed": false,
+          "seconds": 1.0075,
+          "category": null,
+          "error": "Extra data: line 1 column 178 (char 177)"
+        },
+        {
+          "id": "C012",
+          "passed": false,
+          "seconds": 0.9609,
+          "category": null,
+          "error": "Extra data: line 1 column 198 (char 197)"
+        },
+        {
+          "id": "C013",
+          "passed": false,
+          "seconds": 0.9394,
+          "category": null,
+          "error": ""
+        },
+        {
+          "id": "C014",
+          "passed": false,
+          "seconds": 3.433,
+          "category": "c",
+          "error": null
+        },
+        {
+          "id": "C015",
+          "passed": false,
+          "seconds": 1.0254,
+          "category": null,
+          "error": "Extra data: line 1 column 177 (char 176)"
+        },
+        {
+          "id": "C016",
+          "passed": true,
+          "seconds": 1.6718,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C017",
+          "passed": true,
+          "seconds": 2.0962,
+          "category": "c",
+          "error": null
+        },
+        {
+          "id": "C018",
+          "passed": true,
+          "seconds": 2.1505,
+          "category": "c",
+          "error": null
+        },
+        {
+          "id": "C019",
+          "passed": false,
+          "seconds": 1.5552,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C020",
+          "passed": true,
+          "seconds": 1.7296,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C021",
+          "passed": true,
+          "seconds": 1.7261,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C022",
+          "passed": true,
+          "seconds": 1.6635,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C023",
+          "passed": true,
+          "seconds": 1.5897,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C024",
+          "passed": true,
+          "seconds": 1.5771,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C025",
+          "passed": true,
+          "seconds": 1.6893,
+          "category": "e",
+          "error": null
+        }
+      ]
+    },
+    "single_step_rag": {
+      "completed": 25,
+      "planned": 25,
+      "passed": 11,
+      "category_correct": null,
+      "model_calls": 25,
+      "usage": {
+        "prompt_tokens": 27584,
+        "completion_tokens": 2053,
+        "total_tokens": 29637
+      },
+      "length_caps": 0,
+      "per_category": {
+        "a": {
+          "total": 5,
+          "passed": 3
+        },
+        "b": {
+          "total": 5,
+          "passed": 1
+        },
+        "c": {
+          "total": 5,
+          "passed": 0
+        },
+        "d": {
+          "total": 5,
+          "passed": 2
+        },
+        "e": {
+          "total": 5,
+          "passed": 5
+        }
+      },
+      "results": [
+        {
+          "id": "C001",
+          "passed": false,
+          "seconds": 1.5645,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C002",
+          "passed": true,
+          "seconds": 0.9685,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C003",
+          "passed": true,
+          "seconds": 1.3151,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C004",
+          "passed": true,
+          "seconds": 0.7015,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C005",
+          "passed": false,
+          "seconds": 1.3951,
+          "category": null,
+          "error": ""
+        },
+        {
+          "id": "C006",
+          "passed": false,
+          "seconds": 1.6144,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C007",
+          "passed": false,
+          "seconds": 3.7064,
+          "category": null,
+          "error": "Extra data: line 1 column 828 (char 827)"
+        },
+        {
+          "id": "C008",
+          "passed": true,
+          "seconds": 1.2038,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C009",
+          "passed": false,
+          "seconds": 1.0052,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C010",
+          "passed": false,
+          "seconds": 2.527,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C011",
+          "passed": false,
+          "seconds": 2.7662,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C012",
+          "passed": false,
+          "seconds": 2.8847,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C013",
+          "passed": false,
+          "seconds": 2.1981,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C014",
+          "passed": false,
+          "seconds": 2.6779,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C015",
+          "passed": false,
+          "seconds": 1.7497,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C016",
+          "passed": true,
+          "seconds": 0.6706,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C017",
+          "passed": false,
+          "seconds": 3.2323,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C018",
+          "passed": false,
+          "seconds": 1.3514,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C019",
+          "passed": false,
+          "seconds": 0.608,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C020",
+          "passed": true,
+          "seconds": 0.6633,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C021",
+          "passed": true,
+          "seconds": 0.8926,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C022",
+          "passed": true,
+          "seconds": 0.6746,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C023",
+          "passed": true,
+          "seconds": 0.6793,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C024",
+          "passed": true,
+          "seconds": 0.7051,
+          "category": null,
+          "error": null
+        },
+        {
+          "id": "C025",
+          "passed": true,
+          "seconds": 0.9555,
+          "category": null,
+          "error": null
+        }
+      ]
+    },
+    "no_kg": {
+      "completed": 25,
+      "planned": 25,
+      "passed": 13,
+      "category_correct": 13,
+      "model_calls": 45,
+      "usage": {
+        "prompt_tokens": 30937,
+        "completion_tokens": 2156,
+        "total_tokens": 33093
+      },
+      "length_caps": 0,
+      "per_category": {
+        "a": {
+          "total": 5,
+          "passed": 3
+        },
+        "b": {
+          "total": 5,
+          "passed": 3
+        },
+        "c": {
+          "total": 5,
+          "passed": 0
+        },
+        "d": {
+          "total": 5,
+          "passed": 2
+        },
+        "e": {
+          "total": 5,
+          "passed": 5
+        }
+      },
+      "results": [
+        {
+          "id": "C001",
+          "passed": false,
+          "seconds": 1.1032,
+          "category": null,
+          "error": "Extra data: line 1 column 166 (char 165)"
+        },
+        {
+          "id": "C002",
+          "passed": true,
+          "seconds": 1.6095,
+          "category": "a",
+          "error": null
+        },
+        {
+          "id": "C003",
+          "passed": false,
+          "seconds": 1.5624,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C004",
+          "passed": true,
+          "seconds": 1.4338,
+          "category": "a",
+          "error": null
+        },
+        {
+          "id": "C005",
+          "passed": true,
+          "seconds": 1.3702,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C006",
+          "passed": false,
+          "seconds": 1.4908,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C007",
+          "passed": true,
+          "seconds": 1.2831,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C008",
+          "passed": true,
+          "seconds": 1.8009,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C009",
+          "passed": true,
+          "seconds": 1.5155,
+          "category": "b",
+          "error": null
+        },
+        {
+          "id": "C010",
+          "passed": false,
+          "seconds": 3.6202,
+          "category": null,
+          "error": "Extra data: line 1 column 627 (char 626)"
+        },
+        {
+          "id": "C011",
+          "passed": false,
+          "seconds": 0.9661,
+          "category": null,
+          "error": "Extra data: line 1 column 178 (char 177)"
+        },
+        {
+          "id": "C012",
+          "passed": false,
+          "seconds": 0.9645,
+          "category": null,
+          "error": "Extra data: line 1 column 198 (char 197)"
+        },
+        {
+          "id": "C013",
+          "passed": false,
+          "seconds": 0.9863,
+          "category": null,
+          "error": ""
+        },
+        {
+          "id": "C014",
+          "passed": false,
+          "seconds": 3.4051,
+          "category": null,
+          "error": "Extra data: line 1 column 507 (char 506)"
+        },
+        {
+          "id": "C015",
+          "passed": false,
+          "seconds": 0.8277,
+          "category": null,
+          "error": "Extra data: line 1 column 177 (char 176)"
+        },
+        {
+          "id": "C016",
+          "passed": true,
+          "seconds": 1.3651,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C017",
+          "passed": false,
+          "seconds": 1.6485,
+          "category": "c",
+          "error": null
+        },
+        {
+          "id": "C018",
+          "passed": false,
+          "seconds": 1.5826,
+          "category": "c",
+          "error": null
+        },
+        {
+          "id": "C019",
+          "passed": false,
+          "seconds": 1.3289,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C020",
+          "passed": true,
+          "seconds": 1.4134,
+          "category": "d",
+          "error": null
+        },
+        {
+          "id": "C021",
+          "passed": true,
+          "seconds": 1.4574,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C022",
+          "passed": true,
+          "seconds": 1.3125,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C023",
+          "passed": true,
+          "seconds": 1.4328,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C024",
+          "passed": true,
+          "seconds": 1.3684,
+          "category": "e",
+          "error": null
+        },
+        {
+          "id": "C025",
+          "passed": true,
+          "seconds": 1.5836,
+          "category": "e",
+          "error": null
+        }
+      ]
+    }
+  }
+}

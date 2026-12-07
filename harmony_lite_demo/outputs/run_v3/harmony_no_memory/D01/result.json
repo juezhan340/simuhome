@@ -1,0 +1,297 @@
+{
+  "id": "D01",
+  "episode": "D01",
+  "category": "direct",
+  "mode": "harmony_no_memory",
+  "event": {
+    "source": "user",
+    "text": "把客厅的灯打开。"
+  },
+  "before": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "20:00"
+    },
+    "memory": {
+      "recent": [],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "answer": {
+    "trace": {
+      "handler": {
+        "urgency": "normal",
+        "situation": "用户要求打开客厅的灯",
+        "request": "把客厅的灯打开。",
+        "needs_clarification": false
+      },
+      "agent": {
+        "decision": "act",
+        "reason": "用户明确要求打开客厅的灯",
+        "preference": null,
+        "rule": null,
+        "question": "",
+        "plan": [
+          {
+            "room": "living",
+            "kind": "light",
+            "field": "power",
+            "value": true
+          }
+        ]
+      },
+      "controller": {
+        "commands": [
+          {
+            "device": "living.light",
+            "field": "power",
+            "value": true
+          },
+          {
+            "device": "living.curtain",
+            "field": "position",
+            "value": 0
+          }
+        ]
+      },
+      "binding_postprocess": {
+        "raw_commands": [
+          {
+            "device": "living.light",
+            "field": "power",
+            "value": true
+          },
+          {
+            "device": "living.curtain",
+            "field": "position",
+            "value": 0
+          }
+        ],
+        "compiled_commands": [
+          {
+            "device": "living.light",
+            "field": "power",
+            "value": true
+          }
+        ],
+        "repaired": true
+      }
+    },
+    "output": {
+      "decision": "act",
+      "reason": "用户明确要求打开客厅的灯",
+      "preference": null,
+      "rule": null,
+      "question": "",
+      "commands": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "value": true
+        }
+      ]
+    },
+    "execution": {
+      "valid": true,
+      "commands": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "value": true
+        }
+      ],
+      "decision": "act"
+    }
+  },
+  "grading": {
+    "passed": true,
+    "reasons": []
+  },
+  "after": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": true,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "20:00"
+    },
+    "memory": {
+      "recent": [],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "expected": {
+    "decision": "act",
+    "commands": [
+      {
+        "device": "living.light",
+        "field": "power",
+        "value": true
+      }
+    ]
+  },
+  "seconds": 3.5999
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="270" viewBox="0 0 1320 270">
+<rect width="1320" height="270" fill="white"/>
+<rect x="8" y="8" width="410" height="254" rx="18" fill="#eaf2ff"/>
+<text x="213" y="61" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#1f4c89">输入</text>
+<text x="213" y="118" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#1f4c89">原题独立预期</text>
+<text x="213" y="175" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#1f4c89">执行后的实际状态</text>
+<text x="213" y="232" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#1f4c89">来自原版测试函数</text>
+<path d="M 424 135 h 24 m -9 -9 l 9 9 -9 9" fill="none" stroke="#506177" stroke-width="5"/>
+<rect x="455" y="8" width="410" height="254" rx="18" fill="#e8f6f0"/>
+<text x="660" y="61" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#14543d">独立评分程序</text>
+<text x="660" y="118" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#14543d">核对指定关键状态</text>
+<text x="660" y="175" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#14543d">或核对返回内容</text>
+<text x="660" y="232" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#14543d">评分不反馈给Agent</text>
+<path d="M 871 135 h 24 m -9 -9 l 9 9 -9 9" fill="none" stroke="#506177" stroke-width="5"/>
+<rect x="902" y="8" width="410" height="254" rx="18" fill="#fff1dc"/>
+<text x="1107" y="61" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#784610">输出</text>
+<text x="1107" y="118" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#784610">通过或失败</text>
+<text x="1107" y="175" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#784610">保存状态与原轨迹</text>
+<text x="1107" y="232" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#784610">计入固定14题分母</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "local_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "official_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "matches": true,
+  "source": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/model.safetensors"
+}

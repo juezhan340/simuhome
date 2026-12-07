@@ -1,0 +1,450 @@
+[
+  {
+    "id": "test_humidifier_mid_02_1",
+    "mode": "full",
+    "input_tokens": 399,
+    "prefill_ms_repeats": [
+      210.6453999876976,
+      222.7536999853328,
+      230.84779997589067
+    ],
+    "prefill_ms_median": 222.7536999853328,
+    "generation_ms": 3687.416000000667,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_455\",\"action\":\"humidity\",\"value\":55}"
+  },
+  {
+    "id": "test_humidifier_mid_02_1",
+    "mode": "compressed",
+    "input_tokens": 183,
+    "prefill_ms_repeats": [
+      191.2540000048466,
+      219.8163999710232,
+      216.49819996673614
+    ],
+    "prefill_ms_median": 216.49819996673614,
+    "generation_ms": 3654.983499960508,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_455\",\"action\":\"humidity\",\"value\":55}"
+  },
+  {
+    "id": "test_fan_min_00_0",
+    "mode": "compressed",
+    "input_tokens": 175,
+    "prefill_ms_repeats": [
+      231.62360000424087,
+      213.28740002354607,
+      187.2315999935381
+    ],
+    "prefill_ms_median": 213.28740002354607,
+    "generation_ms": 3503.2130000181496,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_296\",\"action\":\"speed\",\"value\":1}"
+  },
+  {
+    "id": "test_fan_min_00_0",
+    "mode": "full",
+    "input_tokens": 411,
+    "prefill_ms_repeats": [
+      208.51929998025298,
+      218.88620004756376,
+      210.47019999241456
+    ],
+    "prefill_ms_median": 210.47019999241456,
+    "generation_ms": 3554.107700008899,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_296\",\"action\":\"speed\",\"value\":1}"
+  },
+  {
+    "id": "test_humidifier_max_02_1",
+    "mode": "full",
+    "input_tokens": 396,
+    "prefill_ms_repeats": [
+      208.57020001858473,
+      170.2870999579318,
+      216.5508999605663
+    ],
+    "prefill_ms_median": 208.57020001858473,
+    "generation_ms": 3748.534699960146,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_479\",\"action\":\"humidity\",\"value\":70}"
+  },
+  {
+    "id": "test_humidifier_max_02_1",
+    "mode": "compressed",
+    "input_tokens": 180,
+    "prefill_ms_repeats": [
+      184.51749999076128,
+      196.3353999890387,
+      222.70370001206174
+    ],
+    "prefill_ms_median": 196.3353999890387,
+    "generation_ms": 3575.644300028216,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_479\",\"action\":\"humidity\",\"value\":70}"
+  },
+  {
+    "id": "test_light_max_00_1",
+    "mode": "compressed",
+    "input_tokens": 175,
+    "prefill_ms_repeats": [
+      193.55470000300556,
+      248.8275999785401,
+      199.17580002220348
+    ],
+    "prefill_ms_median": 199.17580002220348,
+    "generation_ms": 3669.0418000216596,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_905\",\"action\":\"brightness\",\"value\":10}"
+  },
+  {
+    "id": "test_light_max_00_1",
+    "mode": "full",
+    "input_tokens": 382,
+    "prefill_ms_repeats": [
+      212.8999000415206,
+      201.68749999720603,
+      200.82769996952266
+    ],
+    "prefill_ms_median": 201.68749999720603,
+    "generation_ms": 3735.6853000237606,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_905\",\"action\":\"brightness\",\"value\":10}"
+  },
+  {
+    "id": "test_fan_off_01_1",
+    "mode": "full",
+    "input_tokens": 406,
+    "prefill_ms_repeats": [
+      197.4976999917999,
+      209.16319999378175,
+      212.5741000054404
+    ],
+    "prefill_ms_median": 209.16319999378175,
+    "generation_ms": 3513.2045000209473,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_269\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_fan_off_01_1",
+    "mode": "compressed",
+    "input_tokens": 170,
+    "prefill_ms_repeats": [
+      210.18979995278642,
+      197.26350001292303,
+      222.17879997333512
+    ],
+    "prefill_ms_median": 210.18979995278642,
+    "generation_ms": 3492.381199961528,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_269\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_light_off_02_1",
+    "mode": "compressed",
+    "input_tokens": 171,
+    "prefill_ms_repeats": [
+      199.20979999005795,
+      203.9239999721758,
+      205.5502000148408
+    ],
+    "prefill_ms_median": 203.9239999721758,
+    "generation_ms": 3394.8986000032164,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_831\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_light_off_02_1",
+    "mode": "full",
+    "input_tokens": 378,
+    "prefill_ms_repeats": [
+      241.54750001616776,
+      242.541000014171,
+      217.584399972111
+    ],
+    "prefill_ms_median": 241.54750001616776,
+    "generation_ms": 3387.4868000275455,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_831\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_humidifier_min_02_1",
+    "mode": "full",
+    "input_tokens": 395,
+    "prefill_ms_repeats": [
+      199.00719996076077,
+      202.06189999589697,
+      215.98310000263155
+    ],
+    "prefill_ms_median": 202.06189999589697,
+    "generation_ms": 3828.285700001288,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_430\",\"action\":\"humidity\",\"value\":40}"
+  },
+  {
+    "id": "test_humidifier_min_02_1",
+    "mode": "compressed",
+    "input_tokens": 179,
+    "prefill_ms_repeats": [
+      234.4448000076227,
+      191.3792999694124,
+      238.6510000214912
+    ],
+    "prefill_ms_median": 234.4448000076227,
+    "generation_ms": 3666.718900029082,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_430\",\"action\":\"humidity\",\"value\":40}"
+  },
+  {
+    "id": "test_fan_max_02_1",
+    "mode": "compressed",
+    "input_tokens": 173,
+    "prefill_ms_repeats": [
+      210.04450001055375,
+      222.25269995396957,
+      240.7089999760501
+    ],
+    "prefill_ms_median": 222.25269995396957,
+    "generation_ms": 3742.0795999933034,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_590\",\"action\":\"speed\",\"value\":5}"
+  },
+  {
+    "id": "test_fan_max_02_1",
+    "mode": "full",
+    "input_tokens": 409,
+    "prefill_ms_repeats": [
+      240.17099995398894,
+      231.2624000478536,
+      208.02220003679395
+    ],
+    "prefill_ms_median": 231.2624000478536,
+    "generation_ms": 3461.340799985919,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_590\",\"action\":\"speed\",\"value\":5}"
+  },
+  {
+    "id": "test_light_mid_03_1",
+    "mode": "full",
+    "input_tokens": 385,
+    "prefill_ms_repeats": [
+      199.24049999099225,
+      227.7736000251025,
+      206.40909997746348
+    ],
+    "prefill_ms_median": 206.40909997746348,
+    "generation_ms": 3567.0824000262655,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_971\",\"action\":\"brightness\",\"value\":5}"
+  },
+  {
+    "id": "test_light_mid_03_1",
+    "mode": "compressed",
+    "input_tokens": 178,
+    "prefill_ms_repeats": [
+      222.62389998650178,
+      206.53640001546592,
+      206.16770000196993
+    ],
+    "prefill_ms_median": 206.53640001546592,
+    "generation_ms": 3448.9457000163384,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_971\",\"action\":\"brightness\",\"value\":5}"
+  },
+  {
+    "id": "test_humidifier_off_02_1",
+    "mode": "compressed",
+    "input_tokens": 177,
+    "prefill_ms_repeats": [
+      251.0220999829471,
+      182.4507000274025,
+      177.184899977874
+    ],
+    "prefill_ms_median": 182.4507000274025,
+    "generation_ms": 3532.8364999732003,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_729\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_humidifier_off_02_1",
+    "mode": "full",
+    "input_tokens": 393,
+    "prefill_ms_repeats": [
+      230.77540000667796,
+      206.4939999836497,
+      215.36090003792197
+    ],
+    "prefill_ms_median": 215.36090003792197,
+    "generation_ms": 3675.010700011626,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_729\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_humidifier_off_01_1",
+    "mode": "full",
+    "input_tokens": 393,
+    "prefill_ms_repeats": [
+      211.31620003143325,
+      192.29320000158623,
+      193.0372000206262
+    ],
+    "prefill_ms_median": 193.0372000206262,
+    "generation_ms": 3382.3834999930114,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_447\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_humidifier_off_01_1",
+    "mode": "compressed",
+    "input_tokens": 177,
+    "prefill_ms_repeats": [
+      215.80969996284693,
+      196.27780001610518,
+      200.98359999246895
+    ],
+    "prefill_ms_median": 200.98359999246895,
+    "generation_ms": 3538.548200041987,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_447\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_fan_max_03_1",
+    "mode": "compressed",
+    "input_tokens": 173,
+    "prefill_ms_repeats": [
+      212.68839994445443,
+      204.7679999959655,
+      183.10209998162463
+    ],
+    "prefill_ms_median": 204.7679999959655,
+    "generation_ms": 3538.526999996975,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_527\",\"action\":\"speed\",\"value\":5}"
+  },
+  {
+    "id": "test_fan_max_03_1",
+    "mode": "full",
+    "input_tokens": 409,
+    "prefill_ms_repeats": [
+      191.37950002914295,
+      187.26789997890592,
+      198.271700006444
+    ],
+    "prefill_ms_median": 191.37950002914295,
+    "generation_ms": 3575.8855000021867,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_527\",\"action\":\"speed\",\"value\":5}"
+  },
+  {
+    "id": "test_light_mid_00_1",
+    "mode": "full",
+    "input_tokens": 386,
+    "prefill_ms_repeats": [
+      211.45909995539114,
+      199.39890003297478,
+      186.7877000477165
+    ],
+    "prefill_ms_median": 199.39890003297478,
+    "generation_ms": 3472.6807000115514,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_257\",\"action\":\"brightness\",\"value\":5}"
+  },
+  {
+    "id": "test_light_mid_00_1",
+    "mode": "compressed",
+    "input_tokens": 179,
+    "prefill_ms_repeats": [
+      212.77600002940744,
+      214.16139998473227,
+      209.91390000563115
+    ],
+    "prefill_ms_median": 212.77600002940744,
+    "generation_ms": 3787.4775999807753,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_257\",\"action\":\"brightness\",\"value\":5}"
+  },
+  {
+    "id": "test_light_max_02_0",
+    "mode": "compressed",
+    "input_tokens": 175,
+    "prefill_ms_repeats": [
+      256.8406999926083,
+      216.78710001287982,
+      205.84730000700802
+    ],
+    "prefill_ms_median": 216.78710001287982,
+    "generation_ms": 3943.4920999919996,
+    "output_tokens": 20,
+    "text": "{\"device\":\"dev_636\",\"action\":\"brightness\",\"value\":100}"
+  },
+  {
+    "id": "test_light_max_02_0",
+    "mode": "full",
+    "input_tokens": 382,
+    "prefill_ms_repeats": [
+      207.16059999540448,
+      211.17110003251582,
+      248.82080004317686
+    ],
+    "prefill_ms_median": 211.17110003251582,
+    "generation_ms": 3994.936900038738,
+    "output_tokens": 20,
+    "text": "{\"device\":\"dev_636\",\"action\":\"brightness\",\"value\":100}"
+  },
+  {
+    "id": "test_light_off_02_0",
+    "mode": "full",
+    "input_tokens": 378,
+    "prefill_ms_repeats": [
+      200.17700002063066,
+      191.72180001623929,
+      221.45390004152432
+    ],
+    "prefill_ms_median": 200.17700002063066,
+    "generation_ms": 4086.210499983281,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_476\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_light_off_02_0",
+    "mode": "compressed",
+    "input_tokens": 171,
+    "prefill_ms_repeats": [
+      234.48510002344847,
+      243.1685000192374,
+      210.53509996272624
+    ],
+    "prefill_ms_median": 234.48510002344847,
+    "generation_ms": 3283.460999955423,
+    "output_tokens": 18,
+    "text": "{\"device\":\"dev_476\",\"action\":\"power\",\"value\":false}"
+  },
+  {
+    "id": "test_humidifier_mid_00_1",
+    "mode": "compressed",
+    "input_tokens": 183,
+    "prefill_ms_repeats": [
+      163.275099999737,
+      176.78280000109226,
+      180.28590001631528
+    ],
+    "prefill_ms_median": 176.78280000109226,
+    "generation_ms": 2815.6123000080697,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_785\",\"action\":\"humidity\",\"value\":55}"
+  },
+  {
+    "id": "test_humidifier_mid_00_1",
+    "mode": "full",
+    "input_tokens": 399,
+    "prefill_ms_repeats": [
+      171.774499991443,
+      138.93990003271028,
+      149.9261999852024
+    ],
+    "prefill_ms_median": 149.9261999852024,
+    "generation_ms": 3922.2271000035107,
+    "output_tokens": 19,
+    "text": "{\"device\":\"dev_785\",\"action\":\"humidity\",\"value\":55}"
+  }
+]

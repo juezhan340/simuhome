@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1640" viewBox="0 0 1440 1640">
+<title>AdaHome完整编排：检索偏好是内部步骤，按命中与否分流，再确认执行并更新历史</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:40px;font-weight:700}.head{font-size:34px;font-weight:700}.body{font-size:30px}.note{font-size:29px;fill:#526982}</style>
+<defs><marker id="normal" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#50907b"/></marker></defs>
+<rect width="1440" height="1640" fill="#f5f7fb"/>
+<text x="35" y="53" class="title">AdaHome完整工作流：先查偏好，按命中与否分支</text>
+<text x="35" y="98" class="note">宿主Python控制顺序；紫色调用同一Qwen，绿色由程序检索、预测或保存记忆。</text>
+<rect x="35" y="125" width="1370" height="130" rx="15" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="169" class="head">① 读入需求与家庭状态</text>
+<text x="57" y="216" class="body">真实原句：我想准备看电影了，帮我弄一下。首次没有历史；下一次已有已确认偏好。</text>
+<path d="M335 255V292" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="305" width="600" height="190" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="349" class="head">②a 提取核心意图</text>
+<text x="57" y="396" class="body">输入：提取提示＋原句。</text>
+<text x="57" y="438" class="body">两次真实输出均为movie night。</text>
+<text x="57" y="480" class="body">失败时，宿主回退到③规划路径。</text>
+<rect x="710" y="305" width="695" height="190" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="732" y="349" class="head">②b 检索偏好历史</text>
+<text x="732" y="396" class="body">输入：意图＋本用户历史＋当前时间。</text>
+<text x="732" y="438" class="body">首次：hit=false，没有历史反馈。</text>
+<text x="732" y="480" class="body">下次：hit=true，取到1条电影偏好。</text>
+<path d="M635 400H695" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1055 495V530H360V575" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<text x="380" y="560" class="note">if 未命中：首次走左侧</text>
+<path d="M1055 495V575" fill="none" stroke="#50907b" stroke-width="3" marker-end="url(#green)"/>
+<text x="1070" y="560" class="note">else 命中：下次走右侧</text>
+<rect x="35" y="590" width="650" height="175" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="634" class="head">③ 指令分类与规划方式选择</text>
+<text x="57" y="681" class="body">输入：分类提示＋原句。</text>
+<text x="57" y="723" class="body">首次实际返回AMBIGUOUS。</text>
+<path d="M360 765V802" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="815" width="650" height="205" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="859" class="head">④ 生成动作提议</text>
+<text x="57" y="906" class="body">输入：能力约束＋当前状态＋原句。</text>
+<text x="57" y="948" class="body">DIRECT直接JSON；其他用短草稿。</text>
+<text x="57" y="990" class="body">首次实际：Draft＋Action，只开灯。</text>
+<rect x="755" y="590" width="650" height="430" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="777" y="634" class="head">②c 加权预测设备状态</text>
+<text x="777" y="681" class="body">读取用户已确认的那1条电影历史。</text>
+<text x="777" y="723" class="body">历史选择：电视on、客厅灯off。</text>
+<text x="777" y="765" class="body">预测：电视on概率1，灯on概率0。</text>
+<text x="777" y="807" class="body">动作提议：电视on、客厅灯off。</text>
+<text x="777" y="849" class="body">跳过③分类和④草稿规划。</text>
+<text x="777" y="891" class="body">generation=null；本轮只调用②a。</text>
+<path d="M360 1020V1050H720V1072" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1080 1020V1050H720V1072" fill="none" stroke="#50907b" stroke-width="3" marker-end="url(#green)"/>
+<rect x="35" y="1085" width="1370" height="135" rx="15" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1129" class="head">⑤ 检查动作提议</text>
+<text x="57" y="1176" class="body">模型输出先过格式／接口检查；获准动作执行前再校验。CLI两条路径都先preview。</text>
+<path d="M720 1220V1243H360V1262" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="1275" width="650" height="220" rx="15" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1319" class="head">⑥ 确认、纠正或拒绝提议</text>
+<text x="57" y="1366" class="body">首次：纠正为电视on、灯off。</text>
+<text x="57" y="1408" class="body">下次：选择reject，设备保持原值。</text>
+<text x="57" y="1450" class="body">同意／合法纠正走右侧；拒绝停止。</text>
+<rect x="755" y="1275" width="650" height="220" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="777" y="1319" class="head">⑦ 执行获准动作；⑧ 保存偏好历史</text>
+<text x="777" y="1366" class="body">⑦提交合法动作，读取执行后状态。</text>
+<text x="777" y="1408" class="body">⑧保存意图、最终动作与时间。</text>
+<text x="777" y="1450" class="body">首次存1条；下次拒绝后仍为1条。</text>
+<path d="M685 1380H740" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1405 1380H1420V400H1407" fill="none" stroke="#50907b" stroke-width="3" marker-end="url(#green)"/>
+<text x="35" y="1550" class="note">偏好检索内置在完整工作流；90题单轮禁用记忆是评测配置，不是本图的正常分支。</text>
+<text x="35" y="1600" class="note">两次均为真实CLI记录：首次纠正后执行；下一次命中但拒绝，不产生第二次执行或记忆。</text>
+</svg>

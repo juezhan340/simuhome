@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1250" viewBox="0 0 1200 1250"><title>Q001阈值60 → 75：为什么这次会触发？</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20334a} .small{font-size:18px} .body{font-size:21px} .label{font-size:22px;font-weight:700} .code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:21px}</style>
+<rect width="1200" height="1250" fill="#f5f7fb"/>
+<text x="32" y="43" class="label">Q001  |  阈值60 → 75：为什么这次会触发？</text>
+<text x="32" y="76" class="small">同一道题、同样的首轮提示与检索结果；对比两轮实验的首次生成</text>
+<rect x="32" y="98" width="1136" height="143" rx="14" fill="#eaf0fa" stroke="#d7e0eb"/>
+<text x="52" y="130" class="label">M02—M05  共同输入：题目要求与压缩参考</text>
+<text x="52" y="163" class="body">用户需求指令：PM10新进入严格大于75区间，净化器off才开启；初始超标不触发。</text>
+<text x="52" y="193" class="body">检索参考：R001阈值60；R018按模式与PM10分支。宿主检索、压缩后放入相同提示。</text>
+<text x="52" y="223" class="body">可见家庭：test1，PM10=25、净化器off；下方隐藏测试输入不提供给模型。</text>
+<path d="M315 242V257" stroke="#8296ad" stroke-width="2"/><path d="M310 253L315 259L320 253" fill="none" stroke="#8296ad" stroke-width="2"/>
+<path d="M885 242V257" stroke="#8296ad" stroke-width="2"/><path d="M880 253L885 259L890 253" fill="none" stroke="#8296ad" stroke-width="2"/>
+<rect x="32" y="265" width="552" height="258" rx="14" fill="#fff3ef" stroke="#edb7a7"/>
+<rect x="616" y="265" width="552" height="258" rx="14" fill="#edf8f3" stroke="#a9d8c1"/>
+<text x="52" y="300" class="label" style="fill:#9c452e">M06  关闭思考：原始字段节选与解读</text>
+<text x="52" y="343" class="code">&quot;kind&quot;: &quot;numeric_state&quot;</text>
+<text x="52" y="377" class="code">&quot;above&quot;: 60</text>
+<text x="52" y="432" class="body">解读：净化器off时调用turn_on</text>
+<text x="636" y="300" class="label" style="fill:#20664e">M06  开启思考：核对需求后输出</text>
+<text x="636" y="335" class="small">思考原文节选：</text>
+<text x="636" y="365" class="small">应该使用75作为阈值，而参考中的条件是60，</text>
+<text x="636" y="392" class="small">这可能需要修正。</text>
+<text x="636" y="432" class="small">最终输出节选：</text>
+<text x="636" y="465" class="code">&quot;kind&quot;: &quot;numeric_state&quot;</text>
+<text x="636" y="497" class="code">&quot;above&quot;: 75</text>
+<text x="52" y="493" class="small">差异解读见下方执行与评测。</text>
+<path d="M315 524V541" stroke="#8296ad" stroke-width="2"/><path d="M310 537L315 543L320 537" fill="none" stroke="#8296ad" stroke-width="2"/>
+<path d="M885 524V541" stroke="#8296ad" stroke-width="2"/><path d="M880 537L885 543L890 537" fill="none" stroke="#8296ad" stroke-width="2"/>
+<rect x="32" y="549" width="1136" height="68" rx="14" fill="#ffffff" stroke="#d7e0eb"/>
+<text x="52" y="577" class="body">M07  两份规则均通过程序化格式与接口检查；各只生成一次，没有纠错。</text>
+<text x="52" y="603" class="small">合法的时间或阈值仍可能不符合用户需求，需要继续执行评测。</text>
+<path d="M600 618V634" stroke="#8296ad" stroke-width="2"/><path d="M595 630L600 636L605 630" fill="none" stroke="#8296ad" stroke-width="2"/>
+<rect x="32" y="642" width="1136" height="139" rx="14" fill="#edf0ff" stroke="#b9c4ee"/>
+<text x="52" y="674" class="label">M08  测试输入 → 各测试时刻的预期设备状态与动作</text>
+<text x="52" y="707" class="body">正常跨越场景：初始PM10=73、净化器off；t=1时PM10变为76，t为虚拟秒。</text>
+<text x="52" y="736" class="body">预期：t=1净化器on，调用一次turn_on；其他设备不动、没有额外通知。</text>
+<text x="52" y="765" class="body">同一份规则分别接受六个场景测试；题目预期不随模型输出改变。</text>
+<path d="M315 782V799" stroke="#8296ad" stroke-width="2"/><path d="M310 795L315 801L320 795" fill="none" stroke="#8296ad" stroke-width="2"/>
+<path d="M885 782V799" stroke="#8296ad" stroke-width="2"/><path d="M880 795L885 801L890 795" fill="none" stroke="#8296ad" stroke-width="2"/>
+<rect x="32" y="807" width="552" height="176" rx="14" fill="#fff3ef" stroke="#edb7a7"/>
+<rect x="616" y="807" width="552" height="176" rx="14" fill="#edf8f3" stroke="#a9d8c1"/>
+<text x="52" y="840" class="label" style="fill:#9c452e">M09  关闭思考的模拟后端执行结果</text>
+<text x="636" y="840" class="label" style="fill:#20664e">M09  开启思考的模拟后端执行结果</text>
+<text x="52" y="876" class="body">73已经大于60，73→76没有新跨越。</text>
+<text x="52" y="905" class="body">t=1：净化器off，没有turn_on。</text>
+<text x="52" y="934" class="body">规则未触发，正常跨越场景失败。</text>
+<text x="636" y="876" class="body">73→76跨越75，且净化器为off。</text>
+<text x="636" y="905" class="body">t=1：净化器on，一次turn_on。</text>
+<text x="636" y="934" class="body">与该时刻的预期状态及动作一致。</text>
+<path d="M600 984V999" stroke="#8296ad" stroke-width="2"/><path d="M595 995L600 1001L605 995" fill="none" stroke="#8296ad" stroke-width="2"/>
+<rect x="32" y="1007" width="1136" height="140" rx="14" fill="#ffffff" stroke="#d7e0eb"/>
+<text x="52" y="1038" class="label">M10—M11  同一场景、同一测试时刻：预期与实际比较，再汇总整题</text>
+<text x="52" y="1076" class="body" style="fill:#9c452e">关闭思考：4/6场景通过，整题失败</text>
+<text x="636" y="1076" class="body" style="fill:#20664e">开启思考：6/6场景通过，整题通过</text>
+<text x="52" y="1116" class="body">关键改正：trigger阈值适配为75；额外的else/pass不改变执行行为。</text>
+<text x="32" y="1181" class="small">执行结果来自自写模拟后端；各场景重置家庭、规则记忆与虚拟时间引擎。</text>
+<text x="32" y="1210" class="small">比较范围：设备状态＋服务动作时刻、次数和目标；执行失败不反馈给模型修正。</text>
+<text x="32" y="1238" class="small">历史两轮的采样与输出预算也有变化；本图展示观察到的改正，不单独证明思考开关的因果作用。</text>
+</svg>

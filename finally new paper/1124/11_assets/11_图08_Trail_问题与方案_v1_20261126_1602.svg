@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">本地模型会编造动作，也会误解指令，怎样约束执行并可靠拒绝？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">注册表生成类型化候选</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">从当前家庭取有效选项</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">逐层选择房间、设备、操作</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">把开放生成改成有限选择</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">参数检查与置信拒绝</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">按签名和范围校验参数</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">状态支持相对量解释</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">不可靠的路径允许弃权</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">结构化对话记忆</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">保存别名、偏好与指代</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">从历史补全当前请求</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">用鲁棒性与多轮集检验</text>
+</g></svg>

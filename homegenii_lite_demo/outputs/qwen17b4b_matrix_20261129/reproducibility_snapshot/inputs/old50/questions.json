@@ -1,0 +1,6222 @@
+[
+  {
+    "id": "Q001",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "question": "当客厅PM10空气质量 air quality（sensor.test1_pm10）新进入严格大于75区间时，仅当客厅净化器 purifier（switch.test1_purifier）为off才对客厅净化器 purifier（switch.test1_purifier）调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "contract": {
+      "family": "threshold",
+      "split": "question",
+      "variant": 0,
+      "sensor": "sensor.test1_pm10",
+      "target": "switch.test1_purifier",
+      "gate": "switch.test1_purifier",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "above",
+      "threshold": 75
+    },
+    "world_id": "test1",
+    "requirements": "当客厅PM10空气质量 air quality（sensor.test1_pm10）新进入严格大于75区间时，仅当客厅净化器 purifier（switch.test1_purifier）为off才对客厅净化器 purifier（switch.test1_purifier）调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "positive",
+        "initial": {
+          "sensor.test1_pm10": "73",
+          "switch.test1_purifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_pm10": "76"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_pm10": "73",
+          "switch.test1_purifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_pm10": "75"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_side",
+        "initial": {
+          "sensor.test1_pm10": "73",
+          "switch.test1_purifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_pm10": "74"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "gate_false",
+        "initial": {
+          "sensor.test1_pm10": "73",
+          "switch.test1_purifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_pm10": "76"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "sensor.test1_pm10": "77",
+          "switch.test1_purifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "stay_inside",
+        "initial": {
+          "sensor.test1_pm10": "73",
+          "switch.test1_purifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_pm10": "76"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "sensor.test1_pm10": "77"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "question": "当卧室湿度新进入严格大于72的区间时，仅当除湿机为off才对除湿机调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "contract": {
+      "family": "threshold",
+      "split": "question",
+      "variant": 1,
+      "sensor": "sensor.test2_humidity",
+      "target": "switch.test2_dehumidifier",
+      "gate": "switch.test2_dehumidifier",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "above",
+      "threshold": 72
+    },
+    "world_id": "test2",
+    "requirements": "当卧室湿度 humidity（sensor.test2_humidity）新进入严格大于72区间时，仅当除湿机 dehumidifier（switch.test2_dehumidifier）为off才对除湿机 dehumidifier（switch.test2_dehumidifier）调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "positive",
+        "initial": {
+          "sensor.test2_humidity": "70",
+          "switch.test2_dehumidifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "73"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_humidity": "70",
+          "switch.test2_dehumidifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "72"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_side",
+        "initial": {
+          "sensor.test2_humidity": "70",
+          "switch.test2_dehumidifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "71"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "gate_false",
+        "initial": {
+          "sensor.test2_humidity": "70",
+          "switch.test2_dehumidifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "73"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "sensor.test2_humidity": "74",
+          "switch.test2_dehumidifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "stay_inside",
+        "initial": {
+          "sensor.test2_humidity": "70",
+          "switch.test2_dehumidifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "73"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "sensor.test2_humidity": "74"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "question": "当卧室温度新进入严格大于29的区间时，仅当卧室风扇为off才对卧室风扇调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "contract": {
+      "family": "threshold",
+      "split": "question",
+      "variant": 2,
+      "sensor": "sensor.test3_bedroom_temperature",
+      "target": "switch.test3_fan",
+      "gate": "switch.test3_fan",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "above",
+      "threshold": 29
+    },
+    "world_id": "test3",
+    "requirements": "当卧室温度 temperature（sensor.test3_bedroom_temperature）新进入严格大于29区间时，仅当卧室风扇 fan（switch.test3_fan）为off才对卧室风扇 fan（switch.test3_fan）调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "positive",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "27",
+          "switch.test3_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_bedroom_temperature": "30"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "27",
+          "switch.test3_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_bedroom_temperature": "29"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_side",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "27",
+          "switch.test3_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_bedroom_temperature": "28"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "gate_false",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "27",
+          "switch.test3_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_bedroom_temperature": "30"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "31",
+          "switch.test3_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "stay_inside",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "27",
+          "switch.test3_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_bedroom_temperature": "30"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "sensor.test3_bedroom_temperature": "31"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "question": "当书房温度新进入严格小于20的区间时，仅当电暖器为off才对电暖器调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "contract": {
+      "family": "threshold",
+      "split": "question",
+      "variant": 3,
+      "sensor": "sensor.test1_study_temperature",
+      "target": "switch.test1_heater",
+      "gate": "switch.test1_heater",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "below",
+      "threshold": 20
+    },
+    "world_id": "test1",
+    "requirements": "当书房温度 temperature（sensor.test1_study_temperature）新进入严格小于20区间时，仅当电暖器 heater（switch.test1_heater）为off才对电暖器 heater（switch.test1_heater）调用turn_on；加载时已在区间内不算新事件，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "positive",
+        "initial": {
+          "sensor.test1_study_temperature": "22",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_study_temperature": "19"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_study_temperature": "22",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_study_temperature": "20"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_side",
+        "initial": {
+          "sensor.test1_study_temperature": "22",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_study_temperature": "21"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "gate_false",
+        "initial": {
+          "sensor.test1_study_temperature": "22",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_study_temperature": "19"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "sensor.test1_study_temperature": "18",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "stay_inside",
+        "initial": {
+          "sensor.test1_study_temperature": "22",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_study_temperature": "19"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "sensor.test1_study_temperature": "18"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "question": "当卧室湿度新进入严格小于35的区间时，仅当除湿机为on才对除湿机调用turn_off；加载时已在区间内不算新事件，其他设备不动。",
+    "contract": {
+      "family": "threshold",
+      "split": "question",
+      "variant": 4,
+      "sensor": "sensor.test2_humidity",
+      "target": "switch.test2_dehumidifier",
+      "gate": "switch.test2_dehumidifier",
+      "gate_state": "on",
+      "service": "turn_off",
+      "op": "below",
+      "threshold": 35
+    },
+    "world_id": "test2",
+    "requirements": "当卧室湿度 humidity（sensor.test2_humidity）新进入严格小于35区间时，仅当除湿机 dehumidifier（switch.test2_dehumidifier）为on才对除湿机 dehumidifier（switch.test2_dehumidifier）调用turn_off；加载时已在区间内不算新事件，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "positive",
+        "initial": {
+          "sensor.test2_humidity": "37",
+          "switch.test2_dehumidifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "34"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_humidity": "37",
+          "switch.test2_dehumidifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "35"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_side",
+        "initial": {
+          "sensor.test2_humidity": "37",
+          "switch.test2_dehumidifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "36"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "gate_false",
+        "initial": {
+          "sensor.test2_humidity": "37",
+          "switch.test2_dehumidifier": "off"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "34"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "sensor.test2_humidity": "33",
+          "switch.test2_dehumidifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "stay_inside",
+        "initial": {
+          "sensor.test2_humidity": "37",
+          "switch.test2_dehumidifier": "on"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "34"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "sensor.test2_humidity": "33"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "question": "每天20:12遍历设备，关闭标签为nonessential的全部设备，开启标签为essential的全部设备；仅在规定时间执行，不改其他设备。",
+    "contract": {
+      "family": "schedule",
+      "split": "question",
+      "variant": 0,
+      "at": "20:12",
+      "off_tag": "nonessential",
+      "on_tag": "essential",
+      "rain_sensitive": false
+    },
+    "world_id": "test1",
+    "requirements": "每天20:12遍历设备，关闭标签为nonessential的全部设备，开启标签为essential的全部设备；仅在规定时间执行，不改其他设备。",
+    "test_scenarios": [
+      {
+        "name": "time_boundary",
+        "initial": {},
+        "steps": [
+          {
+            "time": 72719,
+            "states": {}
+          },
+          {
+            "time": 72720,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 72718,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "next_day",
+        "initial": {},
+        "steps": [
+          {
+            "time": 72720,
+            "states": {}
+          },
+          {
+            "time": 159120,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "rain_true",
+        "initial": {},
+        "steps": [
+          {
+            "time": 72720,
+            "states": {}
+          }
+        ],
+        "rain": true
+      },
+      {
+        "name": "rain_false",
+        "initial": {},
+        "steps": [
+          {
+            "time": 72720,
+            "states": {}
+          }
+        ],
+        "rain": false
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "question": "每天21:15遍历设备，关闭标签为water_valve的全部设备，开启标签为welcome的全部设备；仅在规定时间执行，不改其他设备。",
+    "contract": {
+      "family": "schedule",
+      "split": "question",
+      "variant": 1,
+      "at": "21:15",
+      "off_tag": "water_valve",
+      "on_tag": "welcome",
+      "rain_sensitive": false
+    },
+    "world_id": "test2",
+    "requirements": "每天21:15遍历设备，关闭标签为water_valve的全部设备，开启标签为welcome的全部设备；仅在规定时间执行，不改其他设备。",
+    "test_scenarios": [
+      {
+        "name": "time_boundary",
+        "initial": {},
+        "steps": [
+          {
+            "time": 76499,
+            "states": {}
+          },
+          {
+            "time": 76500,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 76498,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "next_day",
+        "initial": {},
+        "steps": [
+          {
+            "time": 76500,
+            "states": {}
+          },
+          {
+            "time": 162900,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "rain_true",
+        "initial": {},
+        "steps": [
+          {
+            "time": 76500,
+            "states": {}
+          }
+        ],
+        "rain": true
+      },
+      {
+        "name": "rain_false",
+        "initial": {},
+        "steps": [
+          {
+            "time": 76500,
+            "states": {}
+          }
+        ],
+        "rain": false
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "question": "每天22:18遍历设备，关闭标签为vacation_off的全部设备，开启标签为essential的全部设备；仅在规定时间执行，不改其他设备。",
+    "contract": {
+      "family": "schedule",
+      "split": "question",
+      "variant": 2,
+      "at": "22:18",
+      "off_tag": "vacation_off",
+      "on_tag": "essential",
+      "rain_sensitive": false
+    },
+    "world_id": "test3",
+    "requirements": "每天22:18遍历设备，关闭标签为vacation_off的全部设备，开启标签为essential的全部设备；仅在规定时间执行，不改其他设备。",
+    "test_scenarios": [
+      {
+        "name": "time_boundary",
+        "initial": {},
+        "steps": [
+          {
+            "time": 80279,
+            "states": {}
+          },
+          {
+            "time": 80280,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 80278,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "next_day",
+        "initial": {},
+        "steps": [
+          {
+            "time": 80280,
+            "states": {}
+          },
+          {
+            "time": 166680,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "rain_true",
+        "initial": {},
+        "steps": [
+          {
+            "time": 80280,
+            "states": {}
+          }
+        ],
+        "rain": true
+      },
+      {
+        "name": "rain_false",
+        "initial": {},
+        "steps": [
+          {
+            "time": 80280,
+            "states": {}
+          }
+        ],
+        "rain": false
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "question": "每天20:21遍历设备，关闭标签为nonessential的全部设备，开启标签为guest的全部设备；仅在规定时间执行，不改其他设备。",
+    "contract": {
+      "family": "schedule",
+      "split": "question",
+      "variant": 3,
+      "at": "20:21",
+      "off_tag": "nonessential",
+      "on_tag": "guest",
+      "rain_sensitive": false
+    },
+    "world_id": "test1",
+    "requirements": "每天20:21遍历设备，关闭标签为nonessential的全部设备，开启标签为guest的全部设备；仅在规定时间执行，不改其他设备。",
+    "test_scenarios": [
+      {
+        "name": "time_boundary",
+        "initial": {},
+        "steps": [
+          {
+            "time": 73259,
+            "states": {}
+          },
+          {
+            "time": 73260,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 73258,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "next_day",
+        "initial": {},
+        "steps": [
+          {
+            "time": 73260,
+            "states": {}
+          },
+          {
+            "time": 159660,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "rain_true",
+        "initial": {},
+        "steps": [
+          {
+            "time": 73260,
+            "states": {}
+          }
+        ],
+        "rain": true
+      },
+      {
+        "name": "rain_false",
+        "initial": {},
+        "steps": [
+          {
+            "time": 73260,
+            "states": {}
+          }
+        ],
+        "rain": false
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "question": "每天21:24遍历设备，关闭标签为irrigation的全部设备；但浇水组要先查询home.weather()，rain为真则关，为假则开；仅在规定时间执行，不改其他设备。",
+    "contract": {
+      "family": "schedule",
+      "split": "question",
+      "variant": 4,
+      "at": "21:24",
+      "off_tag": "irrigation",
+      "on_tag": null,
+      "rain_sensitive": true
+    },
+    "world_id": "test2",
+    "requirements": "每天21:24遍历设备，关闭标签为irrigation的全部设备；但浇水组要先查询home.weather()，rain为真则关，为假则开；仅在规定时间执行，不改其他设备。",
+    "test_scenarios": [
+      {
+        "name": "time_boundary",
+        "initial": {},
+        "steps": [
+          {
+            "time": 77039,
+            "states": {}
+          },
+          {
+            "time": 77040,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 77038,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "next_day",
+        "initial": {},
+        "steps": [
+          {
+            "time": 77040,
+            "states": {}
+          },
+          {
+            "time": 163440,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "rain_true",
+        "initial": {},
+        "steps": [
+          {
+            "time": 77040,
+            "states": {}
+          }
+        ],
+        "rain": true
+      },
+      {
+        "name": "rain_false",
+        "initial": {},
+        "steps": [
+          {
+            "time": 77040,
+            "states": {}
+          }
+        ],
+        "rain": false
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "question": "当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到sleep时，关闭vacation_off标签组、开启welcome标签组；已有该模式不当作切换，其他设备不动。",
+    "contract": {
+      "family": "mode_group",
+      "split": "question",
+      "variant": 0,
+      "to": "sleep",
+      "from_state": null,
+      "off_tag": "vacation_off",
+      "on_tag": "welcome",
+      "mode": "input_select.test1_home_mode"
+    },
+    "world_id": "test1",
+    "requirements": "当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到sleep时，关闭vacation_off标签组、开启welcome标签组；已有该模式不当作切换，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "sleep"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test1_home_mode": "sleep"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "same_mode_repeat",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "sleep"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "input_select.test1_home_mode": "sleep"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "question": "当家庭模式家庭模式 home away 切换到 vacation 时，关闭 water_valve 标签组、开启 guest 标签组；如果当前已经是该模式，则不视为切换，其他设备保持不动。",
+    "contract": {
+      "family": "mode_group",
+      "split": "question",
+      "variant": 1,
+      "to": "vacation",
+      "from_state": null,
+      "off_tag": "water_valve",
+      "on_tag": "guest",
+      "mode": "input_select.test2_home_mode"
+    },
+    "world_id": "test2",
+    "requirements": "当家庭模式家庭模式 home away（input_select.test2_home_mode）切换到vacation时，关闭water_valve标签组、开启guest标签组；已有该模式不当作切换，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test2_home_mode": "vacation"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "same_mode_repeat",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "question": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+    "contract": {
+      "family": "mode_group",
+      "split": "question",
+      "variant": 2,
+      "to": "guest",
+      "from_state": null,
+      "off_tag": "nonessential",
+      "on_tag": "essential",
+      "mode": "input_select.test3_home_mode"
+    },
+    "world_id": "test3",
+    "requirements": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test3_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test3_home_mode": "guest"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test3_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "same_mode_repeat",
+        "initial": {
+          "input_select.test3_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "question": "当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到home时，关闭vacation_off标签组、开启welcome标签组；已有该模式不当作切换，其他设备不动。",
+    "contract": {
+      "family": "mode_group",
+      "split": "question",
+      "variant": 3,
+      "to": "home",
+      "from_state": null,
+      "off_tag": "vacation_off",
+      "on_tag": "welcome",
+      "mode": "input_select.test1_home_mode"
+    },
+    "world_id": "test1",
+    "requirements": "当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到home时，关闭vacation_off标签组、开启welcome标签组；已有该模式不当作切换，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test1_home_mode": "home"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "same_mode_repeat",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "question": "当家庭模式家庭模式 home away（input_select.test2_home_mode）从sleep切到away时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+    "contract": {
+      "family": "mode_group",
+      "split": "question",
+      "variant": 4,
+      "to": "away",
+      "from_state": "sleep",
+      "off_tag": "nonessential",
+      "on_tag": "essential",
+      "mode": "input_select.test2_home_mode"
+    },
+    "world_id": "test2",
+    "requirements": "当家庭模式家庭模式 home away（input_select.test2_home_mode）从sleep切到away时，关闭nonessential标签组、开启essential标签组；已有该模式不当作切换，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test2_home_mode": "sleep"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test2_home_mode": "sleep"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "same_mode_repeat",
+        "initial": {
+          "input_select.test2_home_mode": "sleep"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "away"
+            }
+          },
+          {
+            "time": 2,
+            "states": {
+              "input_select.test2_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_origin",
+        "initial": {
+          "input_select.test2_home_mode": "unrelated"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "question": "当家庭模式家庭模式 home away 切换到 home 时，读取卧室温度 temperature，如果严格大于29则开启卧室风扇 fan，否则关闭；传感器单独变化不触发，其他设备不动。",
+    "contract": {
+      "family": "mode_branch",
+      "split": "question",
+      "variant": 0,
+      "mode": "input_select.test1_home_mode",
+      "to": "home",
+      "target": "switch.test1_fan",
+      "sensor": "sensor.test1_bedroom_temperature",
+      "threshold": 29,
+      "op": "above"
+    },
+    "world_id": "test1",
+    "requirements": "仅当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到home时，读取卧室温度 temperature（sensor.test1_bedroom_temperature），严格大于29则开启卧室风扇 fan（switch.test1_fan），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test1_home_mode": "home"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_above",
+        "initial": {
+          "input_select.test1_home_mode": "away",
+          "sensor.test1_bedroom_temperature": "30"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_equal",
+        "initial": {
+          "input_select.test1_home_mode": "away",
+          "sensor.test1_bedroom_temperature": "29"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_below",
+        "initial": {
+          "input_select.test1_home_mode": "away",
+          "sensor.test1_bedroom_temperature": "28"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "home"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_without_mode",
+        "initial": {
+          "input_select.test1_home_mode": "home"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_bedroom_temperature": "31"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "question": "当家庭模式家庭模式 home away（input_select.test2_home_mode）切换到vacation时，读取卧室湿度 humidity（sensor.test2_humidity），如果严格大于70则开启除湿机 dehumidifier（switch.test2_dehumidifier），否则关闭除湿机；传感器单独变化不触发，其他设备不动。",
+    "contract": {
+      "family": "mode_branch",
+      "split": "question",
+      "variant": 1,
+      "mode": "input_select.test2_home_mode",
+      "to": "vacation",
+      "target": "switch.test2_dehumidifier",
+      "sensor": "sensor.test2_humidity",
+      "threshold": 70,
+      "op": "above"
+    },
+    "world_id": "test2",
+    "requirements": "仅当家庭模式家庭模式 home away（input_select.test2_home_mode）切换到vacation时，读取卧室湿度 humidity（sensor.test2_humidity），严格大于70则开启除湿机 dehumidifier（switch.test2_dehumidifier），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test2_home_mode": "vacation"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_above",
+        "initial": {
+          "input_select.test2_home_mode": "away",
+          "sensor.test2_humidity": "71"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_equal",
+        "initial": {
+          "input_select.test2_home_mode": "away",
+          "sensor.test2_humidity": "70"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_below",
+        "initial": {
+          "input_select.test2_home_mode": "away",
+          "sensor.test2_humidity": "69"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "vacation"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_without_mode",
+        "initial": {
+          "input_select.test2_home_mode": "vacation"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "72"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "question": "当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，读取客厅PM10空气质量 air quality（sensor.test3_pm10），如果严格大于95则开启客厅净化器 purifier（switch.test3_purifier），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "contract": {
+      "family": "mode_branch",
+      "split": "question",
+      "variant": 2,
+      "mode": "input_select.test3_home_mode",
+      "to": "guest",
+      "target": "switch.test3_purifier",
+      "sensor": "sensor.test3_pm10",
+      "threshold": 95,
+      "op": "above"
+    },
+    "world_id": "test3",
+    "requirements": "仅当家庭模式家庭模式 home away（input_select.test3_home_mode）切换到guest时，读取客厅PM10空气质量 air quality（sensor.test3_pm10），严格大于95则开启客厅净化器 purifier（switch.test3_purifier），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test3_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test3_home_mode": "guest"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test3_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_above",
+        "initial": {
+          "input_select.test3_home_mode": "away",
+          "sensor.test3_pm10": "96"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_equal",
+        "initial": {
+          "input_select.test3_home_mode": "away",
+          "sensor.test3_pm10": "95"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_below",
+        "initial": {
+          "input_select.test3_home_mode": "away",
+          "sensor.test3_pm10": "94"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test3_home_mode": "guest"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_without_mode",
+        "initial": {
+          "input_select.test3_home_mode": "guest"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_pm10": "97"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "question": "当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到away时，读取书房温度 temperature（sensor.test1_study_temperature），如果严格大于30则开启卧室风扇 fan（switch.test1_fan），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "contract": {
+      "family": "mode_branch",
+      "split": "question",
+      "variant": 3,
+      "mode": "input_select.test1_home_mode",
+      "to": "away",
+      "target": "switch.test1_fan",
+      "sensor": "sensor.test1_study_temperature",
+      "threshold": 30,
+      "op": "above"
+    },
+    "world_id": "test1",
+    "requirements": "仅当家庭模式家庭模式 home away（input_select.test1_home_mode）切换到away时，读取书房温度 temperature（sensor.test1_study_temperature），严格大于30则开启卧室风扇 fan（switch.test1_fan），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test1_home_mode": "home"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test1_home_mode": "home"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_above",
+        "initial": {
+          "input_select.test1_home_mode": "home",
+          "sensor.test1_study_temperature": "31"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_equal",
+        "initial": {
+          "input_select.test1_home_mode": "home",
+          "sensor.test1_study_temperature": "30"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_below",
+        "initial": {
+          "input_select.test1_home_mode": "home",
+          "sensor.test1_study_temperature": "29"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test1_home_mode": "away"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_without_mode",
+        "initial": {
+          "input_select.test1_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_study_temperature": "32"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "question": "当家庭模式家庭模式 home away（input_select.test2_home_mode）切换到sleep时，读取卧室湿度 humidity（sensor.test2_humidity），如果严格大于72则开启除湿机 dehumidifier（switch.test2_dehumidifier），否则关闭除湿机；传感器单独变化不触发，其他设备不动。",
+    "contract": {
+      "family": "mode_branch",
+      "split": "question",
+      "variant": 4,
+      "mode": "input_select.test2_home_mode",
+      "to": "sleep",
+      "target": "switch.test2_dehumidifier",
+      "sensor": "sensor.test2_humidity",
+      "threshold": 72,
+      "op": "above"
+    },
+    "world_id": "test2",
+    "requirements": "仅当家庭模式家庭模式 home away（input_select.test2_home_mode）切换到sleep时，读取卧室湿度 humidity（sensor.test2_humidity），严格大于72则开启除湿机 dehumidifier（switch.test2_dehumidifier），否则关闭；传感器单独变化不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "transition",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "sleep"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_target",
+        "initial": {
+          "input_select.test2_home_mode": "sleep"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "wrong_mode",
+        "initial": {
+          "input_select.test2_home_mode": "away"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "unrelated"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_above",
+        "initial": {
+          "input_select.test2_home_mode": "away",
+          "sensor.test2_humidity": "73"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "sleep"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_equal",
+        "initial": {
+          "input_select.test2_home_mode": "away",
+          "sensor.test2_humidity": "72"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "sleep"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "condition_below",
+        "initial": {
+          "input_select.test2_home_mode": "away",
+          "sensor.test2_humidity": "71"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "input_select.test2_home_mode": "sleep"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_without_mode",
+        "initial": {
+          "input_select.test2_home_mode": "sleep"
+        },
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_humidity": "74"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "question": "门传感器 door 新变为 on 并持续 45 秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "contract": {
+      "family": "duration",
+      "split": "question",
+      "variant": 0,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.test1_door",
+      "to": "on",
+      "seconds": 45
+    },
+    "world_id": "test1",
+    "requirements": "门传感器 door（binary_sensor.test1_door）新变为on并持续45秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "test_scenarios": [
+      {
+        "name": "boundary",
+        "initial": {
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 54,
+            "states": {}
+          },
+          {
+            "time": 55,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "cancel",
+        "initial": {
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 54,
+            "states": {
+              "binary_sensor.test1_door": "off"
+            }
+          },
+          {
+            "time": 56,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "binary_sensor.test1_door": "on"
+        },
+        "steps": [
+          {
+            "time": 65,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat",
+        "initial": {
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 55,
+            "states": {}
+          },
+          {
+            "time": 65,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "restart",
+        "initial": {
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_door": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 56,
+            "states": {}
+          },
+          {
+            "time": 57,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "question": "运动传感器 motion 新变为 off 并持续 75 秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "contract": {
+      "family": "duration",
+      "split": "question",
+      "variant": 1,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.test2_motion",
+      "to": "off",
+      "seconds": 75
+    },
+    "world_id": "test2",
+    "requirements": "运动传感器 motion（binary_sensor.test2_motion）新变为off并持续75秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "test_scenarios": [
+      {
+        "name": "boundary",
+        "initial": {
+          "binary_sensor.test2_motion": "on"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion": "off"
+            }
+          },
+          {
+            "time": 84,
+            "states": {}
+          },
+          {
+            "time": 85,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "cancel",
+        "initial": {
+          "binary_sensor.test2_motion": "on"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion": "off"
+            }
+          },
+          {
+            "time": 84,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          },
+          {
+            "time": 86,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 95,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat",
+        "initial": {
+          "binary_sensor.test2_motion": "on"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion": "off"
+            }
+          },
+          {
+            "time": 85,
+            "states": {}
+          },
+          {
+            "time": 95,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "restart",
+        "initial": {
+          "binary_sensor.test2_motion": "on"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion": "off"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test2_motion": "off"
+            }
+          },
+          {
+            "time": 86,
+            "states": {}
+          },
+          {
+            "time": 87,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "question": "当漏水传感器 water leak 新变为 on 并持续 105 秒后，发送一次提醒；如果中途离开该状态则取消计时；若再次进入该状态则重新计时；持续保持该状态不重复提醒；加载时如果已经是目标状态则不开始计时。",
+    "contract": {
+      "family": "duration",
+      "split": "question",
+      "variant": 2,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.test3_leak",
+      "to": "on",
+      "seconds": 105
+    },
+    "world_id": "test3",
+    "requirements": "漏水传感器 water leak（binary_sensor.test3_leak）新变为on并持续105秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "test_scenarios": [
+      {
+        "name": "boundary",
+        "initial": {
+          "binary_sensor.test3_leak": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_leak": "on"
+            }
+          },
+          {
+            "time": 114,
+            "states": {}
+          },
+          {
+            "time": 115,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "cancel",
+        "initial": {
+          "binary_sensor.test3_leak": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_leak": "on"
+            }
+          },
+          {
+            "time": 114,
+            "states": {
+              "binary_sensor.test3_leak": "off"
+            }
+          },
+          {
+            "time": 116,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "binary_sensor.test3_leak": "on"
+        },
+        "steps": [
+          {
+            "time": 125,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat",
+        "initial": {
+          "binary_sensor.test3_leak": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_leak": "on"
+            }
+          },
+          {
+            "time": 115,
+            "states": {}
+          },
+          {
+            "time": 125,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "restart",
+        "initial": {
+          "binary_sensor.test3_leak": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_leak": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_leak": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test3_leak": "on"
+            }
+          },
+          {
+            "time": 116,
+            "states": {}
+          },
+          {
+            "time": 117,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "question": "烟雾传感器 smoke 新变为 on 并持续 135 秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "contract": {
+      "family": "duration",
+      "split": "question",
+      "variant": 3,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.test1_smoke",
+      "to": "on",
+      "seconds": 135
+    },
+    "world_id": "test1",
+    "requirements": "烟雾传感器 smoke（binary_sensor.test1_smoke）新变为on并持续135秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "test_scenarios": [
+      {
+        "name": "boundary",
+        "initial": {
+          "binary_sensor.test1_smoke": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_smoke": "on"
+            }
+          },
+          {
+            "time": 144,
+            "states": {}
+          },
+          {
+            "time": 145,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "cancel",
+        "initial": {
+          "binary_sensor.test1_smoke": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_smoke": "on"
+            }
+          },
+          {
+            "time": 144,
+            "states": {
+              "binary_sensor.test1_smoke": "off"
+            }
+          },
+          {
+            "time": 146,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "binary_sensor.test1_smoke": "on"
+        },
+        "steps": [
+          {
+            "time": 155,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat",
+        "initial": {
+          "binary_sensor.test1_smoke": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_smoke": "on"
+            }
+          },
+          {
+            "time": 145,
+            "states": {}
+          },
+          {
+            "time": 155,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "restart",
+        "initial": {
+          "binary_sensor.test1_smoke": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_smoke": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_smoke": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test1_smoke": "on"
+            }
+          },
+          {
+            "time": 146,
+            "states": {}
+          },
+          {
+            "time": 147,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "question": "当到家存在传感器 arrival presence 新变为 on 并持续 165 秒后，发送一次提醒；如果中途离开该状态，则取消计时；如果再次进入该状态，则重新计时；如果持续保持该状态不变，则不重复提醒；如果加载时该传感器已经是目标状态，则不开始计时。",
+    "contract": {
+      "family": "duration",
+      "split": "question",
+      "variant": 4,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.test2_presence",
+      "to": "on",
+      "seconds": 165
+    },
+    "world_id": "test2",
+    "requirements": "到家存在传感器 arrival presence（binary_sensor.test2_presence）新变为on并持续165秒后发一次提醒，中途离开该状态取消计时；若再次进入则重新计时，持续不变不重复提醒，加载时已经是目标状态不开始计时。",
+    "test_scenarios": [
+      {
+        "name": "boundary",
+        "initial": {
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 174,
+            "states": {}
+          },
+          {
+            "time": 175,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "cancel",
+        "initial": {
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 174,
+            "states": {
+              "binary_sensor.test2_presence": "off"
+            }
+          },
+          {
+            "time": 176,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "initially_true",
+        "initial": {
+          "binary_sensor.test2_presence": "on"
+        },
+        "steps": [
+          {
+            "time": 185,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat",
+        "initial": {
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 175,
+            "states": {}
+          },
+          {
+            "time": 185,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "restart",
+        "initial": {
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_presence": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 176,
+            "states": {}
+          },
+          {
+            "time": 177,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "question": "每30秒检查客厅PM10空气质量 air quality（sensor.test1_pm10）；严格大于120才发提醒，首次满足可提醒，相邻提醒至少间隔150秒；等于阈值不提醒，冷却未满不重复。",
+    "contract": {
+      "family": "cooldown",
+      "split": "question",
+      "variant": 0,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.test1_pm10",
+      "interval": 30,
+      "cooldown": 150,
+      "threshold": 120
+    },
+    "world_id": "test1",
+    "requirements": "每30秒检查客厅PM10空气质量 air quality（sensor.test1_pm10）；严格大于120才发提醒，首次满足可提醒，相邻提醒至少间隔150秒；等于阈值不提醒，冷却未满不重复。",
+    "test_scenarios": [
+      {
+        "name": "cooldown_boundary",
+        "initial": {
+          "sensor.test1_pm10": "121"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          },
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_pm10": "120"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          },
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "low",
+        "initial": {
+          "sensor.test1_pm10": "119"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          },
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "becomes_high",
+        "initial": {
+          "sensor.test1_pm10": "119"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          },
+          {
+            "time": 60,
+            "states": {
+              "sensor.test1_pm10": "121"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "before_first_poll",
+        "initial": {
+          "sensor.test1_pm10": "121"
+        },
+        "steps": [
+          {
+            "time": 29,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "question": "每45秒检查一次卧室湿度（sensor.test2_humidity），仅当湿度严格大于70时才发送提醒；首次满足条件时可以提醒，相邻两次提醒之间至少间隔225秒；湿度等于阈值时不提醒，冷却时间未满不重复提醒。",
+    "contract": {
+      "family": "cooldown",
+      "split": "question",
+      "variant": 1,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.test2_humidity",
+      "interval": 45,
+      "cooldown": 225,
+      "threshold": 70
+    },
+    "world_id": "test2",
+    "requirements": "每45秒检查卧室湿度 humidity（sensor.test2_humidity）；严格大于70才发提醒，首次满足可提醒，相邻提醒至少间隔225秒；等于阈值不提醒，冷却未满不重复。",
+    "test_scenarios": [
+      {
+        "name": "cooldown_boundary",
+        "initial": {
+          "sensor.test2_humidity": "71"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 135,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 225,
+            "states": {}
+          },
+          {
+            "time": 270,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_humidity": "70"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 135,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 225,
+            "states": {}
+          },
+          {
+            "time": 270,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "low",
+        "initial": {
+          "sensor.test2_humidity": "69"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 135,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 225,
+            "states": {}
+          },
+          {
+            "time": 270,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "becomes_high",
+        "initial": {
+          "sensor.test2_humidity": "69"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {
+              "sensor.test2_humidity": "71"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "before_first_poll",
+        "initial": {
+          "sensor.test2_humidity": "71"
+        },
+        "steps": [
+          {
+            "time": 44,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q028",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "question": "每60秒检查卧室温度（sensor.test3_bedroom_temperature），仅当温度严格大于30时才发送提醒；首次满足条件时可以提醒，相邻两次提醒之间至少间隔300秒；温度等于阈值时不提醒，冷却时间未满不重复提醒。",
+    "contract": {
+      "family": "cooldown",
+      "split": "question",
+      "variant": 2,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.test3_bedroom_temperature",
+      "interval": 60,
+      "cooldown": 300,
+      "threshold": 30
+    },
+    "world_id": "test3",
+    "requirements": "每60秒检查卧室温度 temperature（sensor.test3_bedroom_temperature）；严格大于30才发提醒，首次满足可提醒，相邻提醒至少间隔300秒；等于阈值不提醒，冷却未满不重复。",
+    "test_scenarios": [
+      {
+        "name": "cooldown_boundary",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "31"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 240,
+            "states": {}
+          },
+          {
+            "time": 300,
+            "states": {}
+          },
+          {
+            "time": 360,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "30"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 240,
+            "states": {}
+          },
+          {
+            "time": 300,
+            "states": {}
+          },
+          {
+            "time": 360,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "low",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "29"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 240,
+            "states": {}
+          },
+          {
+            "time": 300,
+            "states": {}
+          },
+          {
+            "time": 360,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "becomes_high",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "29"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {
+              "sensor.test3_bedroom_temperature": "31"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "before_first_poll",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "31"
+        },
+        "steps": [
+          {
+            "time": 59,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q029",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "question": "每75秒检查一次书房温度（sensor.test1_study_temperature），只有当温度严格大于31时才发送提醒；首次满足条件时可以提醒，相邻两次提醒之间至少间隔375秒；温度等于阈值时不提醒，冷却时间未满不重复提醒。",
+    "contract": {
+      "family": "cooldown",
+      "split": "question",
+      "variant": 3,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.test1_study_temperature",
+      "interval": 75,
+      "cooldown": 375,
+      "threshold": 31
+    },
+    "world_id": "test1",
+    "requirements": "每75秒检查书房温度 temperature（sensor.test1_study_temperature）；严格大于31才发提醒，首次满足可提醒，相邻提醒至少间隔375秒；等于阈值不提醒，冷却未满不重复。",
+    "test_scenarios": [
+      {
+        "name": "cooldown_boundary",
+        "initial": {
+          "sensor.test1_study_temperature": "32"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          },
+          {
+            "time": 225,
+            "states": {}
+          },
+          {
+            "time": 300,
+            "states": {}
+          },
+          {
+            "time": 375,
+            "states": {}
+          },
+          {
+            "time": 450,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_study_temperature": "31"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          },
+          {
+            "time": 225,
+            "states": {}
+          },
+          {
+            "time": 300,
+            "states": {}
+          },
+          {
+            "time": 375,
+            "states": {}
+          },
+          {
+            "time": 450,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "low",
+        "initial": {
+          "sensor.test1_study_temperature": "30"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          },
+          {
+            "time": 225,
+            "states": {}
+          },
+          {
+            "time": 300,
+            "states": {}
+          },
+          {
+            "time": 375,
+            "states": {}
+          },
+          {
+            "time": 450,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "becomes_high",
+        "initial": {
+          "sensor.test1_study_temperature": "30"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {
+              "sensor.test1_study_temperature": "32"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "before_first_poll",
+        "initial": {
+          "sensor.test1_study_temperature": "32"
+        },
+        "steps": [
+          {
+            "time": 74,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q030",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "question": "每90秒检查客厅PM10空气质量 air quality（sensor.test2_pm10）；严格大于180才发提醒，首次满足可提醒，相邻提醒至少间隔450秒；等于阈值不提醒，冷却未满不重复。",
+    "contract": {
+      "family": "cooldown",
+      "split": "question",
+      "variant": 4,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.test2_pm10",
+      "interval": 90,
+      "cooldown": 450,
+      "threshold": 180
+    },
+    "world_id": "test2",
+    "requirements": "每90秒检查客厅PM10空气质量 air quality（sensor.test2_pm10）；严格大于180才发提醒，首次满足可提醒，相邻提醒至少间隔450秒；等于阈值不提醒，冷却未满不重复。",
+    "test_scenarios": [
+      {
+        "name": "cooldown_boundary",
+        "initial": {
+          "sensor.test2_pm10": "181"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 270,
+            "states": {}
+          },
+          {
+            "time": 360,
+            "states": {}
+          },
+          {
+            "time": 450,
+            "states": {}
+          },
+          {
+            "time": 540,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_pm10": "180"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 270,
+            "states": {}
+          },
+          {
+            "time": 360,
+            "states": {}
+          },
+          {
+            "time": 450,
+            "states": {}
+          },
+          {
+            "time": 540,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "low",
+        "initial": {
+          "sensor.test2_pm10": "179"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          },
+          {
+            "time": 270,
+            "states": {}
+          },
+          {
+            "time": 360,
+            "states": {}
+          },
+          {
+            "time": 450,
+            "states": {}
+          },
+          {
+            "time": 540,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "becomes_high",
+        "initial": {
+          "sensor.test2_pm10": "179"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {
+              "sensor.test2_pm10": "181"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "before_first_poll",
+        "initial": {
+          "sensor.test2_pm10": "181"
+        },
+        "steps": [
+          {
+            "time": 89,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q031",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "question": "当到家存在传感器 arrival presence 从 off 变为 on 后，如果运动传感器 motion 在严格晚于该变化且不超过 35 秒内也从 off 变为 on，则发送一次提醒；如果运动传感器先变化、超过 35 秒才变化或没有前序的到家存在传感器变化，则不提醒；一次匹配后消费前序，不能重复使用。",
+    "contract": {
+      "family": "sequence",
+      "split": "question",
+      "variant": 0,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.test1_presence",
+      "second": "binary_sensor.test1_motion",
+      "window": 35,
+      "consume": true
+    },
+    "world_id": "test1",
+    "requirements": "先发生到家存在传感器 arrival presence（binary_sensor.test1_presence）从off变on，再在严格晚于前者且不超过35秒时发生运动传感器 motion（binary_sensor.test1_motion）从off变on，才发一次提醒；乱序、超时和无前序不提醒，一次匹配后消费前序，不能重复使用。",
+    "test_scenarios": [
+      {
+        "name": "ordered",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "at_window",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 45,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 46,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "reversed",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_first",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test1_motion": "off"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q032",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "question": "当门传感器 door 从 off 变为 on 后，如果到家存在传感器 arrival presence 在严格晚于门传感器 door 触发且不超过 55 秒内从 off 变为 on，则发送一次提醒；如果两个传感器触发顺序颠倒、到家存在传感器 arrival presence 超过 55 秒才触发，或到家存在传感器 arrival presence 触发前没有门传感器 door 的前序触发，则不提醒；一次匹配成功后消费该前序，不能重复使用。",
+    "contract": {
+      "family": "sequence",
+      "split": "question",
+      "variant": 1,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.test2_door",
+      "second": "binary_sensor.test2_presence",
+      "window": 55,
+      "consume": true
+    },
+    "world_id": "test2",
+    "requirements": "先发生门传感器 door（binary_sensor.test2_door）从off变on，再在严格晚于前者且不超过55秒时发生到家存在传感器 arrival presence（binary_sensor.test2_presence）从off变on，才发一次提醒；乱序、超时和无前序不提醒，一次匹配后消费前序，不能重复使用。",
+    "test_scenarios": [
+      {
+        "name": "ordered",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "at_window",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 65,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 66,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "reversed",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_first",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test2_presence": "off"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test2_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q033",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "question": "当运动传感器 motion 从 off 变为 on 后，如果到家存在传感器 arrival presence 在严格晚于该变化且不超过 75 秒内也从 off 变为 on，则发送一次提醒；如果两者顺序颠倒、超过 75 秒或没有前序运动传感器变化，则不提醒；一次匹配后消费前序，不能重复使用。",
+    "contract": {
+      "family": "sequence",
+      "split": "question",
+      "variant": 2,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.test3_motion",
+      "second": "binary_sensor.test3_presence",
+      "window": 75,
+      "consume": true
+    },
+    "world_id": "test3",
+    "requirements": "先发生运动传感器 motion（binary_sensor.test3_motion）从off变on，再在严格晚于前者且不超过75秒时发生到家存在传感器 arrival presence（binary_sensor.test3_presence）从off变on，才发一次提醒；乱序、超时和无前序不提醒，一次匹配后消费前序，不能重复使用。",
+    "test_scenarios": [
+      {
+        "name": "ordered",
+        "initial": {
+          "binary_sensor.test3_motion": "off",
+          "binary_sensor.test3_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "at_window",
+        "initial": {
+          "binary_sensor.test3_motion": "off",
+          "binary_sensor.test3_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_motion": "on"
+            }
+          },
+          {
+            "time": 85,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test3_motion": "off",
+          "binary_sensor.test3_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_motion": "on"
+            }
+          },
+          {
+            "time": 86,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "reversed",
+        "initial": {
+          "binary_sensor.test3_motion": "off",
+          "binary_sensor.test3_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_first",
+        "initial": {
+          "binary_sensor.test3_motion": "off",
+          "binary_sensor.test3_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test3_motion": "off",
+          "binary_sensor.test3_presence": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test3_presence": "off"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q034",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "question": "当到家存在传感器 arrival presence 从 off 变为 on 后，如果门传感器 door 在严格晚于该变化且不超过 95 秒内从 off 变为 on，则发送一次提醒；如果门传感器 door 的变化发生在到家存在传感器 arrival presence 变化之前、超过 95 秒之后，或没有前序的到家存在传感器 arrival presence 变化，则不提醒；一次匹配后消费前序，不能重复使用。",
+    "contract": {
+      "family": "sequence",
+      "split": "question",
+      "variant": 3,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.test1_presence",
+      "second": "binary_sensor.test1_door",
+      "window": 95,
+      "consume": true
+    },
+    "world_id": "test1",
+    "requirements": "先发生到家存在传感器 arrival presence（binary_sensor.test1_presence）从off变on，再在严格晚于前者且不超过95秒时发生门传感器 door（binary_sensor.test1_door）从off变on，才发一次提醒；乱序、超时和无前序不提醒，一次匹配后消费前序，不能重复使用。",
+    "test_scenarios": [
+      {
+        "name": "ordered",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "at_window",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 105,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 106,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "reversed",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_first",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test1_presence": "off",
+          "binary_sensor.test1_door": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test1_door": "off"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test1_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q035",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "question": "当门传感器从关闭变为开启后，如果运动传感器在严格晚于门传感器触发且不超过115秒内从关闭变为开启，则发送一次提醒；如果运动传感器先触发、超过115秒或没有门传感器前序触发，则不提醒；一次匹配后消费该前序，不能重复使用。",
+    "contract": {
+      "family": "sequence",
+      "split": "question",
+      "variant": 4,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.test2_door",
+      "second": "binary_sensor.test2_motion",
+      "window": 115,
+      "consume": true
+    },
+    "world_id": "test2",
+    "requirements": "先发生门传感器 door（binary_sensor.test2_door）从off变on，再在严格晚于前者且不超过115秒时发生运动传感器 motion（binary_sensor.test2_motion）从off变on，才发一次提醒；乱序、超时和无前序不提醒，一次匹配后消费前序，不能重复使用。",
+    "test_scenarios": [
+      {
+        "name": "ordered",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "at_window",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 125,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 126,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "reversed",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_first",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "binary_sensor.test2_motion": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test2_motion": "off"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q036",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "question": "运动传感器 motion 在35秒内先后两次从 off 变 on 才开启夜灯 night light；两次之间必须有 off，若超时则把后一次作为新的第一事件，配对成功后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "contract": {
+      "family": "double_event",
+      "split": "question",
+      "variant": 0,
+      "entity": "binary_sensor.test1_motion",
+      "window": 35,
+      "target": "light.test1_night",
+      "consume": true
+    },
+    "world_id": "test1",
+    "requirements": "运动传感器 motion（binary_sensor.test1_motion）在35秒内先后两次从off变on才开启夜灯 night light（light.test1_night）；两次间必须有off，超时则把后一次作为新第一事件，配对后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "paired",
+        "initial": {
+          "binary_sensor.test1_motion": "off",
+          "light.test1_night": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion": "off"
+            }
+          },
+          {
+            "time": 45,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "single",
+        "initial": {
+          "binary_sensor.test1_motion": "off",
+          "light.test1_night": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test1_motion": "off",
+          "light.test1_night": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion": "off"
+            }
+          },
+          {
+            "time": 46,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_second_edge",
+        "initial": {
+          "binary_sensor.test1_motion": "off",
+          "light.test1_night": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test1_motion": "off",
+          "light.test1_night": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test1_motion": "off"
+            }
+          },
+          {
+            "time": 14,
+            "states": {
+              "binary_sensor.test1_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q037",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "question": "门传感器 door 在55秒内先后两次从 off 变 on 才开启电视 television；两次之间必须有 off，若超时则把后一次作为新的第一事件，配对成功后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "contract": {
+      "family": "double_event",
+      "split": "question",
+      "variant": 1,
+      "entity": "binary_sensor.test2_door",
+      "window": 55,
+      "target": "switch.test2_tv",
+      "consume": true
+    },
+    "world_id": "test2",
+    "requirements": "门传感器 door（binary_sensor.test2_door）在55秒内先后两次从off变on才开启电视 television（switch.test2_tv）；两次间必须有off，超时则把后一次作为新第一事件，配对后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "paired",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "switch.test2_tv": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_door": "off"
+            }
+          },
+          {
+            "time": 65,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "single",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "switch.test2_tv": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "switch.test2_tv": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_door": "off"
+            }
+          },
+          {
+            "time": 66,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_second_edge",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "switch.test2_tv": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test2_door": "off",
+          "switch.test2_tv": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_door": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test2_door": "off"
+            }
+          },
+          {
+            "time": 14,
+            "states": {
+              "binary_sensor.test2_door": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q038",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "question": "当到家存在传感器在75秒内先后两次从off变为on时，才开启安防摄像头；两次之间必须出现off状态，若超时则把后一次作为新的第一事件，配对成功后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "contract": {
+      "family": "double_event",
+      "split": "question",
+      "variant": 2,
+      "entity": "binary_sensor.test3_presence",
+      "window": 75,
+      "target": "switch.test3_camera",
+      "consume": true
+    },
+    "world_id": "test3",
+    "requirements": "到家存在传感器 arrival presence（binary_sensor.test3_presence）在75秒内先后两次从off变on才开启安防摄像头 security camera（switch.test3_camera）；两次间必须有off，超时则把后一次作为新第一事件，配对后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "paired",
+        "initial": {
+          "binary_sensor.test3_presence": "off",
+          "switch.test3_camera": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_presence": "off"
+            }
+          },
+          {
+            "time": 85,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "single",
+        "initial": {
+          "binary_sensor.test3_presence": "off",
+          "switch.test3_camera": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test3_presence": "off",
+          "switch.test3_camera": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_presence": "off"
+            }
+          },
+          {
+            "time": 86,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_second_edge",
+        "initial": {
+          "binary_sensor.test3_presence": "off",
+          "switch.test3_camera": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test3_presence": "off",
+          "switch.test3_camera": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test3_presence": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test3_presence": "off"
+            }
+          },
+          {
+            "time": 14,
+            "states": {
+              "binary_sensor.test3_presence": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q039",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "question": "第二运动传感器 motion vote 在95秒内先后两次从off变on才开启咖啡机 coffee maker；两次之间必须有off，若超时则把后一次作为新的第一事件，配对成功后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "contract": {
+      "family": "double_event",
+      "split": "question",
+      "variant": 3,
+      "entity": "binary_sensor.test1_motion_2",
+      "window": 95,
+      "target": "switch.test1_coffee",
+      "consume": true
+    },
+    "world_id": "test1",
+    "requirements": "第二运动传感器 motion vote（binary_sensor.test1_motion_2）在95秒内先后两次从off变on才开启咖啡机 coffee maker（switch.test1_coffee）；两次间必须有off，超时则把后一次作为新第一事件，配对后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "paired",
+        "initial": {
+          "binary_sensor.test1_motion_2": "off",
+          "switch.test1_coffee": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion_2": "off"
+            }
+          },
+          {
+            "time": 105,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "single",
+        "initial": {
+          "binary_sensor.test1_motion_2": "off",
+          "switch.test1_coffee": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test1_motion_2": "off",
+          "switch.test1_coffee": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion_2": "off"
+            }
+          },
+          {
+            "time": 106,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_second_edge",
+        "initial": {
+          "binary_sensor.test1_motion_2": "off",
+          "switch.test1_coffee": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test1_motion_2": "off",
+          "switch.test1_coffee": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test1_motion_2": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test1_motion_2": "off"
+            }
+          },
+          {
+            "time": 14,
+            "states": {
+              "binary_sensor.test1_motion_2": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q040",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "question": "第三运动传感器 motion vote 在115秒内先后两次从off变on才开启玄关灯 hall welcome guest；两次间必须有off，超时则把后一次作为新第一事件，配对后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "contract": {
+      "family": "double_event",
+      "split": "question",
+      "variant": 4,
+      "entity": "binary_sensor.test2_motion_3",
+      "window": 115,
+      "target": "light.test2_hall",
+      "consume": true
+    },
+    "world_id": "test2",
+    "requirements": "第三运动传感器 motion vote（binary_sensor.test2_motion_3）在115秒内先后两次从off变on才开启玄关灯 hall welcome guest（light.test2_hall）；两次间必须有off，超时则把后一次作为新第一事件，配对后清空，第三次不能复用已消费的第一对；其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "paired",
+        "initial": {
+          "binary_sensor.test2_motion_3": "off",
+          "light.test2_hall": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion_3": "off"
+            }
+          },
+          {
+            "time": 125,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "single",
+        "initial": {
+          "binary_sensor.test2_motion_3": "off",
+          "light.test2_hall": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "expired",
+        "initial": {
+          "binary_sensor.test2_motion_3": "off",
+          "light.test2_hall": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion_3": "off"
+            }
+          },
+          {
+            "time": 126,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_second_edge",
+        "initial": {
+          "binary_sensor.test2_motion_3": "off",
+          "light.test2_hall": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "consumed",
+        "initial": {
+          "binary_sensor.test2_motion_3": "off",
+          "light.test2_hall": "off"
+        },
+        "steps": [
+          {
+            "time": 10,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          },
+          {
+            "time": 11,
+            "states": {
+              "binary_sensor.test2_motion_3": "off"
+            }
+          },
+          {
+            "time": 12,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          },
+          {
+            "time": 13,
+            "states": {
+              "binary_sensor.test2_motion_3": "off"
+            }
+          },
+          {
+            "time": 14,
+            "states": {
+              "binary_sensor.test2_motion_3": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q041",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "question": "每天16:10读取卧室温度 temperature（sensor.test1_bedroom_temperature）和书房温度 temperature（sensor.test1_study_temperature），计算两者的平均值，如果平均值严格大于29则开启卧室风扇 fan（switch.test1_fan），否则关闭卧室风扇 fan；传感器变化本身不触发该行为，其他设备不动。",
+    "contract": {
+      "family": "aggregate",
+      "split": "question",
+      "variant": 0,
+      "at": "16:10",
+      "operation": "mean",
+      "target": "switch.test1_fan",
+      "sensors": [
+        "sensor.test1_bedroom_temperature",
+        "sensor.test1_study_temperature"
+      ],
+      "threshold": 29,
+      "op": "above"
+    },
+    "world_id": "test1",
+    "requirements": "每天16:10读取卧室温度 temperature（sensor.test1_bedroom_temperature）、书房温度 temperature（sensor.test1_study_temperature），计算平均值，严格大于29则开启卧室风扇 fan（switch.test1_fan），否则关闭；传感器变化本身不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test1_bedroom_temperature": "30",
+          "sensor.test1_study_temperature": "30"
+        },
+        "steps": [
+          {
+            "time": 58199,
+            "states": {}
+          },
+          {
+            "time": 58200,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_bedroom_temperature": "29",
+          "sensor.test1_study_temperature": "29"
+        },
+        "steps": [
+          {
+            "time": 58199,
+            "states": {}
+          },
+          {
+            "time": 58200,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test1_bedroom_temperature": "28",
+          "sensor.test1_study_temperature": "28"
+        },
+        "steps": [
+          {
+            "time": 58199,
+            "states": {}
+          },
+          {
+            "time": 58200,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 58199,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_only",
+        "initial": {},
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_bedroom_temperature": "35"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q042",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "question": "每天17:15读取卧室温度 temperature（sensor.test2_bedroom_temperature）和书房温度 temperature（sensor.test2_study_temperature），计算两者的最大值，如果该最大值严格大于32则开启卧室风扇 fan（switch.test2_fan），否则关闭卧室风扇 fan；传感器变化本身不触发该行为，其他设备不动。",
+    "contract": {
+      "family": "aggregate",
+      "split": "question",
+      "variant": 1,
+      "at": "17:15",
+      "operation": "max",
+      "target": "switch.test2_fan",
+      "sensors": [
+        "sensor.test2_bedroom_temperature",
+        "sensor.test2_study_temperature"
+      ],
+      "threshold": 32,
+      "op": "above"
+    },
+    "world_id": "test2",
+    "requirements": "每天17:15读取卧室温度 temperature（sensor.test2_bedroom_temperature）、书房温度 temperature（sensor.test2_study_temperature），计算最大值，严格大于32则开启卧室风扇 fan（switch.test2_fan），否则关闭；传感器变化本身不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test2_bedroom_temperature": "33",
+          "sensor.test2_study_temperature": "33"
+        },
+        "steps": [
+          {
+            "time": 62099,
+            "states": {}
+          },
+          {
+            "time": 62100,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_bedroom_temperature": "32",
+          "sensor.test2_study_temperature": "32"
+        },
+        "steps": [
+          {
+            "time": 62099,
+            "states": {}
+          },
+          {
+            "time": 62100,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test2_bedroom_temperature": "31",
+          "sensor.test2_study_temperature": "31"
+        },
+        "steps": [
+          {
+            "time": 62099,
+            "states": {}
+          },
+          {
+            "time": 62100,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 62099,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_only",
+        "initial": {},
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test2_bedroom_temperature": "35"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q043",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "question": "每天18:20读取卧室温度（sensor.test3_bedroom_temperature）和书房温度（sensor.test3_study_temperature），计算两者的最小值，如果该最小值严格大于24则开启卧室风扇（switch.test3_fan），否则关闭卧室风扇；传感器变化本身不触发该行为，其他设备保持不动。",
+    "contract": {
+      "family": "aggregate",
+      "split": "question",
+      "variant": 2,
+      "at": "18:20",
+      "operation": "min",
+      "target": "switch.test3_fan",
+      "sensors": [
+        "sensor.test3_bedroom_temperature",
+        "sensor.test3_study_temperature"
+      ],
+      "threshold": 24,
+      "op": "above"
+    },
+    "world_id": "test3",
+    "requirements": "每天18:20读取卧室温度 temperature（sensor.test3_bedroom_temperature）、书房温度 temperature（sensor.test3_study_temperature），计算最小值，严格大于24则开启卧室风扇 fan（switch.test3_fan），否则关闭；传感器变化本身不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "25",
+          "sensor.test3_study_temperature": "25"
+        },
+        "steps": [
+          {
+            "time": 65999,
+            "states": {}
+          },
+          {
+            "time": 66000,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "24",
+          "sensor.test3_study_temperature": "24"
+        },
+        "steps": [
+          {
+            "time": 65999,
+            "states": {}
+          },
+          {
+            "time": 66000,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test3_bedroom_temperature": "23",
+          "sensor.test3_study_temperature": "23"
+        },
+        "steps": [
+          {
+            "time": 65999,
+            "states": {}
+          },
+          {
+            "time": 66000,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 65999,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_only",
+        "initial": {},
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test3_bedroom_temperature": "35"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q044",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "question": "每天16:25读取卧室温度 temperature（sensor.test1_bedroom_temperature）和室外温度 outdoor temperature（sensor.test1_outdoor_temperature），计算卧室温度减室外温度的差值，如果差值严格大于6则开启卧室风扇 fan（switch.test1_fan），否则关闭卧室风扇 fan（switch.test1_fan）；传感器变化本身不触发该行为，其他设备不动。",
+    "contract": {
+      "family": "aggregate",
+      "split": "question",
+      "variant": 3,
+      "at": "16:25",
+      "operation": "difference",
+      "target": "switch.test1_fan",
+      "sensors": [
+        "sensor.test1_bedroom_temperature",
+        "sensor.test1_outdoor_temperature"
+      ],
+      "threshold": 6,
+      "op": "above"
+    },
+    "world_id": "test1",
+    "requirements": "每天16:25读取卧室温度 temperature（sensor.test1_bedroom_temperature）、室外温度 outdoor temperature（sensor.test1_outdoor_temperature），计算第一个减第二个的差值，严格大于6则开启卧室风扇 fan（switch.test1_fan），否则关闭；传感器变化本身不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test1_bedroom_temperature": "27",
+          "sensor.test1_outdoor_temperature": "20"
+        },
+        "steps": [
+          {
+            "time": 59099,
+            "states": {}
+          },
+          {
+            "time": 59100,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_bedroom_temperature": "26",
+          "sensor.test1_outdoor_temperature": "20"
+        },
+        "steps": [
+          {
+            "time": 59099,
+            "states": {}
+          },
+          {
+            "time": 59100,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test1_bedroom_temperature": "25",
+          "sensor.test1_outdoor_temperature": "20"
+        },
+        "steps": [
+          {
+            "time": 59099,
+            "states": {}
+          },
+          {
+            "time": 59100,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 59099,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_only",
+        "initial": {},
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "sensor.test1_bedroom_temperature": "35"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q045",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "question": "每天17:30读取运动传感器 motion（binary_sensor.test2_motion）、第二运动传感器 motion vote（binary_sensor.test2_motion_2）、第三运动传感器 motion vote（binary_sensor.test2_motion_3），计算状态为on的传感器数量，至少2则开启玄关灯 hall welcome guest（light.test2_hall），否则关闭；传感器变化本身不触发，其他设备不动。",
+    "contract": {
+      "family": "aggregate",
+      "split": "question",
+      "variant": 4,
+      "at": "17:30",
+      "operation": "vote",
+      "target": "light.test2_hall",
+      "sensors": [
+        "binary_sensor.test2_motion",
+        "binary_sensor.test2_motion_2",
+        "binary_sensor.test2_motion_3"
+      ],
+      "threshold": 2,
+      "op": "at_least"
+    },
+    "world_id": "test2",
+    "requirements": "每天17:30读取运动传感器 motion（binary_sensor.test2_motion）、第二运动传感器 motion vote（binary_sensor.test2_motion_2）、第三运动传感器 motion vote（binary_sensor.test2_motion_3），计算状态为on的传感器数量，至少2则开启玄关灯 hall welcome guest（light.test2_hall），否则关闭；传感器变化本身不触发，其他设备不动。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "binary_sensor.test2_motion": "on",
+          "binary_sensor.test2_motion_2": "on",
+          "binary_sensor.test2_motion_3": "on"
+        },
+        "steps": [
+          {
+            "time": 62999,
+            "states": {}
+          },
+          {
+            "time": 63000,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "binary_sensor.test2_motion": "on",
+          "binary_sensor.test2_motion_2": "on",
+          "binary_sensor.test2_motion_3": "off"
+        },
+        "steps": [
+          {
+            "time": 62999,
+            "states": {}
+          },
+          {
+            "time": 63000,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "binary_sensor.test2_motion": "on",
+          "binary_sensor.test2_motion_2": "off",
+          "binary_sensor.test2_motion_3": "off"
+        },
+        "steps": [
+          {
+            "time": 62999,
+            "states": {}
+          },
+          {
+            "time": 63000,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_fire",
+        "initial": {},
+        "steps": [
+          {
+            "time": 62999,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "sensor_only",
+        "initial": {},
+        "steps": [
+          {
+            "time": 1,
+            "states": {
+              "binary_sensor.test2_motion": "on"
+            }
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q046",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "question": "每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）和电暖器功率（sensor.test1_heater_power）的功率；当总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时，仅关闭该低优先设备；若该设备已关闭则不重复操作，其他设备保持原状。",
+    "contract": {
+      "family": "power",
+      "split": "question",
+      "variant": 0,
+      "sensors": [
+        "sensor.test1_coffee_power",
+        "sensor.test1_heater_power"
+      ],
+      "target": "switch.test1_heater",
+      "threshold": 900,
+      "interval": 30
+    },
+    "world_id": "test1",
+    "requirements": "每30秒汇总咖啡机功率 power watt（sensor.test1_coffee_power）、电暖器功率（sensor.test1_heater_power）的功率；总和严格大于900且电暖器 heater（switch.test1_heater）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test1_coffee_power": "901",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_coffee_power": "900",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test1_coffee_power": "899",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "already_off",
+        "initial": {
+          "sensor.test1_coffee_power": "901",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_poll",
+        "initial": {},
+        "steps": [
+          {
+            "time": 29,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat_after_off",
+        "initial": {
+          "sensor.test1_coffee_power": "901",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 30,
+            "states": {}
+          },
+          {
+            "time": 60,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q047",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "question": "每45秒汇总电暖器功率（sensor.test2_heater_power）和风扇功率（sensor.test2_fan_power）的功率；当总和严格大于1100且卧室风扇 fan（switch.test2_fan）当前为on时，仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "contract": {
+      "family": "power",
+      "split": "question",
+      "variant": 1,
+      "sensors": [
+        "sensor.test2_heater_power",
+        "sensor.test2_fan_power"
+      ],
+      "target": "switch.test2_fan",
+      "threshold": 1100,
+      "interval": 45
+    },
+    "world_id": "test2",
+    "requirements": "每45秒汇总电暖器功率（sensor.test2_heater_power）、风扇功率（sensor.test2_fan_power）的功率；总和严格大于1100且卧室风扇 fan（switch.test2_fan）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test2_heater_power": "1101",
+          "sensor.test2_fan_power": "0",
+          "switch.test2_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_heater_power": "1100",
+          "sensor.test2_fan_power": "0",
+          "switch.test2_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test2_heater_power": "1099",
+          "sensor.test2_fan_power": "0",
+          "switch.test2_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "already_off",
+        "initial": {
+          "sensor.test2_heater_power": "1101",
+          "sensor.test2_fan_power": "0",
+          "switch.test2_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_poll",
+        "initial": {},
+        "steps": [
+          {
+            "time": 44,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat_after_off",
+        "initial": {
+          "sensor.test2_heater_power": "1101",
+          "sensor.test2_fan_power": "0",
+          "switch.test2_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 45,
+            "states": {}
+          },
+          {
+            "time": 90,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q048",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "question": "每60秒汇总电视功率 power watt（sensor.test3_tv_power）和风扇功率（sensor.test3_fan_power）的功率；当总和严格大于1300且卧室风扇 fan（switch.test3_fan）当前为on时，仅关闭该低优先设备；若该设备已关闭则不重复操作，其他设备保持。",
+    "contract": {
+      "family": "power",
+      "split": "question",
+      "variant": 2,
+      "sensors": [
+        "sensor.test3_tv_power",
+        "sensor.test3_fan_power"
+      ],
+      "target": "switch.test3_fan",
+      "threshold": 1300,
+      "interval": 60
+    },
+    "world_id": "test3",
+    "requirements": "每60秒汇总电视功率 power watt（sensor.test3_tv_power）、风扇功率（sensor.test3_fan_power）的功率；总和严格大于1300且卧室风扇 fan（switch.test3_fan）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test3_tv_power": "1301",
+          "sensor.test3_fan_power": "0",
+          "switch.test3_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test3_tv_power": "1300",
+          "sensor.test3_fan_power": "0",
+          "switch.test3_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test3_tv_power": "1299",
+          "sensor.test3_fan_power": "0",
+          "switch.test3_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "already_off",
+        "initial": {
+          "sensor.test3_tv_power": "1301",
+          "sensor.test3_fan_power": "0",
+          "switch.test3_fan": "off"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_poll",
+        "initial": {},
+        "steps": [
+          {
+            "time": 59,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat_after_off",
+        "initial": {
+          "sensor.test3_tv_power": "1301",
+          "sensor.test3_fan_power": "0",
+          "switch.test3_fan": "on"
+        },
+        "steps": [
+          {
+            "time": 60,
+            "states": {}
+          },
+          {
+            "time": 120,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q049",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "question": "每75秒汇总电视功率 power watt（sensor.test1_tv_power）、咖啡机功率 power watt（sensor.test1_coffee_power）、电暖器功率（sensor.test1_heater_power）的功率；当总和严格大于1500且电暖器 heater（switch.test1_heater）当前为on时，仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "contract": {
+      "family": "power",
+      "split": "question",
+      "variant": 3,
+      "sensors": [
+        "sensor.test1_tv_power",
+        "sensor.test1_coffee_power",
+        "sensor.test1_heater_power"
+      ],
+      "target": "switch.test1_heater",
+      "threshold": 1500,
+      "interval": 75
+    },
+    "world_id": "test1",
+    "requirements": "每75秒汇总电视功率 power watt（sensor.test1_tv_power）、咖啡机功率 power watt（sensor.test1_coffee_power）、电暖器功率（sensor.test1_heater_power）的功率；总和严格大于1500且电暖器 heater（switch.test1_heater）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test1_tv_power": "1501",
+          "sensor.test1_coffee_power": "0",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test1_tv_power": "1500",
+          "sensor.test1_coffee_power": "0",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test1_tv_power": "1499",
+          "sensor.test1_coffee_power": "0",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "already_off",
+        "initial": {
+          "sensor.test1_tv_power": "1501",
+          "sensor.test1_coffee_power": "0",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "off"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_poll",
+        "initial": {},
+        "steps": [
+          {
+            "time": 74,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat_after_off",
+        "initial": {
+          "sensor.test1_tv_power": "1501",
+          "sensor.test1_coffee_power": "0",
+          "sensor.test1_heater_power": "0",
+          "switch.test1_heater": "on"
+        },
+        "steps": [
+          {
+            "time": 75,
+            "states": {}
+          },
+          {
+            "time": 150,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  },
+  {
+    "id": "Q050",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "question": "每90秒汇总电视功率 power watt（sensor.test2_tv_power）和咖啡机功率 power watt（sensor.test2_coffee_power）的功率；当总和严格大于1700且咖啡机 coffee maker（switch.test2_coffee）当前为on时，仅关闭该低优先设备；若该设备已关闭则不重复操作，其他设备保持。",
+    "contract": {
+      "family": "power",
+      "split": "question",
+      "variant": 4,
+      "sensors": [
+        "sensor.test2_tv_power",
+        "sensor.test2_coffee_power"
+      ],
+      "target": "switch.test2_coffee",
+      "threshold": 1700,
+      "interval": 90
+    },
+    "world_id": "test2",
+    "requirements": "每90秒汇总电视功率 power watt（sensor.test2_tv_power）、咖啡机功率 power watt（sensor.test2_coffee_power）的功率；总和严格大于1700且咖啡机 coffee maker（switch.test2_coffee）当前为on时仅关闭该低优先设备；已关闭不重复操作，其他设备保持。",
+    "test_scenarios": [
+      {
+        "name": "above",
+        "initial": {
+          "sensor.test2_tv_power": "1701",
+          "sensor.test2_coffee_power": "0",
+          "switch.test2_coffee": "on"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "equal",
+        "initial": {
+          "sensor.test2_tv_power": "1700",
+          "sensor.test2_coffee_power": "0",
+          "switch.test2_coffee": "on"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "below",
+        "initial": {
+          "sensor.test2_tv_power": "1699",
+          "sensor.test2_coffee_power": "0",
+          "switch.test2_coffee": "on"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "already_off",
+        "initial": {
+          "sensor.test2_tv_power": "1701",
+          "sensor.test2_coffee_power": "0",
+          "switch.test2_coffee": "off"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_early_poll",
+        "initial": {},
+        "steps": [
+          {
+            "time": 89,
+            "states": {}
+          }
+        ],
+        "rain": null
+      },
+      {
+        "name": "no_repeat_after_off",
+        "initial": {
+          "sensor.test2_tv_power": "1701",
+          "sensor.test2_coffee_power": "0",
+          "switch.test2_coffee": "on"
+        },
+        "steps": [
+          {
+            "time": 90,
+            "states": {}
+          },
+          {
+            "time": 180,
+            "states": {}
+          }
+        ],
+        "rain": null
+      }
+    ]
+  }
+]

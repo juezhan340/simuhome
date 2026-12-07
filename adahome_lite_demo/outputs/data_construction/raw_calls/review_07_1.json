@@ -1,0 +1,57 @@
+{
+  "backend": "deepseek",
+  "label": "review_07_1",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n你是独立数据审阅员。检查每条command是否忠实表达goal、没有新增限制，并符合指定DIRECT/INDIRECT/AMBIGUOUS定义。DIRECT明确设备动作；INDIRECT是具体问题的间接表述；AMBIGUOUS是偏好依赖的习惯或主观目标。不要把设备能力当成用户额外要求。只返回{\"reviews\":[{\"id\":\"...\",\"passed\":true,\"reason\":\"一句话\"}]}。\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "[{\"id\": \"A001\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想进入电影之夜，但不点名任何设备和开关状态\", \"alternatives\": [{\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_television\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"bedroom_blinds\": [\"off\"]}, \"command\": \"我想准备看电影了，帮我弄一下。\"}, {\"id\": \"A002\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想放松或休息一下，不点名设备，保留主观偏好空间\", \"alternatives\": [{\"living_room_light\": \"off\"}, {\"living_room_heater\": \"on\"}, {\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_light\": [\"on\", \"off\"], \"living_room_heater\": [\"on\"], \"living_room_television\": [\"on\", \"off\"]}, \"command\": \"我想放松一下，你看着安排。\"}, {\"id\": \"A003\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要睡觉了，不明确列举设备或动作\", \"alternatives\": [{\"bedroom_light\": \"off\", \"bedroom_blinds\": \"off\"}], \"allowed_changes\": {\"bedroom_light\": [\"off\"], \"bedroom_blinds\": [\"off\"], \"living_room_light\": [\"off\"], \"living_room_television\": [\"off\"], \"front_door_lock\": [\"on\"]}, \"command\": \"我要睡觉了。\"}, {\"id\": \"A004\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要离家出门了，不明确列举设备或动作\", \"alternatives\": [{\"front_door_lock\": \"on\"}], \"allowed_changes\": {\"front_door_lock\": [\"on\"], \"living_room_light\": [\"off\"], \"bedroom_light\": [\"off\"], \"living_room_television\": [\"off\"], \"living_room_ac\": [\"off\"], \"bedroom_ac\": [\"off\"], \"living_room_heater\": [\"off\"], \"bedroom_heater\": [\"off\"], \"coffee_maker\": [\"off\"]}, \"command\": \"我准备出门了。\"}, {\"id\": \"A005\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要进入专注学习或工作状态，不明确列举设备或动作\", \"alternatives\": [{\"living_room_light\": \"on\", \"living_room_television\": \"off\"}], \"allowed_changes\": {\"living_room_light\": [\"on\"], \"living_room_television\": [\"off\"], \"air_purifier\": [\"on\"]}, \"command\": \"我要开始专注学习了。\"}, {\"id\": \"A006\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想把客厅变得温馨舒适，不明确列举设备或动作\", \"alternatives\": [{\"living_room_heater\": \"on\"}], \"allowed_changes\": {\"living_room_heater\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"living_room_television\": [\"off\"]}, \"command\": \"把客厅弄得温馨舒适一点。\"}, {\"id\": \"A007\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想进入电影之夜，但不点名任何设备和开关状态\", \"alternatives\": [{\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_television\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"bedroom_blinds\": [\"off\"]}, \"command\": \"今晚想看电影，帮我准备一下。\"}, {\"id\": \"A008\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想放松或休息一下，不点名设备，保留主观偏好空间\", \"alternatives\": [{\"living_room_light\": \"off\"}, {\"living_room_heater\": \"on\"}, {\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_light\": [\"on\", \"off\"], \"living_room_heater\": [\"on\"], \"living_room_television\": [\"on\", \"off\"]}, \"command\": \"我想歇一会儿，随便弄弄就好。\"}, {\"id\": \"A009\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要睡觉了，不明确列举设备或动作\", \"alternatives\": [{\"bedroom_light\": \"off\", \"bedroom_blinds\": \"off\"}], \"allowed_changes\": {\"bedroom_light\": [\"off\"], \"bedroom_blinds\": [\"off\"], \"living_room_light\": [\"off\"], \"living_room_television\": [\"off\"], \"front_door_lock\": [\"on\"]}, \"command\": \"该睡觉了。\"}, {\"id\": \"A010\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要离家出门了，不明确列举设备或动作\", \"alternatives\": [{\"front_door_lock\": \"on\"}], \"allowed_changes\": {\"front_door_lock\": [\"on\"], \"living_room_light\": [\"off\"], \"bedroom_light\": [\"off\"], \"living_room_television\": [\"off\"], \"living_room_ac\": [\"off\"], \"bedroom_ac\": [\"off\"], \"living_room_heater\": [\"off\"], \"bedroom_heater\": [\"off\"], \"coffee_maker\": [\"off\"]}, \"command\": \"我出门了。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 2200,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "time": "2026-11-29 21:48",
+  "http_status": 200,
+  "response": {
+    "id": "0c05aad2-628b-4f4f-8ea9-954339a04739",
+    "object": "chat.completion",
+    "created": 1795960124,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"reviews\":[{\"id\":\"A001\",\"passed\":true,\"reason\":\"命令表达准备看电影的意图，未点名设备或状态，符合AMBIGUOUS定义。\"},{\"id\":\"A002\",\"passed\":true,\"reason\":\"命令表达放松意图并交由安排，未点名设备，符合AMBIGUOUS定义。\"},{\"id\":\"A003\",\"passed\":true,\"reason\":\"命令仅表达要睡觉，未列举设备或动作，符合AMBIGUOUS定义。\"},{\"id\":\"A004\",\"passed\":true,\"reason\":\"命令仅表达准备出门，未列举设备或动作，符合AMBIGUOUS定义。\"},{\"id\":\"A005\",\"passed\":true,\"reason\":\"命令表达开始专注学习，未点名设备或动作，符合AMBIGUOUS定义。\"},{\"id\":\"A006\",\"passed\":true,\"reason\":\"命令表达让客厅温馨舒适的主观目标，未点名设备，符合AMBIGUOUS定义。\"},{\"id\":\"A007\",\"passed\":true,\"reason\":\"命令表达今晚看电影的意图，未点名设备或状态，符合AMBIGUOUS定义。\"},{\"id\":\"A008\",\"passed\":true,\"reason\":\"命令表达想歇一会儿并随意安排，未点名设备，符合AMBIGUOUS定义。\"},{\"id\":\"A009\",\"passed\":true,\"reason\":\"命令仅表达该睡觉了，未列举设备或动作，符合AMBIGUOUS定义。\"},{\"id\":\"A010\",\"passed\":true,\"reason\":\"命令仅表达出门，未列举设备或动作，符合AMBIGUOUS定义。\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2885,
+      "completion_tokens": 320,
+      "total_tokens": 3205,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2885
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "seconds": 3.992
+}

@@ -1,0 +1,9 @@
+# 4：独立规格、DeepSeek出题与数据冻结
+
+最后修改：2026-11-29 22:02（Asia/Shanghai）
+
+输入为代码中预先编写的设备目标、类别与允许变更。DeepSeek将规格改写成90条中文指令，每批10条再独立语义审阅；审阅不通过最多重新生成一次整批。DIRECT明确设备动作；INDIRECT表达具体环境问题；AMBIGUOUS表达习惯或主观目标。分类标准与AdaHome附录A对应，不使用Qwen回答反推预期。
+
+每道题保存world、goal、alternatives、allowed_changes和command。明确任务比较精确目标，隐含目标采用可接受状态组合及允许变更范围。后续提示只能读取command和world。偏好数据为movie night与cozy各三条12轮序列，稳定A、临时第7轮B、持续第7轮起B；说法由DeepSeek生成，偏好计划和时间线由程序预先定义。
+
+运行`python adahome_lite_demo/build_data.py`，正式输出为data_v2内single_turn、preference_sequences、device_schema和manifest。90条单轮题复用初版已通过审阅的相同数据。偏好初版有一组说法偏离意图，保留data与outputs/data_construction作为试运行历史；v2为每种意图生成12条说法、独立审阅，并在三种偏好模式间复用相同说法，仅改变反馈时间线。v2构建调用保存在outputs/data_construction_v2。发现既有manifest时不覆盖，正式实验须核对其中哈希。

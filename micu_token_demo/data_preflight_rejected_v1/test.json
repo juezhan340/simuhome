@@ -1,0 +1,4482 @@
+[
+  {
+    "id": "test_humidifier_mid_02_1",
+    "family": "humidifier",
+    "command": "把书房加湿器目标湿度调到上下限中间值",
+    "phrase_template": "把{room}加湿器目标湿度调到上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_229",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 42
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_455",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 65
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_455",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_fan_min_00_0",
+    "family": "fan",
+    "command": "请将书房风扇的风速调到最低档",
+    "phrase_template": "请将{room}风扇的风速调到最低档",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_296",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_146",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_296",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_humidifier_max_02_1",
+    "family": "humidifier",
+    "command": "把餐厅加湿器目标湿度升到最高",
+    "phrase_template": "把{room}加湿器目标湿度升到最高",
+    "target_room": "餐厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_479",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 48
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_283",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 49
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_479",
+      "action": "humidity",
+      "value": 70
+    }
+  },
+  {
+    "id": "test_light_max_00_1",
+    "family": "light",
+    "command": "客厅的阅读灯，亮度调到最高",
+    "phrase_template": "{room}的阅读灯，亮度调到最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_624",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 1
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_905",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 6
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_905",
+      "action": "brightness",
+      "value": 10
+    }
+  },
+  {
+    "id": "test_fan_off_01_1",
+    "family": "fan",
+    "command": "餐厅的风扇请关掉",
+    "phrase_template": "{room}的风扇请关掉",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_981",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_269",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_269",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_off_02_1",
+    "family": "light",
+    "command": "餐厅阅读灯请关闭",
+    "phrase_template": "{room}阅读灯请关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_831",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_639",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 2
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_831",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_humidifier_min_02_1",
+    "family": "humidifier",
+    "command": "把书房加湿器目标湿度降到最低",
+    "phrase_template": "把{room}加湿器目标湿度降到最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_430",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 50
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_995",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 54
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_430",
+      "action": "humidity",
+      "value": 40
+    }
+  },
+  {
+    "id": "test_fan_max_02_1",
+    "family": "fan",
+    "command": "把客厅风扇风速调至最高档",
+    "phrase_template": "把{room}风扇风速调至最高档",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_590",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_814",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_590",
+      "action": "speed",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_light_mid_03_1",
+    "family": "light",
+    "command": "将餐厅的阅读灯亮度调到上下限中间值",
+    "phrase_template": "将{room}的阅读灯亮度调到上下限中间值",
+    "target_room": "餐厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_971",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 5
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_501",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 7
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_971",
+      "action": "brightness",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_humidifier_off_02_1",
+    "family": "humidifier",
+    "command": "把卧室加湿器关机",
+    "phrase_template": "把{room}加湿器关机",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_144",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 53
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_729",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 67
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_729",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_humidifier_off_01_1",
+    "family": "humidifier",
+    "command": "餐厅加湿器请关掉",
+    "phrase_template": "{room}加湿器请关掉",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_605",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 56
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_447",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 50
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_447",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_fan_max_03_1",
+    "family": "fan",
+    "command": "书房风扇的风速请设为最高",
+    "phrase_template": "{room}风扇的风速请设为最高",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_145",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_527",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_527",
+      "action": "speed",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_light_mid_00_1",
+    "family": "light",
+    "command": "餐厅的阅读灯，亮度调到上下限中间值",
+    "phrase_template": "{room}的阅读灯，亮度调到上下限中间值",
+    "target_room": "餐厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_257",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_832",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 3
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_257",
+      "action": "brightness",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_light_max_02_0",
+    "family": "light",
+    "command": "卧室阅读灯亮度请设为最高",
+    "phrase_template": "{room}阅读灯亮度请设为最高",
+    "target_room": "卧室",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_636",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 7
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_304",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_636",
+      "action": "brightness",
+      "value": 100
+    }
+  },
+  {
+    "id": "test_light_off_02_0",
+    "family": "light",
+    "command": "餐厅阅读灯请关闭",
+    "phrase_template": "{room}阅读灯请关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_476",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 8
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_339",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 7
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_476",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_humidifier_mid_00_1",
+    "family": "humidifier",
+    "command": "将书房加湿器目标湿度调至上下限中间值",
+    "phrase_template": "将{room}加湿器目标湿度调至上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_785",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 41
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_838",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 44
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_785",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_light_off_00_1",
+    "family": "light",
+    "command": "餐厅的阅读灯，关闭",
+    "phrase_template": "{room}的阅读灯，关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_640",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 7
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_253",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 7
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_640",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_mid_03_0",
+    "family": "climate",
+    "command": "把卧室空调温度设为上下限中间值",
+    "phrase_template": "把{room}空调温度设为上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_156",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 24
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_346",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_346",
+      "action": "temperature",
+      "value": 23
+    }
+  },
+  {
+    "id": "test_climate_min_02_0",
+    "family": "climate",
+    "command": "卧室空调，温度调至最低",
+    "phrase_template": "{room}空调，温度调至最低",
+    "target_room": "卧室",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_623",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 18
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_335",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 22
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_623",
+      "action": "temperature",
+      "value": 16
+    }
+  },
+  {
+    "id": "test_humidifier_max_03_1",
+    "family": "humidifier",
+    "command": "书房加湿器目标湿度调至最高档",
+    "phrase_template": "{room}加湿器目标湿度调至最高档",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_819",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 57
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_911",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 54
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_911",
+      "action": "humidity",
+      "value": 70
+    }
+  },
+  {
+    "id": "test_climate_min_01_1",
+    "family": "climate",
+    "command": "将客厅空调温度设为最低",
+    "phrase_template": "将{room}空调温度设为最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_862",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 24
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_285",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 22
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_285",
+      "action": "temperature",
+      "value": 18
+    }
+  },
+  {
+    "id": "test_light_min_03_1",
+    "family": "light",
+    "command": "将客厅的阅读灯亮度降到最低",
+    "phrase_template": "将{room}的阅读灯亮度降到最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_922",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 8
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_188",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 8
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_922",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_light_off_01_0",
+    "family": "light",
+    "command": "把客厅阅读灯关掉",
+    "phrase_template": "把{room}阅读灯关掉",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_664",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 5
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_907",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 5
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_664",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_mid_01_1",
+    "family": "climate",
+    "command": "将客厅空调温度设为上下限中间值",
+    "phrase_template": "将{room}空调温度设为上下限中间值",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_363",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 18
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_687",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 22
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_687",
+      "action": "temperature",
+      "value": 22
+    }
+  },
+  {
+    "id": "test_climate_off_00_0",
+    "family": "climate",
+    "command": "卧室的空调关闭",
+    "phrase_template": "{room}的空调关闭",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_165",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 18
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_867",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_867",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_off_01_0",
+    "family": "climate",
+    "command": "把卧室空调关掉",
+    "phrase_template": "把{room}空调关掉",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_170",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 25
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_948",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_948",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_off_02_1",
+    "family": "climate",
+    "command": "餐厅空调，请关闭",
+    "phrase_template": "{room}空调，请关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_274",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 19
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_294",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_274",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_max_00_0",
+    "family": "climate",
+    "command": "客厅的空调温度调到最高",
+    "phrase_template": "{room}的空调温度调到最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_212",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 25
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_771",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 19
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_212",
+      "action": "temperature",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_fan_min_01_0",
+    "family": "fan",
+    "command": "书房的风扇风速调为最低",
+    "phrase_template": "{room}的风扇风速调为最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_983",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_139",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_139",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_fan_off_03_0",
+    "family": "fan",
+    "command": "卧室风扇请关闭",
+    "phrase_template": "{room}风扇请关闭",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_145",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_796",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_796",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_fan_min_02_1",
+    "family": "fan",
+    "command": "把书房风扇风速调至最低档",
+    "phrase_template": "把{room}风扇风速调至最低档",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_551",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_898",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_898",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_humidifier_off_03_1",
+    "family": "humidifier",
+    "command": "将餐厅加湿器电源关闭",
+    "phrase_template": "将{room}加湿器电源关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_445",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 67
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_711",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 64
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_445",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_off_02_0",
+    "family": "climate",
+    "command": "书房空调，请关闭",
+    "phrase_template": "{room}空调，请关闭",
+    "target_room": "书房",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_669",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_885",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 19
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_669",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_off_01_1",
+    "family": "light",
+    "command": "把客厅阅读灯关掉",
+    "phrase_template": "把{room}阅读灯关掉",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_192",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 2
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_219",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 2
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_219",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_humidifier_mid_03_1",
+    "family": "humidifier",
+    "command": "书房加湿器目标湿度调至上下限中间值",
+    "phrase_template": "{room}加湿器目标湿度调至上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_318",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 48
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_341",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 62
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_341",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_light_max_03_1",
+    "family": "light",
+    "command": "将卧室的阅读灯亮度升到最高",
+    "phrase_template": "将{room}的阅读灯亮度升到最高",
+    "target_room": "卧室",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_205",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 1
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_169",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 8
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_169",
+      "action": "brightness",
+      "value": 10
+    }
+  },
+  {
+    "id": "test_fan_off_03_1",
+    "family": "fan",
+    "command": "餐厅风扇请关闭",
+    "phrase_template": "{room}风扇请关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_841",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_756",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_841",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_mid_00_1",
+    "family": "climate",
+    "command": "卧室的空调温度调到上下限中间值",
+    "phrase_template": "{room}的空调温度调到上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_985",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 23
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_641",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 19
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_641",
+      "action": "temperature",
+      "value": 22
+    }
+  },
+  {
+    "id": "test_light_mid_00_0",
+    "family": "light",
+    "command": "卧室的阅读灯，亮度调到上下限中间值",
+    "phrase_template": "{room}的阅读灯，亮度调到上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_691",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_176",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 6
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_176",
+      "action": "brightness",
+      "value": 50
+    }
+  },
+  {
+    "id": "test_fan_mid_02_1",
+    "family": "fan",
+    "command": "把客厅风扇风速调至上下限中间值",
+    "phrase_template": "把{room}风扇风速调至上下限中间值",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_353",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_175",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_175",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_humidifier_off_00_0",
+    "family": "humidifier",
+    "command": "关闭卧室加湿器电源",
+    "phrase_template": "关闭{room}加湿器电源",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_706",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 45
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_442",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 66
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_706",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_mid_01_1",
+    "family": "light",
+    "command": "把卧室阅读灯亮度调至上下限中间值",
+    "phrase_template": "把{room}阅读灯亮度调至上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_441",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_984",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 6
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_441",
+      "action": "brightness",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_humidifier_off_03_0",
+    "family": "humidifier",
+    "command": "将餐厅加湿器电源关闭",
+    "phrase_template": "将{room}加湿器电源关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_362",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 60
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_946",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 59
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_946",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_min_00_0",
+    "family": "climate",
+    "command": "客厅的空调温度调到最低",
+    "phrase_template": "{room}的空调温度调到最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_695",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_615",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 26
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_695",
+      "action": "temperature",
+      "value": 16
+    }
+  },
+  {
+    "id": "test_humidifier_max_02_0",
+    "family": "humidifier",
+    "command": "把客厅加湿器目标湿度升到最高",
+    "phrase_template": "把{room}加湿器目标湿度升到最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_714",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 48
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_522",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 59
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_714",
+      "action": "humidity",
+      "value": 80
+    }
+  },
+  {
+    "id": "test_climate_max_01_1",
+    "family": "climate",
+    "command": "将餐厅空调温度设为最高",
+    "phrase_template": "将{room}空调温度设为最高",
+    "target_room": "餐厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_827",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 21
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_617",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 26
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_617",
+      "action": "temperature",
+      "value": 26
+    }
+  },
+  {
+    "id": "test_humidifier_mid_02_0",
+    "family": "humidifier",
+    "command": "把卧室加湿器目标湿度调到上下限中间值",
+    "phrase_template": "把{room}加湿器目标湿度调到上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_956",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 69
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_872",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 56
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_956",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_light_max_02_1",
+    "family": "light",
+    "command": "书房阅读灯亮度请设为最高",
+    "phrase_template": "{room}阅读灯亮度请设为最高",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_437",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_361",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_361",
+      "action": "brightness",
+      "value": 10
+    }
+  },
+  {
+    "id": "test_light_min_02_1",
+    "family": "light",
+    "command": "书房阅读灯亮度请设为最低",
+    "phrase_template": "{room}阅读灯亮度请设为最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_951",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 4
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_698",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 6
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_951",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_climate_off_01_1",
+    "family": "climate",
+    "command": "把卧室空调关掉",
+    "phrase_template": "把{room}空调关掉",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_606",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 25
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_116",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 23
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_116",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_max_01_1",
+    "family": "light",
+    "command": "把卧室阅读灯亮度调至最高",
+    "phrase_template": "把{room}阅读灯亮度调至最高",
+    "target_room": "卧室",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_632",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 1
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_663",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 8
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_663",
+      "action": "brightness",
+      "value": 10
+    }
+  },
+  {
+    "id": "test_fan_off_01_0",
+    "family": "fan",
+    "command": "客厅的风扇请关掉",
+    "phrase_template": "{room}的风扇请关掉",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_985",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_187",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_187",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_max_01_0",
+    "family": "climate",
+    "command": "将客厅空调温度设为最高",
+    "phrase_template": "将{room}空调温度设为最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_161",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 22
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_826",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_161",
+      "action": "temperature",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_light_min_00_1",
+    "family": "light",
+    "command": "卧室的阅读灯，亮度调到最低",
+    "phrase_template": "{room}的阅读灯，亮度调到最低",
+    "target_room": "卧室",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_688",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 2
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_951",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_688",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_climate_max_02_1",
+    "family": "climate",
+    "command": "客厅空调，温度调至最高",
+    "phrase_template": "{room}空调，温度调至最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_191",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_646",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 23
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_646",
+      "action": "temperature",
+      "value": 26
+    }
+  },
+  {
+    "id": "test_fan_mid_00_0",
+    "family": "fan",
+    "command": "请将书房风扇的风速调到上下限中间值",
+    "phrase_template": "请将{room}风扇的风速调到上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_487",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_801",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_487",
+      "action": "speed",
+      "value": 2
+    }
+  },
+  {
+    "id": "test_fan_off_00_1",
+    "family": "fan",
+    "command": "请关闭卧室的风扇电源",
+    "phrase_template": "请关闭{room}的风扇电源",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_456",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_618",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_618",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_off_03_0",
+    "family": "climate",
+    "command": "将书房的空调关闭",
+    "phrase_template": "将{room}的空调关闭",
+    "target_room": "书房",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_688",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_323",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 19
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_688",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_mid_01_0",
+    "family": "light",
+    "command": "把书房阅读灯亮度调至上下限中间值",
+    "phrase_template": "把{room}阅读灯亮度调至上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_666",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 4
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_507",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_666",
+      "action": "brightness",
+      "value": 50
+    }
+  },
+  {
+    "id": "test_climate_max_03_1",
+    "family": "climate",
+    "command": "把餐厅空调温度升到最高",
+    "phrase_template": "把{room}空调温度升到最高",
+    "target_room": "餐厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_857",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_754",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 24
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_857",
+      "action": "temperature",
+      "value": 26
+    }
+  },
+  {
+    "id": "test_humidifier_max_01_0",
+    "family": "humidifier",
+    "command": "卧室加湿器湿度请设为最高",
+    "phrase_template": "{room}加湿器湿度请设为最高",
+    "target_room": "卧室",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_185",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 56
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_679",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 62
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_679",
+      "action": "humidity",
+      "value": 80
+    }
+  },
+  {
+    "id": "test_light_mid_02_0",
+    "family": "light",
+    "command": "书房阅读灯亮度请设为上下限中间值",
+    "phrase_template": "{room}阅读灯亮度请设为上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_673",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 3
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_880",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 6
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_880",
+      "action": "brightness",
+      "value": 50
+    }
+  },
+  {
+    "id": "test_light_min_01_0",
+    "family": "light",
+    "command": "把书房阅读灯亮度调至最低",
+    "phrase_template": "把{room}阅读灯亮度调至最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_157",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 7
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_827",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 9
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_827",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_humidifier_off_01_0",
+    "family": "humidifier",
+    "command": "餐厅加湿器请关掉",
+    "phrase_template": "{room}加湿器请关掉",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_277",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 69
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_202",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 40
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_277",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_off_00_0",
+    "family": "light",
+    "command": "卧室的阅读灯，关闭",
+    "phrase_template": "{room}的阅读灯，关闭",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_356",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 4
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_411",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_356",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_fan_min_03_1",
+    "family": "fan",
+    "command": "餐厅风扇的风速请设为最低",
+    "phrase_template": "{room}风扇的风速请设为最低",
+    "target_room": "餐厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_143",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_114",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_143",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_light_max_00_0",
+    "family": "light",
+    "command": "卧室的阅读灯，亮度调到最高",
+    "phrase_template": "{room}的阅读灯，亮度调到最高",
+    "target_room": "卧室",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_496",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_333",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 8
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_333",
+      "action": "brightness",
+      "value": 100
+    }
+  },
+  {
+    "id": "test_light_off_03_1",
+    "family": "light",
+    "command": "将卧室的阅读灯关闭",
+    "phrase_template": "将{room}的阅读灯关闭",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_972",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 7
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_303",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 10
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_303",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_fan_mid_00_1",
+    "family": "fan",
+    "command": "请将客厅风扇的风速调到上下限中间值",
+    "phrase_template": "请将{room}风扇的风速调到上下限中间值",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_908",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_642",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_642",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_fan_min_00_1",
+    "family": "fan",
+    "command": "请将书房风扇的风速调到最低档",
+    "phrase_template": "请将{room}风扇的风速调到最低档",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_746",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_632",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_632",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_humidifier_min_02_0",
+    "family": "humidifier",
+    "command": "把餐厅加湿器目标湿度降到最低",
+    "phrase_template": "把{room}加湿器目标湿度降到最低",
+    "target_room": "餐厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_578",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 48
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_523",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 63
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_523",
+      "action": "humidity",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_light_min_00_0",
+    "family": "light",
+    "command": "客厅的阅读灯，亮度调到最低",
+    "phrase_template": "{room}的阅读灯，亮度调到最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_997",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 3
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_442",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 7
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_442",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_humidifier_mid_01_1",
+    "family": "humidifier",
+    "command": "书房加湿器湿度请设为上下限中间值",
+    "phrase_template": "{room}加湿器湿度请设为上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_894",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 52
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_333",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 65
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_894",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_humidifier_off_02_0",
+    "family": "humidifier",
+    "command": "把卧室加湿器关机",
+    "phrase_template": "把{room}加湿器关机",
+    "target_room": "卧室",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_136",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 41
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_317",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 43
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_317",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_fan_min_02_0",
+    "family": "fan",
+    "command": "把书房风扇风速调至最低档",
+    "phrase_template": "把{room}风扇风速调至最低档",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_249",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_386",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_249",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_fan_max_01_1",
+    "family": "fan",
+    "command": "客厅的风扇风速调为最高",
+    "phrase_template": "{room}的风扇风速调为最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_857",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_646",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_857",
+      "action": "speed",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_climate_max_03_0",
+    "family": "climate",
+    "command": "把客厅空调温度升到最高",
+    "phrase_template": "把{room}空调温度升到最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_132",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 25
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_236",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_132",
+      "action": "temperature",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_light_off_03_0",
+    "family": "light",
+    "command": "将客厅的阅读灯关闭",
+    "phrase_template": "将{room}的阅读灯关闭",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_755",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 10
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_844",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 5
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_755",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_off_00_1",
+    "family": "climate",
+    "command": "书房的空调关闭",
+    "phrase_template": "{room}的空调关闭",
+    "target_room": "书房",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_662",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_515",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 24
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_662",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_min_01_0",
+    "family": "climate",
+    "command": "将书房空调温度设为最低",
+    "phrase_template": "将{room}空调温度设为最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_600",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 19
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_168",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 22
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_600",
+      "action": "temperature",
+      "value": 16
+    }
+  },
+  {
+    "id": "test_climate_max_00_1",
+    "family": "climate",
+    "command": "客厅的空调温度调到最高",
+    "phrase_template": "{room}的空调温度调到最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_884",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_896",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_896",
+      "action": "temperature",
+      "value": 26
+    }
+  },
+  {
+    "id": "test_fan_off_00_0",
+    "family": "fan",
+    "command": "请关闭客厅的风扇电源",
+    "phrase_template": "请关闭{room}的风扇电源",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_373",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_723",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_723",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_humidifier_max_00_0",
+    "family": "humidifier",
+    "command": "将书房加湿器目标湿度调至最高",
+    "phrase_template": "将{room}加湿器目标湿度调至最高",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_755",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 53
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_669",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 65
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_755",
+      "action": "humidity",
+      "value": 80
+    }
+  },
+  {
+    "id": "test_fan_max_01_0",
+    "family": "fan",
+    "command": "餐厅的风扇风速调为最高",
+    "phrase_template": "{room}的风扇风速调为最高",
+    "target_room": "餐厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_607",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_150",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_150",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_humidifier_off_00_1",
+    "family": "humidifier",
+    "command": "关闭书房加湿器电源",
+    "phrase_template": "关闭{room}加湿器电源",
+    "target_room": "书房",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_158",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 65
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_950",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 63
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_950",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_climate_min_02_1",
+    "family": "climate",
+    "command": "书房空调，温度调至最低",
+    "phrase_template": "{room}空调，温度调至最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_921",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 22
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_729",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 19
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_921",
+      "action": "temperature",
+      "value": 18
+    }
+  },
+  {
+    "id": "test_humidifier_max_01_1",
+    "family": "humidifier",
+    "command": "书房加湿器湿度请设为最高",
+    "phrase_template": "{room}加湿器湿度请设为最高",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_173",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 63
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_669",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 54
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_173",
+      "action": "humidity",
+      "value": 70
+    }
+  },
+  {
+    "id": "test_fan_max_00_0",
+    "family": "fan",
+    "command": "请将书房风扇的风速调到最高档",
+    "phrase_template": "请将{room}风扇的风速调到最高档",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_492",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_710",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_492",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_humidifier_min_01_1",
+    "family": "humidifier",
+    "command": "书房加湿器湿度请设为最低",
+    "phrase_template": "{room}加湿器湿度请设为最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_750",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 65
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_850",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 52
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_750",
+      "action": "humidity",
+      "value": 40
+    }
+  },
+  {
+    "id": "test_humidifier_mid_03_0",
+    "family": "humidifier",
+    "command": "客厅加湿器目标湿度调至上下限中间值",
+    "phrase_template": "{room}加湿器目标湿度调至上下限中间值",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_405",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 56
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_501",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 68
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_501",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_climate_mid_01_0",
+    "family": "climate",
+    "command": "将卧室空调温度设为上下限中间值",
+    "phrase_template": "将{room}空调温度设为上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_849",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 22
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_203",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 18
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_849",
+      "action": "temperature",
+      "value": 23
+    }
+  },
+  {
+    "id": "test_humidifier_mid_01_0",
+    "family": "humidifier",
+    "command": "客厅加湿器湿度请设为上下限中间值",
+    "phrase_template": "{room}加湿器湿度请设为上下限中间值",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_340",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 49
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_930",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 48
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_930",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_fan_mid_02_0",
+    "family": "fan",
+    "command": "把书房风扇风速调至上下限中间值",
+    "phrase_template": "把{room}风扇风速调至上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_243",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_953",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_243",
+      "action": "speed",
+      "value": 2
+    }
+  },
+  {
+    "id": "test_humidifier_mid_00_0",
+    "family": "humidifier",
+    "command": "将客厅加湿器目标湿度调至上下限中间值",
+    "phrase_template": "将{room}加湿器目标湿度调至上下限中间值",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_514",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 60
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_557",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 50
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_514",
+      "action": "humidity",
+      "value": 55
+    }
+  },
+  {
+    "id": "test_climate_mid_02_1",
+    "family": "climate",
+    "command": "餐厅空调，温度调至上下限中间值",
+    "phrase_template": "{room}空调，温度调至上下限中间值",
+    "target_room": "餐厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_782",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_805",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 18
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_805",
+      "action": "temperature",
+      "value": 22
+    }
+  },
+  {
+    "id": "test_fan_max_02_0",
+    "family": "fan",
+    "command": "把书房风扇风速调至最高档",
+    "phrase_template": "把{room}风扇风速调至最高档",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_230",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 1
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_312",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_312",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_light_mid_02_1",
+    "family": "light",
+    "command": "书房阅读灯亮度请设为上下限中间值",
+    "phrase_template": "{room}阅读灯亮度请设为上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_769",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 10
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_140",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 5
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_769",
+      "action": "brightness",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_light_min_03_0",
+    "family": "light",
+    "command": "将客厅的阅读灯亮度降到最低",
+    "phrase_template": "将{room}的阅读灯亮度降到最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_570",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_803",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 5
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_803",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_climate_max_02_0",
+    "family": "climate",
+    "command": "客厅空调，温度调至最高",
+    "phrase_template": "{room}空调，温度调至最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_196",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_544",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 22
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_196",
+      "action": "temperature",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_climate_min_03_1",
+    "family": "climate",
+    "command": "把卧室空调温度降到最低",
+    "phrase_template": "把{room}空调温度降到最低",
+    "target_room": "卧室",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_741",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 25
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_296",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_296",
+      "action": "temperature",
+      "value": 18
+    }
+  },
+  {
+    "id": "test_light_min_02_0",
+    "family": "light",
+    "command": "客厅阅读灯亮度请设为最低",
+    "phrase_template": "{room}阅读灯亮度请设为最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_881",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 8
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_691",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 3
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_691",
+      "action": "brightness",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_climate_min_03_0",
+    "family": "climate",
+    "command": "把客厅空调温度降到最低",
+    "phrase_template": "把{room}空调温度降到最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_767",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_323",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_767",
+      "action": "temperature",
+      "value": 16
+    }
+  },
+  {
+    "id": "test_fan_mid_03_0",
+    "family": "fan",
+    "command": "书房风扇的风速请设为上下限中间档",
+    "phrase_template": "{room}风扇的风速请设为上下限中间档",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_930",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_265",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_930",
+      "action": "speed",
+      "value": 2
+    }
+  },
+  {
+    "id": "test_light_max_03_0",
+    "family": "light",
+    "command": "将书房的阅读灯亮度升到最高",
+    "phrase_template": "将{room}的阅读灯亮度升到最高",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_326",
+        "room": "餐厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 2
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_942",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 8
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_942",
+      "action": "brightness",
+      "value": 100
+    }
+  },
+  {
+    "id": "test_climate_mid_03_1",
+    "family": "climate",
+    "command": "把餐厅空调温度设为上下限中间值",
+    "phrase_template": "把{room}空调温度设为上下限中间值",
+    "target_room": "餐厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_142",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 26
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_696",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 18
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_696",
+      "action": "temperature",
+      "value": 22
+    }
+  },
+  {
+    "id": "test_fan_off_02_1",
+    "family": "fan",
+    "command": "把客厅风扇电源关闭",
+    "phrase_template": "把{room}风扇电源关闭",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_329",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_193",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_329",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_fan_mid_01_0",
+    "family": "fan",
+    "command": "客厅的风扇风速调为上下限中间档",
+    "phrase_template": "{room}的风扇风速调为上下限中间档",
+    "target_room": "客厅",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_349",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_576",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_576",
+      "action": "speed",
+      "value": 2
+    }
+  },
+  {
+    "id": "test_light_max_01_0",
+    "family": "light",
+    "command": "把客厅阅读灯亮度调至最高",
+    "phrase_template": "把{room}阅读灯亮度调至最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_252",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 5
+        },
+        "spec_id": "light_0"
+      },
+      {
+        "id": "dev_607",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 4
+        },
+        "spec_id": "light_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_252",
+      "action": "brightness",
+      "value": 100
+    }
+  },
+  {
+    "id": "test_climate_mid_02_0",
+    "family": "climate",
+    "command": "卧室空调，温度调至上下限中间值",
+    "phrase_template": "{room}空调，温度调至上下限中间值",
+    "target_room": "卧室",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_687",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 22
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_815",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 20
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_687",
+      "action": "temperature",
+      "value": 23
+    }
+  },
+  {
+    "id": "test_climate_mid_00_0",
+    "family": "climate",
+    "command": "书房的空调温度调到上下限中间值",
+    "phrase_template": "{room}的空调温度调到上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_894",
+        "room": "卧室",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 21
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_814",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 24
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_814",
+      "action": "temperature",
+      "value": 23
+    }
+  },
+  {
+    "id": "test_fan_mid_03_1",
+    "family": "fan",
+    "command": "书房风扇的风速请设为上下限中间档",
+    "phrase_template": "{room}风扇的风速请设为上下限中间档",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_680",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_742",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_680",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_fan_min_03_0",
+    "family": "fan",
+    "command": "卧室风扇的风速请设为最低",
+    "phrase_template": "{room}风扇的风速请设为最低",
+    "target_room": "卧室",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_958",
+        "room": "卧室",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_254",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_958",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_humidifier_min_00_0",
+    "family": "humidifier",
+    "command": "将餐厅加湿器目标湿度调至最低",
+    "phrase_template": "将{room}加湿器目标湿度调至最低",
+    "target_room": "餐厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_144",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 52
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_169",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 56
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_144",
+      "action": "humidity",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_fan_off_02_0",
+    "family": "fan",
+    "command": "把餐厅风扇电源关闭",
+    "phrase_template": "把{room}风扇电源关闭",
+    "target_room": "餐厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_456",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_288",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_456",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_humidifier_min_03_1",
+    "family": "humidifier",
+    "command": "卧室加湿器目标湿度调至最低档",
+    "phrase_template": "{room}加湿器目标湿度调至最低档",
+    "target_room": "卧室",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_942",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 49
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_540",
+        "room": "卧室",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 46
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_540",
+      "action": "humidity",
+      "value": 40
+    }
+  },
+  {
+    "id": "test_humidifier_min_00_1",
+    "family": "humidifier",
+    "command": "将餐厅加湿器目标湿度调至最低",
+    "phrase_template": "将{room}加湿器目标湿度调至最低",
+    "target_room": "餐厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_461",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 53
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_807",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 64
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_807",
+      "action": "humidity",
+      "value": 40
+    }
+  },
+  {
+    "id": "test_fan_mid_01_1",
+    "family": "fan",
+    "command": "书房的风扇风速调为上下限中间档",
+    "phrase_template": "{room}的风扇风速调为上下限中间档",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_859",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_478",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_859",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_humidifier_min_01_0",
+    "family": "humidifier",
+    "command": "餐厅加湿器湿度请设为最低",
+    "phrase_template": "{room}加湿器湿度请设为最低",
+    "target_room": "餐厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_877",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 65
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_747",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 61
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_877",
+      "action": "humidity",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_fan_min_01_1",
+    "family": "fan",
+    "command": "餐厅的风扇风速调为最低",
+    "phrase_template": "{room}的风扇风速调为最低",
+    "target_room": "餐厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_690",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 2
+        },
+        "spec_id": "fan_1"
+      },
+      {
+        "id": "dev_545",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_690",
+      "action": "speed",
+      "value": 1
+    }
+  },
+  {
+    "id": "test_light_mid_03_0",
+    "family": "light",
+    "command": "将书房的阅读灯亮度调到上下限中间值",
+    "phrase_template": "将{room}的阅读灯亮度调到上下限中间值",
+    "target_room": "书房",
+    "intent": "mid",
+    "devices": [
+      {
+        "id": "dev_159",
+        "room": "卧室",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 2
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_964",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 2
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_964",
+      "action": "brightness",
+      "value": 50
+    }
+  },
+  {
+    "id": "test_fan_max_03_0",
+    "family": "fan",
+    "command": "客厅风扇的风速请设为最高",
+    "phrase_template": "{room}风扇的风速请设为最高",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_841",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_477",
+        "room": "餐厅",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_841",
+      "action": "speed",
+      "value": 3
+    }
+  },
+  {
+    "id": "test_humidifier_max_00_1",
+    "family": "humidifier",
+    "command": "将餐厅加湿器目标湿度调至最高",
+    "phrase_template": "将{room}加湿器目标湿度调至最高",
+    "target_room": "餐厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_392",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 61
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_329",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 43
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_329",
+      "action": "humidity",
+      "value": 70
+    }
+  },
+  {
+    "id": "test_humidifier_min_03_0",
+    "family": "humidifier",
+    "command": "客厅加湿器目标湿度调至最低档",
+    "phrase_template": "{room}加湿器目标湿度调至最低档",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_657",
+        "room": "餐厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 60
+        },
+        "spec_id": "humidifier_1"
+      },
+      {
+        "id": "dev_214",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 58
+        },
+        "spec_id": "humidifier_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_214",
+      "action": "humidity",
+      "value": 30
+    }
+  },
+  {
+    "id": "test_humidifier_max_03_0",
+    "family": "humidifier",
+    "command": "书房加湿器目标湿度调至最高档",
+    "phrase_template": "{room}加湿器目标湿度调至最高档",
+    "target_room": "书房",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_911",
+        "room": "书房",
+        "name": "加湿器",
+        "state": {
+          "power": true,
+          "humidity": 41
+        },
+        "spec_id": "humidifier_0"
+      },
+      {
+        "id": "dev_143",
+        "room": "客厅",
+        "name": "加湿器",
+        "state": {
+          "power": false,
+          "humidity": 47
+        },
+        "spec_id": "humidifier_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_911",
+      "action": "humidity",
+      "value": 80
+    }
+  },
+  {
+    "id": "test_fan_max_00_1",
+    "family": "fan",
+    "command": "请将客厅风扇的风速调到最高档",
+    "phrase_template": "请将{room}风扇的风速调到最高档",
+    "target_room": "客厅",
+    "intent": "max",
+    "devices": [
+      {
+        "id": "dev_166",
+        "room": "书房",
+        "name": "风扇",
+        "state": {
+          "power": false,
+          "speed": 3
+        },
+        "spec_id": "fan_0"
+      },
+      {
+        "id": "dev_566",
+        "room": "客厅",
+        "name": "风扇",
+        "state": {
+          "power": true,
+          "speed": 1
+        },
+        "spec_id": "fan_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_566",
+      "action": "speed",
+      "value": 5
+    }
+  },
+  {
+    "id": "test_climate_min_00_1",
+    "family": "climate",
+    "command": "书房的空调温度调到最低",
+    "phrase_template": "{room}的空调温度调到最低",
+    "target_room": "书房",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_388",
+        "room": "书房",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 23
+        },
+        "spec_id": "climate_1"
+      },
+      {
+        "id": "dev_168",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": false,
+          "temperature": 25
+        },
+        "spec_id": "climate_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_388",
+      "action": "temperature",
+      "value": 18
+    }
+  },
+  {
+    "id": "test_climate_off_03_1",
+    "family": "climate",
+    "command": "将客厅的空调关闭",
+    "phrase_template": "将{room}的空调关闭",
+    "target_room": "客厅",
+    "intent": "off",
+    "devices": [
+      {
+        "id": "dev_186",
+        "room": "餐厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 23
+        },
+        "spec_id": "climate_0"
+      },
+      {
+        "id": "dev_898",
+        "room": "客厅",
+        "name": "空调",
+        "state": {
+          "power": true,
+          "temperature": 23
+        },
+        "spec_id": "climate_1"
+      }
+    ],
+    "expected": {
+      "device": "dev_898",
+      "action": "power",
+      "value": false
+    }
+  },
+  {
+    "id": "test_light_min_01_1",
+    "family": "light",
+    "command": "把客厅阅读灯亮度调至最低",
+    "phrase_template": "把{room}阅读灯亮度调至最低",
+    "target_room": "客厅",
+    "intent": "min",
+    "devices": [
+      {
+        "id": "dev_854",
+        "room": "客厅",
+        "name": "阅读灯",
+        "state": {
+          "power": false,
+          "brightness": 1
+        },
+        "spec_id": "light_1"
+      },
+      {
+        "id": "dev_350",
+        "room": "书房",
+        "name": "阅读灯",
+        "state": {
+          "power": true,
+          "brightness": 5
+        },
+        "spec_id": "light_0"
+      }
+    ],
+    "expected": {
+      "device": "dev_854",
+      "action": "brightness",
+      "value": 1
+    }
+  }
+]

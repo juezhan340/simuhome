@@ -1,0 +1,590 @@
+{
+  "time": "2026-12-05 21:40",
+  "planned_rounds": 72,
+  "completed_rounds": 72,
+  "modes": {
+    "flat": {
+      "total": 24,
+      "passed": 9,
+      "valid": 10,
+      "episodes_total": 16,
+      "episodes_passed": 3,
+      "model_calls": 24,
+      "tokens": 32020,
+      "length_caps": 0,
+      "median_round_seconds": 1.0314,
+      "p95_round_seconds": 1.516,
+      "per_category": {
+        "clarify": {
+          "total": 2,
+          "passed": 0
+        },
+        "direct": {
+          "total": 6,
+          "passed": 1
+        },
+        "followup": {
+          "total": 3,
+          "passed": 1
+        },
+        "preference": {
+          "total": 6,
+          "passed": 4
+        },
+        "rule": {
+          "total": 3,
+          "passed": 1
+        },
+        "sensor": {
+          "total": 4,
+          "passed": 2
+        }
+      },
+      "failures": [
+        {
+          "id": "D02",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.light.power"
+          ]
+        },
+        {
+          "id": "D03",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "D04",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.ac.power",
+            "state:bedroom.ac.temperature"
+          ]
+        },
+        {
+          "id": "D05",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.curtain.position"
+          ]
+        },
+        {
+          "id": "D06",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.ac.power",
+            "state:bedroom.ac.temperature"
+          ]
+        },
+        {
+          "id": "S02",
+          "reasons": [
+            "commands",
+            "decision",
+            "state:living.light.power"
+          ]
+        },
+        {
+          "id": "S04",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "C01",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "C02",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "M01_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M02_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M03_1",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "M03_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bathroom.light.power"
+          ]
+        },
+        {
+          "id": "M04_1",
+          "reasons": [
+            "decision",
+            "interface:rule_action",
+            "rule"
+          ]
+        },
+        {
+          "id": "M04_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        }
+      ]
+    },
+    "harmony": {
+      "total": 24,
+      "passed": 4,
+      "valid": 5,
+      "episodes_total": 16,
+      "episodes_passed": 0,
+      "model_calls": 72,
+      "tokens": 70636,
+      "length_caps": 0,
+      "median_round_seconds": 2.3438,
+      "p95_round_seconds": 2.6393,
+      "per_category": {
+        "clarify": {
+          "total": 2,
+          "passed": 0
+        },
+        "direct": {
+          "total": 6,
+          "passed": 0
+        },
+        "followup": {
+          "total": 3,
+          "passed": 1
+        },
+        "preference": {
+          "total": 6,
+          "passed": 2
+        },
+        "rule": {
+          "total": 3,
+          "passed": 1
+        },
+        "sensor": {
+          "total": 4,
+          "passed": 0
+        }
+      },
+      "failures": [
+        {
+          "id": "D01",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        },
+        {
+          "id": "D02",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.light.power"
+          ]
+        },
+        {
+          "id": "D03",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "D04",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.ac.power",
+            "state:bedroom.ac.temperature"
+          ]
+        },
+        {
+          "id": "D05",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.curtain.position"
+          ]
+        },
+        {
+          "id": "D06",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.ac.power",
+            "state:bedroom.ac.temperature"
+          ]
+        },
+        {
+          "id": "S01",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bathroom.light.power"
+          ]
+        },
+        {
+          "id": "S02",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "S03",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        },
+        {
+          "id": "S04",
+          "reasons": [
+            "decision"
+          ]
+        },
+        {
+          "id": "C01",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "C02",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "M01_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M01_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M02_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M02_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M03_1",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "M03_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bathroom.light.power"
+          ]
+        },
+        {
+          "id": "M04_1",
+          "reasons": [
+            "pipeline_error"
+          ]
+        },
+        {
+          "id": "M04_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        }
+      ]
+    },
+    "harmony_no_memory": {
+      "total": 24,
+      "passed": 4,
+      "valid": 6,
+      "episodes_total": 16,
+      "episodes_passed": 0,
+      "model_calls": 72,
+      "tokens": 69326,
+      "length_caps": 0,
+      "median_round_seconds": 2.0931,
+      "p95_round_seconds": 2.7003,
+      "per_category": {
+        "clarify": {
+          "total": 2,
+          "passed": 0
+        },
+        "direct": {
+          "total": 6,
+          "passed": 0
+        },
+        "followup": {
+          "total": 3,
+          "passed": 1
+        },
+        "preference": {
+          "total": 6,
+          "passed": 2
+        },
+        "rule": {
+          "total": 3,
+          "passed": 1
+        },
+        "sensor": {
+          "total": 4,
+          "passed": 0
+        }
+      },
+      "failures": [
+        {
+          "id": "D01",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        },
+        {
+          "id": "D02",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.light.power"
+          ]
+        },
+        {
+          "id": "D03",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "D04",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.ac.power",
+            "state:bedroom.ac.temperature"
+          ]
+        },
+        {
+          "id": "D05",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.curtain.position"
+          ]
+        },
+        {
+          "id": "D06",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bedroom.ac.power",
+            "state:bedroom.ac.temperature"
+          ]
+        },
+        {
+          "id": "S01",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bathroom.light.power"
+          ]
+        },
+        {
+          "id": "S02",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "S03",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        },
+        {
+          "id": "S04",
+          "reasons": [
+            "decision"
+          ]
+        },
+        {
+          "id": "C01",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "C02",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "M01_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "extra_memory:preferences",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M01_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M02_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M02_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.brightness"
+          ]
+        },
+        {
+          "id": "M03_1",
+          "reasons": [
+            "decision",
+            "interface:empty_act"
+          ]
+        },
+        {
+          "id": "M03_2",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:bathroom.light.power"
+          ]
+        },
+        {
+          "id": "M04_1",
+          "reasons": [
+            "pipeline_error"
+          ]
+        },
+        {
+          "id": "M04_3",
+          "reasons": [
+            "commands",
+            "decision",
+            "interface:empty_act",
+            "state:living.light.power"
+          ]
+        }
+      ]
+    }
+  }
+}

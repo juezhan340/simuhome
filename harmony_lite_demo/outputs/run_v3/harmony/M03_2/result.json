@@ -1,0 +1,343 @@
+{
+  "id": "M03_2",
+  "episode": "M03",
+  "category": "followup",
+  "mode": "harmony",
+  "event": {
+    "source": "user",
+    "text": "浴室。"
+  },
+  "before": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": true,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "20:00"
+    },
+    "memory": {
+      "recent": [
+        {
+          "event": {
+            "source": "user",
+            "text": "把灯打开。"
+          },
+          "reason": "用户要求打开灯，需要立即执行操作。",
+          "execution": {
+            "valid": true,
+            "commands": [
+              {
+                "device": "living.light",
+                "field": "power",
+                "value": true
+              }
+            ],
+            "decision": "act"
+          }
+        }
+      ],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "answer": {
+    "trace": {
+      "handler": {
+        "urgency": "normal",
+        "situation": "用户输入了'浴室'，需要处理相关设备状态。",
+        "request": "浴室",
+        "needs_clarification": false
+      },
+      "agent": {
+        "decision": "act",
+        "reason": "用户输入了'浴室'，需要处理相关设备状态。",
+        "preference": null,
+        "rule": null,
+        "question": "",
+        "plan": [
+          {
+            "room": "bathroom",
+            "kind": "light",
+            "field": "power",
+            "value": true
+          }
+        ]
+      },
+      "controller": {
+        "commands": [
+          {
+            "device": "bathroom.light",
+            "field": "power",
+            "value": true
+          }
+        ]
+      },
+      "binding_postprocess": {
+        "raw_commands": [
+          {
+            "device": "bathroom.light",
+            "field": "power",
+            "value": true
+          }
+        ],
+        "compiled_commands": [
+          {
+            "device": "bathroom.light",
+            "field": "power",
+            "value": true
+          }
+        ],
+        "repaired": false
+      }
+    },
+    "output": {
+      "decision": "act",
+      "reason": "用户输入了'浴室'，需要处理相关设备状态。",
+      "preference": null,
+      "rule": null,
+      "question": "",
+      "commands": [
+        {
+          "device": "bathroom.light",
+          "field": "power",
+          "value": true
+        }
+      ]
+    },
+    "execution": {
+      "valid": true,
+      "commands": [
+        {
+          "device": "bathroom.light",
+          "field": "power",
+          "value": true
+        }
+      ],
+      "decision": "act"
+    }
+  },
+  "grading": {
+    "passed": true,
+    "reasons": []
+  },
+  "after": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": true,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": true,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "20:00"
+    },
+    "memory": {
+      "recent": [
+        {
+          "event": {
+            "source": "user",
+            "text": "把灯打开。"
+          },
+          "reason": "用户要求打开灯，需要立即执行操作。",
+          "execution": {
+            "valid": true,
+            "commands": [
+              {
+                "device": "living.light",
+                "field": "power",
+                "value": true
+              }
+            ],
+            "decision": "act"
+          }
+        },
+        {
+          "event": {
+            "source": "user",
+            "text": "浴室。"
+          },
+          "reason": "用户输入了'浴室'，需要处理相关设备状态。",
+          "execution": {
+            "valid": true,
+            "commands": [
+              {
+                "device": "bathroom.light",
+                "field": "power",
+                "value": true
+              }
+            ],
+            "decision": "act"
+          }
+        }
+      ],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "expected": {
+    "decision": "act",
+    "commands": [
+      {
+        "device": "bathroom.light",
+        "field": "power",
+        "value": true
+      }
+    ]
+  },
+  "seconds": 3.0232
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="870" viewBox="0 0 1200 870" role="img" aria-labelledby="title description">
+  <title id="title">从HA脚本执行到双端状态验收的连贯过程</title>
+  <desc id="description">左侧依次展示自动化调用脚本、脚本调用设备服务并填写output、返回native_result、自动化发送完成事件。右侧展示设备命令经MQTT送到SimuHome及状态回报。底部展示验收程序收到完成事件后，检查返回值并轮询HA与SimuHome状态，最终判定通过或失败。脚本返回和设备达到目标分别确认。</desc>
+  <!-- 中文：统一使用中文字体、低饱和分区和实线流程，虚线表示回读取得的状态数据。 -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#65758b"/></marker>
+    <marker id="data-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7b927e"/></marker>
+    <style>
+      text{font-family:'Microsoft YaHei','SimHei',sans-serif;fill:#25334b;font-size:17px}
+      .title{font-size:24px;font-weight:700}
+      .head{font-size:19px;font-weight:700}
+      .small{font-size:15px;fill:#506079}
+      .mono{font-family:Consolas,'Microsoft YaHei',monospace;font-size:16px}
+      .flow{fill:none;stroke:#65758b;stroke-width:1.7;marker-end:url(#arrow)}
+      .data{fill:none;stroke:#7b927e;stroke-width:1.7;stroke-dasharray:6 5;marker-end:url(#data-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="870" fill="#fff"/>
+  <text class="title" x="28" y="37">脚本返回 → 完成事件 → HA与SimuHome双端验收</text>
+  <text class="small" x="28" y="67">同一次任务的连续执行与核验；脚本返回后，仍需确认设备最终状态。</text>
+
+  <!-- 中文：左侧为官方自动化与脚本的调用、返回顺序，完成事件由本Demo配置追加。 -->
+  <rect x="24" y="92" width="548" height="528" rx="12" fill="#f8faff" stroke="#d6e0ee"/>
+  <text class="head" x="44" y="125">HA后端：脚本执行与返回</text>
+  <rect x="44" y="150" width="508" height="78" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="60" y="179">① HA自动化被时间或专用事件触发</text>
+  <text x="60" y="207">actions调用 python_script.homegenii_native_night</text>
+  <path class="flow" d="M298,228 V265"/>
+  <rect x="44" y="265" width="508" height="96" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="60" y="294">② Python脚本读取PM10并选择动作</text>
+  <text x="60" y="321">调用设备服务；服务调用返回后继续填写output</text>
+  <text class="small" x="60" y="345">本例：PM10=25、阈值=75，选择关闭净化器</text>
+  <path class="flow" d="M298,361 V405"/>
+  <text class="small" x="312" y="389">脚本返回数据</text>
+  <rect x="44" y="405" width="508" height="100" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="60" y="434">③ output由自动化接收为native_result</text>
+  <text class="mono" x="60" y="462">pm10=25, threshold=75</text>
+  <text class="mono" x="60" y="488">purifier_service="turn_off"</text>
+  <path class="flow" d="M298,505 V540"/>
+  <rect x="44" y="540" width="508" height="62" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text class="head" x="60" y="566">④ 自动化发送完成事件</text>
+  <text class="small" x="60" y="589">homegenii_native_completed 携带run_id和native_result</text>
+
+  <!-- 中文：右侧设备链路与左侧脚本返回没有“必须同时结束”的约束。 -->
+  <rect x="620" y="92" width="556" height="528" rx="12" fill="#fffcf6" stroke="#eadcc5"/>
+  <text class="head" x="640" y="125">设备链路：命令处理与状态回报</text>
+  <text class="small" x="640" y="176">设备可能仍在处理命令或上报状态。</text>
+  <text class="small" x="640" y="202">blocking=True等待HA服务处理返回，</text>
+  <text class="small" x="640" y="228">设备是否达到目标，继续由底部验收确认。</text>
+  <path class="flow" d="M552,313 H640"/>
+  <text class="small" x="574" y="301">发命令</text>
+  <rect x="640" y="265" width="516" height="96" rx="9" fill="#fff3e7" stroke="#dfbb8e"/>
+  <text class="head" x="656" y="294">HA设备服务 → MQTT → SimuHome</text>
+  <text x="656" y="321">switch.turn_off把关闭命令送往净化器</text>
+  <text class="small" x="656" y="345">当前设备接入链路；控制对象由SimuHome提供</text>
+  <path class="flow" d="M898,361 V405"/>
+  <rect x="640" y="405" width="516" height="100" rx="9" fill="#fff3e7" stroke="#dfbb8e"/>
+  <text class="head" x="656" y="434">SimuHome处理命令并更新设备属性</text>
+  <text x="656" y="463">净化器OnOff属性应变为 false</text>
+  <text class="small" x="656" y="488">这是被控制设备一端的状态，验收会独立查询</text>
+  <path class="flow" d="M898,505 V540"/>
+  <rect x="640" y="540" width="516" height="62" rx="9" fill="#fff3e7" stroke="#dfbb8e"/>
+  <text class="head" x="656" y="566">发布器经MQTT把设备状态回报HA</text>
+  <text class="small" x="656" y="589">HA净化器实体状态应更新为 off</text>
+
+  <!-- 中文：验收程序预先订阅完成事件，收到后先检查返回值，再主动轮询双端状态。 -->
+  <rect x="24" y="660" width="1152" height="156" rx="12" fill="#f7fbf7" stroke="#d2e1d3"/>
+  <text class="head" x="210" y="690">验收程序：事件接收与双端核验</text>
+  <path class="flow" d="M180,602 V710"/>
+  <rect x="44" y="710" width="272" height="82" rx="9" fill="#edf6ee" stroke="#adc9b1"/>
+  <text class="head" x="60" y="739">⑤ 收到完成事件</text>
+  <text class="small" x="60" y="765">匹配run_id，检查output字段</text>
+  <path class="flow" d="M316,751 H368"/>
+  <rect x="368" y="710" width="414" height="82" rx="9" fill="#edf6ee" stroke="#adc9b1"/>
+  <text class="head" x="384" y="739">⑥ 主动轮询HA与SimuHome</text>
+  <text class="small" x="384" y="765">核对全部四个开关；本例净化器：off / false</text>
+  <path class="data" d="M898,602 V637 H575 V710"/>
+  <rect x="655" y="626" width="220" height="23" fill="#fff"/>
+  <text class="small" x="664" y="643">两端状态由验收主动回读</text>
+  <path class="flow" d="M782,751 H826"/>
+  <rect x="826" y="710" width="330" height="82" rx="9" fill="#edf6ee" stroke="#adc9b1"/>
+  <text class="head" x="842" y="739">⑦ 形成验收结论</text>
+  <text class="small" x="842" y="765">全部符合则通过；异常或超时则失败</text>
+  <text class="small" x="28" y="847">完成事件确认脚本已返回；设备成功由双端状态核验确认。这套验收由我们编写，不由HA自动附加。</text>
+</svg>

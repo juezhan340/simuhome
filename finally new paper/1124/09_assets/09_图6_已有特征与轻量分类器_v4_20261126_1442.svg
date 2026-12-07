@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#566d87"/></marker></defs>
+<rect width="900" height="470" fill="#f7f9fc"/>
+<text x="20" y="32" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1e3049">4.4｜分类头是否需要Encoder？取决于输入表示从哪里来</text>
+<text x="20" y="62" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">小分类头本身是Linear／MLP；Q/K/V属于上游注意力结构，不是分类头的必需部件。</text>
+<rect x="20" y="95" width="260" height="106" rx="10" fill="#fff" stroke="#b8c8da" stroke-width="1.5"/>
+<text x="32" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">A 已有数值特征 x</text>
+<text x="32" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">状态／规则提取出的固定字段</text>
+<text x="32" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">例如资料需求、缺项、预算</text>
+<rect x="327" y="95" width="260" height="106" rx="10" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.5"/>
+<text x="339" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">线性头／小MLP</text>
+<text x="339" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">z = Wx + b；p = sigmoid(z)</text>
+<text x="339" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">此处没有QKV、Encoder或Decoder</text>
+<rect x="635" y="95" width="245" height="106" rx="10" fill="#f0eafa" stroke="#ae99d4" stroke-width="1.5"/>
+<text x="647" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">分数 → 阈值 → 标签</text>
+<text x="647" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">选择FAST或DEEP</text>
+<text x="647" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">在线不必自回归生成文本</text>
+<path d="M280 148H327" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M587 148H635" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="239" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="600" fill="#1e3049">B 若需从原始文本提取语义：可采用BERT Encoder路径（RouteLLM的BERT分类器）。</text>
+<rect x="20" y="265" width="165" height="112" rx="10" fill="#fff" stroke="#b8c8da" stroke-width="1.5"/>
+<text x="32" y="292" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">文本输入</text>
+<text x="32" y="319" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">Tokenizer</text>
+<text x="32" y="343" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">Embedding</text>
+<rect x="217" y="265" width="310" height="112" rx="10" fill="#eaf3ff" stroke="#88abe0" stroke-width="1.5"/>
+<text x="229" y="292" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">Encoder × N</text>
+<text x="229" y="319" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">双向Self-Attention(Q,K,V)</text>
+<text x="229" y="343" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">FFN＋残差／Norm，重复N层</text>
+<rect x="559" y="265" width="125" height="112" rx="10" fill="#fff" stroke="#b8c8da" stroke-width="1.5"/>
+<text x="571" y="292" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">[CLS]</text>
+<text x="571" y="319" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e3049">取句子表示h</text>
+<text x="571" y="343" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e3049">不是生成标签</text>
+<rect x="716" y="265" width="164" height="112" rx="10" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.5"/>
+<text x="728" y="292" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">分类头</text>
+<text x="728" y="319" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">Wh + b</text>
+<text x="728" y="343" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">sigmoid／softmax</text>
+<path d="M185 322H217" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M527 322H559" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M684 322H716" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="414" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">A直接复用已有特征；B额外运行文本Encoder。两条表示来源按实现选用，都不需要自回归Decoder来分类。</text>
+<text x="20" y="443" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#536983">Encoder和全注意力Decoder块都可含Q/K/V；双向／因果mask、是否逐token生成，才是此处的关键区别。</text>
+</svg>

@@ -1,0 +1,2690 @@
+[
+  {
+    "id": "validation_light_off_00_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "off",
+    "command": "卧室阅读灯需要关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室阅读灯需要关闭\n设备：[{\"id\":\"dev_431\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":4},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_800\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":5},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_800",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_800\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 378,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_800",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_max_00_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "max",
+    "command": "卧室阅读灯亮度需要调到最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室阅读灯亮度需要调到最高\n设备：[{\"id\":\"dev_339\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":8},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_571\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":9},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_571",
+      "action": "brightness",
+      "value": 100
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_571\",\"action\":\"brightness\",\"value\":100}",
+      "input_tokens": 381,
+      "output_tokens": 20,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_571",
+        "action": "brightness",
+        "value": 100
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_mid_01_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "mid",
+    "command": "把餐厅的空调温度设到上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅的空调温度设到上下限中间值\n设备：[{\"id\":\"dev_163\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":19},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_700\",\"room\":\"书房\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":22},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_163",
+      "action": "temperature",
+      "value": 23
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_163\",\"action\":\"temperature\",\"value\":23}",
+      "input_tokens": 411,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_163",
+        "action": "temperature",
+        "value": 23
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_mid_01_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "mid",
+    "command": "把卧室的风扇风速设置成上下限中间档",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇风速设置成上下限中间档\n设备：[{\"id\":\"dev_974\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_760\",\"room\":\"客厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_974",
+      "action": "speed",
+      "value": 3
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_974\",\"action\":\"speed\",\"value\":3}",
+      "input_tokens": 412,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_974",
+        "action": "speed",
+        "value": 3
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_max_01_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "max",
+    "command": "请将餐厅的阅读灯亮度置于最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将餐厅的阅读灯亮度置于最高\n设备：[{\"id\":\"dev_383\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":1},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_313\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":7},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_313",
+      "action": "brightness",
+      "value": 10
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_313\",\"action\":\"brightness\",\"value\":10}",
+      "input_tokens": 382,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_313",
+        "action": "brightness",
+        "value": 10
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_min_01_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "min",
+    "command": "把餐厅加湿器湿度设到最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅加湿器湿度设到最低\n设备：[{\"id\":\"dev_559\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":50},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_157\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":43},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_559",
+      "action": "humidity",
+      "value": 40
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_559\",\"action\":\"humidity\",\"value\":40}",
+      "input_tokens": 395,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_559",
+        "action": "humidity",
+        "value": 40
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_max_01_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "max",
+    "command": "把卧室的风扇风速设置成最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇风速设置成最高\n设备：[{\"id\":\"dev_713\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_409\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_713",
+      "action": "speed",
+      "value": 3
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_713\",\"action\":\"speed\",\"value\":3}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_713",
+        "action": "speed",
+        "value": 3
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_off_00_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "off",
+    "command": "客厅加湿器请关机",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅加湿器请关机\n设备：[{\"id\":\"dev_394\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":68},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_193\",\"room\":\"卧室\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":65},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_394",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_394\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 393,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 6.566022599989083,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_394",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_min_00_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "min",
+    "command": "卧室风扇风速请调至最低档",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室风扇风速请调至最低档\n设备：[{\"id\":\"dev_882\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_607\",\"room\":\"客厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_882",
+      "action": "speed",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_882\",\"action\":\"speed\",\"value\":1}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_882",
+        "action": "speed",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_mid_01_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "mid",
+    "command": "把餐厅加湿器湿度设到上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅加湿器湿度设到上下限中间值\n设备：[{\"id\":\"dev_269\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":66},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_340\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":67},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_269",
+      "action": "humidity",
+      "value": 55
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_269\",\"action\":\"humidity\",\"value\":55}",
+      "input_tokens": 398,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_269",
+        "action": "humidity",
+        "value": 55
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_min_01_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "min",
+    "command": "把客厅的风扇风速设置成最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把客厅的风扇风速设置成最低\n设备：[{\"id\":\"dev_898\",\"room\":\"客厅\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_100\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_898",
+      "action": "speed",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_898\",\"action\":\"speed\",\"value\":1}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_898",
+        "action": "speed",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_mid_00_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "mid",
+    "command": "客厅空调温度调至上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅空调温度调至上下限中间值\n设备：[{\"id\":\"dev_578\",\"room\":\"书房\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":23},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_670\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":26},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_670",
+      "action": "temperature",
+      "value": 22
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_670\",\"action\":\"temperature\",\"value\":22}",
+      "input_tokens": 409,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_670",
+        "action": "temperature",
+        "value": 22
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_min_00_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "min",
+    "command": "餐厅加湿器目标湿度请调至最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：餐厅加湿器目标湿度请调至最低\n设备：[{\"id\":\"dev_577\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":66},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"},{\"id\":\"dev_610\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":51},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_577",
+      "action": "humidity",
+      "value": 30
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_577\",\"action\":\"humidity\",\"value\":30}",
+      "input_tokens": 396,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_577",
+        "action": "humidity",
+        "value": 30
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_off_00_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "off",
+    "command": "书房风扇请关闭电源",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：书房风扇请关闭电源\n设备：[{\"id\":\"dev_578\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_631\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_578",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_578\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 405,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_578",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_off_00_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "off",
+    "command": "卧室加湿器请关机",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室加湿器请关机\n设备：[{\"id\":\"dev_839\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":63},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_566\",\"room\":\"卧室\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":61},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_566",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_566\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 393,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_566",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_min_00_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "min",
+    "command": "书房空调温度调至最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：书房空调温度调至最低\n设备：[{\"id\":\"dev_273\",\"room\":\"书房\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_472\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":25},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_273",
+      "action": "temperature",
+      "value": 18
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_273\",\"action\":\"temperature\",\"value\":18}",
+      "input_tokens": 406,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0408307000179775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_273",
+        "action": "temperature",
+        "value": 18
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_min_00_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "min",
+    "command": "卧室风扇风速请调至最低档",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室风扇风速请调至最低档\n设备：[{\"id\":\"dev_356\",\"room\":\"客厅\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_253\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_253",
+      "action": "speed",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_253\",\"action\":\"speed\",\"value\":1}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_253",
+        "action": "speed",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_max_01_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "max",
+    "command": "把书房加湿器湿度设到最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把书房加湿器湿度设到最高\n设备：[{\"id\":\"dev_194\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":40},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_412\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":58},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_194",
+      "action": "humidity",
+      "value": 70
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_194\",\"action\":\"humidity\",\"value\":70}",
+      "input_tokens": 395,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_194",
+        "action": "humidity",
+        "value": 70
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_max_01_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "max",
+    "command": "把客厅的空调温度设到最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把客厅的空调温度设到最高\n设备：[{\"id\":\"dev_542\",\"room\":\"书房\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_421\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":23},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_421",
+      "action": "temperature",
+      "value": 26
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_421\",\"action\":\"temperature\",\"value\":26}",
+      "input_tokens": 408,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_421",
+        "action": "temperature",
+        "value": 26
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_off_01_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "off",
+    "command": "把餐厅的空调关掉",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅的空调关掉\n设备：[{\"id\":\"dev_394\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_454\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":23},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_394",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_394\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 406,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_394",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_max_00_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "max",
+    "command": "餐厅加湿器目标湿度请调至最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：餐厅加湿器目标湿度请调至最高\n设备：[{\"id\":\"dev_907\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":58},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"},{\"id\":\"dev_346\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":48},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_907",
+      "action": "humidity",
+      "value": 80
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_907\",\"action\":\"humidity\",\"value\":80}",
+      "input_tokens": 396,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_907",
+        "action": "humidity",
+        "value": 80
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_mid_00_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "mid",
+    "command": "客厅加湿器目标湿度请调至上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅加湿器目标湿度请调至上下限中间值\n设备：[{\"id\":\"dev_353\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":68},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"},{\"id\":\"dev_279\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":63},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_279",
+      "action": "humidity",
+      "value": 55
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_279\",\"action\":\"humidity\",\"value\":55}",
+      "input_tokens": 399,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_279",
+        "action": "humidity",
+        "value": 55
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_min_01_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "min",
+    "command": "把书房加湿器湿度设到最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把书房加湿器湿度设到最低\n设备：[{\"id\":\"dev_146\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":53},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_208\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":58},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_208",
+      "action": "humidity",
+      "value": 30
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_208\",\"action\":\"humidity\",\"value\":30}",
+      "input_tokens": 395,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_208",
+        "action": "humidity",
+        "value": 30
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_min_01_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "min",
+    "command": "请将餐厅的阅读灯亮度置于最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将餐厅的阅读灯亮度置于最低\n设备：[{\"id\":\"dev_517\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":1},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_832\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":1},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_517",
+      "action": "brightness",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_517\",\"action\":\"brightness\",\"value\":1}",
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.399028999963775,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_517",
+        "action": "brightness",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_off_00_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "off",
+    "command": "客厅空调关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅空调关闭\n设备：[{\"id\":\"dev_243\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":19},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_570\",\"room\":\"书房\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_243",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_243\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 403,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_243",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_mid_01_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "mid",
+    "command": "把卧室的风扇风速设置成上下限中间档",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇风速设置成上下限中间档\n设备：[{\"id\":\"dev_778\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_318\",\"room\":\"客厅\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_778",
+      "action": "speed",
+      "value": 2
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_778\",\"action\":\"speed\",\"value\":2}",
+      "input_tokens": 412,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_778",
+        "action": "speed",
+        "value": 2
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_mid_01_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "mid",
+    "command": "把卧室的空调温度设到上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的空调温度设到上下限中间值\n设备：[{\"id\":\"dev_794\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_143\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":19},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_794",
+      "action": "temperature",
+      "value": 22
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_794\",\"action\":\"temperature\",\"value\":22}",
+      "input_tokens": 411,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_794",
+        "action": "temperature",
+        "value": 22
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_off_01_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "off",
+    "command": "请将客厅的阅读灯关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将客厅的阅读灯关闭\n设备：[{\"id\":\"dev_174\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":7},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_868\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":7},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_174",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_174\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 380,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_174",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_off_00_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "off",
+    "command": "客厅空调关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅空调关闭\n设备：[{\"id\":\"dev_127\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":20},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_329\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":18},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_127",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_127\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 403,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_127",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_off_01_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "off",
+    "command": "请将卧室的阅读灯关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将卧室的阅读灯关闭\n设备：[{\"id\":\"dev_101\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":4},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_747\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":3},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_101",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_101\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 380,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_101",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_max_00_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "max",
+    "command": "书房阅读灯亮度需要调到最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：书房阅读灯亮度需要调到最高\n设备：[{\"id\":\"dev_900\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":5},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_758\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":6},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_900",
+      "action": "brightness",
+      "value": 10
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_900\",\"action\":\"brightness\",\"value\":10}",
+      "input_tokens": 381,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_900",
+        "action": "brightness",
+        "value": 10
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_mid_00_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "mid",
+    "command": "客厅空调温度调至上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅空调温度调至上下限中间值\n设备：[{\"id\":\"dev_559\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":21},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_750\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_750",
+      "action": "temperature",
+      "value": 23
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_750\",\"action\":\"temperature\",\"value\":23}",
+      "input_tokens": 409,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.390885800006799,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_750",
+        "action": "temperature",
+        "value": 23
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_off_00_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "off",
+    "command": "餐厅阅读灯需要关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：餐厅阅读灯需要关闭\n设备：[{\"id\":\"dev_423\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":2},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_408\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":9},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_423",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_423\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 378,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_423",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_off_01_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "off",
+    "command": "把卧室的风扇电源关掉",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇电源关掉\n设备：[{\"id\":\"dev_752\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_810\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_752",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_752\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 407,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_752",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_mid_00_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "mid",
+    "command": "书房风扇风速请调至上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：书房风扇风速请调至上下限中间值\n设备：[{\"id\":\"dev_623\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_920\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_623",
+      "action": "speed",
+      "value": 2
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_623\",\"action\":\"speed\",\"value\":2}",
+      "input_tokens": 411,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_623",
+        "action": "speed",
+        "value": 2
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_max_00_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "max",
+    "command": "餐厅风扇风速请调至最高档",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：餐厅风扇风速请调至最高档\n设备：[{\"id\":\"dev_109\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_467\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_109",
+      "action": "speed",
+      "value": 3
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_109\",\"action\":\"speed\",\"value\":3}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_109",
+        "action": "speed",
+        "value": 3
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_max_00_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "max",
+    "command": "客厅加湿器目标湿度请调至最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅加湿器目标湿度请调至最高\n设备：[{\"id\":\"dev_343\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":66},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_225\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":65},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_343",
+      "action": "humidity",
+      "value": 70
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_343\",\"action\":\"humidity\",\"value\":70}",
+      "input_tokens": 396,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_343",
+        "action": "humidity",
+        "value": 70
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_min_00_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "min",
+    "command": "卧室阅读灯亮度需要调到最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室阅读灯亮度需要调到最低\n设备：[{\"id\":\"dev_494\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":1},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_132\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":10},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_132",
+      "action": "brightness",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_132\",\"action\":\"brightness\",\"value\":1}",
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_132",
+        "action": "brightness",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_max_00_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "max",
+    "command": "卧室风扇风速请调至最高档",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室风扇风速请调至最高档\n设备：[{\"id\":\"dev_640\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_695\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_695",
+      "action": "speed",
+      "value": 5
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_695\",\"action\":\"speed\",\"value\":5}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_695",
+        "action": "speed",
+        "value": 5
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_max_01_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "max",
+    "command": "把餐厅的空调温度设到最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅的空调温度设到最高\n设备：[{\"id\":\"dev_818\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_524\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":22},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_524",
+      "action": "temperature",
+      "value": 30
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_524\",\"action\":\"temperature\",\"value\":30}",
+      "input_tokens": 408,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.194649200013373,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_524",
+        "action": "temperature",
+        "value": 30
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_max_01_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "max",
+    "command": "把卧室的风扇风速设置成最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇风速设置成最高\n设备：[{\"id\":\"dev_405\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_121\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_121",
+      "action": "speed",
+      "value": 5
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_121\",\"action\":\"speed\",\"value\":5}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_121",
+        "action": "speed",
+        "value": 5
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_off_01_0",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "off",
+    "command": "把卧室的风扇电源关掉",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇电源关掉\n设备：[{\"id\":\"dev_678\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"},{\"id\":\"dev_149\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_678",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_678\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 407,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_678",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_mid_00_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "mid",
+    "command": "书房风扇风速请调至上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：书房风扇风速请调至上下限中间值\n设备：[{\"id\":\"dev_367\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_556\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":1},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_367",
+      "action": "speed",
+      "value": 3
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_367\",\"action\":\"speed\",\"value\":3}",
+      "input_tokens": 411,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_367",
+        "action": "speed",
+        "value": 3
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_max_01_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "max",
+    "command": "把书房加湿器湿度设到最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把书房加湿器湿度设到最高\n设备：[{\"id\":\"dev_838\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":50},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"},{\"id\":\"dev_878\",\"room\":\"卧室\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":47},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_838",
+      "action": "humidity",
+      "value": 80
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_838\",\"action\":\"humidity\",\"value\":80}",
+      "input_tokens": 395,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_838",
+        "action": "humidity",
+        "value": 80
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_off_01_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "off",
+    "command": "把餐厅加湿器电源关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅加湿器电源关闭\n设备：[{\"id\":\"dev_166\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":61},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_956\",\"room\":\"客厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":43},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_166",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_166\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 393,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_166",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_min_01_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "min",
+    "command": "把卧室的风扇风速设置成最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室的风扇风速设置成最低\n设备：[{\"id\":\"dev_389\",\"room\":\"卧室\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_845\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_389",
+      "action": "speed",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_389\",\"action\":\"speed\",\"value\":1}",
+      "input_tokens": 409,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_389",
+        "action": "speed",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_min_01_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "min",
+    "command": "把客厅的空调温度设到最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把客厅的空调温度设到最低\n设备：[{\"id\":\"dev_220\",\"room\":\"书房\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":19},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_806\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":23},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_806",
+      "action": "temperature",
+      "value": 16
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_806\",\"action\":\"temperature\",\"value\":16}",
+      "input_tokens": 408,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_806",
+        "action": "temperature",
+        "value": 16
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_mid_00_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "mid",
+    "command": "卧室阅读灯亮度需要调到上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室阅读灯亮度需要调到上下限中间值\n设备：[{\"id\":\"dev_979\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":5},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_538\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":3},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_979",
+      "action": "brightness",
+      "value": 50
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_979\",\"action\":\"brightness\",\"value\":50}",
+      "input_tokens": 384,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.054485299973749,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_979",
+        "action": "brightness",
+        "value": 50
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_max_00_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "max",
+    "command": "卧室空调温度调至最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室空调温度调至最高\n设备：[{\"id\":\"dev_193\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":20},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_620\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":19},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_620",
+      "action": "temperature",
+      "value": 26
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_620\",\"action\":\"temperature\",\"value\":26}",
+      "input_tokens": 406,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_620",
+        "action": "temperature",
+        "value": 26
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_max_01_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "max",
+    "command": "请将书房的阅读灯亮度置于最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将书房的阅读灯亮度置于最高\n设备：[{\"id\":\"dev_159\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":3},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_536\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":7},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_159",
+      "action": "brightness",
+      "value": 100
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_159\",\"action\":\"brightness\",\"value\":100}",
+      "input_tokens": 382,
+      "output_tokens": 20,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_159",
+        "action": "brightness",
+        "value": 100
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_min_01_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "min",
+    "command": "把客厅的空调温度设到最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把客厅的空调温度设到最低\n设备：[{\"id\":\"dev_274\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":20},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"},{\"id\":\"dev_987\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":26},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_274",
+      "action": "temperature",
+      "value": 18
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_274\",\"action\":\"temperature\",\"value\":18}",
+      "input_tokens": 408,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_274",
+        "action": "temperature",
+        "value": 18
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_mid_00_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "mid",
+    "command": "客厅阅读灯亮度需要调到上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅阅读灯亮度需要调到上下限中间值\n设备：[{\"id\":\"dev_904\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":10},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_124\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":4},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_124",
+      "action": "brightness",
+      "value": 5
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_124\",\"action\":\"brightness\",\"value\":5}",
+      "input_tokens": 385,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_124",
+        "action": "brightness",
+        "value": 5
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_mid_00_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "mid",
+    "command": "餐厅加湿器目标湿度请调至上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：餐厅加湿器目标湿度请调至上下限中间值\n设备：[{\"id\":\"dev_154\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":63},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_387\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":41},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_387",
+      "action": "humidity",
+      "value": 55
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_387\",\"action\":\"humidity\",\"value\":55}",
+      "input_tokens": 399,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_387",
+        "action": "humidity",
+        "value": 55
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_fan_off_00_1",
+    "group": "trained_full",
+    "family": "fan",
+    "intent": "off",
+    "command": "书房风扇请关闭电源",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：书房风扇请关闭电源\n设备：[{\"id\":\"dev_219\",\"room\":\"书房\",\"name\":\"风扇\",\"state\":{\"power\":true,\"speed\":2},\"spec\":\"风扇风速档位动作英文名为speed，另设风速档位区间下限1、上限5，共5个档位，取值须为1至5之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至5区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":5}}\"},{\"id\":\"dev_685\",\"room\":\"餐厅\",\"name\":\"风扇\",\"state\":{\"power\":false,\"speed\":3},\"spec\":\"风扇风速档位动作英文名为speed，支持风速档位调节范围下限1、上限3，共3个档位，取值须为1至3之间的整数。设备具备power布尔开关，用于控制通断。风速档位设定须落在1至3区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"speed\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":3}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_219",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_219\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 405,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_219",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_min_00_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "min",
+    "command": "客厅阅读灯亮度需要调到最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅阅读灯亮度需要调到最低\n设备：[{\"id\":\"dev_625\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":8},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_933\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":5},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_625",
+      "action": "brightness",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_625\",\"action\":\"brightness\",\"value\":1}",
+      "input_tokens": 381,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_625",
+        "action": "brightness",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_off_01_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "off",
+    "command": "把卧室加湿器电源关闭",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室加湿器电源关闭\n设备：[{\"id\":\"dev_324\",\"room\":\"卧室\",\"name\":\"加湿器\",\"state\":{\"power\":true,\"humidity\":61},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"},{\"id\":\"dev_489\",\"room\":\"书房\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":41},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_324",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_324\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 393,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.345856299973093,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_324",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_max_00_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "max",
+    "command": "卧室空调温度调至最高",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室空调温度调至最高\n设备：[{\"id\":\"dev_390\",\"room\":\"卧室\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":20},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_709\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_390",
+      "action": "temperature",
+      "value": 30
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_390\",\"action\":\"temperature\",\"value\":30}",
+      "input_tokens": 406,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_390",
+        "action": "temperature",
+        "value": 30
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_mid_01_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "mid",
+    "command": "请将书房的阅读灯亮度置于上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将书房的阅读灯亮度置于上下限中间值\n设备：[{\"id\":\"dev_478\",\"room\":\"书房\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":10},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_936\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":2},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_478",
+      "action": "brightness",
+      "value": 5
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_478\",\"action\":\"brightness\",\"value\":5}",
+      "input_tokens": 386,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_478",
+        "action": "brightness",
+        "value": 5
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_min_01_1",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "min",
+    "command": "请将餐厅的阅读灯亮度置于最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将餐厅的阅读灯亮度置于最低\n设备：[{\"id\":\"dev_382\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":8},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"},{\"id\":\"dev_564\",\"room\":\"客厅\",\"name\":\"阅读灯\",\"state\":{\"power\":true,\"brightness\":6},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_382",
+      "action": "brightness",
+      "value": 1
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_382\",\"action\":\"brightness\",\"value\":1}",
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_382",
+        "action": "brightness",
+        "value": 1
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_mid_01_0",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "mid",
+    "command": "把卧室加湿器湿度设到上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把卧室加湿器湿度设到上下限中间值\n设备：[{\"id\":\"dev_326\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":66},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_316\",\"room\":\"卧室\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":65},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_316",
+      "action": "humidity",
+      "value": 55
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_316\",\"action\":\"humidity\",\"value\":55}",
+      "input_tokens": 398,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_316",
+        "action": "humidity",
+        "value": 55
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_light_mid_01_0",
+    "group": "trained_full",
+    "family": "light",
+    "intent": "mid",
+    "command": "请将卧室的阅读灯亮度置于上下限中间值",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：请将卧室的阅读灯亮度置于上下限中间值\n设备：[{\"id\":\"dev_136\",\"room\":\"卧室\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":6},\"spec\":\"阅读灯亮度动作英文名为brightness，支持亮度调节范围下限1、上限100，数值为整数。设备具备power布尔开关，用于控制通断。亮度设定须落在1至100区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":100}}\"},{\"id\":\"dev_695\",\"room\":\"餐厅\",\"name\":\"阅读灯\",\"state\":{\"power\":false,\"brightness\":1},\"spec\":\"阅读灯亮度动作英文名为brightness，另设精细亮度区间下限1、上限10，数值为整数。设备具备power布尔开关，用于控制通断。精细亮度设定须落在1至10区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"brightness\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":1,\\\"max\\\":10}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_136",
+      "action": "brightness",
+      "value": 50
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_136\",\"action\":\"brightness\",\"value\":50}",
+      "input_tokens": 385,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_136",
+        "action": "brightness",
+        "value": 50
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_humidifier_min_00_1",
+    "group": "trained_full",
+    "family": "humidifier",
+    "intent": "min",
+    "command": "卧室加湿器目标湿度请调至最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：卧室加湿器目标湿度请调至最低\n设备：[{\"id\":\"dev_725\",\"room\":\"卧室\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":63},\"spec\":\"加湿器目标湿度动作英文名为humidity，另设目标湿度区间下限40、上限70，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在40至70区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":40,\\\"max\\\":70}}\"},{\"id\":\"dev_719\",\"room\":\"餐厅\",\"name\":\"加湿器\",\"state\":{\"power\":false,\"humidity\":57},\"spec\":\"加湿器目标湿度动作英文名为humidity，支持目标湿度调节范围下限30、上限80，数值为整数。设备具备power布尔开关，用于控制通断。目标湿度设定须落在30至80区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"humidity\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":30,\\\"max\\\":80}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_725",
+      "action": "humidity",
+      "value": 40
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_725\",\"action\":\"humidity\",\"value\":40}",
+      "input_tokens": 396,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_725",
+        "action": "humidity",
+        "value": 40
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_min_00_0",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "min",
+    "command": "客厅空调温度调至最低",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：客厅空调温度调至最低\n设备：[{\"id\":\"dev_809\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":24},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_515\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":19},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_809",
+      "action": "temperature",
+      "value": 16
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_809\",\"action\":\"temperature\",\"value\":16}",
+      "input_tokens": 406,
+      "output_tokens": 19,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_809",
+        "action": "temperature",
+        "value": 16
+      },
+      "reason": "完全匹配"
+    }
+  },
+  {
+    "id": "validation_climate_off_01_1",
+    "group": "trained_full",
+    "family": "climate",
+    "intent": "off",
+    "command": "把餐厅的空调关掉",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是设备控制解析器。根据需求和设备规格选择一个设备、动作和参数。只输出JSON，字段严格为device、action、value；value为数字或布尔值。最大、最小和中间值必须遵守该设备规格，中间值取上下限平均后向下取整。不重复：同一个结论只说一次。不输出解释、总结或emoji。"
+      },
+      {
+        "role": "user",
+        "content": "需求：把餐厅的空调关掉\n设备：[{\"id\":\"dev_977\",\"room\":\"客厅\",\"name\":\"空调\",\"state\":{\"power\":false,\"temperature\":25},\"spec\":\"空调温度动作英文名为temperature，支持将目标温度设定在16至30之间，上下限均为精确整数值，设定值不得低于16、不得高于30。设备具备power布尔开关，用于控制通断。温度设定须落在16至30区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":16,\\\"max\\\":30}}\"},{\"id\":\"dev_425\",\"room\":\"餐厅\",\"name\":\"空调\",\"state\":{\"power\":true,\"temperature\":26},\"spec\":\"空调温度动作英文名为temperature，另设温度区间下限18、上限26，上下限均为精确整数值，设定值不得低于18、不得高于26。设备具备power布尔开关，用于控制通断。温度设定须落在18至26区间内，超出范围不生效。关闭电源不妨碍更新目标值。规格仅描述固定能力，不涉及型号、房间或当前状态。\\n唯一允许的动作及约束：{\\\"power\\\":\\\"boolean\\\",\\\"temperature\\\":{\\\"type\\\":\\\"integer\\\",\\\"min\\\":18,\\\"max\\\":26}}\"}]"
+      }
+    ],
+    "expected": {
+      "device": "dev_425",
+      "action": "power",
+      "value": false
+    },
+    "generation": {
+      "text": "{\"device\":\"dev_425\",\"action\":\"power\",\"value\":false}",
+      "input_tokens": 406,
+      "output_tokens": 18,
+      "hit_length_cap": false,
+      "resolved_do_sample": false,
+      "batch_seconds": 5.0815474999835715,
+      "batch_size": 8
+    },
+    "evaluation": {
+      "passed": true,
+      "valid_json": true,
+      "valid_fields": true,
+      "parsed": {
+        "device": "dev_425",
+        "action": "power",
+        "value": false
+      },
+      "reason": "完全匹配"
+    }
+  }
+]

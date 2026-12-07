@@ -1,0 +1,154 @@
+{
+  "id": "A023",
+  "command": "我要开始专心工作了，帮我调整一下环境。",
+  "gold_category": "AMBIGUOUS",
+  "strategy": "always_cod",
+  "generation": {
+    "strategy": "always_cod",
+    "category": null,
+    "cod": true,
+    "route_attempts": [],
+    "plan_attempts": [
+      {
+        "text": "Draft: Turn off bedroom light  \nAction: {\"bedroom_light\":{\"status\":\"off\"}}",
+        "meta": {
+          "label": "always_cod_A023_plan1",
+          "seconds": 0.3534,
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 410,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 390
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": "Turn off bedroom light",
+          "draft_words": 4,
+          "action": {
+            "bedroom_light": {
+              "status": "off"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": "Turn off bedroom light",
+      "draft_words": 4,
+      "action": {
+        "bedroom_light": {
+          "status": "off"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 0.3534,
+    "calls": 1,
+    "usage": {
+      "prompt_tokens": 410,
+      "completion_tokens": 19,
+      "total_tokens": 429
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": false,
+    "targets_met": false,
+    "unrelated_changes": {
+      "bedroom_light": {
+        "status": "off"
+      }
+    },
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "actions": {
+        "bedroom_light": {
+          "status": "off"
+        }
+      },
+      "changed": [
+        "bedroom_light"
+      ]
+    }
+  }
+}

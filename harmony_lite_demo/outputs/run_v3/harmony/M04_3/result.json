@@ -1,0 +1,397 @@
+{
+  "id": "M04_3",
+  "episode": "M04",
+  "category": "rule",
+  "mode": "harmony",
+  "event": {
+    "source": "sensor",
+    "text": "客厅检测到运动。",
+    "room": "living",
+    "field": "motion",
+    "value": true,
+    "time": "07:01"
+  },
+  "before": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "07:00"
+    },
+    "memory": {
+      "recent": [
+        {
+          "event": {
+            "source": "user",
+            "text": "以后客厅检测到运动就把客厅灯打开。只登记规则，现在别开灯。"
+          },
+          "reason": "用户明确要求登记规则，且现在不执行开灯操作。",
+          "execution": {
+            "valid": false,
+            "error": "unexpected_commands",
+            "commands": []
+          }
+        },
+        {
+          "event": {
+            "source": "sensor",
+            "text": "客厅没检测到运动，没提供持续时长。",
+            "room": "living",
+            "field": "motion",
+            "value": false,
+            "time": "07:00"
+          },
+          "reason": "消息是闲聊，不涉及操作或传感器上下文。",
+          "execution": {
+            "valid": true,
+            "commands": [],
+            "decision": "ignore"
+          }
+        }
+      ],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "answer": {
+    "trace": {
+      "handler": {
+        "urgency": "normal",
+        "situation": "客厅检测到运动",
+        "request": "客厅检测到运动",
+        "needs_clarification": false
+      },
+      "agent": {
+        "decision": "act",
+        "reason": "客厅检测到运动，需根据规则执行开灯操作。",
+        "preference": null,
+        "rule": {
+          "room": "living",
+          "event_field": "motion",
+          "event_value": true,
+          "target_room": "living",
+          "kind": "light",
+          "field": "power",
+          "value": true
+        },
+        "question": "",
+        "plan": [
+          {
+            "room": "living",
+            "kind": "light",
+            "field": "power",
+            "value": true
+          }
+        ]
+      },
+      "controller": {
+        "commands": [
+          {
+            "device": "living.light",
+            "field": "power",
+            "value": true
+          },
+          {
+            "device": "living.curtain",
+            "field": "position",
+            "value": 0
+          }
+        ]
+      },
+      "binding_postprocess": {
+        "raw_commands": [
+          {
+            "device": "living.light",
+            "field": "power",
+            "value": true
+          },
+          {
+            "device": "living.curtain",
+            "field": "position",
+            "value": 0
+          }
+        ],
+        "compiled_commands": [
+          {
+            "device": "living.light",
+            "field": "power",
+            "value": true
+          }
+        ],
+        "repaired": true
+      }
+    },
+    "output": {
+      "decision": "act",
+      "reason": "客厅检测到运动，需根据规则执行开灯操作。",
+      "preference": null,
+      "rule": {
+        "room": "living",
+        "event_field": "motion",
+        "event_value": true,
+        "target_room": "living",
+        "kind": "light",
+        "field": "power",
+        "value": true
+      },
+      "question": "",
+      "commands": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "value": true
+        }
+      ]
+    },
+    "execution": {
+      "valid": true,
+      "commands": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "value": true
+        }
+      ],
+      "decision": "act"
+    }
+  },
+  "grading": {
+    "passed": true,
+    "reasons": []
+  },
+  "after": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": true,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": true,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "07:01"
+    },
+    "memory": {
+      "recent": [
+        {
+          "event": {
+            "source": "user",
+            "text": "以后客厅检测到运动就把客厅灯打开。只登记规则，现在别开灯。"
+          },
+          "reason": "用户明确要求登记规则，且现在不执行开灯操作。",
+          "execution": {
+            "valid": false,
+            "error": "unexpected_commands",
+            "commands": []
+          }
+        },
+        {
+          "event": {
+            "source": "sensor",
+            "text": "客厅没检测到运动，没提供持续时长。",
+            "room": "living",
+            "field": "motion",
+            "value": false,
+            "time": "07:00"
+          },
+          "reason": "消息是闲聊，不涉及操作或传感器上下文。",
+          "execution": {
+            "valid": true,
+            "commands": [],
+            "decision": "ignore"
+          }
+        },
+        {
+          "event": {
+            "source": "sensor",
+            "text": "客厅检测到运动。",
+            "room": "living",
+            "field": "motion",
+            "value": true,
+            "time": "07:01"
+          },
+          "reason": "客厅检测到运动，需根据规则执行开灯操作。",
+          "execution": {
+            "valid": true,
+            "commands": [
+              {
+                "device": "living.light",
+                "field": "power",
+                "value": true
+              }
+            ],
+            "decision": "act"
+          }
+        }
+      ],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "expected": {
+    "decision": "act",
+    "commands": [
+      {
+        "device": "living.light",
+        "field": "power",
+        "value": true
+      }
+    ]
+  },
+  "seconds": 2.8657
+}

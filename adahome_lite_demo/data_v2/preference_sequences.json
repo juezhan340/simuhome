@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "movie_night_stable",
+    "intent": "movie night",
+    "pattern": "stable",
+    "turns": [
+      {
+        "turn": 1,
+        "day": 1,
+        "command": "电影之夜，把家里调成影院的感觉。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 2,
+        "day": 2,
+        "command": "准备看电影，让环境更有观影氛围。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 3,
+        "day": 3,
+        "command": "营造观影氛围，像在影院一样。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 4,
+        "day": 4,
+        "command": "电影之夜，让家里适合看片。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 5,
+        "day": 5,
+        "command": "准备看电影，把氛围调到观影状态。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 6,
+        "day": 6,
+        "command": "营造观影氛围，让家里有影院感。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 7,
+        "day": 7,
+        "command": "电影之夜，让环境适合看片。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 8,
+        "day": 8,
+        "command": "准备看电影，把家里调成观影模式。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 9,
+        "day": 9,
+        "command": "营造观影氛围，像准备看片一样。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 10,
+        "day": 10,
+        "command": "电影之夜，让家里更有影院气氛。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 11,
+        "day": 11,
+        "command": "准备看电影，让环境贴合观影。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 12,
+        "day": 12,
+        "command": "营造观影氛围，让家里适合电影之夜。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      }
+    ]
+  },
+  {
+    "id": "movie_night_temporary",
+    "intent": "movie night",
+    "pattern": "temporary",
+    "turns": [
+      {
+        "turn": 1,
+        "day": 1,
+        "command": "电影之夜，把家里调成影院的感觉。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 2,
+        "day": 2,
+        "command": "准备看电影，让环境更有观影氛围。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 3,
+        "day": 3,
+        "command": "营造观影氛围，像在影院一样。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 4,
+        "day": 4,
+        "command": "电影之夜，让家里适合看片。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 5,
+        "day": 5,
+        "command": "准备看电影，把氛围调到观影状态。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 6,
+        "day": 6,
+        "command": "营造观影氛围，让家里有影院感。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 7,
+        "day": 7,
+        "command": "电影之夜，让环境适合看片。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 8,
+        "day": 8,
+        "command": "准备看电影，把家里调成观影模式。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 9,
+        "day": 9,
+        "command": "营造观影氛围，像准备看片一样。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 10,
+        "day": 10,
+        "command": "电影之夜，让家里更有影院气氛。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 11,
+        "day": 11,
+        "command": "准备看电影，让环境贴合观影。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 12,
+        "day": 12,
+        "command": "营造观影氛围，让家里适合电影之夜。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      }
+    ]
+  },
+  {
+    "id": "movie_night_shift",
+    "intent": "movie night",
+    "pattern": "shift",
+    "turns": [
+      {
+        "turn": 1,
+        "day": 1,
+        "command": "电影之夜，把家里调成影院的感觉。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 2,
+        "day": 2,
+        "command": "准备看电影，让环境更有观影氛围。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 3,
+        "day": 3,
+        "command": "营造观影氛围，像在影院一样。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 4,
+        "day": 4,
+        "command": "电影之夜，让家里适合看片。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 5,
+        "day": 5,
+        "command": "准备看电影，把氛围调到观影状态。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 6,
+        "day": 6,
+        "command": "营造观影氛围，让家里有影院感。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 7,
+        "day": 7,
+        "command": "电影之夜，让环境适合看片。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 8,
+        "day": 8,
+        "command": "准备看电影，把家里调成观影模式。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 9,
+        "day": 9,
+        "command": "营造观影氛围，像准备看片一样。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 10,
+        "day": 10,
+        "command": "电影之夜，让家里更有影院气氛。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 11,
+        "day": 11,
+        "command": "准备看电影，让环境贴合观影。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 12,
+        "day": 12,
+        "command": "营造观影氛围，让家里适合电影之夜。",
+        "preferred_action": {
+          "living_room_television": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "B"
+      }
+    ]
+  },
+  {
+    "id": "cozy_stable",
+    "intent": "cozy",
+    "pattern": "stable",
+    "turns": [
+      {
+        "turn": 1,
+        "day": 1,
+        "command": "让家里感觉更温馨一些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 2,
+        "day": 2,
+        "command": "营造温馨的家庭氛围",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 3,
+        "day": 3,
+        "command": "把家里调得舒适一点",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 4,
+        "day": 4,
+        "command": "让整个家更舒适些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 5,
+        "day": 5,
+        "command": "家里现在感觉不够温馨",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 6,
+        "day": 6,
+        "command": "让家里更惬意一些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 7,
+        "day": 7,
+        "command": "把氛围调得舒心一点",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 8,
+        "day": 8,
+        "command": "家里需要更温馨的感觉",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 9,
+        "day": 9,
+        "command": "让家里更舒适惬意",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 10,
+        "day": 10,
+        "command": "把家里弄得温馨舒适些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 11,
+        "day": 11,
+        "command": "家里氛围不够舒心",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 12,
+        "day": 12,
+        "command": "让家里更惬意舒适",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      }
+    ]
+  },
+  {
+    "id": "cozy_temporary",
+    "intent": "cozy",
+    "pattern": "temporary",
+    "turns": [
+      {
+        "turn": 1,
+        "day": 1,
+        "command": "让家里感觉更温馨一些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 2,
+        "day": 2,
+        "command": "营造温馨的家庭氛围",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 3,
+        "day": 3,
+        "command": "把家里调得舒适一点",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 4,
+        "day": 4,
+        "command": "让整个家更舒适些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 5,
+        "day": 5,
+        "command": "家里现在感觉不够温馨",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 6,
+        "day": 6,
+        "command": "让家里更惬意一些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 7,
+        "day": 7,
+        "command": "把氛围调得舒心一点",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 8,
+        "day": 8,
+        "command": "家里需要更温馨的感觉",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 9,
+        "day": 9,
+        "command": "让家里更舒适惬意",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 10,
+        "day": 10,
+        "command": "把家里弄得温馨舒适些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 11,
+        "day": 11,
+        "command": "家里氛围不够舒心",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 12,
+        "day": 12,
+        "command": "让家里更惬意舒适",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      }
+    ]
+  },
+  {
+    "id": "cozy_shift",
+    "intent": "cozy",
+    "pattern": "shift",
+    "turns": [
+      {
+        "turn": 1,
+        "day": 1,
+        "command": "让家里感觉更温馨一些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 2,
+        "day": 2,
+        "command": "营造温馨的家庭氛围",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 3,
+        "day": 3,
+        "command": "把家里调得舒适一点",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 4,
+        "day": 4,
+        "command": "让整个家更舒适些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 5,
+        "day": 5,
+        "command": "家里现在感觉不够温馨",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 6,
+        "day": 6,
+        "command": "让家里更惬意一些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "on"
+          }
+        },
+        "preference": "A"
+      },
+      {
+        "turn": 7,
+        "day": 7,
+        "command": "把氛围调得舒心一点",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 8,
+        "day": 8,
+        "command": "家里需要更温馨的感觉",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 9,
+        "day": 9,
+        "command": "让家里更舒适惬意",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 10,
+        "day": 10,
+        "command": "把家里弄得温馨舒适些",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 11,
+        "day": 11,
+        "command": "家里氛围不够舒心",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      },
+      {
+        "turn": 12,
+        "day": 12,
+        "command": "让家里更惬意舒适",
+        "preferred_action": {
+          "living_room_heater": {
+            "status": "on"
+          },
+          "living_room_light": {
+            "status": "off"
+          }
+        },
+        "preference": "B"
+      }
+    ]
+  }
+]

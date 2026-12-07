@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="270" viewBox="0 0 1320 270">
+<rect width="1320" height="270" fill="white"/>
+<rect x="8" y="8" width="410" height="254" rx="18" fill="#eaf2ff"/>
+<text x="213" y="61" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#234c83">输入</text>
+<text x="213" y="118" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#234c83">冻结的题目独立预期</text>
+<text x="213" y="175" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#234c83">⑧执行后实际设备状态</text>
+<path d="M424 135 h24 m-9 -9 l9 9 -9 9" fill="none" stroke="#536980" stroke-width="5"/>
+<rect x="455" y="8" width="410" height="254" rx="18" fill="#e8f6f0"/>
+<text x="660" y="61" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#18563d">⑨ 独立评分程序</text>
+<text x="660" y="118" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#18563d">比较关键结果与副作用</text>
+<path d="M871 135 h24 m-9 -9 l9 9 -9 9" fill="none" stroke="#536980" stroke-width="5"/>
+<rect x="902" y="8" width="410" height="254" rx="18" fill="#fff1dc"/>
+<text x="1107" y="61" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#79501e">输出</text>
+<text x="1107" y="118" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#79501e">任务与分类分开计分</text>
+<text x="1107" y="175" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#79501e">C017亮度37：通过</text>
+<text x="1107" y="232" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="500" fill="#79501e">④类别c对照d：错误</text>
+</svg>

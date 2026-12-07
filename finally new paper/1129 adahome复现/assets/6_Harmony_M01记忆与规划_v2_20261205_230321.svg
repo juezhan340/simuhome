@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1060" viewBox="0 0 1280 1060">
+<title>M01：上一轮保存37，这一轮只说“按我喜欢的亮度”</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1060" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">M01：上一轮保存37，这一轮只说“按我喜欢的亮度”</text>
+<text x="35" y="91" class="note">本图对应记忆准备及①②；全部内容来自run_v4真实轨迹，不重跑模型。</text>
+<rect x="35" y="120" width="1210" height="210" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">前一轮输入：记住我喜欢客厅亮度37，现在别调灯</text>
+<text x="57" y="216" class="body">Agent选择remember，却仍夹带调亮度计划；宿主按决定阻止设备写入。</text>
+<text x="57" y="258" class="body">实际保存preferences：living.brightness=37；灯亮度仍为50。</text>
+<text x="57" y="300" class="body">模型原始计划并不完全正确，此处通过包括宿主通道约束的作用。</text>
+<path d="M320 330V370" class="flow"/>
+<rect x="35" y="385" width="570" height="225" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="432" class="head">① Handler解释当前消息</text>
+<text x="57" y="481" class="body">原句：调到我喜欢的亮度，</text>
+<text x="57" y="523" class="body">只改亮度。</text>
+<text x="57" y="565" class="body">解释：用户要求调整客厅灯亮度。</text>
+<text x="57" y="607" class="body">当前原句未再次提供数字37。</text>
+<rect x="675" y="385" width="570" height="225" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="432" class="head">② Agent读取偏好并规划</text>
+<text x="697" y="481" class="body">decision=act，room=living。</text>
+<text x="697" y="523" class="body">kind=light，field=brightness。</text>
+<text x="697" y="565" class="body">value=37。</text>
+<text x="697" y="607" class="body">计划随后交给③Controller。</text>
+<path d="M605 497H660" class="flow"/>
+<path d="M960 610V650H640V685" class="flow"/>
+<rect x="35" y="700" width="1210" height="190" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="747" class="head">参数37来自外部上下文，不是权重训练或隐藏标准答案</text>
+<text x="57" y="796" class="body">输入包含已存偏好与近期记录；本实现给Handler的记忆范围比论文更宽。</text>
+<text x="57" y="838" class="body">pipeline.solve不接收题目ID和expected；评分材料等执行结束才读取。</text>
+<text x="35" y="970" class="body">这段对话共享状态；每段独立对话重新初始化家庭与记忆，避免跨题串用。</text>
+</svg>

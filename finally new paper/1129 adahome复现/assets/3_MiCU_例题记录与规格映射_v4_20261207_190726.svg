@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1975" viewBox="0 0 1200 1975">
+<title>MiCU正式测试题完整记录与规格映射</title>
+<desc>完整展示本题test.json的所有字段，以及light_0和light_1的全部规格字段和中文description。绿色为模型输入范围，黄色为评分材料。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1200" height="1975" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">⑥正式测试题：完整设备记录、规格与评分依据</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">外围Python程序负责准备输入与评分；本阶段不更新模型参数。</text>
+<rect x="32" y="108" width="1136" height="232" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">A｜从test.json读取测试题（材料⑥）</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">id=test_light_max_00_1；family=light</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">command（用户指令）：客厅的阅读灯，亮度调到最高</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">phrase_template（出题句式）：{room}的阅读灯，亮度调到最高</text>
+<text x="54" y="299" font-size="24" font-weight="400" fill="#24374d">devices包含下方两台设备；出题标签和expected在D区单独保留。</text>
+<rect x="32" y="360" width="556" height="727" rx="14" fill="#ffffff" stroke="#becddd" stroke-width="2"/>
+<text x="54" y="396" font-size="28" font-weight="700" fill="#24374d">B1｜书房设备记录</text>
+<text x="54" y="437" font-size="22" font-weight="400" fill="#24374d">id（设备ID）=dev_624</text>
+<text x="54" y="472" font-size="22" font-weight="400" fill="#24374d">room=书房；name=阅读灯</text>
+<text x="54" y="507" font-size="22" font-weight="400" fill="#24374d">state={&quot;power&quot;:true,&quot;brightness&quot;:1}</text>
+<text x="54" y="542" font-size="22" font-weight="400" fill="#24374d">spec_id（所用规格）=light_0</text>
+<path d="M54 569H566" stroke="#c4d2df" stroke-width="2"/>
+<text x="54" y="603" font-size="26" font-weight="700" fill="#24374d">所查规格：light_0</text>
+<text x="54" y="642" font-size="22" font-weight="400" fill="#24374d">id=light_0；family=light</text>
+<text x="54" y="677" font-size="22" font-weight="400" fill="#24374d">action=brightness</text>
+<text x="54" y="712" font-size="22" font-weight="400" fill="#24374d">low=1；high=100</text>
+<text x="54" y="747" font-size="22" font-weight="400" fill="#24374d">token=&lt;spec_token_1&gt;</text>
+<text x="54" y="790" font-size="24" font-weight="700" fill="#24374d">description（完整内容）</text>
+<text x="54" y="827" font-size="22" font-weight="400" fill="#24374d">阅读灯亮度动作英文名为brightness，支持亮度调节</text>
+<text x="54" y="858" font-size="22" font-weight="400" fill="#24374d">范围下限1、上限100，数值为整数。设备具备</text>
+<text x="54" y="889" font-size="22" font-weight="400" fill="#24374d">power布尔开关，用于控制通断。亮度设定须落在1</text>
+<text x="54" y="920" font-size="22" font-weight="400" fill="#24374d">至100区间内，超出范围不生效。关闭电源不妨碍更</text>
+<text x="54" y="951" font-size="22" font-weight="400" fill="#24374d">新目标值。规格仅描述固定能力，不涉及型号、房间</text>
+<text x="54" y="982" font-size="22" font-weight="400" fill="#24374d">或当前状态。</text>
+<text x="54" y="1013" font-size="22" font-weight="400" fill="#24374d">唯一允许的动作及约束：{&quot;power&quot;:&quot;boolean&quot;,&quot;</text>
+<text x="54" y="1044" font-size="22" font-weight="400" fill="#24374d">brightness&quot;:{&quot;type&quot;:&quot;integer&quot;,&quot;min&quot;:1,&quot;max&quot;:100}}</text>
+<rect x="612" y="360" width="556" height="727" rx="14" fill="#ffffff" stroke="#becddd" stroke-width="2"/>
+<text x="634" y="396" font-size="28" font-weight="700" fill="#24374d">B2｜客厅设备记录</text>
+<text x="634" y="437" font-size="22" font-weight="400" fill="#24374d">id（设备ID）=dev_905</text>
+<text x="634" y="472" font-size="22" font-weight="400" fill="#24374d">room=客厅；name=阅读灯</text>
+<text x="634" y="507" font-size="22" font-weight="400" fill="#24374d">state={&quot;power&quot;:false,&quot;brightness&quot;:6}</text>
+<text x="634" y="542" font-size="22" font-weight="400" fill="#24374d">spec_id（所用规格）=light_1</text>
+<path d="M634 569H1146" stroke="#c4d2df" stroke-width="2"/>
+<text x="634" y="603" font-size="26" font-weight="700" fill="#24374d">所查规格：light_1</text>
+<text x="634" y="642" font-size="22" font-weight="400" fill="#24374d">id=light_1；family=light</text>
+<text x="634" y="677" font-size="22" font-weight="400" fill="#24374d">action=brightness</text>
+<text x="634" y="712" font-size="22" font-weight="400" fill="#24374d">low=1；high=10</text>
+<text x="634" y="747" font-size="22" font-weight="400" fill="#24374d">token=&lt;spec_token_7&gt;</text>
+<text x="634" y="790" font-size="24" font-weight="700" fill="#24374d">description（完整内容）</text>
+<text x="634" y="827" font-size="22" font-weight="400" fill="#24374d">阅读灯亮度动作英文名为brightness，另设精细亮度</text>
+<text x="634" y="858" font-size="22" font-weight="400" fill="#24374d">区间下限1、上限10，数值为整数。设备具备power</text>
+<text x="634" y="889" font-size="22" font-weight="400" fill="#24374d">布尔开关，用于控制通断。精细亮度设定须落在1至</text>
+<text x="634" y="920" font-size="22" font-weight="400" fill="#24374d">10区间内，超出范围不生效。关闭电源不妨碍更新目</text>
+<text x="634" y="951" font-size="22" font-weight="400" fill="#24374d">标值。规格仅描述固定能力，不涉及型号、房间或当</text>
+<text x="634" y="982" font-size="22" font-weight="400" fill="#24374d">前状态。</text>
+<text x="634" y="1013" font-size="22" font-weight="400" fill="#24374d">唯一允许的动作及约束：{&quot;power&quot;:&quot;boolean&quot;,&quot;</text>
+<text x="634" y="1044" font-size="22" font-weight="400" fill="#24374d">brightness&quot;:{&quot;type&quot;:&quot;integer&quot;,&quot;min&quot;:1,&quot;max&quot;:10}}</text>
+<path d="M310 1087V1105H600M890 1087V1105H600V1127" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="1133" width="1136" height="303" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="1169" font-size="28" font-weight="700" fill="#24374d">C｜外围程序按spec_id查规格，再组装模型请求</text>
+<text x="54" y="1210" font-size="24" font-weight="400" fill="#24374d">两种输入都保留：command，以及每台设备的id、room、name、state。</text>
+<text x="54" y="1248" font-size="24" font-weight="400" fill="#24374d">dev_624登记使用light_0：完整输入填该规格的description；压缩输入填&lt;spec_token_1&gt;。</text>
+<text x="54" y="1286" font-size="24" font-weight="400" fill="#24374d">dev_905登记使用light_1：完整输入填该规格的description；压缩输入填&lt;spec_token_7&gt;。</text>
+<text x="54" y="1324" font-size="24" font-weight="400" fill="#24374d">模型请求中的字段名为spec；内部spec_id不直接发送。设备ID不压缩，只有规格说明被替换。</text>
+<text x="54" y="1362" font-size="24" font-weight="400" fill="#24374d">本图展示user材料的组装。system另行规定只输出device、action、value三个JSON字段及数值约束</text>
+<text x="54" y="1395" font-size="24" font-weight="400" fill="#24374d">。</text>
+<rect x="32" y="1456" width="1136" height="440" rx="14" fill="#fff3df" stroke="#dfc28f" stroke-width="2"/>
+<text x="54" y="1492" font-size="28" font-weight="700" fill="#24374d">D｜出题记录与独立预期：仅供程序保留，不发给模型</text>
+<text x="54" y="1533" font-size="24" font-weight="400" fill="#24374d">target_room（目标房间）=客厅；intent=max（最大值）。</text>
+<text x="54" y="1571" font-size="24" font-weight="400" fill="#24374d">A区的phrase_template也只用于保留出题信息，不额外发送；客厅仍会出现在用户指令和设备房间里</text>
+<text x="54" y="1604" font-size="24" font-weight="400" fill="#24374d">。</text>
+<text x="54" y="1642" font-size="24" font-weight="400" fill="#24374d">预先确定答案：target_room=客厅→dev_905→spec_id=light_1→high=10；intent=max，因此目</text>
+<text x="54" y="1675" font-size="24" font-weight="400" fill="#24374d">标值取10。</text>
+<text x="54" y="1713" font-size="24" font-weight="400" fill="#24374d">expected（题目独立预期，完整标准答案）：</text>
+<text x="54" y="1746" font-size="24" font-weight="400" fill="#24374d">{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="54" y="1784" font-size="24" font-weight="400" fill="#24374d">expected在出题时已经冻结。Qwen独立回答后，程序检查JSON与字段，再比较设备、动作、参数值</text>
+<text x="54" y="1817" font-size="24" font-weight="400" fill="#24374d">及类型。</text>
+<text x="54" y="1855" font-size="24" font-weight="400" fill="#24374d">评分结果不回传让模型重答。本例没有接入HA执行，因此该答案不表示灯的实际状态已经改变。</text>
+<text x="32" y="1932" font-size="22" font-weight="400" fill="#24374d">电源契约：关机也允许设置目标亮度；设置数值不自动改变power。</text>
+</g></svg>

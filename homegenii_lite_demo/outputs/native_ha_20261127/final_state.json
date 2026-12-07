@@ -1,0 +1,44 @@
+{
+  "time": "2026-11-27 23:04",
+  "python_script_loaded": true,
+  "service_registered": true,
+  "devices": {
+    "switch.simuhome_living_room_tv": {
+      "ha": "on",
+      "simuhome": true
+    },
+    "switch.simuhome_living_room_main_light": {
+      "ha": "on",
+      "simuhome": true
+    },
+    "switch.simuhome_living_room_side_light": {
+      "ha": "on",
+      "simuhome": true
+    },
+    "switch.simuhome_living_room_purifier": {
+      "ha": "on",
+      "simuhome": true
+    }
+  },
+  "pm10": "25",
+  "automations": {
+    "automation.simuhome_ke_ting_pm10chao_biao_zi_dong_kai_qi_jing_hua_qi": {
+      "state": "on",
+      "id": "simuhome_demo_pm10_purifier_20261126"
+    },
+    "automation.ye_jian_ke_ting_she_bei_yu_kong_qi_jing_hua_kong_zhi": {
+      "state": "off",
+      "id": "homegenii_native_night_v1"
+    }
+  },
+  "config_check": {
+    "result": "valid",
+    "errors": null,
+    "warnings": null
+  },
+  "installed_script_matches_export": true,
+  "credential_scan": {
+    "matches": 0,
+    "files": []
+  }
+}

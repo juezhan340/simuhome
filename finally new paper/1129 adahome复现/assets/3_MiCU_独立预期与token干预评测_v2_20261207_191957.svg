@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="996" viewBox="0 0 1600 996">
+<title>MiCU材料编号与执行流程对齐图</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="996" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">评测：用材料⑥的独立预期比较模型回答</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">沿用0.3的D区记录；流程S08—S10不训练模型，也不把标准答案反馈给模型重答。</text>
+<rect x="32" y="108" width="756" height="257" rx="14" fill="#eaf1ff" stroke="#becddd" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">S08｜读取⑥测试题保存的expected</text>
+<text x="54" y="186" font-size="22" font-weight="400" fill="#24374d">本题：test_light_max_00_1。</text>
+<text x="54" y="222" font-size="22" font-weight="400" fill="#24374d">题目独立预期：{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="54" y="253" font-size="22" font-weight="400" fill="#24374d">。</text>
+<text x="54" y="289" font-size="22" font-weight="400" fill="#24374d">来源：target_room=客厅→dev_905→light_1上限10；intent=max。</text>
+<text x="54" y="325" font-size="22" font-weight="400" fill="#24374d">expected在S01出题时已冻结，只供评分。</text>
+<rect x="812" y="108" width="756" height="257" rx="14" fill="#e7f4ed" stroke="#becddd" stroke-width="2"/>
+<text x="834" y="144" font-size="28" font-weight="700" fill="#24374d">S07结果｜读取模型实际生成的回答</text>
+<text x="834" y="186" font-size="22" font-weight="400" fill="#24374d">{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="834" y="222" font-size="22" font-weight="400" fill="#24374d">训练后／完整输入、训练后／压缩输入均返回这份动作JSON。</text>
+<text x="834" y="258" font-size="22" font-weight="400" fill="#24374d">这是模型回答，不表示HA设备状态已改变。</text>
+<path d="M800 365V395" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="401" width="1536" height="194" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="437" font-size="28" font-weight="700" fill="#24374d">S09｜外围Python程序严格比较：格式、字段、参数类型和值</text>
+<text x="54" y="478" font-size="24" font-weight="400" fill="#24374d">先检查JSON与device、action、value字段，再与expected逐项比较：dev_905、brightness、整数10。</text>
+<text x="54" y="516" font-size="24" font-weight="400" fill="#24374d">相同材料⑥的128题：训练后完整输入128/128；训练后压缩输入128/128。</text>
+<text x="54" y="554" font-size="24" font-weight="400" fill="#24374d">每题每组只答一次，不将正确答案反馈模型修正；⑤验证材料不混入这128题。</text>
+<path d="M800 595V625" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="631" width="1536" height="341" rx="14" fill="#eeedfb" stroke="#c7c1df" stroke-width="2"/>
+<text x="54" y="667" font-size="28" font-weight="700" fill="#24374d">S10｜交换规格token：同步按修改后的规格重算独立预期</text>
+<text x="54" y="708" font-size="24" font-weight="400" fill="#24374d">保持同一需求、dev_905及当前状态，仅将客厅设备的spec从&lt;spec_token_7&gt;换成&lt;spec_token_1&gt;。</text>
+<text x="54" y="746" font-size="24" font-weight="400" fill="#24374d">这相当于让该设备使用材料①中的light_0能力（亮度上限100），身份仍是客厅dev_905。</text>
+<text x="54" y="784" font-size="24" font-weight="400" fill="#24374d">交换后的独立预期：{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:100}；模型实际回答：{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,</text>
+<text x="54" y="817" font-size="24" font-weight="400" fill="#24374d">&quot;value&quot;:100}。</text>
+<text x="54" y="855" font-size="24" font-weight="400" fill="#24374d">128题按交换后的预期评分：128/128；其中72题应改变参数，72题全部跟随正确。</text>
+<text x="54" y="893" font-size="24" font-weight="400" fill="#24374d">与原答案仍匹配56/128，因这56题答案本来不变；移除规格组为94/128，仅作辅助证据。</text>
+<text x="54" y="931" font-size="24" font-weight="400" fill="#24374d">结论范围：材料①的8种已知规格、4种明确意图；未验证未知规格或真实设备执行。</text>
+</g></svg>

@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-29 21:52",
+  "single_instances": 270,
+  "preference_instances": 216,
+  "all_single_replays_match": true,
+  "frozen_data_unchanged": true,
+  "feedback_written_after_prediction": true,
+  "local_raw_calls": 818,
+  "http_errors": 0,
+  "length_limited": 0,
+  "missing_json_companions": []
+}

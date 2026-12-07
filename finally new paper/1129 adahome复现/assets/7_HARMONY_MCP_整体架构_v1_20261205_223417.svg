@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<title>论文架构：①—⑥把输入接到设备，再返回状态</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#17324a}.title{font-size:39px;font-weight:700}.head{font-size:32px;font-weight:700}.body{font-size:31px}.note{font-size:29px;fill:#584d82}.flow{stroke:#6386a6;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#6386a6"/></marker></defs>
+<rect width="1200" height="700" fill="#f1f5f9"/>
+<text x="24" y="50" class="title">论文架构：①—⑥把输入接到设备，再返回状态</text>
+<rect x="20" y="90" width="350" height="210" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="38" y="136" class="head">①输入与上下文</text>
+<text x="38" y="188" class="body">文字／图像／语音</text>
+<text x="38" y="232" class="body">环境状态与偏好</text>
+<rect x="425" y="90" width="350" height="210" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="443" y="136" class="head">②MLLM-C理解</text>
+<text x="443" y="188" class="body">解释用户意图</text>
+<text x="443" y="232" class="body">形成待处理子任务</text>
+<rect x="830" y="90" width="350" height="210" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="848" y="136" class="head">③总控OA</text>
+<text x="848" y="188" class="body">分派领域角色</text>
+<text x="848" y="232" class="body">协调任务与澄清</text>
+<rect x="20" y="390" width="350" height="210" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="38" y="436" class="head">④领域Agent</text>
+<text x="38" y="488" class="body">环境／娱乐／安全等</text>
+<text x="38" y="532" class="body">各自查询与执行</text>
+<rect x="425" y="390" width="350" height="210" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="443" y="436" class="head">⑤MCP工具层</text>
+<text x="443" y="488" class="body">统一工具调用</text>
+<text x="443" y="532" class="body">适配设备API</text>
+<rect x="830" y="390" width="350" height="210" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="848" y="436" class="head">⑥模拟设备与回执</text>
+<text x="848" y="488" class="body">维护设备状态</text>
+<text x="848" y="532" class="body">返回执行与查询结果</text>
+<path d="M380 194H412" class="flow"/>
+<path d="M785 194H817" class="flow"/>
+<path d="M380 494H412" class="flow"/>
+<path d="M785 494H817" class="flow"/>
+<path d="M1005 300V345H195V377" class="flow"/>
+<text x="430" y="336" class="note">③将任务交给④的领域角色</text>
+<text x="24" y="646" class="body">⑥执行回执 → ②汇总答复；需要继续处理时交③协调。</text>
+<text x="24" y="686" class="note">依据论文§III、图1—4；实验设备均为Python模拟服务器。</text>
+</svg>

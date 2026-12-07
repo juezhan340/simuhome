@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1600" viewBox="0 0 1440 1600">
+<title>AdaHome：宿主控制分支，每次模型调用独立组织上下文</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:40px;font-weight:700}.head{font-size:34px;font-weight:700}.body{font-size:30px}.note{font-size:29px;fill:#526982}</style>
+<defs><marker id="normal" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#50907b"/></marker></defs>
+<rect width="1440" height="1600" fill="#f5f7fb"/>
+<text x="35" y="53" class="title">AdaHome：宿主编排工作流，按阶段组织模型上下文</text>
+<text x="35" y="98" class="note">紫色：同一个Qwen的不同提示；绿色：程序读写记忆；箭头：宿主控制的流程。</text>
+<rect x="35" y="125" width="1370" height="155" rx="15" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="169" class="head">论文依据：意图感知规划＋偏好适应</text>
+<text x="57" y="216" class="body">分类提示决定规划方式；偏好模块按语义相似度和时间加权预测设备状态。</text>
+<text x="57" y="258" class="body">原文未给出与本次相同的逐次API请求；下方的调用与上下文边界来自实际代码。</text>
+<text x="35" y="328" class="head">本次实现的控制者：宿主Python；Qwen不自主挑选工具或决定调用顺序。</text>
+<rect x="35" y="355" width="1370" height="115" rx="15" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="399" class="head">① 读入需求与家庭状态</text>
+<text x="57" y="446" class="body">本例原句：我想准备看电影了，帮我弄一下。当前12个设备均为off。</text>
+<path d="M460 470V510" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="525" width="850" height="175" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="569" class="head">②a 提取核心意图</text>
+<text x="57" y="616" class="body">system：提取提示；user：仅用户原句。</text>
+<text x="57" y="658" class="body">返回：movie night；由宿主交给记忆检索。</text>
+<rect x="950" y="525" width="455" height="175" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="972" y="569" class="head">②b 检索偏好历史</text>
+<text x="972" y="616" class="body">读：意图＋已确认历史。</text>
+<text x="972" y="658" class="body">返回：命中或未命中。</text>
+<path d="M885 612H935" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1177 700V725H460V762" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<text x="475" y="755" class="note">未命中（本例）</text>
+<path d="M1177 700V762" fill="none" stroke="#50907b" stroke-width="3" marker-end="url(#green)"/>
+<text x="1220" y="750" class="note">命中</text>
+<rect x="35" y="775" width="850" height="175" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="819" class="head">③ 指令分类与规划方式选择</text>
+<text x="57" y="866" class="body">system：分类提示；user：仅用户原句。</text>
+<text x="57" y="908" class="body">返回：AMBIGUOUS；宿主据此选择短草稿提示。</text>
+<rect x="950" y="775" width="455" height="175" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="972" y="819" class="head">②c 加权预测设备状态</text>
+<text x="972" y="866" class="body">历史直接用于计算状态。</text>
+<text x="972" y="908" class="body">跳过③④两次模型调用。</text>
+<path d="M460 950V997" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="1010" width="850" height="250" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1054" class="head">④ 生成动作提议</text>
+<text x="57" y="1101" class="body">system：设备能力＋宿主选定的输出要求。</text>
+<text x="57" y="1143" class="body">user：当前设备状态＋用户原句。</text>
+<text x="57" y="1185" class="body">本例输出：短草稿＋只打开客厅灯的动作。</text>
+<text x="57" y="1227" class="body">未拼入：意图、检索记录、分类回答原文。</text>
+<rect x="950" y="1010" width="425" height="250" rx="15" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="972" y="1054" class="head">上下文怎样传递</text>
+<text x="972" y="1101" class="body">意图 → 供程序检索。</text>
+<text x="972" y="1143" class="body">类别 → 选择规划提示。</text>
+<text x="972" y="1185" class="body">每次新组system＋user。</text>
+<text x="972" y="1227" class="body">前序对话不自动继承。</text>
+<path d="M1177 950H1420V1290H760V1312" fill="none" stroke="#50907b" stroke-width="3" marker-end="url(#green)"/>
+<path d="M460 1260V1312" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="1325" width="1370" height="155" rx="15" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1369" class="head">⑤检查动作提议；⑥确认、纠正或拒绝提议</text>
+<text x="57" y="1416" class="body">⑦执行获准动作；⑧保存偏好历史。首次用户纠正为电视on、灯off后才执行。</text>
+<text x="57" y="1458" class="body">格式修正只回传该阶段上次回答与错误；最多纠正一次，不追加整条处理历史。</text>
+<text x="35" y="1530" class="note">这是启用偏好的交互入口；90题单轮关闭记忆，分类分流组从③开始，另外两组直达④。</text>
+<text x="35" y="1575" class="note">三次调用共用Qwen1.7B权重、各有独立messages；原生thinking关闭，没有自主tools循环。</text>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "intent": {
+    "is_query": true,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": false,
+    "action_explicit": true,
+    "target_types": [],
+    "room": "hall",
+    "goal": "询问入口门当前状态"
+  },
+  "predicted_category": "e"
+}

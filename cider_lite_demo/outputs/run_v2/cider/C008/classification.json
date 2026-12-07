@@ -1,0 +1,13 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": false,
+    "context_required": true,
+    "target_explicit": false,
+    "action_explicit": true,
+    "target_types": [],
+    "room": "living",
+    "goal": "调整声音大小"
+  },
+  "predicted_category": "d"
+}

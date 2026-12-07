@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1330" viewBox="0 0 1280 1330">
+<title>整体架构：模型理解需求，领域Agent通过MCP操作设备</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1330" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">整体架构：模型理解需求，领域Agent通过MCP操作设备</text>
+<text x="35" y="91" class="note">①输入 → ②理解 → ③分派 → ④领域处理 → ⑤工具调用 → ⑥设备与回执</text>
+<rect x="35" y="120" width="1210" height="155" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">① 输入与上下文：用户表达和家庭现场资料</text>
+<text x="57" y="219" class="body">文字、语音、图像，以及设备目录、传感器状态、用户偏好和交互历史。</text>
+<text x="57" y="262" class="body">资料来自用户或设备接口；论文未公开完整的图像、音频评测素材。</text>
+<path d="M330 275V322" class="flow"/>
+<rect x="35" y="335" width="570" height="205" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="382" class="head">② MLLM-C：解释需求</text>
+<text x="57" y="434" class="body">结合上下文识别意图与目标。</text>
+<text x="57" y="477" class="body">形成子任务，保留缺失信息。</text>
+<text x="57" y="520" class="body">需要澄清时继续向用户询问。</text>
+<rect x="675" y="335" width="570" height="205" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="382" class="head">③ OA总控：分派与协调</text>
+<text x="697" y="434" class="body">将子任务交给适合的领域角色。</text>
+<text x="697" y="477" class="body">维护待办，协调依赖与任务切换。</text>
+<text x="697" y="520" class="body">②③是职责区分，非模型数量。</text>
+<path d="M605 438H660" class="flow"/>
+<path d="M960 540V560H20V615H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<text x="35" y="600" class="head">④ 领域Agent：按照任务分工；资源与维护作为辅助功能</text>
+<path d="M640 615H178V635" class="flow"/>
+<path d="M640 615H486V635" class="flow"/>
+<path d="M640 615H794V635" class="flow"/>
+<path d="M640 615H1102V635" class="flow"/>
+<rect x="35" y="650" width="286" height="185" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="697" class="head">CAA 环境</text>
+<text x="57" y="749" class="body">灯光、温度、窗帘</text>
+<text x="57" y="792" class="body">形成环境操作请求</text>
+<rect x="343" y="650" width="286" height="185" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="365" y="697" class="head">SSA 安全</text>
+<text x="365" y="749" class="body">门状态、监控等</text>
+<text x="365" y="792" class="body">安全查询或动作</text>
+<rect x="651" y="650" width="286" height="185" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="673" y="697" class="head">KCA 厨房</text>
+<text x="673" y="749" class="body">库存、菜谱、烹饪</text>
+<text x="673" y="792" class="body">形成厨房任务请求</text>
+<rect x="959" y="650" width="286" height="185" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="981" y="697" class="head">EWA 娱乐</text>
+<text x="981" y="749" class="body">电视、媒体等</text>
+<text x="981" y="792" class="body">形成媒体控制请求</text>
+<path d="M178 835V865H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M486 835V865H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M794 835V865H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M1102 835V865H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M640 865V898" class="flow"/>
+<rect x="35" y="910" width="1210" height="155" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="957" class="head">⑤ MCP工具层：领域Agent发请求，服务端适配设备能力</text>
+<text x="57" y="1009" class="body">统一提供工具发现、状态查询、动作调用和事件订阅，转接具体设备API。</text>
+<text x="57" y="1052" class="body">MCP负责工具交互；需求理解和任务规划仍在②③④中完成。</text>
+<path d="M640 1065V1105" class="flow"/>
+<rect x="35" y="1120" width="1210" height="155" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1167" class="head">⑥ 模拟设备执行、维护状态，并返回查询结果或执行回执</text>
+<text x="57" y="1219" class="body">结果回到②汇总成用户反馈；若仍有待办，由③继续协调。</text>
+<text x="57" y="1262" class="body">论文实际评测采用5个Python设备服务器；架构图不代表物理设备已部署。</text>
+<text x="35" y="1315" class="note">架构依据原文§III及图1—4；①—⑥沿用于后面的同一个电影夜例子。</text>
+</svg>

@@ -1,0 +1,186 @@
+{
+  "id": "I007",
+  "command": "困得眼睛都睁不开了，真想喝杯咖啡提提神。",
+  "gold_category": "INDIRECT",
+  "strategy": "adaptive",
+  "generation": {
+    "strategy": "adaptive",
+    "category": "AMBIGUOUS",
+    "cod": true,
+    "route_attempts": [
+      {
+        "text": "{\"category\":\"AMBIGUOUS\"}",
+        "meta": {
+          "label": "adaptive_I007_classify1",
+          "seconds": 0.3162,
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 155,
+            "total_tokens": 164,
+            "prompt_tokens_details": {
+              "cached_tokens": 129
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "category": "AMBIGUOUS"
+      }
+    ],
+    "plan_attempts": [
+      {
+        "text": "Draft: {\"coffee_maker\": {\"status\": \"on\"}}",
+        "meta": {
+          "label": "adaptive_I007_plan1",
+          "seconds": 0.455,
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 416,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 390
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "必须使用Draft:短草稿 换行 Action:JSON格式"
+      },
+      {
+        "text": "Draft: {\"coffee_maker\": {\"status\": \"on\"}}  \nAction: {\"coffee_maker\": {\"status\": \"on\"}}",
+        "meta": {
+          "label": "adaptive_I007_plan2",
+          "seconds": 0.6902,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 465,
+            "total_tokens": 491,
+            "prompt_tokens_details": {
+              "cached_tokens": 412
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": "{\"coffee_maker\": {\"status\": \"on\"}}",
+          "draft_words": 4,
+          "action": {
+            "coffee_maker": {
+              "status": "on"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": "{\"coffee_maker\": {\"status\": \"on\"}}",
+      "draft_words": 4,
+      "action": {
+        "coffee_maker": {
+          "status": "on"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 1.4614,
+    "calls": 3,
+    "usage": {
+      "prompt_tokens": 1036,
+      "completion_tokens": 48,
+      "total_tokens": 1084
+    }
+  },
+  "confirmation": {
+    "required": true,
+    "decision": "scripted_approve_for_execution_observation"
+  },
+  "evaluation": {
+    "passed": true,
+    "targets_met": true,
+    "unrelated_changes": {},
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "on"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "actions": {
+        "coffee_maker": {
+          "status": "on"
+        }
+      },
+      "changed": [
+        "coffee_maker"
+      ]
+    }
+  }
+}

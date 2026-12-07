@@ -1,0 +1,424 @@
+{
+  "time": "2026-12-05 22:27",
+  "source": "D:\\D_coderesource\\simuhome\\finally new paper\\1130 MiCU token压缩验证",
+  "destination": "D:\\D_coderesource\\simuhome\\finally new paper\\1129 adahome复现",
+  "archive": "D:\\D_coderesource\\simuhome\\harmony_lite_demo\\outputs\\merge_backup_1130_harmony",
+  "transferred": [
+    {
+      "source_relative": "1_Harmony_arXiv-2410.14252v2_EN.pdf",
+      "target_relative": "6_Harmony_arXiv-2410.14252v2_EN.pdf",
+      "sha256": "6C33A05ED7018DEC447EF0D126DE5F9BD14445AADD9D0DDACDA24AEA0B09D8A4"
+    },
+    {
+      "source_relative": "1_Harmony_arXiv-2410.14252v2_EN.txt",
+      "target_relative": "6_Harmony_arXiv-2410.14252v2_EN.txt",
+      "sha256": "CFA240AC9489ECAA11B3B0136ACEDC4FA8DF9F050DF6B0EA2666E8137EAA3041"
+    },
+    {
+      "source_relative": "1_材料索引.md",
+      "target_relative": "6_Harmony_材料索引.md",
+      "sha256": "939F489916997F018ED8DA0C17D5BD839D90EA325606D5C641AD2C66ED672109"
+    },
+    {
+      "source_relative": "2_文件说明.md",
+      "target_relative": "6_Harmony_原文与版本说明.md",
+      "sha256": "172888E8602BA3C87480A5A65FBE1D89F2337784C3E12543594E0E7362F41C86"
+    },
+    {
+      "source_relative": "3_Harmony_本地Qwen17B简版复现.md",
+      "target_relative": "6_Harmony_本地Qwen17B简版复现.md",
+      "sha256": "4C29C87B49B10DBFDE2EFADEF27703F0F25EC339F6E3B808CAFD571E3EC5D356"
+    },
+    {
+      "source_relative": "4_HARMONY_MCP_IEEE-Access-2026_EN.pdf",
+      "target_relative": "7_HARMONY_MCP_IEEE-Access-2026_EN.pdf",
+      "sha256": "DF9FDE94F8B8B09D95876814956C8EB0C04E54D69756EF40A3EE4E78D2AC3035"
+    },
+    {
+      "source_relative": "4_HARMONY_MCP_IEEE-Access-2026_EN.txt",
+      "target_relative": "7_HARMONY_MCP_IEEE-Access-2026_EN.txt",
+      "sha256": "956E56C15BC7E119CB3E8F49A2306B926806B2A7424E4FCF1AFC796426947FE4"
+    },
+    {
+      "source_relative": "4_HARMONY_MCP_论文说明.md",
+      "target_relative": "7_HARMONY_MCP_论文说明.md",
+      "sha256": "88D3F38DF64E8695360E40401A90E73A3D2FF4E704ED00AF9F8950CC7683CB77"
+    },
+    {
+      "source_relative": "assets\\3_配图清单_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_配图清单_20261205_214352.中文.md",
+      "sha256": "34C483AD0CBCD62862947F2131122624574A36C8D2E963C76B67EC5F064EB473"
+    },
+    {
+      "source_relative": "assets\\3_配图清单_20261205_214352.json",
+      "target_relative": "assets\\6_Harmony_配图清单_20261205_214352.json",
+      "sha256": "6A69C2E0B395865B8F2903B2829D868BA05BE156BF6029281F3D0BBEBB83786C"
+    },
+    {
+      "source_relative": "assets\\3_配图清单_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_配图清单_20261205_214729.中文.md",
+      "sha256": "BB639F848BF1D516EC5603B2165B6C2345C41E269C5DF490E47789080651038B"
+    },
+    {
+      "source_relative": "assets\\3_配图清单_20261205_214729.json",
+      "target_relative": "assets\\6_Harmony_配图清单_20261205_214729.json",
+      "sha256": "40EECEA85BF69621815367DBED764F3C83A72DA509E8723615606251442AC35A"
+    },
+    {
+      "source_relative": "assets\\3_配图清单_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_配图清单_20261205_214841.中文.md",
+      "sha256": "DD2A7676A7C34852777B0927111A102C321A3CDCD325561AEA641DC9B125DC87"
+    },
+    {
+      "source_relative": "assets\\3_配图清单_20261205_214841.json",
+      "target_relative": "assets\\6_Harmony_配图清单_20261205_214841.json",
+      "sha256": "F1C10E32FC336B7EC27A9D04F3AB5DC5D249416E63E69B85F621ECD52AF3FACA"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214352_preview.png",
+      "sha256": "A440F46A5C984E666E78249BCF60ADFE9DFE3FE0B127EC8D458E99D9F258CD11"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214352.中文.md",
+      "sha256": "6194BAC8C4D1D54124BFB1A22DD14625FD529AA5371F273AC9AEC1EE5DFE4B90"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214352.svg",
+      "sha256": "1622C5F744CBDB2189F878D83FF4ABB413D008C76F10F9198F1EF0C3BCC547A0"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214729_preview.png",
+      "sha256": "515999EFA2C1113D2B545CB72DBD09B8C20E6C4C2DFD41197FA08D17542F425D"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214729.中文.md",
+      "sha256": "E0476A21FBB1CE65907276CC6022F673C09C732268BC3C6A1EE832BF6C48C6B1"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214729.svg",
+      "sha256": "89D50A31BE8F7265D3D5DECD1F79965B70A0B2B6DCDAC3452913F589DAC7A711"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214841_preview.png",
+      "sha256": "515999EFA2C1113D2B545CB72DBD09B8C20E6C4C2DFD41197FA08D17542F425D"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214841.中文.md",
+      "sha256": "B245E63DFCA6BC9642991CD0C147FBF4EB5FCDCDACA35984D2D467A50C17B814"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_④⑤独立验收_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_④⑤独立验收_v1_20261205_214841.svg",
+      "sha256": "89D50A31BE8F7265D3D5DECD1F79965B70A0B2B6DCDAC3452913F589DAC7A711"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214352_preview.png",
+      "sha256": "E6B4C974D7F4055D8D2281E1A500E9A9F39DED6CA5B5B2E735837920892DE01C"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214352.中文.md",
+      "sha256": "07808F08C57A331752A3504786A051FE2A47DBACDE9F2D63EF3421EB2B95E90B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214352.svg",
+      "sha256": "DE506FD23E521989A2F10C826AEBA6D045287D067B9C302053E95AA0010A8826"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214729_preview.png",
+      "sha256": "3F28CC339524E0D0A7E08AAB677E65F222E8AC85AFF6D66CD4B9C9F55A29C28D"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214729.中文.md",
+      "sha256": "E6DD0DA1507164CD7C50A9762BBF4855740A725EC08F972F4F09C869F0710417"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214729.svg",
+      "sha256": "EA6AB6B7C7588359D5947E93705A5E67D9402CD9B115A82F25250BAB40F39F9F"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214841_preview.png",
+      "sha256": "3F28CC339524E0D0A7E08AAB677E65F222E8AC85AFF6D66CD4B9C9F55A29C28D"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214841.中文.md",
+      "sha256": "4B7669AE9ECDDCB5D79FCCEAEAD3C0593F9FA5EB3F0CC65D6773E5464EBD44E4"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文①消息理解_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_论文①消息理解_v1_20261205_214841.svg",
+      "sha256": "EA6AB6B7C7588359D5947E93705A5E67D9402CD9B115A82F25250BAB40F39F9F"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214352_preview.png",
+      "sha256": "F182FFA12D7BFF387BB48BD0B21CF332B271EB87167F173FEEFD5FF4DB6390AD"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214352.中文.md",
+      "sha256": "FF199D1037E151F0514AA0B18C5EE60308E4E70637C31BC27D392D7422FEDA39"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214352.svg",
+      "sha256": "E2C7AD3E0C1C79E91B78653120D461B55C42B1A474E7D03B7B35B31CBDB09449"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214729_preview.png",
+      "sha256": "914B6822D7A67321278F69A8114B4C0CA31972109EBA77B4F8690525D314E95A"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214729.中文.md",
+      "sha256": "063B1900B97D399F525BCB2A5892E12B261CB81D47EAA17C2022965E4080D01C"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214729.svg",
+      "sha256": "6A74E128E5CAA5F8FADA8981E3F49BFCD0D04F2879DFA995A2EE9814F6854C65"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214841_preview.png",
+      "sha256": "914B6822D7A67321278F69A8114B4C0CA31972109EBA77B4F8690525D314E95A"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214841.中文.md",
+      "sha256": "6989A60C7E0CB161B45B9D2994BD8D5C040205561112D16CE6C7AD071802382B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文②动作规划_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_论文②动作规划_v1_20261205_214841.svg",
+      "sha256": "6A74E128E5CAA5F8FADA8981E3F49BFCD0D04F2879DFA995A2EE9814F6854C65"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214352_preview.png",
+      "sha256": "99F263B9CE6296D76750D79ED680CF30EEC9C7B071B0D6C2D97349B149EF31F6"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214352.中文.md",
+      "sha256": "0D165BDA128C7BBE73F46195E4774FBA156A0E9D9F6E8531B7E8C1F6FB239D85"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214352.svg",
+      "sha256": "88C9901589187CAEC0216E2A60D7006040152CE4A14F1A29FF856ED91C300327"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214729_preview.png",
+      "sha256": "92645C9E8F2D09845CA3A60F08C5816F32B3816C6E0FA69635388858F90BCE26"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214729.中文.md",
+      "sha256": "5A53C0CF0201F8441BB702FABF9AB52EC8090B5E3A242DBB2613B572453281F8"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214729.svg",
+      "sha256": "846C9BACE6D5C88ABE84584E96258340AC16E8F4D7D02465FCDD9F580391FE90"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214841_preview.png",
+      "sha256": "92645C9E8F2D09845CA3A60F08C5816F32B3816C6E0FA69635388858F90BCE26"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214841.中文.md",
+      "sha256": "7C790543B661C1CFF3EA41F6888F3A5E1AD62C9F28FA02F02F3736A34D3B997B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_论文③命令转换_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_论文③命令转换_v1_20261205_214841.svg",
+      "sha256": "846C9BACE6D5C88ABE84584E96258340AC16E8F4D7D02465FCDD9F580391FE90"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214352_preview.png",
+      "sha256": "7AB96A5A3E1D1ED3D52583FA0A46802772FEA76628405FC46CAF407497C4A1DF"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214352.中文.md",
+      "sha256": "C81F62F5C99CFF40E5CD8C1BD533F701E21E443EDB7ED6743D5AB60A1F5F13A0"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214352.svg",
+      "sha256": "958CA24613ABD5812014CEA6E8DEFCFDDAE732AE7B9C3F0F36F71119094DA38B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214729_preview.png",
+      "sha256": "46D77145156E6CFDA79D11E83643076075340F98A8E9E7F3F31080315CF01381"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214729.中文.md",
+      "sha256": "3AC93A24EDEF39A5CB0B92CCF92A80208A691649312C5C70710A022AB7C5BB7B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214729.svg",
+      "sha256": "EFD304DD08C7ED849EB41BD5E27BE2E1E1B4B9AAD9EA4B88E8138B3B58DA11B3"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214841_preview.png",
+      "sha256": "46D77145156E6CFDA79D11E83643076075340F98A8E9E7F3F31080315CF01381"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214841.中文.md",
+      "sha256": "8B51B67A2BC2B13B830C61ACC5EFE16A5415E18A90AC9226301318AF8BD230DD"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例①消息理解_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_实例①消息理解_v1_20261205_214841.svg",
+      "sha256": "EFD304DD08C7ED849EB41BD5E27BE2E1E1B4B9AAD9EA4B88E8138B3B58DA11B3"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214352_preview.png",
+      "sha256": "BCF2247838096D6C2A7410A30B5DE1902D55C362A347EF4406C820A4E4FC934B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214352.中文.md",
+      "sha256": "60F7482B136A011CDBAA288D64EB6B77DC42D406AC4433EACF3386A88A873B8C"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214352.svg",
+      "sha256": "565110D365AF7054155987E3F0C26E5484731716B4BC094B688F5A77A34FC20A"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214729_preview.png",
+      "sha256": "D27ABF5356B0C13220F95510AEB444FFAB91A2C35C636700229F66F25E975782"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214729.中文.md",
+      "sha256": "CD7CF2487FE95834E5E4253029C6F9DF669B0A0591F9E6B1FA115736FC8551C9"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214729.svg",
+      "sha256": "682DD4273C09AD9E80FB2CA4F637EB639E0895F613B30DAE7673E7AC40F881CA"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214841_preview.png",
+      "sha256": "D27ABF5356B0C13220F95510AEB444FFAB91A2C35C636700229F66F25E975782"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214841.中文.md",
+      "sha256": "448ADF6BBD4ECE053ABE69400F22E27A0915ED8401351FE66A58E687E3D010F0"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例②动作规划_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_实例②动作规划_v1_20261205_214841.svg",
+      "sha256": "682DD4273C09AD9E80FB2CA4F637EB639E0895F613B30DAE7673E7AC40F881CA"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214352_preview.png",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214352_preview.png",
+      "sha256": "46CADF6EFB06DE3226B168668AB283ADDD10AC8590A153BFB0038805744432EA"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214352.中文.md",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214352.中文.md",
+      "sha256": "C061C1A7A8E44A7AD36BFE4C0B1DF6FF80AA98F3C0FBB9DC7BC896477BACC68D"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214352.svg",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214352.svg",
+      "sha256": "7A5C8E396603A2FE97DDAAD78A6FD60F9888FFAE2E72547CF6C092F50F784A7E"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214729_preview.png",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214729_preview.png",
+      "sha256": "220BC841E2423422193D7FF35240FFB482E706E88631CE8D3FD07A46EFC96915"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214729.中文.md",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214729.中文.md",
+      "sha256": "860FB3841BDB6E0B284A8D7CBCC91E0ACB292CD36D5D8DC4DEE761636965906B"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214729.svg",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214729.svg",
+      "sha256": "77565FE49E6FE7F0007E31B74692423D5A9106C08817E46B09CB010F4F964B83"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214841_preview.png",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214841_preview.png",
+      "sha256": "220BC841E2423422193D7FF35240FFB482E706E88631CE8D3FD07A46EFC96915"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214841.中文.md",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214841.中文.md",
+      "sha256": "B4CC6F7482022053C05B1589D9799D47F1CC9376C3DE9FDBCDF97146A31F6546"
+    },
+    {
+      "source_relative": "assets\\3_Harmony_实例③命令转换_v1_20261205_214841.svg",
+      "target_relative": "assets\\6_Harmony_实例③命令转换_v1_20261205_214841.svg",
+      "sha256": "77565FE49E6FE7F0007E31B74692423D5A9106C08817E46B09CB010F4F964B83"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1129 adahome复现\\1_复现范围与实验约定.md",
+      "sha256": "72C63DA6A73C9EF671E1150781783BF90FDFED957B1F2EF1F732E3D97AC8A0CE"
+    },
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1129 adahome复现\\2_从数据构建到执行评测的完整复现.md",
+      "sha256": "5C64D0D61A220504F7E129597817916E3F0FED4C3AE4F58259CB4E2D51019D75"
+    },
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1129 adahome复现\\3_MiCU复现文档.md",
+      "sha256": "49EF9B795BE9DD2993E3A6866DAA5E98450D007867F815F25B93B3905FFFC8FB"
+    },
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1129 adahome复现\\4_SAGE接入DeepSeek简化验证.md",
+      "sha256": "C833FC0437152B0F6CC54BA526D8B03F4C1771AE19CBF889229D95EA0C31EC2A"
+    },
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1129 adahome复现\\5_CIDER_本地Qwen4B简版复现.md",
+      "sha256": "1715F72A1019063B3FCE01E7AF343C65CC653A12DE4B86B822118E3D5EBDC220"
+    },
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1130 MiCU token压缩验证\\1_验证范围与实验约定.md",
+      "sha256": "5757F6053FDD53E83396F7040A1131638722DB7EBE7132D43A5F546A80E69834"
+    },
+    {
+      "path": "D:\\D_coderesource\\simuhome\\finally new paper\\1130 MiCU token压缩验证\\2_围绕例子的训练与评测结果.md",
+      "sha256": "2DACA25CC5EBEE271AF558EAFA1E3DC707A88ED455369044A6C4B3B96FE5CBA1"
+    }
+  ],
+  "copied_hashes_verified": true
+}

@@ -1,0 +1,7 @@
+{
+  "sqlite_upsert_single_record": true,
+  "cross_process_state_visible": true,
+  "original_condition_edge_trigger": true,
+  "same_true_not_retriggered": true,
+  "false_then_true_rearms": true
+}

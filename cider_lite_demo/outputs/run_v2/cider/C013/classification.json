@@ -1,0 +1,19 @@
+{
+  "intent": {
+    "is_query": false,
+    "goal_driven": true,
+    "context_required": true,
+    "target_explicit": false,
+    "action_explicit": true,
+    "target_types": [
+      "ac",
+      "purifier",
+      "heater",
+      "window",
+      "blind"
+    ],
+    "room": "living",
+    "goal": "改善空气和舒适度"
+  },
+  "predicted_category": "c"
+}

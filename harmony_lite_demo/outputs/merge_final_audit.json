@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-05 22:18",
+  "transferred": 73,
+  "original_archive_hashes_verified": true,
+  "missing_files": [],
+  "intentional_markdown_updates": [
+    "2_文件说明.md",
+    "3_Harmony_本地Qwen17B简版复现.md"
+  ],
+  "new_paper_matches_wechat_original": true,
+  "wechat_original_preserved": true,
+  "old_1205_folder_absent": true,
+  "checked_links": 44,
+  "broken_links": [],
+  "report_generator_destination": "D:\\D_coderesource\\simuhome\\finally new paper\\1130 MiCU token压缩验证"
+}

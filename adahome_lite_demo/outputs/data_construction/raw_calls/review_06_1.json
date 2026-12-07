@@ -1,0 +1,57 @@
+{
+  "backend": "deepseek",
+  "label": "review_06_1",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n你是独立数据审阅员。检查每条command是否忠实表达goal、没有新增限制，并符合指定DIRECT/INDIRECT/AMBIGUOUS定义。DIRECT明确设备动作；INDIRECT是具体问题的间接表述；AMBIGUOUS是偏好依赖的习惯或主观目标。不要把设备能力当成用户额外要求。只返回{\"reviews\":[{\"id\":\"...\",\"passed\":true,\"reason\":\"一句话\"}]}。\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "[{\"id\": \"I021\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"客厅非常热，需要降温，但不明确指定设备或动作\", \"alternatives\": [{\"living_room_ac\": \"on\"}], \"allowed_changes\": {\"living_room_ac\": [\"on\"], \"living_room_heater\": [\"off\"]}, \"command\": \"客厅热得受不了，得凉快凉快。\"}, {\"id\": \"I022\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"卧室很冷，需要暖和起来，但不明确指定设备或动作\", \"alternatives\": [{\"bedroom_heater\": \"on\"}], \"allowed_changes\": {\"bedroom_heater\": [\"on\"], \"bedroom_ac\": [\"off\"]}, \"command\": \"卧室里冷飕飕的，想暖和一点。\"}, {\"id\": \"I023\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"客厅太暗，看不清，需要照明，但不直接下达开灯命令\", \"alternatives\": [{\"living_room_light\": \"on\"}], \"allowed_changes\": {\"living_room_light\": [\"on\"]}, \"command\": \"客厅太暗了，什么都看不清。\"}, {\"id\": \"I024\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"卧室天黑看不清，需要照明，但不直接下达开灯命令\", \"alternatives\": [{\"bedroom_light\": \"on\"}], \"allowed_changes\": {\"bedroom_light\": [\"on\"]}, \"command\": \"卧室天黑得看不清东西。\"}, {\"id\": \"I025\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"室内空气里粉尘很多，需要净化空气，但不明确点设备\", \"alternatives\": [{\"air_purifier\": \"on\"}], \"allowed_changes\": {\"air_purifier\": [\"on\"], \"robot_vacuum\": [\"on\"]}, \"command\": \"屋里空气里粉尘好多，呼吸不太舒服。\"}, {\"id\": \"I026\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"地上都是碎屑，需要清洁地面，但不明确点设备\", \"alternatives\": [{\"robot_vacuum\": \"on\"}], \"allowed_changes\": {\"robot_vacuum\": [\"on\"], \"air_purifier\": [\"on\"]}, \"command\": \"地上到处都是碎屑，该收拾一下了。\"}, {\"id\": \"I027\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"困得不行，想喝杯咖啡提神，但不明确点设备\", \"alternatives\": [{\"coffee_maker\": \"on\"}], \"allowed_changes\": {\"coffee_maker\": [\"on\"]}, \"command\": \"困得不行，想喝杯咖啡提提神。\"}, {\"id\": \"I028\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"客厅电视太吵，需要安静，但不直接下达关电视命令\", \"alternatives\": [{\"living_room_television\": \"off\"}], \"allowed_changes\": {\"living_room_television\": [\"off\"]}, \"command\": \"客厅电视太吵了，想安静一会儿。\"}, {\"id\": \"I029\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"卧室外阳光刺眼，需要遮光，但不明确点窗帘设备\", \"alternatives\": [{\"bedroom_blinds\": \"off\"}], \"allowed_changes\": {\"bedroom_blinds\": [\"off\"], \"bedroom_light\": [\"off\"]}, \"command\": \"卧室外面阳光太刺眼，得挡一挡。\"}, {\"id\": \"I030\", \"category\": \"INDIRECT\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"临睡前担心外人进门，希望入口安全，但不直接下达锁门命令\", \"alternatives\": [{\"front_door_lock\": \"on\"}], \"allowed_changes\": {\"front_door_lock\": [\"on\"]}, \"command\": \"临睡前总担心外人进门，入口得安全点。\"}]"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 2200,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "time": "2026-11-29 21:48",
+  "http_status": 200,
+  "response": {
+    "id": "1ef64ab2-d5d4-4bce-91a4-2c77409ce169",
+    "object": "chat.completion",
+    "created": 1795960115,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"reviews\":[{\"id\":\"I021\",\"passed\":true,\"reason\":\"间接表达客厅热需降温，未指定设备，符合INDIRECT定义。\"},{\"id\":\"I022\",\"passed\":true,\"reason\":\"间接表达卧室冷需暖和，未指定设备，符合INDIRECT定义。\"},{\"id\":\"I023\",\"passed\":true,\"reason\":\"间接表达客厅暗需照明，未直接命令开灯，符合INDIRECT定义。\"},{\"id\":\"I024\",\"passed\":true,\"reason\":\"间接表达卧室暗需照明，未直接命令开灯，符合INDIRECT定义。\"},{\"id\":\"I025\",\"passed\":true,\"reason\":\"间接表达粉尘多需净化，未指定设备，符合INDIRECT定义。\"},{\"id\":\"I026\",\"passed\":true,\"reason\":\"间接表达地面碎屑需清洁，未指定设备，符合INDIRECT定义。\"},{\"id\":\"I027\",\"passed\":true,\"reason\":\"间接表达困倦想喝咖啡，未指定设备，符合INDIRECT定义。\"},{\"id\":\"I028\",\"passed\":true,\"reason\":\"间接表达电视吵需安静，未直接命令关电视，符合INDIRECT定义。\"},{\"id\":\"I029\",\"passed\":true,\"reason\":\"间接表达阳光刺眼需遮光，未指定窗帘设备，符合INDIRECT定义。\"},{\"id\":\"I030\",\"passed\":true,\"reason\":\"间接表达担心外人进门需入口安全，未直接命令锁门，符合INDIRECT定义。\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2527,
+      "completion_tokens": 311,
+      "total_tokens": 2838,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2527
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "seconds": 4.3278
+}

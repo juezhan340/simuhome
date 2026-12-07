@@ -1,0 +1,17 @@
+# SimuHome净化器演示规则：只控制模拟净化器，阈值75用于功能测试。
+id: simuhome_demo_pm10_purifier_20261126
+alias: SimuHome 客厅PM10超标自动开启净化器
+description: 客厅PM10从阈值外进入大于75的区间，且模拟净化器关闭时，自动开启净化器。75仅为演示阈值。
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.simuhome_living_room_pm10
+    above: 75
+conditions:
+  - condition: state
+    entity_id: switch.simuhome_living_room_purifier
+    state: "off"
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.simuhome_living_room_purifier
+mode: single

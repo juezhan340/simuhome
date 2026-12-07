@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="218" viewBox="0 0 1040 218">
+<rect width="1040" height="218" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="8" width="1008" height="54" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="41" text-anchor="middle" font-size="20" fill="#17365c">同一小模型在虚拟家庭学到的控制能力，怎样可靠迁移到真实HA？</text>
+<path d="M520 62V82M180 82H860M180 82V101M520 82V101M860 82V101" fill="none" stroke="#879bb2" stroke-width="1.6"/>
+<rect x="20" y="101" width="320" height="102" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">统一可执行语义契约</text>
+<text x="180" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">能力、参数与错误含义对齐</text>
+<text x="180" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">区分受理、状态确认与效果</text>
+<rect x="360" y="101" width="320" height="102" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">双后端成对一致性检查</text>
+<text x="520" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">相同任务及动作轨迹回放</text>
+<text x="520" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">定位映射与执行差异</text>
+<rect x="700" y="101" width="320" height="102" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="131" text-anchor="middle" font-size="20" font-weight="bold" fill="#25445f">小模型迁移与现实核验</text>
+<text x="860" y="160" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">虚拟端训练，HA端测试</text>
+<text x="860" y="187" text-anchor="middle" font-size="18" font-weight="normal" fill="#25445f">量化迁移损失和适配成本</text>
+</g></svg>

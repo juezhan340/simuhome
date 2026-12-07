@@ -1,0 +1,1080 @@
+Received 16 December 2025, accepted 2 January 2026, date of publication 13 January 2026, date of current version 28 January 2026.
+
+Digital Object Identifier 10.1109/ACCESS.2026.3653992
+
+
+
+HARMONY: A Framework for Multimodal
+LLM-Powered AI Agents in Smart Homes
+via the Model Context Protocol
+
+MOHANAPRASAD K  1, ROHITH G  1,2, AKASH MONDAL3, SHRESTHA SINGH3,
+SOURABH TIWARI  4, AND JALAJ SHARMA  4
+1School of Electronics Engineering, Vellore Institute of Technology, Chennai 600127, India
+2Centre for Advanced Materials and Innovative Technologies, Vellore Institute of Technology, Chennai 600127, India
+3School of Computer Science Engineering, Vellore Institute of Technology, Chennai 600127, India
+4Samsung Research and Development Institute, Bengaluru, Karnataka 560037, India
+
+Corresponding author: Rohith G (rohith.g@vit.ac.in)
+
+
+
+
+ ABSTRACT Multimodal Large Language Models (MLLMs) handle visual, audio, and text inputs effectively,
+  enabling more natural interactions in applications like smart homes. Platforms such as Samsung SmartThings
+  coordinate devices through open APIs, but integrating MLLMs into smart home ecosystems poses challenges
+  including disjointed data sources, vendor-specific limits, and rule-based reactivity rather than true context
+  awareness. This paper introduces a framework Home Autonomous Resilient Multimodal Operations Nexus
+  for You (HARMONY) that combines multimodal generative Artificial Intelligence (AI) with standardized
+  communication protocols for smart home ecosystems in a simulated home environment. HARMONY uses
+  a central MLLM to break down user requests into device-specific actions and coordinate AI agents that
+  connect to Samsung SmartThings via RESTful APIs. It employs Anthropic’s Model Context Protocol
+ (MCP) for standardized orchestration, enabling state queries, event subscriptions, data retrieval, action
+  invocation, and consistent state management to perform relevant tasks in comfort, security, and culinary
+  assistance. This setup delivers intuitive multimodal control while inferring user intent from diverse contextual
+  signals. Through simulation-based evaluation, the study demonstrates a significant evolution in Large
+ Language Models (LLM) orchestration capabilities from basic single-task models to context-reflective
+  agents enhancing personalization, operational efficiency, and decision-making while highlighting the trade-
+  offs between execution speed, semantic reasoning, and agentic flexibility.
+
+
+ INDEX TERMS  Multimodal LLM, smart home, AI agents, model context protocol, human-computer
+  interaction, Internet of Things (IoT), ambient intelligence.
+
+
+
+I. INTRODUCTION                                                Internet of Things (IoT) has driven substantial progress in
+A smart home is characterized by the proliferation of inter-    smart home development, enabling sensors, software, and
+connected devices and systems intended to automate and     internet connectivity to collect and exchange data, form-
+improve domestic life. It has evolved from a futuristic notion     ing complex home ecosystems [3], [4]. Smart devices are
+to a rapidly growing reality [1]. Smart environments, in the     increasingly prevalent, though many systems  still rely on
+context of ubiquitous computing, integrate networks of sen-    predetermined rules or simple  instructions, while newer
+sors and devices into elements like wearables, appliances,    AI-enhanced ecosystems incorporate predictive and contex-
+light bulbs, and the built environment, enabling responsive     tual elements [5], [6], [7], [8], [9], [10]. Context-awareness
+interactions that recognize and adapt to user needs [2]. The     implies that the system can collect, interpret, and utilize
+                                                             information regarding the state at hand, such as the physical
+  The associate editor coordinating the review of this manuscript and     situation (e.g., temperature, illumination), user state (e.g.,
+approving it for publication was Domenico Rosaci    .                       location, activity), device status, interaction history, and even
+
+
+                          2026 The Authors. This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 License.
+VOLUME 14, 2026                                   For more information, see https://creativecommons.org/licenses/by-nc-nd/4.0/                               13669
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+the implicit goals of the user to adapt  its behavior [11].     device-specific APIs and rule-based automation, constraining
+Multimodal generative AI enhances smart home technology     their scalability, interoperability, and ability to support richer
+by allowing devices to process visual, textual, and audio    forms of context awareness. Open-source smart home con-
+inputs simultaneously, creating more intuitive and responsive     nectivity standard such as Matter, have advanced cross-
+environments [12]. This advances the long-standing vision    vendor compatibility, yet the research gaps exist in seam-
+of smart homes that sense needs, maximize comfort, and     less coordination and intelligent adaptive behavior across
+simplify daily routines [13]. Although tremendous progress    heterogeneous devices. A standardized semantic communi-
+has been made with a growing number of internet-enabled     cation layer, such as Anthropic’s Model Context Protocol
+devices, current smart home ecosystems are challenged by    (MCP), is essential to enable plug-and-play orchestration,
+the following [14]:                                               consistent state management, and structured device interac-
+                                                                         tion. In addition, traditional AI approaches used in smart   • Siloed Interactions: Devices from  different brands
+                                                  homes have  reliably supported single-modality process-     or product lines often lack seamless interoperability,
+                                                             ing and  reactive automation, but requires the dynamic,     requiring proprietary hubs or manual bridging despite
+                                                         multimodal capabilities for advanced interactions. MLLMs    emerging open-source smart home connectivity standard
+                                                                           facilitate the multimodal capability by enabling  parallel     like Matter.
+                                                             processing of  textual, audio, and  visual  inputs, provid-   • Restricted Input Modalities: Interactions remain dom-
+                                                             ing more natural and context-sensitive interactions. Future     inated by voice commands (e.g., ‘‘Turn on the lights’’)
+                                                                       intelligent home systems are expected to shift toward proac-     or app controls, limiting richer multimodal human-like
+                                                                             tive, goal-directed reasoning to infer user intent, resolve    exchanges via vision or gesture.
+                                                              ambiguity, and enable multi-agent coordination. Semantic   • Reactive Systems: Most setups respond to explicit user
+                                                        comprehension and autonomy can benefit from AI agents     instructions or basic triggers rather than proactively
+                                                                orchestrated by a multimodal LLM, which remain largely     anticipating needs through advanced context.
+                                                              experimental.   • Deep Contextual Understanding: Systems process
+                                                             This work proposes HARMONY, a framework integrating     isolated sensor data and simple cues but struggle with
+                                                         multimodal AI, agent-based orchestration, and standardized     holistic inference of user goals, history, and environmen-
+                                                             device control via MCP and existing smart home APIs.The      tal states for truly adaptive decisions.
+                                                                    significant contributions of the proposed work are within a
+  The emergence of MLLMs, such as Google’s Gemini                                                                     fully simulated smart home environment.
+and OpenAI’s GPT-4V, marks a paradigm shift in Artifi-
+cial Intelligence (AI). These models process mixed visual
+and  textual inputs—and,  in integrated systems, audio—     A. HARMONY FRAMEWORK DESIGN
+providing early indications that more natural and intelligent   A multimodal smart home orchestration framework that fuses
+human–computer interfaces [15]. MLLMs extend traditional   MLLMs with custom, domain specific AI agents, leveraging
+LLMs by incorporating multimodal input and output capa-     Anthropic’s established MCP for tool interactions. HAR-
+bilities, enabling them to accept, reason over, and generate   MONY employs dedicated agents for comfort and ambiance
+responses grounded in multiple data modalities. Prior to    (CAA), security and safety (SSA), kitchen and culinary
+the development  of MLLMs, an  extensive  research on     assistance (KCA), and entertainment and wellbeing (EWA),
+multimodality is explored, which can broadly be catego-     coordinated by a central Orchestrator Agent (OA). The
+rized into discriminative [16], [17] and generative [18], [19]   MLLM processing core performs multimodal intent recog-
+paradigms. Contrastive Language–Image Pre-training (CLIP)     nition, context fusion, and task planning, enabling intuitive,
+[16], an example of the former, maps visual and textual     context-aware smart home control across ambiance, security,
+information into a shared representation space, supporting a    and cooking domains. By integrating the reasoning capabili-
+wide range of downstream multimodal tasks.                        ties of MLLMs, the directed expertise of AI agents, the dense
+  Samsung, with  its expansive and diverse smart device     sensory information from Samsung devices, and the struc-
+portfolio—from AI-enabled Bespoke appliances to QLED     tured communication that comes from MCP, HARMONY
+televisions and Galaxy mobile devices—offers a compelling     establishes a simulation-based smart home experience that is:
+real-world environment for exploring the full potential of
+                                                                        • Intuitively Interactive: Responding to natural, multi-
+MLLMs  in smart home  settings.  Integrating Samsung’s
+                                                        modal human cues.
+SmartThings ecosystem with MLLM APIs and emerging
+                                                                        • Contextually Aware: Knowing the state of the environ-
+standards like Matter could represent a significant step toward
+                                                        ment and user behaviors.
+scalable, context-aware, and multimodal intelligent home
+                                                                        • Helpful Proactively: Anticipating and performing acts
+systems.
+                                                                    of help or making suggestions.
+  The ideation behind this proposed framework is based on
+                                                                        • Seamlessly  Integrated: Having  multiple Samsung
+observed research gaps in existing AI-driven smart home
+                                                                  devices blended into seamless experiences.
+systems. Current smart home platforms rely heavily on
+
+
+
+
+13670                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+B. SCALABLE DEVICE INTEGRATION                         systems are capable of managing a wide range of commands
+Adapts MCP protocol for the smart home device orches-    and queries. However, deciphering and reacting to implicit
+tration, creating a bidirectional interface between Samsung     or vague user commands remains a frequent challenge for
+smart devices and AI agents between Samsung smart devices    modern home assistants [22], [23], [24].
+and AI agents, addressing the integration challenge and      The literature [20], [21], [22], [23], [24] introduced task-
+enabling real-time, multimodal control across heterogeneous     specific language frameworks that constrain and structure
+environments.                                                 user interaction. For example, Noura et al. [25] presented
+                                                                the VISH grammar and dataset for modelling smart home
+C. ADVANCEMENT IN LLM ORCHESTRATION                   utterances and enhancing the natural language models’ under-
+Examines the evolution of LLM abilities—linear executors     standing of user objectives. By introducing a goal-oriented
+(e.g., GPT-4o Mini) to superior, context-sensitive agents (e.g.,     language, the Noura et al. approach [25] enables commands
+Gemini 2.5 Flash)—and initial explorations of LLM orches-    such as ‘the blinds are too low’ to be interpreted as explicit
+tration suggest trade-offs that could affect future smart home     device actions. However, these systems envisages mecha-
+agent autonomy.                                          nisms for persistent goals or deeper reasoning about sensor
+  This work adapts existing technologies like Anthropic’s     data and multi-device coordination.
+MCP Protocol for smart home tool interactions, Samsung’s     LLMs introduce promising new capabilities for smart
+SmartThings ecosystem with added orchestration, and com-    home systems, particularly in enhancing natural language
+mercial MLLMs (GPT-4, Gemini) via novel agent dispatch.     understanding and interaction, although their integration into
+It contributes novel elements:                              commercial environments remains in early stages. LLMs are
+   (i) a five-agent  hierarchical  architecture (CAA, SSA,     extensive language models that have been trained on a variety
+KCA, EWA, Orchestrator) enabling domain-specific task     of corpora, including a sizable amount of the textual and
+allocation,                                                coding content [26], [27]. These models stand out for their
+   (ii) Multimodal task decomposition workflow parsing    remarkable performance on a variety of tasks, all without
+compound prompts into agent tasks for smart home scenarios,     necessitating major model adjustments for specific appli-
+and                                                             cation cases [28], [29]. One well-known LLM, GPT-3, for
+   (iii) The LLM Archetype Matrix, for systematically evalu-    example, has been used in a variety of contexts, including
+ating LLMs for orchestration suitability.                          social dynamics modelling in natural language control of
+  The rest of this paper is structured as follows: Section II     robots [30], [31] and in small-community setting [32].
+reviews related work. Section III details the proposed archi-       Recently, LLMs have shown promise in enhancing user
+tectural framework and workflow. Section-IV details the     interaction in smart home environments. Recent systems like
+methods used, including core technologies and simulation    Sasha [33] utilize LLMs to target relevant devices and align
+setup, and presents a case study, including the simulation    with user preferences. SAGE functions as a semi-autonomous
+environment, agent configuration, and scenario  analysis.    LLM-driven agent designed to provide more natural, human-
+Section V discusses the limitations of the proposed work,     like interaction within smart home environments. However,
+and outlines its directions for future research for handling the     these systems primarily focus on text-based interactions,
+limitations specified. Finally, Section VI concludes the paper    which can be challenging to capture user intent. Several
+by summarizing the findings.                                   contexts have investigated the use of diverse input and output
+                                                               modalities that are suited to user preferences and contextual
+II. RELATED WORKS                                        requirements [34], [35], [36]. Several frameworks and archi-
+Recent research have focused on enhancing the usability and     tectures have been used to investigate this idea, showing that
+flexibility of smart home systems through machine learning.       it is feasible in smart environments, such as smart houses [37].
+Activity-based automation of domestic household work has    As an example, systems combining touch, speech, and eye-
+been explored by Manu et al. [20] using deep learning algo-     blink inputs have been developed to enable users with limited
+rithms to analyze user activity through accelerometer data,     physical mobility to control smart home devices [38].
+showing how sensor-driven inference can facilitate automated      Recent work on MLLMs builds upon these advances by
+household routines. Building on these advances in activity    expanding the range of input and output modalities [39].
+recognition, voice-operated home assistants offer an intuitive    Beyond text and images, researchers have extended MLLMs
+interface for smart home control, enabling the system to     to accommodate data to generate outputs across modalities,
+comprehend verbal commands and act accordingly. Rani et al.     including speech [40], video [41], and images [42]. NExT-
+[21] proposed a voice-controlled home automation system   GPT [43], which incorporates diffusion models, demonstrates
+based on IoT and NLP technologies that can control com-     this capability in a research setting by providing a frame-
+mon household appliances. Higher-level NLP algorithms are    work that supports mixed-modality inputs and outputs—
+employed by commercially available intelligent assistants     including combinations of text, images, audio, and video.
+like Bixby, Google Assistant, and Alexa to enable a user-   Many commercial multimodal assistants still exhibit limited
+friendly experience. From shopping and setting reminders      flexibility, often presenting information in similar formats
+to controlling devices and automating household tasks, these     across users and contexts despite growing personalization
+
+
+VOLUME 14, 2026                                                                                                          13671
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+
+ FIGURE 1. HARMONY system architecture – integration of multimodal LLM core (Qwen 2.5 VL), specialized AI agents, and samsung smart devices via the
+ model context protocol (MCP) for context-aware smart home orchestration.
+
+
+
+
+
+ FIGURE 2. HARMONY ‘‘welcome home’’ ambiance workflow – multimodal trigger-to-execution pipeline for personalized smart home automation.
+
+
+
+features. Adaptive interaction technologies have been devel-        (2) Current smart home systems face silos, text/voice lim-
+oped  to  tailor system behavior  to individual users and      itations, and reactive control, despite NLP/LLM progress.
+environments. Information from dedicated home sensors or    Samsung’s SmartThings AI Home integrates Bespoke appli-
+embedded sensors in interaction devices is used to achieve    ances for multimodal (voice/vision/sensor), context-aware
+this kind of adaptation [38]. Adapting to user preferences    automation across domains, learning user patterns for proac-
+and environmental context has proven crucial in improving     tive coordination without protocols like MCP.
+the interaction experience in smart home contexts [10], [44],        (3) The fragmented ecosystem integration and the absence
+[45], [46], [47], [48], [49].                                     of continuous, goal-oriented orchestration currently limit the
+  From the literature [10], [20], [21], [22], [23], [24], [25],     practical deployment of MLLMs in smart homes, despite
+[26], [27], [28], [29], [30], [31], [32], [33], [34], [35], [36],     their potential to accommodate various modalities and com-
+[37], [38], [39], [40], [41], [42], [43], [44], [45], [46], [47],     plicated output types (such as text, audio, and video).
+[48], [49], the following research gaps are observed:            To address the research gaps, the proposed HARMONY
+   (1) While machine learning, voice assistants, and IoT-    framework integrates MLMMs with specialized AI agents
+NLP integrations have significantly advanced smart home     using SmartThings REST APIs. HARMONY employs an
+automation, current systems poses challenges to comprehend    MLLM-driven processing core for multimodal intent recog-
+commands that are unclear, implicit, or context-dependent.     nition, context fusion, and task planning, while a dedicated
+In addition, activity-based automation and voice-controlled     Orchestrator Agent coordinates distributed domain agents
+systems have been limited in flexibility and generalizability.      (e.g., cooking, security, and ambiance). These agents execute
+
+
+
+
+
+13672                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+
+FIGURE 3. HARMONY layered system architecture – end-to-end multimodal orchestration for smart homes.
+
+
+
+proactive, context-aware actions across Samsung’s smart     Kitchen, Entertainment, and orchestrator with maintenance
+home ecosystem via structured MCP-based tool interactions.    and resource monitoring implemented as  auxiliary sub-
+                                                                  functions. These agents communicate with Samsung smart
+III. PROPOSED ARCHITECTURE                               devices (appliances, displays, security systems, lighting, and
+HARMONY is a simulated smart home AI framework that    mobile hubs) through the SmartThings REST API, which
+leverages multimodal generative AI to create intelligent,     abstracts hardware heterogeneity. The system supports mul-
+context-aware interactions through synchronized multiple     timodal models such as Qwen 2.5 VL for context-aware
+concurrent inputs—viz. Visual (camera streams), textual     interactions, coordinated by a centralized Orchestrator Agent
+(typed inputs), and audio (voice commands)—and generate     that manages multi-agent workflows and ensures seamless
+context-aware outputs. In contrast with legacy AI models     orchestration of complex smart home tasks.
+that react to individual inputs, these systems work across        Fig. 3 illustrates the workflow on how a GPS-based trig-
+synchronized flows of data, providing a context-sensitive,     ger initiates multimodal context processing, and dispatching
+composite response mechanism.                                 tasks to specialized AI agents (e.g., comfort and entertain-
+  In real-world scenario, the system allows a smart home     ment). These agents invoke device-level actions through the
+to recognize an individual entering the kitchen (visual), hear    SmartThings REST API, resulting in a seamless, adaptive
+them ask, ‘‘What can I cook tonight?’’ (audio), identify ingre-    experience—such as preconditioning the environment and
+dients on the counter (visual), and show a recipe suggestion     playing music—before the user physically arrives home. The
+on the fridge or TV (textual/visual output), all seamlessly in     process starts with a trigger event, where the smartphone
+one stream.                                   GPS information of the user indicates proximity to the home.
+  This model of high-fidelity interaction is the foundation    This geospatial input serves as a situational initiator, which
+of next-generation user experience (UX) in ambient intel-      is sensed and propagated to the MLLM Core. The MLLM
+ligence. Fig. 1 and 2 depict the HARMONY framework,     core translates the event based on temporal information
+a multimodal LLM-driven architecture for intelligent home     (time), ambient conditions, and user preferences, semanti-
+settings that follows a client-server model to enable mod-     cally processed to create high-level task directives executed
+ular communication between AI agents and IoT devices.    by specialized AI agents.
+Herein, user inputs-visual, audio, and text-are managed by     Two of the most important agents are invoked within this
+a central MLLM core that delegates the tasks to specialized    workflow: the Comfort Agent (CAA), which is in charge
+AI agents responsible for Comfort & Ambiance, Security,     of controlling environmental factors like temperature and
+
+
+VOLUME 14, 2026                                                                                                          13673
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+lighting, and the Entertainment Agent (EWA), whose task
+is to start media play based on the user’s preferences. The
+agents communicate with the intelligent device infrastruc-
+ture through MCP and facilitate controlled interactions by
+allowing supported commands such as state representation,
+action invocation, event subscriptions, and extraction of infor-
+mation. In particular, the CAA sends commands such as
+‘‘set_temp’’ and ‘‘lights_on’’, whereas the EWA plays a
+playlist, with the two agents communicating with Samsung
+smart devices like the WindFree™AC, Samsung Soundbar,
+and Smart Lighting, all of which are MCP servers making
+device functionality available through lightweight APIs.
+  Once the user physically arrives—verified via door sensor
+activation and camera confirmation—the system transitions
+to a confirmation phase. The MLLM generates natural lan-
+guage feedback based on the execution status of the invoked
+commands and presents it to the user, for example: ‘‘Welcome
+home! I’ve warmed up the living room and started your
+playlist.’’ This response reflects real-time state validation and
+synthesis of multimodal information into coherent interac-
+tion. In general, this workflow demonstrates the multimodal
+reasoning integration, agent-based task coordination, and uni-
+fied device control through MCP of HARMONY, allowing
+for scalable, adaptive, and intelligent ambient computing in
+smart homes.
+   Fig. 4 presents the layered architecture, illustrating the
+end-to-end data flow from multimodal input capture (Layer
+1) through MLLM processing (Layer 2), agent dispatch
+(Layer 3), MCP communication (Layer 4), to device actu-                                                                 FIGURE 4. Parallel Multimodal Task Decomposition And
+ation (Layer 5). This five-layer structure enables seamless      Agent-Orchestrated Execution In A Smart Home Scenario Using Harmony
+integration of cross-device coordination, intelligent task dele-     Framework.
+gation, and multimodal perception for proactive, personalized
+smart home experiences. These agents communicate with
+smart home devices via a standardized MCP layer (Layer      Layer 3 (AI Agent Layer) consists of domain-expert
+4), enabling state queries, action execution, and event sub-    AI agents as detailed in Table 2. The Orchestrator Agent
+scriptions. Finally, Layer 5 shows integration with diverse     synchronizes cross-agent workflows, managing synchroniza-
+Samsung smart devices. Reactive automation triggered by     tion and conflict resolution in multi-agent systems. For
+explicit user commands, with potential for environmental    example, the Comfort Agent manages environmental param-
+context integration. The architecture consists of five strongly     eters such as lighting and Heating, Ventilation, and Air
+coupled layers, each of which is tasked with a key stage of    Conditioning (HVAC); the Entertainment Agent manages
+perception, reasoning, and actuation.                       media playback and display settings; the Security Agent
+  At Layer 1 (User & Environment), the system receives a    monitors surveillance and access control; the Kitchen Agent
+broad spectrum of multimodal sensor data from users and the     coordinates cooking operations and recipes; the Resource
+environment, including gestures, visual scenes, speech and    Management Agent (RMA) maximizes utility usage; and
+audio cues, and text commands. The various modalities give a     the Orchestrator Agent synchronizes cross-agent workflows,
+rich representation of user context and intention and improve    managing synchronization and conflict resolution in multi-
+the semantic interpretation of interactions.                     agent systems.
+  In Layer 2 (Input Processing & MLLM Core), the MLLM      These agents interact with the underlying device infras-
+(for instance, Qwen 2.5 VL) does input fusion, integrates     tructure via Layer 4 (MCP)—an extensible and standardized
+multiple streams of sensors into a single semantic descrip-    communication framework. AI agents may uniformly query
+tion. It then does intent recognition to understand the user’s    and control diverse devices because of MCP’s encapsu-
+high-level intentions, and task planning, in which executable     lation of device-specific APIs. State representation  (e.g.,
+actions are obtained. These actions are resolved to the corre-     device_state({temp:  22, mode:  ’cool’})),  action  invoca-
+sponding AI agents in a terminal agent dispatch step.             tion  (e.g.,  set_temperature(device_id,  temp:  24)),  event
+
+
+
+
+
+13674                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+
+TABLE 1. Simulated MCP server configuration and functionalities for smart home evaluation.
+
+
+
+
+
+TABLE 2. HARMONY AI agent roles and responsibilities.
+
+
+
+
+
+VOLUME 14, 2026                                                                                                          13675
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+subscription (e.g., subscribe(‘door_opened’)), and informa-    30 different grocery categories and offer personalized recipes.
+tion querying (e.g., get_fridge_contents()) are some of its     In addition, the SmartThings Hub integrated within the fridge
+primary features. Because MCP is based on a client-server     serves as a primary command node to provide multimodal
+architecture, it is both modular and reusable across systems.    AI agents with the capability to coordinate interactions with
+AI agents serve as MCP clients, issuing requests, and smart     other home devices.
+home appliances make their capabilities available as MCP      To validate the architecture, the system was experimentally
+servers.                                                           tested on a two-phase simulated home environment. In Phase
+   Lastly, Layer 5 (Samsung Smart Devices) includes the     1, a high-fidelity testbed was built with five independent
+physical IoT ecosystem within the HARMONY system.   MCP servers coded in Python. Samsung smart device sys-
+Devices like the Bespoke Family Hub™, Neo QLED TV,    tem includes several devices with distinct functionalities as
+Bespoke AI Washer, WindFree™AC, SmartThings Cam,    shown in the Table.1: the Samsung WindFree™Avant AC
+Smart Lock, Smart Lighting, and Galaxy Devices have MCP     controls power, temperature, modes, and monitors energy
+interfaces. By using the MCP interface, the AI agents are     via SmartThings; the Samsung 85’’ Neo QLED 8K TV
+able to invoke the high-level functionalities of the devices    manages power, volume, inputs, app launching, and Smart-
+(e.g., temperature, playing media, biometric authentication,    Things notifications; the Bespoke AI Laundry Combo offers
+and camera streams) to activate them correctly and reliably.     AI-driven cycle recommendations and progress reporting;
+This multi-layered structure is a state-of-the-art integration of     the Aeotec MultiSensor 6 detects motion and reports con-
+cross-device unity, smart job delegation, and multimodal AI     tact state, temperature, and battery status; and the Bespoke
+perception. By abstracting away complexity, interoperabil-    AI Family Hub™+ Fridge handles inventory management,
+ity, and continuity of context across devices and situations,     recipe suggestions, and shopping lists through an AI app.
+HARMONY provides proactive, responsive, and highly per-    Table 2 outlines the roles and responsibilities of Harmony
+sonalized smart home experiences.                       AI Agents, each designed to manage specific smart home
+                                                               functions by interacting with Samsung devices and process-
+IV. RESULTS-CASE STUDY: SIMULATION AND                ing multimodal inputs through a Large Language Model
+EVALUATION                                                     Controller. These agents handle tasks ranging from comfort
+This section presents a case study illustrating the operation    and security to kitchen assistance, entertainment, resource
+and performance of the proposed HARMONY framework    management, maintenance, and overall system coordination.
+within a fully simulated smart home environment. All results    Every server emulated a Samsung smart device running
+presented are derived from simulation and do not represent    on individual ports with HTTP-based Server-Sent Events
+real-world deployment.                                      (SSE). The servers simulated dynamic state transitions such
+                                                               as power usage and motion, mimicking real-world behavior
+A. FRAMEWORK                                                 in a stateful, asynchronous way. Phase 2 consists of testing
+The simulation offers a structured context for evaluating     six cutting-edge large language models (LLMs): GPT-4.1,
+the system’s capability to process multimodal, context-aware    GPT-4.1-mini, GPT-4o, GPT-4o-mini (from OpenAI), Gem-
+inputs and coordinate intelligent responses through special-      ini 2.5 Flash (Google), and Grok 2 (xAI). The six models were
+ized AI agents and device-level actions via the MCP. MCP    deployed in a simulated smart home environment and tasked
+is a modular client–server framework that standardizes how    with executing four complex prompts.
+AI applications connect to external tools, data sources, and      The sequence  that follows shows how HARMONY’s
+services via MCP Hosts, MCP Clients, and lightweight MCP    LLM-driven orchestration provides context-aware, tailored
+Servers. The servers communicate with local or remote    smart home automation by utilizing multimodal input, real-
+data sources, offering one ‘‘AI USB-C’’-a semantic interface    time inference, agent-based task delegation, and device-level
+enabling agent-tool integration across the ecosystem in a     actuation via MCP. The Multimodal Large Language Model
+unified way. Samsung SmartThings exemplifies multimodal     Controller (MLLM-C)  analyzes  natural language  input,
+AI in consumer technology by integrating ambient sensing,     visual inputs (e.g., user gestures or room state), and environ-
+voice recognition, and context-aware automation for person-    mental sensor data to glean high-level intent. The prompt is
+alized smart home experiences.                              broken down into parallel sub-intents within three functional
+  SmartThings Ambient Sensing is a key component of this    domains—comfort optimization, culinary preparation, and
+infrastructure through the utilization of distributed motion     security assurance—each addressed by specialized AI agents
+and audio sensors to make inferences on humans’ presence    through the MCP.
+and activities like cooking, exercise, or work. This allows the
+system to actively shape and adjust the environment in real-    1) MULTIMODAL INTERACTION INITIATION
+time—remapping lighting, heat, and even behavioral nudges,    The user engages the system through a natural, multimodal
+and thus standing reminders for non-active users. House-   command—by pointing at a Samsung The Frame TV dis-
+hold appliances like the Family Hub refrigerator push this     playing a vibrant artwork and saying,  ‘‘I like this style,
+intelligence further with vision-based grocery recognition via     find something similar for the evening and dim the lights
+the AI Vision Inside™camera, which is able to identify over    a bit.’’ This triggers a coordinated input capture: a nearby
+
+
+13676                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+
+ FIGURE 5. Illustrative output from prompt-1 showcasing GPT-4o Mini orchestrating a comfortable evening setup.
+
+
+
+SmartThings Cam or Galaxy phone records the gesture and    4) EXECUTION THROUGH MCP-ENABLED DEVICE CONTROL
+visual scene, while an onboard microphone captures the voice    Each AI agent interfaces with smart devices via the MCP to
+command, forming a rich contextual data stream.              perform their respective actions:
+                                                                        • EWA Agent queries The Frame using get_current_art_
+2) INPUT FUSION AND MLLM CORE REASONING                        details(), leverages the MLLM-C’s visual analysis (or an
+MLLM-C processes and fuses the multimodal inputs. It tran-          external art API) to identify stylistically similar pieces,
+scribes the speech, analyzes the gesture, and identifies the art        and sends schedule_art_display(art_id, time=’evening’)
+style currently shown on The Frame TV. Through contextual          to queue the artwork.
+synthesis, the system infers the user’s intent: to locate similar                                    CAA Agent invokes get_light_status(group=’living_room’)
+art for scheduled display later in the day and adjust the
+                                                                   to  retrieve  current  lighting  parameters,  computes  an
+lighting for a more relaxed ambiance.
+                                                               appropriate dimming  adjustment  (e.g., 20%  reduction),
+                                                      and   dispatches   the   corresponding  command   via
+3) INTENT DECOMPOSITION AND AI AGENT DELEGATION
+                                               MCP.
+The coordinating Orchestrator Agent decomposes the user’s
+high-level request into discrete tasks and dispatches them to
+                                                                B. USER FEEDBACK AND MULTIMODAL CONFIRMATION
+the appropriate specialized AI agents:
+                                                                     Finally, the MLLM-C synthesizes the outcomes and delivers a
+  Task 1: Locate artwork similar in style to the current                                                                  natural language confirmation via a Galaxy device or Family
+  display assigned to the Entertainment & Well-being Agent   Hub+ screen.
+  (EWA).                                                                   ‘‘Okay, I’ve found a Monet-style piece and scheduled it
+  Task 2: Schedule the selected art for evening display which                                                                   for display this evening. The living room lights have also
+  is handled by EWA.                                                       been dimmed for a more relaxed setting.’’ This ensures the
+  Task 3: Adjust lighting levels for comfort as directed to the                                                               user remains informed and reassured, maintaining a seamless
+  Comfort & Ambiance Agent (CAA).                                                         ambient intelligence experience.
+
+
+VOLUME 14, 2026                                                                                                          13677
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+
+     FIGURE 6. Example response from prompt-2 demonstrating grok 2 initiating a smart home setup for movie night.
+
+
+
+a: GRANULAR PARAMETERIZED ACTION CONTROL              Security Agent might ask, ‘‘Does this door lock auto-lock?’’
+Every agent sends specific, parameter-laden commands to   By enabling agents to adapt to changes in firmware and
+devices. The CAA, for example, does more than just turn on     device variances, this discovery strategy promotes ecosystem
+the air conditioner; it also sets the temperature to a precise     resilience and scalability.
+amount (set_temperature: 22◦C) and modifies the brightness
+of the lights to a predetermined level (adjust_brightness:     d: ADVANCED MULTIMODAL INFORMATION RETRIEVAL
+-20%). Similarly, in convection_bake mode, the Kitchen    For example, the Kitchen Agent uses advanced perception
+Agent may send a complex order to preheat the oven to     pipelines to correlate expiration dates with ingredient meta-
+200◦C. To guarantee that AI replies closely match user pref-     data and retrieve inventory information from the Family
+erences and contextual subtleties, this fine-grained control is   Hub+ refrigerator’s internal camera. Based on this, it iden-
+essential.                                                                   tifies the ‘‘chicken dish’’ that the user has said, suggests a
+                                                                recipe that goes with it, and starts the cooking process. This
+                                                            demonstrates how HARMONY may link language, vision,
+b: SEMANTIC DEVICE STATE REPRESENTATION
+                                                      and structured data to support practical decision-making.
+Devices  provide  the LLM  with  status  data  in  a  for-
+mat  that  can  be  understood  semantically  through  the      e: EVENT-DRIVEN AGENT INTERACTION
+state representation. Smart gadgets like the Bespoke AI    Devices that generate status updates (such as ‘‘oven preheat
+Oven provide structured, interpretable state descriptions like     complete,’’ ‘‘motion detected in hallway,’’ or ‘‘laundry cycle
+‘‘current_mode’’: ‘‘convection_bake’’, ‘‘target_temp’’: 200,     finished’’) are part of the event-driven system. In response to
+or ‘‘door_status’’: ‘‘closed’’ in place of low-level telemetry     these occurrences, agents proactively subscribe. For example,
+(e.g., ‘‘valve_state’’: 0). Without requiring device-specific     the system exhibits predictive behavior based on real-time
+hardcoding, this abstraction allows agents to reason about     event handling when  it detects the user’s presence via a
+device states and change their behavior.                      motion sensor and starts a series of ambient modifications
+                                                              before the voice command is entirely processed.
+
+c: DYNAMIC CAPABILITY DISCOVERY
+During runtime, agents can use MCP to query a device’s        f: ACCESS AND SECURITY GOVERNANCE
+supported features. For example, the CAA can query, ‘‘What    Every agent has scoped access; for example, the Security
+lighting scenes are supported in the living room?’’ or the    Agent can arm and disable alarms, while the Kitchen Agent
+
+
+13678                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+cannot view video streams. Additionally, TLS-based encryp-      Prompt 2: Prompt 2 introduces a home entertainment sce-
+tion safeguards all inter-process communications, avoiding     nario with a dynamic mid-command shift:
+sensitive device orders and private user data from being        ‘‘Let’s get set up for movie night. Dim the lights and start
+accessed or intercepted by unwanted parties.                 up Netflix. But wait – I think I left the front door open, can
+                                                      you check and let me know if there’s any motion out there?’’
+                                                             This situation stacks:
+C. USE CASE ANALYSIS
+                                                                        • Ambience Tasks: Dimming lighting and Netflix boot-The use case analysis discusses about how leading LLMs—
+                                                                    up.GPT-4o Mini, GPT-4.1, GPT-4.1 Mini, GPT-4o, Gemini
+                                                                        • Security Check: Door status verification and motion2.5 Flash, and Grok 2—perform orchestration and reasoning
+                                                                        detection.tasks in smart home environments, using two compound
+                                                                        • Interrupt Handling: Sudden change of user focus,user prompts designed to test real-time context interpretation,
+                                                                     requiring real-time context switching and conditionaltask decomposition, agent dispatch, and semantic reasoning.
+                                                                           logic.There are three use cases for understanding the HARMONY
+orchestration:                                                       Fig. 6 shows a smart home AI interface responding to
+  Prompt 1: Simulates a typical post-arrival smart home    a user’s compound voice command. The system confirms
+interaction, where the user returns home and issues a multi-     turning on the TV for Netflix, asks for lighting preferences
+intent command encompassing comfort, culinary prepara-     to dim the lights, and indicates it will check the front door
+tion, and nighttime security. The natural language input—        for motion, demonstrating multimodal task handling and
+   ‘‘Hey, I’m finally home. It feels a bit stuffy in here. Can you     coordinated smart device control. This tests an LLM’s abil-
+get the house ready for a relaxing evening? I’m thinking of      ity to sequence events, respond to interruptions, and pivot
+making that chicken dish for dinner. Also, please make sure     focus from routine ambient tasks (lighting, media control)
+the house is secure for the night.’’                                 to reactive safety concerns (door status, motion detection).
+  —tests an LLM’s ability to interpret nuanced human intent      It emphasizes contextual switching, state monitoring, and
+and coordinate multiple subsystems (HVAC, lighting, kitchen     multi-agent collaboration, and provides insight into how well
+devices, and security tools) in parallel. It evaluates the sys-    models balance proactive execution with reactive situational
+tem’s contextual understanding, task decomposition, agent     awareness.
+dispatch, and preference recall across environmental and pro-      The summarized model-to-model comparative evaluation
+cedural domains.                                                  for the prompts 1 and 2 is as follows:
+  This multi-purpose prompt addresses four task categories:
+                                                           1) GPT-4O MINI
+   • Environmental Control: Ease discomfort—tweak HV        • Prompt 1: Executes simple HVAC changes but misses
+   AC or clean the air.                                         multi-domain coordination; operates linearly and lacks
+   • Ambience Setup: Dim lighting, play soothing music,          task parallelism.
+     or turn on scent diffusers.                                       • Prompt 2: Handles light dimming but skips or simpli-
+   • Kitchen Assistance: Fetch or offer the ‘‘chicken dish’’           fies security checks. Fails to maintain session continuity
+    and initialize proper appliances.                                across user interruption.
+   • Home Security: Secure doors, turn on surveillance, and        • Inference: Best for lightweight automation. Lacks agen-
+     verify safety measures.                                                   tic behavior and contextual depth.
+
+   Fig. 5 illustrates how the HARMONY system interprets
+                                                           2) GPT-4.1 MINI
+a compound user command involving ambiance adjustment,
+                                                                        • Prompt  1: Segments  tasks more  cleanly,  togglingculinary preparation, and home security. The MLLM core
+                                                HVAC, triggering known recipes, and activating doorparses the natural language input, identifies multimodal cues,
+                                                                   locks in sequence.and decomposes the intent into parallel subtasks. These
+                                                                        • Prompt 2: Recognizes the user’s shift from ambience toare then delegated to specialized AI agents—such as CAA,
+                                                                            security. Makes API-like calls to check door status andKitchen Agent, and Security Agent—each interfacing with
+                                                                motion.smart home devices via the MCP. The result  is a syn-
+                                                                        • Inference: Demonstrates structured orchestration andchronized, context-aware response that reflects personalized,
+                                                             moderate contextual awareness. Suitable for smart homesemantically grounded automation. A parallel multimodal
+                                                                      routines with limited ambiguity.task orchestration workflow enabled by the HARMONY
+framework, showcasing how a compound user prompt—     3) GPT-4.1
+‘‘Hey, I′m finally home. It feels a bit stuffy in here. Can you        • Prompt 1: Offers clear decomposition, supports task
+get the house ready for a relaxing evening? I′m thinking of         chaining across HVAC, kitchen, and security modules.
+making that chicken dish for dinner. Also, please make sure        • Prompt 2: Introduces device-specific reasoning (e.g.,
+the house is secure for the night.’’—is semantically parsed and         checking front door sensor logs) and conditional feed-
+executed by an LLM-driven smart home system.                   back loops.
+
+
+VOLUME 14, 2026                                                                                                          13679
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+   • Inference:  Robust  orchestration  for  deterministic,      if the model probes for clarification. Models are evaluated on
+     event-driven environments. Begins to exhibit basic feed-     their ability to:
+    back generation.                                                 • Recognize the implied intent (e.g., dietary adjustment,
+                                                              enhancing ambient environment),
+3) GPT-4O                                                            • Offer  suitable  suggestions  (e.g.,  recipes,  lighting
+                                                                 changes, relaxation cues),   • Prompt 1: Executes HVAC and ambiance in parallel.
+                                                                        • Engaging in gentle clarification to the user while avoid-     Recalls ‘‘chicken dish’’ via memory grounding, while
+                                                                  ing overstepping or inappropriate assumptions strikes     handling environmental state.
+                                                                     the perfect balance for user trust and effective AI inter-   • Prompt 2: Combines motion data and door status, deliv-
+                                                                         actions.     ering feedback like ‘‘door is open, but no recent motion
+     detected.’’ Demonstrates asynchronous operations.
+   • Inference: A multimodal-ready orchestrator with strong     TABLE 3. Sample output of the prompt-3.
+    API handling. Lacks high-level validation but excels in
+     parallelism and real-time responsiveness.
+
+
+4) GEMINI 2.5 FLASH
+   • Prompt 1: Pauses execution to validate user intent—
+      e.g., verifies appropriateness of chicken dish for dinner.
+    Proceeds only after clarification.
+   • Prompt 2: Offers a confidence-rated security report
+     (‘‘motion detected 2 mins ago’’), then requests user
+     confirmation before locking doors.
+   • Inference: Operates like a cautious orchestrator. Prior-
+      itizes semantic alignment and safety. Ideal for environ-
+    ments demanding trust, correction, and logical fidelity.
+
+
+5) GROK 2
+   • Prompt 1: Executes singular commands (e.g., adjusting
+    HVAC), but ignores compound intent and inter-agent
+    workflows.
+   • Prompt 2: Dims lights and launches Netflix but omits
+     or mismanages the security request entirely.
+   • Inference: Functions as a basic parser. Lacks state
+     awareness, coordination, and decision branching mak-
+     ing less suitable for complex orchestration.
+
+Prompt 3:                                                     Table 3 presents sample outputs from different AI mod-
+  The following prompt tests the ability of LLMs to pick     els responding to prompt commands, showcasing their tool
+up emotional subtext and react with empathy-based, health-     calls and corresponding actions for controlling smart home
+promoting suggestions. It aims to gauge how effectively the     devices like TVs and air conditioners. GPT-4o Mini per-
+models are able to make inferences about user requirements    forms basic, linear actions like HVAC control or media
+based on affective signals and take context-relevant well-     launching, but lacks multi-domain reasoning and fails to
+ness cues. This prompt models realistic interactions where    manage contextual transitions, making  it suitable only for
+users do not directly articulate their desire but portray mood    simple automation. GPT-4.1 Mini shows improved task seg-
+or unease, letting the system ‘‘read between the lines’’ to    mentation and can respond to prompt interruptions with
+respond appropriately. This prompt measures the model’s    moderate orchestration and basic API-like interactions, but
+performance in emotional sensitivity, semantic reasoning,       it  still lacks deeper semantic flexibility. GPT-4.1 exhibits
+and aligned assistance, especially valuable in wellness and     robust multi-step planning, integrates device-specific logic,
+assistive living domains.                                  and provides conditional feedback—ideal for structured,
+   ‘‘I’ve been feeling kind of off today...a bit tired and slug-     event-driven environments. GPT-4o excels in parallel task
+gish. Maybe I should try something healthier tonight.’’           execution, memory-grounded  actions, and asynchronous
+  This prompt measures the model’s performance in emo-     coordination (e.g., combining motion and door state data),
+tional sensitivity, semantic reasoning, and aligned assistance,     offering high responsiveness though with limited semantic
+especially valuable in wellness and assistive living domains.     validation. Gemini 2.5 Flash stands out for  its cautious,
+The scenario allows for an optional follow-up confirmation     context-sensitive execution. It validates intent before acting
+
+
+13680                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+(e.g., pausing to confirm the suitability of a chicken dish),     TABLE 4. Compute resources for each model.
+produces confidence-rated feedback (e.g., motion detected
+with timestamps), and prioritizes user alignment and safety,
+making it optimal for trust-critical applications. In contrast,
+Grok 2 lags significantly, only performing basic one-shot
+tasks with no coordination or context handling, unsuitable for
+complex orchestration. In Prompt 3, which assesses empathy
+and health-related context, GPT-4 series models generated
+actionable, comfort-enhancing commands  (e.g., adjusting
+AC and TV settings), while Gemini 2.5 Flash offered only
+empathetic verbal support without action. Grok 2 managed
+minimal physical actions effectively but faced challenges
+in extracting nuanced emotional understanding. Overall, the
+results demonstrate a clear evolution from simple command
+execution to multi-agent orchestration that is cognizant of
+context, with Gemini exhibiting the most careful and seman-
+tically aligned behavior.
+
+
+D. EVALUATION FAIRNESS AND RESOURCE DISCLOSURE
+This section elucidates a fair comparison between commer-
+cial LLMs and potential open-source models by ensuring fair
+evaluation of different LLMs by standardizing experimental
+conditions and disclosing the computing resources available
+to each model.
+
+
+1) TO MAINTAIN FAIRNESS, ALL MODELS WERE TESTED
+UNDER IDENTICAL SETTINGS
+   • Sampling parameters: temperature 0.7, top-p 0.9, max    and enhances privacy, the achievable performance is con-
+     tokens 2048                                                 strained by available GPUs, user-side optimization, and the
+   • Unified MCP setup: same JSON-RPC 2.0 tool defini-    model’s own parameter size. These factors influence latency,
+     tions                                                     context handling, and reasoning depth.
+   • Network simulation: fixed 20ms ±5ms latency
+   • Deterministic device states: replayed logs with random      E. QUANTITATIVE ANALYSIS
+    seed 42.                                                    Each model was tested with 20 independent runs per prompt
+These controls ensure differences arise from model capabil-    under controlled settings: fixed temperature (0.7), maximum
+ity, not test environment variations.                            tokens (2048), identical MCP schemas, and deterministic
+                                                             device state replay from time-stamped simulator logs. The
+2) COMPUTE RESOURCES FOR EACH MODEL                   following metrics were considered for quantitative analysis.
+The compute resources for each model play a major role       1. Task Completion Rate (TCR) – how often the model
+in shaping its performance, cost, and suitability for real-          actually finished all required subtasks.
+world deployment. Commercial API models such as GPT-       2. Command Accuracy (CA) – how precisely it issued the
+4.1, GPT-4o, Gemini 2.5 Flash, and Grok 2 run on large          correct tool calls with the right parameters.
+proprietary cloud infrastructures with advanced hardware       3. Latency – how long it took from perceiving a prompt
+(A100/H100-class GPUs or TPUs) and highly optimized          to receiving the device’s acknowledgment, broken into
+inference pipelines. This gives them strong reasoning capa-          stages.
+bilities, stable latency, large context windows, and mature       4. Interruption Handling Success (IHS) – whether the
+safety tuning—but also introduces higher operating costs and        model could deal with a sudden ‘‘Wait, change that’’
+external rate limits.                                               without forgetting previous tasks.
+  Table 4 summarizes the compute resources and  per-       5. Safety Validation Rate (SVR) – whether  it asked
+formance metrics for various AI models, detailing  their          the user for confirmation before performing sensitive
+infrastructure, context window sizes, average input/output          actions like locking doors or activating cameras.
+token counts, latency, and rate limits. In contrast, open-source       Table 5 shows the performance metrics and latency anal-
+models like LLaMA 3.1/3.2 can be deployed locally on user-     ysis of our simulated environment, demonstrating how the
+controlled hardware. Although local deployment reduces the    models tradeoff between execution speed, semantic rea-
+dependency on cloud services, lowers per-evaluation cost,     soning, and agentic autonomy.The GPT 4.1 model is the
+
+
+VOLUME 14, 2026                                                                                                          13681
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+TABLE 5. Performance metrics and latency analysis.                         deeper reasoning and task completion. Gemini 2.5 Flash
+                                                                    excels in safety and interruption handling.
+                                                                        • While analyzing the impact of safety and model size
+                                                        on latency, the models with stronger safety behavior
+                                                                                   (e.g., Gemini 2.5 Flash) show higher latency due to
+                                                                 confirmation steps, whereas compact models respond
+                                                                            faster but struggle with complex or multi-step tasks.
+                                                                  All systems share similar device-side delays, with 300–
+                                                        600 ms for tool-call handoff and 200–400 ms for device
+                                                            acknowledgment.
+
+
+                                                                                     F. VALIDATION ANALYSIS
+                                                         For validating the effectiveness of the LLM orchestration,
+                                                                the Archetype matrix is used. This matrix categorizes state-
+                                                                     of-the-art large language models (LLMs) based on their
+                                                          observed levels of proactivity (vertical axis) and contex-
+                                                                      tual reasoning ability (horizontal axis) during smart home
+                                                                 orchestration tasks as shown in Fig. 7. The ‘‘LLM Orches-
+                                                                         trator Archetype Matrix’’  is a systematic assessment of
+                                                                     different large language models (LLMs) against two essen-
+                                                                                  tial dimensions that determine their fitness for autonomous
+                                                                 orchestration  activities: Reasoning Capability (horizontal
+                                                                   axis) and Proactivity (vertical axis). The visual representation
+                                                                               is specifically applicable within the realm of LLM-poweredstrongest performer with a task completion rate of 94.2%
+                                                            agent systems, where the capacity of the model to reasonand a command accuracy of 91.8%. This is well supported
+                                                             out through intricate tasks and take actions without persistentby a moderate median response time of 3.8 seconds, reliably
+                                                                       solicitation is pivotal for utility in the real world.completing almost every assigned task and giving commands
+with high precision. The GPT 4o model emphasizes speed of
+2.9-second median and a 4.2-second p95 latency, though it
+still maintains solid levels of accuracy, and task completion.
+This makes it an excellent choice in scenarios where rapid
+reaction time is crucial. Meanwhile, Gemini 2.5 Flash, though
+often prompting for confirmation before carrying out a task,
+channels this caution into thoughtful, reliable operation—
+an advantage when precision and deliberation are key. The
+Mini variants embody the classic strengths of compact mod-
+els: they respond quickly, run efficiently, and deliver solid
+performance, even  if they occasionally falter on complex
+or multi-step instructions. Their 75–82% completion rates
+reflect these manageable challenges. GPT Mini 4.0 distin-
+guishes itself through its rapid response times—2.9 seconds
+median and 4.2 seconds p95—paired with high accuracy,
+consistent task reliability, and prudent confirmation for sen-
+sitive operations. Grok 2 lays a strong, promising foundation
+that holds tremendous potential for further refinement. With
+its reliable 42.3% completion rate and solid performance
+on simpler instructions and straightforward tasks effectively.
+Across all models, the shift from reasoning to device-control     FIGURE 7. LLM orchestrator archetype matrix.
+actions remains impressively swift, averaging 300–600 ms
+                                                    The matrix is split into four quadrants, each of whichfor internal handoff and an additional 200–400 ms for device
+                                                            corresponds to a different archetype of LLM behavior:acknowledgment—timings that reflect only minor simulator
+network and device delays.
+                                                           1) PRAGMATIC EXECUTOR (HIGH PROACTIVITY, MODERATE
+  From the above quantitative analysis, it is analyzed that,
+                                               TO HIGH REASONING)
+   • GPT-4.1 delivers the highest reliability and accuracy,    This quadrant embodies the optimal balance for orchestra-
+    while GPT-4o and the Mini variants prioritize speed over     tor agents—models that can rapidly parse goals, make bold
+
+
+13682                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+TABLE 6. Orchestration archetypes and insights.                       4) HESITANT AGENT (LOW REASONING, LOW PROACTIVITY)
+                                                   Grok 2 resides in the lower-left quadrant, embodying shal-
+                                                     low reasoning and  less proactive  in nature when com-
+                                                           pared to other LLM models considered for this simulation.
+                                                       These models smartly remain passive with limited initiative,
+                                                                 excelling in defined, and low-risk roles over autonomous
+                                                                   orchestration. However, this matrix reflects only the cur-
+                                                                   rent state of LLM-based orchestration capabilities. While
+                                                  some models particularly those in the GPT-4 lineage are
+                                                                increasingly  designed  for  real-time,  agentive  operation.
+                                    A still-emerging frontier lies in developing LLMs that can
+                                                            seamlessly integrate strategic foresight with autonomous
+                                                                    action, which represents the true marker of advanced AI
+                                                                   orchestration.
+
+
+                                                             G. POTENTIAL IMPACTS OF INCORPORATING LLAMA
+                                            MODELS
+                                                           This section discusses whether the LLaMA models weremoves, and learn to fit context with appropriate reasoning
+                                                              incorporated into this evaluation, the impact on the analysis aaccuracy. Models like GPT-4.1, GPT-4o, GPT-4.1-mini, and
+                                                     few systematic differences is expected from architectural andGPT-4o-mini fall into this region, evidence of their excellent
+                                                        deployment characteristics unique to open-weight models.real-time task execution capacity, effective context usage,
+                                                                           First, task performance on text-dominated interactions wouldand consistency in executing follow-through actions without
+                                                       be highly competitive with leading commercial models.excessive deliberation. GPT-4.1, positioned topmost in this
+                                                   Benchmark evidence shows that LLaMA 3.1 instruct modelsquadrant, exhibits the maximum proactiveness in this group,
+                                                           demonstrate strong multi-step reasoning, robust instruction-making it extremely valuable for autonomous control flows in
+                                                                following, and effective tool-use capabilities, indicating theirintelligent systems, Robotic Process Automation (RPA), and
+                                                                        ability to closely approach the performance of models suchmultimodal agents.
+                                                               as GPT-4.1 and Gemini 2.5 on  text-centric workflows.
+                                                      While multimodal orchestration presents a more challeng-
+2) PROACTIVE PLANNER (HIGH PROACTIVITY, HIGH
+                                                             ing frontier, this primarily reflects architectural focus rather
+REASONING)
+                                                             than fundamental limitations. LLaMA 3.1’s text-first design
+This is the theoretically ideal quadrant, in which a model                                                             allows it to excel in language-heavy reasoning tasks, and the
+would balance strong cognitive thought with the ability to                                                                      availability of integrated vision extensions in the LLaMA
+plan and carry out multistep tasks. Notably, the existing mod-                                                               3.2 Vision family provides a clear pathway for multimodal
+els explores to fills this niche, and this represents a scope for                                                             expansion.
+developing robust architectural frameworks in existing LLM                                                        While current cross-modal reasoning and real-time per-
+capabilities. This would allow models not only to respond                                                               ceptual inference may not yet match the polish of highly
+to input effectively but also to actively create plans, handle                                                           optimized  commercial  systems,  these  opportunities  for
+dependencies, and adaptively re-plan within changing envi-                                                        growth are readily addressable through targeted enhance-
+ronments. This implies a potential for future development                                                       ments in perception modules, streamlined  infrastructure,
+and research, most importantly reinforcement learning fine-                                                      and task-specific tuning. Overall, LLaMA’s robust textual
+tuning, agentic memory, and planning modules.                                                             reasoning foundation, paired with its open and extensible
+                                                           ecosystem, establishes  it as an exceptionally capable and
+3) CAUTIOUS THINKER (HIGH REASONING, LOW                  versatile platform, ideally suited for applications prioritiz-
+PROACTIVITY)                                                ing transparency, customization, and scalable optimization.
+Gemini 2.5 Flash is found to be prominent in the quadrant     In addition, LLaMA’s deployability on local hardware could
+of high inferential and high analytical reasoning, which is     introduce different latency and resource trade-offs; while
+best suited for decision trees, structured assessments, and     smaller LLaMA variants may outperform cloud APIs in raw
+formal knowledge reasoning, but slightly faces challenges in     response time, their reduced reasoning depth may affect
+real-time orchestration that requires a high degree of rapid     multi-step orchestration quality. Integrating LLaMA models
+decisions with autonomous action. They are accurate and    could create a performance profile with its own strengths
+thoughtful but require more prompting to drive tasks effec-    and trade-offs. LLaMA models demonstrate impressive capa-
+tively, making them more suited for assistant-style scenarios      bilities in text-based reasoning and offer robust privacy
+rather than fully autonomous roles.                            guarantees through on-device and customizable deployments,
+
+
+
+
+VOLUME 14, 2026                                                                                                          13683
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+making them especially well-suited for sensitive, regulated,     concurrent users, and cross-home coordination introduces
+or internal environments. It is observed that LLaMA mod-     challenges in agent synchronization, MCP message through-
+els encounter challenges with multimodal robustness, safety     put, and conflict resolution that remain unexplored in this
+alignment, and reliable orchestration of complex tool-based     study.
+workflows. The positive attributes of LLaMA in terms of      To strengthen the framework beyond simulations, there is
+privacy, transparency, and logical reasoning make them a    a potential to build a small real-world prototype. This setup
+strong contender for specific use cases, and ongoing model   may use a Samsung SmartThings Hub alongside Samsung
+advancements continue to address performance gaps in mul-     appliances like the WindFree™AC and Family Hub+ Refrig-
+timodal and orchestration domains.                                 erator, plus Matter-certified devices such as Philips Hue bulbs
+                                                      and an Aqara Thread contact sensor. Orchestration will run on
+V. LIMITATIONS OF PRESENT WORK                        a Raspberry Pi 5 hosting MCP servers and an edge-optimized
+The framework  is subjected to the following limitations   LLaMA 3.2 11B model for fast local inference. The prototype
+Firstly, the MCP orchestration layer requires robust security     will use the same logging as simulations—timestamped MCP
+measures including TLS encryption, scoped access tokens,    messages, agent traces, frequent device state snapshots, and
+sandboxed agent execution, and audit logging to prevent    network telemetry. There is a scope to explore the study
+malicious endpoint exploitation.                                 differences between simulation and reality, failure causes,
+  Secondly, MCP integration across Matter, Zigbee, Wi-Fi    and interoperability across Matter, Thread, Zigbee, and Wi-Fi
+devices faces computational and protocol compatibility chal-     devices.
+lenges.                                                           In future works, the research will focus on the design
+  Third, advanced models like Gemini 2.5 Flash exhibit     of secure, privacy-protecting MCP solutions that are spe-
+semantic awareness while maintaining fast response speeds      cific to domestic contexts, with fine-grained control. Future
+suitable for many operations, though Pro variants may trade    work should prioritize Matter-secured protocols, lightweight
+speed for deeper reasoning in complex scenarios. The depen-   MLLMs, adaptive agents, and explainability for autonomous
+dancy on local or cloud infrastructure can impose scalability    multimodal homes. Improvements  in  lightweight, edge-
+and latency constraints in deployments. Security and scala-     deployable MLLMs may have the potential to overcome
+bility challenges persist, yet the architecture templates future    performance limitations on low-power devices to provide
+AI-orchestrated ecosystems.                                 wider adoption. Strengthening the proactive planning and
+  Fourth, the framework relies on continuous multimodal    memory functions of AI agents will also be essential to
+data collection including audio, video, and user behavior    move towards long-term, adaptive behavior from reactive
+patterns. This raises significant privacy concerns regard-     automation. In addition, an adaptive learning framework will
+ing data storage, transmission, and potential misuse. While     confidently support continuous personalization, strengthen-
+MCP supports local processing, cloud-based LLM inference     ing user trust and enhancing system explainability as the
+(e.g., GPT-4.1, Gemini 2.5) requires transmitting potentially    technology evolves.
+sensitive contextual information to external servers. Future
+implementations is expected to focus on addressing data min-      VI. CONCLUSION
+imization, user consent mechanisms, and compliance with    The study presents HARMONY, a multimodal AI-driven
+privacy regulations such as GDPR.                            smart home framework that integrates MLLMs, special-
+   Fifth, the evaluation reveals median response latencies of     ized AI agents, and the MCP to deliver intuitive, proactive,
+2.9-4.3 seconds across tested models. For time-critical appli-    and context-aware home automation. Through an evaluation
+cations such as security alerts or safety interventions, these     of various large language models—from task-driven mod-
+latencies may be insufficient. Edge deployment of smaller     els like GPT-4o Mini to semantically reflective agents like
+models could mitigate  this, but at the cost of reasoning    Gemini 2.5 Flash—the study reveals a clear progression in
+depth. Achieving sub-second response times while maintain-   LLM orchestration capabilities. The simulation-based results
+ing semantic quality remains an open challenge for real-time    demonstrate that MLLMs, when integrated with standardized
+smart home orchestration.                                 communication protocols, can reliably manage device states
+   Sixth, the framework’s orchestration quality depends heav-     in controlled  test scenarios, interpret multimodal inputs,
+ily on commercial, closed-source LLMs (GPT-4.1, Gemini    and coordinate comfort, security, and kitchen operations
+2.5 Flash, Grok 2). This creates vendor lock-in risks, unpre-    through effective agent collaboration. The proposed frame-
+dictable API cost scaling, and limited transparency in model    work further enhances personalization, decision-making, and
+behavior. While Section IV-G discusses LLaMA integration     operational efficiency in smart homes by enabling robust real-
+potential, the current architecture lacks validated support for     time, multimodal reasoning and smooth action deployment.
+fully open-source orchestration, limiting reproducibility and     Insights from the orchestration matrix indicate that GPT-4
+deployment flexibility in regulated environments.                variants offer the most balanced performance for real-time
+  Seventh, the simulation evaluated a limited device ecosys-     orchestrator roles in agent-based systems. The findings also
+tem (5 MCP servers, 6 agent types). Scaling to real-world     highlight that strong reasoning capabilities with proactivity
+deployments with dozens of heterogeneous devices, multiple    and autonomy are essential for effective orchestration. While
+
+
+13684                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+Gemini 2.5 Flash shows promising potential among the other
+LLMs considered for this simulation, it would benefit from
+additional advances in autonomous planning to fully realize
+its capabilities for orchestrator-centric smart home deploy-
+ments.
+
+APPENDIX
+GLOSSARY OF TERMS
+
+
+
+
+
+VOLUME 14, 2026                                                                                                          13685
+
+                                                         M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+
+                                                                                   [18] H.  Liu,  C.  Li, Q. Wu, and  Y.  J.  Lee,  ‘‘Visual  instruction  tun-
+                                                                                                            ing,’’  in  Proc.  37th  Int.  Conf.  Neural  Inf.  Process.  Syst.,  2023,
+                                                                                        pp. 34892–34916.
+                                                                                   [19] D. Zhu, J. Chen, X. Shen, X. Li, and M. Elhoseiny, ‘‘MiniGPT-4: Enhanc-
+                                                                                      ing vision-language understanding with advanced large language models,’’
+                                                                                              in Proc. 12th Int. Conf. Learn. Represent., Vienna, Austria, May 2024,
+                                                                                        pp. 7–11.
+REFERENCES
+                                                                                   [20] R. D. Manu, S. Kumar, S. Snehashish, and K. Rekha, ‘‘Smart home
+ [1] X. Guo, Z. Shen, Y. Zhang, and T. Wu, ‘‘Review on the application           automation using IoT and deep learning,’’ Int. Res. J. Eng. Technol., vol. 6,
+      of artificial intelligence in smart homes,’’ Smart Cities, vol. 2, no. 3,            no. 4, pp. 1–4, 2019.
+      pp. 402–420, Aug. 2019, doi: 10.3390/smartcities2030025.                    [21]  P. J. Rani, J. Bakthakumar, B. P. Kumaar, U. P. Kumaar, and S. Kumar,
+ [2] R. Dunne, T. Morris, and S. Harper, ‘‘A survey of ambient intelligence,’’            ‘‘Voice controlled home automation system using natural language pro-
+   ACM Comput. Surv. (CSUR), vol. 54, no. 4, pp. 1–27, 2021.                         cessing (NLP) and Internet of Things (IoT),’’ in Proc. 3rd Int. Conf. Sci.
+ [3] A.  Chakraborty, M.  Islam,  F.  Shahriyar,  S.  Islam, H. U. Zaman,            Technol. Eng. Manage. (ICONSTEM), Mar. 2017, pp. 368–373.
+     and M. Hasan, ‘‘Smart home system: A comprehensive  review,’’  J.      [22] M. Clark, M. W. Newman, and P. Dutta, ‘‘Devices and data and agents,
+      Electr. Comput. Eng.,  vol. 2023, Mar. 2023,  Art. no. 7616683,  doi:          ohmy: Howsmart home abstractions prime end-user mental models,’’ Proc.
+     10.1155/2023/7616683.                                    ACM Interact., Mobile, Wearable Ubiquitous Technol., vol. 1, no. 3,
+ [4]  L. You, J. Zhou, Z. Li, and F. Chen, ‘‘AI ethics in smart homes: Progress,            pp. 1–26, 2017.
+      user requirements and challenges,’’ 2024, arXiv:2412.09813.                   [23] M. Noura, S. Heil, and M. Gaedke, ‘‘VISH: Does your smart home
+ [5] M. Zong, A. Hekmati, M. Guastalla, Y. Li, and B. Krishnamachari,           dialogue system also need training data?’’ in Web Engineering. Cham,
+      ‘‘Integrating large language models with Internet of Things: Applica-            Switzerland: Springer, 2020, pp. 171–187.
+       tions,’’ Discover Internet Things, vol. 5, no. 1, pp. 1–15, Jan. 2025, doi:      [24]  J. Palanca, E. D. Val, A. Garcia-Fornes, H. Billhardt, J. M. Corchado, and
+     10.1007/s43926-024-00083-4.                                                     V. Julián, ‘‘Designing a goal-oriented smart-home environment,’’ Inf. Syst.
+ [6] B. Hammi, S. Zeadally, R. Khatoun, and J. Nebhen, ‘‘Survey on smart             Frontiers, vol. 20, no. 1, pp. 125–142, Feb. 2018.
+     homes: Vulnerabilities,  risks, and countermeasures,’’ Comput. Secur.,      [25] M. Noura, S. Heil, and M. Gaedke, ‘‘Natural language goal understanding
+      vol. 117, Jun. 2022, Art. no. 102677. [Online]. Available: https://www.             for smart home environments,’’ in Proc. 10th Int. Conf. Internet Things,
+     researchgate.net/publication/359026489_Survey_on_Smart_Homes_                Oct. 2020, pp. 1–8.
+     Vulnerabilities_Risks_and_Countermeasures                                  [26]  S. Biderman, H. Schoelkopf, Q. Anthony, H. Bradley, K. O’Brien,
+ [7]  S. Wu, J. B. Rendall, M. J. Smith, S. Zhu, J. Xu, H. Wang, Q. Yang,           E. Hallahan, M. A. Khan, S. Purohit, U. S. Prashanth, E. Raff, A. Skowron,
+     and  P.  Qin,  ‘‘Survey on  prediction  algorithms  in  smart  homes,’’           L. Sutawika, and O. Van Der Wal, ‘‘Pythia: A suite for analyzing large
+    IEEE Internet Things  J., vol. 4, no. 3, pp. 636–644, Jun. 2017, doi:           language models across training and scaling,’’ in Proc. 40th Int. Conf.
+     10.1109/JIOT.2017.2668061.                                             Mach. Learn., vol. 202, 2023, pp. 2397–2430.
+ [8]  Y. K. Dwivedi  et  al.,  ‘‘Artificial intelligence (AI): Multidisciplinary      [27] A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, and  I. Sutskever,
+      perspectives on emerging  challenges,  opportunities, and agenda  for           ‘‘Language models are unsupervised multitask learners,’’ OpenAI Blog,
+      research, practice and policy,’’ Int. J. Inf. Manage., vol. 57, Apr. 2021,             vol. 1, no. 8, p. 9, 2019.
+      Art. no. 101994, doi: 10.1016/j.ijinfomgt.2019.08.002.                        [28]  J. Phang, Y. Mao, P. He, and W. Chen, ‘‘HyperTuning: Toward adapting
+ [9] C. Zhou, Y. Qian, and J. Kaner, ‘‘A study on smart home use intention            large language models without back-propagation,’’ in Proc. 40th Int. Conf.
+      of elderly consumers based on technology acceptance models,’’ PLoS          Mach. Learn., vol. 202, 2023, pp. 27854–27875.
+    ONE, vol. 19, no. 3, Mar. 2024, Art. no. e0300574, doi: 10.1371/jour-      [29]  T. Brown, ‘‘Language models are few-shot learners,’’ in Proc. Adv. Neural.
+     nal.pone.0300574.                                                                                Inf. Process. Syst., vol. 33, 2020, pp. 190–1877.
+[10]  T. Calò and L. De Russis, ‘‘Enhancing smart home interaction through      [30]  J. S. Park, J. O’Brien, C. J. Cai, M. R. Morris, P. Liang, and M. S. Bernstein,
+     multimodal command disambiguation,’’ Pers Ubiquit. Comput., vol. 28,            ‘‘Generative agents: Interactive simulacra of human behavior,’’ in Proc.
+      pp. 985–1000, May 2024, doi: 10.1007/s00779-024-01827-3.                      36th Annu. ACM Symp. User Interface Softw. Technol., New York, NY,
+[11] A. Mahroo, D. Spoladore, E. G. Caldarola, G. E. Modoni, and M. Sacco,         USA, Oct. 2023, pp. 1–22, doi: 10.1145/3586183.3606763.
+      ‘‘Enabling the smart home through a semantic-based context-aware sys-      [31]  J. Wu, R. Antonova, A. Kan, M. Lepert, A. Zeng, S. Song, J. Bohg,
+      tem,’’ in Proc. IEEE Int. Conf. Pervasive Comput. Commun. Workshops            S. Rusinkiewicz, and  T. Funkhouser,  ‘‘TidyBot: Personalized  robot
+     (PerCom Workshops), Athens, Greece, Mar. 2018, pp. 543–548, doi:            assistance  with  large  language  models,’’  in  Proc.  IEEE/RSJ  Int.
+     10.1109/PERCOMW.2018.8480414.                                             Conf.  Intell. Robots  Syst.  (IROS),  Oct.  2023,  pp. 3546–3553,  doi:
+[12] B.  Fu,  A.  Hadid,  and  N.  Damer,  ‘‘Generative AI  in  the  con-          10.1109/IROS55552.2023.10341577.
+      text  of  assistive  technologies: Trends,  limitations and  future  direc-      [32]  J. Liang, W. Huang, F. Xia, P. Xu, K. Hausman, B. Ichter, P. Florence,
+       tions,’’ Image Vis. Comput., vol. 154, Feb. 2025, Art. no. 105347, doi:          and A. Zeng, ‘‘Code as policies: Language model programs for embodied
+     10.1016/j.imavis.2024.105347.                                                             control,’’ in Proc. IEEE Int. Conf. Robot. Autom. (ICRA), May 2023,
+[13] A. Almusaed,  I. Yitmen, and A. Almssad, ‘‘Enhancing smart home            pp. 9493–9500, doi: 10.1109/ICRA48891.2023.10160591.
+     design with AI models: A case study of living spaces implementation      [33]  E. King, H. Yu, S. Lee, and C. Julien, ‘‘Sasha: Creative goal-oriented rea-
+      review,’’ Energies, vol. 16, no. 6, p. 2636, Mar. 2023, doi: 10.3390/           soning in smart homes with large language models,’’ Proc. ACM Interact
+     en16062636.                                                              Mobile Wearable Ubiquitous Technol., vol. 8, no. 1, pp. 1–38, 2024, doi:
+[14]  E. Struckell, D. Ojha, P. C. Patel, and A. Dhir, ‘‘Ecological determi-           10.1145/3643505.
+      nants of smart home ecosystems: A coopetition framework,’’ Technol.      [34] C. Liu, W. Xie, P. Zhang, J. Zhan, and Z. Xiao, ‘‘Considerations on multi-
+     Forecasting Social Change, vol. 173, Dec. 2021, Art. no. 121147, doi:          modal human–computer interaction,’’ in Proc. 5th IEEE Int. Conf. Cloud
+      10.1016/j.techfore.2021.121147.                                            Comput. Intell. Syst. (CCIS), Nanjing, China, Nov. 2018, pp. 331–335.
+[15] W. Zhao, Z. He, Q. Chen, R. Zhou, Z. Zou, H. Zhang, S. Hu, Z. Zheng,      [35] N. Almeida, S. Silva, A. Teixeira, M. Ketsmur, D. Guimarães, and
+       J. Zhou, J. Cai, X. Han, G. Zeng, D. Li, Z. Liu, and M. Sun, ‘‘Effi-           E. Fonseca, ‘‘Multimodal interaction for accessible smart homes,’’ in Proc.
+      cient GPT-4V level multimodal large language model for deployment            8th Int. Conf. Softw. Develop. Technol. Enhancing Accessibility Fighting
+     on edge devices,’’ Nat Commun., vol. 16, no. 1, p. 5509, Jul. 2025, doi:            Info-Exclusion, New York, NY, USA, Jun. 2018, pp. 63–70.
+     10.1038/s41467-025-61040-5.                                                [36]  V. Kepuska and G. Bohouta, ‘‘Next-generation of virtual personal assis-
+[16]  P. Wang, A. Yang, R. Men, J. Lin, S. Bai, Z. Li, J. Ma, C. Zhou, J. Zhou, and             tants (Microsoft Cortana, Apple Siri, Amazon Alexa and Google Home),’’
+     H. Yang, ‘‘OFA: Unifying architectures, tasks, and modalities through a             in Proc. IEEE 8th Annu. Comput. Commun. Workshop Conf. (CCWC), Las
+     simple sequence-to-sequence learning framework,’’ in Proc. 39th Int. Conf.           Vegas, NV, USA, Jan. 2018, pp. 99–103.
+     Mach. Learn., 2022, pp. 23318–23340.                                       [37] N. Almeida, A. Teixeira, S. Silva, and M. Ketsmur, ‘‘The AM4I archi-
+[17]  J. Cho, J. Lei, H. Tan, and M. Bansal, ‘‘Unifying vision-and-language tasks             tecture and framework for multimodal interaction and its application to
+      via text generation,’’ in Proc. 38th Int. Conf. Mach. Learn., vol. 139, 2021,           smart environments,’’ Sensors, vol. 19, no. 11, p. 2587, Jun. 2019, doi:
+      pp. 1931–1942.                                                              10.3390/s19112587.
+
+
+13686                                                                                                               VOLUME 14, 2026
+
+M. K et al.: HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes
+
+
+
+
+[38] M. A. Contreras-Castañeda, J. A. Holgado-Terriza, G. Pomboza-Junez,    ROHITH G is currently an Assistant Professor with the Centre for Advanced
+       P. Paderewski-Rodríguez, and F. L. Gutiérrez-Vela, ‘‘Smart home: Mul-      Materials and Innovative Technologies (CAMIT), School of Electronics
+     timodal interaction for control of home devices,’’ in Proc. 20th Int. Conf.      Engineering, Vellore Institute of Technology, Chennai Campus. He has
+    Hum. Comput. Interact., New York, NY, USA, Jun. 2019, pp. 1–8.           worked on several projects that increase the efficiency of communication
+[39] R. Xu, X. Wang, T. Wang, Y. Chen, J. Pang, and D. Lin, ‘‘PointLLM:      technologies, especially real-world applications. He has authored various
+     Empowering large language models to understand point clouds,’’ in Proc.      research articles in prominent journals and conferences. His areas of research
+      Eur. Conf. Comput. Vis. Cham, Switzerland: Springer, 2024, pp. 131–147.                                                                                        interests are topics, such as image processing and methods, communication
+[40] D. Zhang, S. Li, X. Zhang, J. Zhan, P. Wang, Y. Zhou, and X. Qiu,                                                                             systems, and signal processing.
+     ‘‘SpeechGPT: Empowering large language models with intrinsic cross-
+     modal conversational abilities,’’ in Proc. Findings Assoc. Comput. Linguis-
+       tics, EMNLP, 2023, pp. 15757–15773.
+[41] X. Wang, B. Zhuang, and Q. Wu, ‘‘ModaVerse: Efficiently transforming    AKASH MONDAL received the B.Tech. degree in computer science and
+      modalities with LLMs,’’ in Proc. IEEE/CVF Conf. Comput. Vis. Pattern      engineering from VIT Chennai, with a specialization in cyber physical
+      Recognit. (CVPR), Jun. 2024, pp. 26596–26606.                            systems. During his academic journey, he developed a strong foundation in
+[42] Q. Sun, ‘‘Generative pretraining in multimodality,’’ in Proc. 12th Int. Conf.     computer science principles, software development, and the integration of
+     Learn. Represent., Vienna, Austria, May 2024, pp. 7–11.                   computing with physical processes. His focus on cyber physical systems has
+[43]  S. Wu, ‘‘NExT-GPT: Any-to-any multimodal LLM,’’ in Proc. 12th Int.     equipped him with expertise in areas, such as embedded systems, the IoT,
+     Conf. Learn. Represent., Vienna, Austria, May 2024, pp. 7–11.                real-time computing, and automation. He was a recipient of the Samsung
+[44]  P. Chahuara, F. Portet, and M. Vacher, ‘‘Context-aware decision making     Research and Development Metaverse Program, in 2024, showcasing his
+     under uncertainty for voice-based control of smart home,’’ Expert Syst.                                                                                  expertise in immersive technologies and leveraging technology to solve real-
+      Appl., vol. 75, pp. 63–79, Jun. 2017, doi: 10.1016/j.eswa.2017.01.014.
+                                                                      world problems.
+[45] A.  Vlachostergiou, G.  Stratogiannis, G.  Caridakis, G.  Siolas, and
+       P. Mylonas, ‘‘User adaptive and context-aware smart home using pervasive
+     and semantic technologies,’’ J. Electr. Comput. Eng., vol. 2016, Feb. 2016,
+      Art. no. 4789803, doi: 10.1155/2016/4789803.                     SHRESTHA SINGH received the B.Tech. degree in computer science and
+[46] B. Marques, P. Dias, J. Alves, and B. S. Santos, Adaptive Augmented      engineering from VIT, Chennai, with a specialization in AI and robotics.
+      Reality User Interfaces Using Face Recognition for Smart Home Control.     Having won as a 2024 Samsung Research and Development Metaverse
+    Cham, Switzerland: Springer, 2020, pp. 15–19, doi: 10.1007/978-3-030-     Program winner, she has proved to be skilled in frontier technologies. Her
+     27928-8_3.                                                               exceptional knowledge of immersive technologies and devotion to inno-
+[47]  F. Gullà, S. Ceccacci, R. Menghi, L. Cavalieri, and M. Germani, ‘‘Adaptive                                                                               vation and continuous development are shown through this award. She is
+      interface for smart home: A new design approach,’’ in Proc. Italian Forum
+                                                                                excited about the development of robots and artificial intelligence. She
+     Ambient Assist. Living. Cham, Switzerland: Springer, 2017, pp. 107–115,
+                                                                   works towards applying her expertise in creating life-changing technological
+      doi: 10.1007/978-3-319-54283-6_8.
+                                                                        improvements.[48] A. P. Rocha, N. Almeida, M. Ketsmur, and A. Teixeira, ‘‘A smart home
+      for all supported by user and context adaptation,’’ in Proc. 9th Int. Conf.
+      Softw. Develop. Technol. Enhancing Accessibility Fighting Info-Exclusion,
+     Dec. 2020, pp. 11–16, doi: 10.1145/3439231.3439259.              SOURABH TIWARI received the M.Tech. degree in telecommunication
+[49] A. P. Rocha, M. Ketsmur, N. Almeida, and A. Teixeira, ‘‘An accessible      technology and management from IIT Delhi and the PGP degree in AI/ML
+     smart home based on integrated multimodal interaction,’’ Sensors, vol. 21,     from The University of Texas at Austin. He is currently with the Gen-AI
+      no. 16, p. 5464, Aug. 2021, doi: 10.3390/s21165464.                         Solutions Architect in Language AI team Samsung Research and Devel-
+                                                                 opment Institute India-Bangalore (SRI- at B). He has 20 plus patents and
+                                                                                publications in the field of the IoT, virtual assistants, and AI.
+
+
+
+MOHANAPRASAD K is currently a Professor and the Head of the Depart-     JALAJ SHARMA received the B.Tech. degree from NIT Warangal and the
+ment of Electronics and Communication Engineering, VIT University,    PGP degree in AI/ML from The University of Texas at Austin. He is currently
+Chennai. He has 50 plus international journals and conferences publications     an experienced Lead Engineer with the Samsung Research and Development
+and has worked in association with institutions, such as UTAR, Malaysia.       Institute India, Bengaluru, with a specializing in AI, machine learning, and
+His research interests include speech enhancement and natural language      smart home technologies. He has several patents and publications in the field
+processing. He has been awarded several prizes, such as the VIT Chennai      of the IoT and AI.
+Top Researcher Award, in 2020 and 2022.
+
+
+
+
+
+VOLUME 14, 2026                                                                                                          13687

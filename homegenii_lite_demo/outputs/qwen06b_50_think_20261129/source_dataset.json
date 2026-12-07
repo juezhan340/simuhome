@@ -1,0 +1,9 @@
+{
+  "source": "D:\\D_coderesource\\simuhome\\homegenii_lite_demo\\outputs\\benchmark50_20261128",
+  "manifest_sha256": "05aa12dc2c413fc2819ec2d22a0b39975afa555653e7492caeb92883040491cf",
+  "dataset": "old50",
+  "questions": 50,
+  "backend": "local",
+  "thinking": true,
+  "workers": 5
+}

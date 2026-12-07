@@ -1,0 +1,7 @@
+{
+  "atomic_rejection": true,
+  "bool_type": true,
+  "numeric_range": true,
+  "episode_memory_isolation": true,
+  "new_episode_resets_devices": true
+}

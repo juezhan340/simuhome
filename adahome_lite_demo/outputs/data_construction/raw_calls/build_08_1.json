@@ -1,0 +1,57 @@
+{
+  "backend": "deepseek",
+  "label": "build_08_1",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n你是智能家居数据编写员。根据预先指定的类别与目标，每条只写一条自然中文用户指令，保留语义，不增加设备或条件。DIRECT明确设备与动作，INDIRECT表达可推断的环境问题而不直接命令设备，AMBIGUOUS表达主观目标和习惯。不要出现分类标签、评分标准或JSON设备ID。返回{\"items\":[{\"id\":\"...\",\"command\":\"...\"}]}，保留每个id。"
+      },
+      {
+        "role": "user",
+        "content": "[{\"id\": \"A011\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要进入专注学习或工作状态，不明确列举设备或动作\", \"alternatives\": [{\"living_room_light\": \"on\", \"living_room_television\": \"off\"}], \"allowed_changes\": {\"living_room_light\": [\"on\"], \"living_room_television\": [\"off\"], \"air_purifier\": [\"on\"]}}, {\"id\": \"A012\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想把客厅变得温馨舒适，不明确列举设备或动作\", \"alternatives\": [{\"living_room_heater\": \"on\"}], \"allowed_changes\": {\"living_room_heater\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"living_room_television\": [\"off\"]}}, {\"id\": \"A013\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想进入电影之夜，但不点名任何设备和开关状态\", \"alternatives\": [{\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_television\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"bedroom_blinds\": [\"off\"]}}, {\"id\": \"A014\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想放松或休息一下，不点名设备，保留主观偏好空间\", \"alternatives\": [{\"living_room_light\": \"off\"}, {\"living_room_heater\": \"on\"}, {\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_light\": [\"on\", \"off\"], \"living_room_heater\": [\"on\"], \"living_room_television\": [\"on\", \"off\"]}}, {\"id\": \"A015\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要睡觉了，不明确列举设备或动作\", \"alternatives\": [{\"bedroom_light\": \"off\", \"bedroom_blinds\": \"off\"}], \"allowed_changes\": {\"bedroom_light\": [\"off\"], \"bedroom_blinds\": [\"off\"], \"living_room_light\": [\"off\"], \"living_room_television\": [\"off\"], \"front_door_lock\": [\"on\"]}}, {\"id\": \"A016\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要离家出门了，不明确列举设备或动作\", \"alternatives\": [{\"front_door_lock\": \"on\"}], \"allowed_changes\": {\"front_door_lock\": [\"on\"], \"living_room_light\": [\"off\"], \"bedroom_light\": [\"off\"], \"living_room_television\": [\"off\"], \"living_room_ac\": [\"off\"], \"bedroom_ac\": [\"off\"], \"living_room_heater\": [\"off\"], \"bedroom_heater\": [\"off\"], \"coffee_maker\": [\"off\"]}}, {\"id\": \"A017\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"on\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"on\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"要进入专注学习或工作状态，不明确列举设备或动作\", \"alternatives\": [{\"living_room_light\": \"on\", \"living_room_television\": \"off\"}], \"allowed_changes\": {\"living_room_light\": [\"on\"], \"living_room_television\": [\"off\"], \"air_purifier\": [\"on\"]}}, {\"id\": \"A018\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想把客厅变得温馨舒适，不明确列举设备或动作\", \"alternatives\": [{\"living_room_heater\": \"on\"}], \"allowed_changes\": {\"living_room_heater\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"living_room_television\": [\"off\"]}}, {\"id\": \"A019\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想进入电影之夜，但不点名任何设备和开关状态\", \"alternatives\": [{\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_television\": [\"on\"], \"living_room_light\": [\"on\", \"off\"], \"bedroom_blinds\": [\"off\"]}}, {\"id\": \"A020\", \"category\": \"AMBIGUOUS\", \"world\": {\"living_room_light\": {\"status\": \"off\"}, \"bedroom_light\": {\"status\": \"off\"}, \"living_room_heater\": {\"status\": \"off\"}, \"bedroom_heater\": {\"status\": \"off\"}, \"living_room_ac\": {\"status\": \"off\"}, \"bedroom_ac\": {\"status\": \"off\"}, \"living_room_television\": {\"status\": \"off\"}, \"coffee_maker\": {\"status\": \"off\"}, \"air_purifier\": {\"status\": \"off\"}, \"bedroom_blinds\": {\"status\": \"off\"}, \"robot_vacuum\": {\"status\": \"off\"}, \"front_door_lock\": {\"status\": \"off\"}}, \"goal\": \"想放松或休息一下，不点名设备，保留主观偏好空间\", \"alternatives\": [{\"living_room_light\": \"off\"}, {\"living_room_heater\": \"on\"}, {\"living_room_television\": \"on\"}], \"allowed_changes\": {\"living_room_light\": [\"on\", \"off\"], \"living_room_heater\": [\"on\"], \"living_room_television\": [\"on\", \"off\"]}}]\n上次问题："
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 2200,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "time": "2026-11-29 21:48",
+  "http_status": 200,
+  "response": {
+    "id": "785a42cd-2b04-48b3-be2d-c5f56697bb0b",
+    "object": "chat.completion",
+    "created": 1795960114,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\":[{\"id\":\"A011\",\"command\":\"我想开始专心学习一会儿。\"},{\"id\":\"A012\",\"command\":\"让客厅感觉暖和舒服一点。\"},{\"id\":\"A013\",\"command\":\"准备看场电影，氛围弄一下。\"},{\"id\":\"A014\",\"command\":\"我想放松休息一下。\"},{\"id\":\"A015\",\"command\":\"我要睡觉了。\"},{\"id\":\"A016\",\"command\":\"我准备出门了。\"},{\"id\":\"A017\",\"command\":\"帮我进入工作状态吧。\"},{\"id\":\"A018\",\"command\":\"客厅有点冷清，弄温馨些。\"},{\"id\":\"A019\",\"command\":\"今晚想在家看电影。\"},{\"id\":\"A020\",\"command\":\"想歇一会儿，随意点就好。\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2713,
+      "completion_tokens": 149,
+      "total_tokens": 2862,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2713
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "seconds": 1.6079
+}

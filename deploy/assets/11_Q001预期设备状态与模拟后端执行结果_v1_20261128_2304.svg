@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="650" viewBox="0 0 1160 650" role="img" aria-labelledby="title description">
+  <title id="title">Q001：各测试时刻的预期设备状态与动作，对比模拟后端执行结果</title>
+  <desc id="description">Q001要求PM10新进入严格大于75区间且净化器关闭时开启。测试输入为初始PM10等于73、净化器off，t等于1时PM10变为76。预期净化器on且调用一次turn_on，Qwen却将阈值写成60，模拟后端没有触发，记录净化器off且无调用。grade比较同一时刻的状态与动作，判正常场景失败。编号③④⑤与10文档一致。</desc>
+  <!-- 中文：沿用10文档的数据名与编号；本图集中展示Q001的一个测试场景。 -->
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7e96"/></marker></defs>
+  <style>
+    text{font-family:'Microsoft YaHei','SimHei',sans-serif;font-size:17px;fill:#25334b}
+    .title{font-size:23px;font-weight:700}
+    .head{font-size:18px;font-weight:700}
+    .value{font-size:23px;font-weight:700}
+    .small{font-size:15px;fill:#506079}
+    .flow{fill:none;stroke:#6b7e96;stroke-width:1.7;marker-end:url(#arr)}
+  </style>
+  <rect width="1160" height="650" fill="white"/>
+  <text x="24" y="35" class="title">Q001：同一测试时刻t=1，比较预期设备状态与模拟后端执行结果</text>
+  <text x="24" y="63" class="small">④③⑤的名称及编号与10文档一致；本图省略触发调度和脚本解释的内部模块。</text>
+  <rect x="24" y="85" width="1112" height="82" rx="9" fill="#f4f7fc" stroke="#b8c5d8"/>
+  <text x="40" y="113" class="head">用户需求指令：PM10新进入严格大于75的区间，且净化器off时，开启一次</text>
+  <text x="40" y="143">测试输入：初始PM10=73、净化器off；t=1时PM10变为76，其他设备不变</text>
+  <path class="flow" d="M270,167 V205"/>
+  <path class="flow" d="M890,167 V205"/>
+  <rect x="24" y="205" width="492" height="245" rx="9" fill="#fff5e9" stroke="#dfbb8e"/>
+  <text x="40" y="236" class="head">④ 各测试时刻的预期设备状态与动作</text>
+  <text x="40" y="278" class="value">t=1：净化器应为on</text>
+  <text x="40" y="315">应调用一次switch.turn_on，目标为该净化器</text>
+  <text x="40" y="346">其他设备保持原状态，不能额外通知</text>
+  <text x="40" y="387" class="small">oracle按固定任务规格和同一测试输入计算</text>
+  <text x="40" y="419" class="small">与10文档1.2节最后一列、1.4节同名项一致</text>
+  <rect x="644" y="205" width="492" height="102" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+  <text x="660" y="235" class="head">Qwen生成的规则：trigger阈值写成above=60</text>
+  <text x="660" y="264">实体与格式合法，通过格式与接口检查</text>
+  <text x="660" y="289" class="small">初始73已大于60；73→76没有跨越这个错误阈值</text>
+  <path class="flow" d="M890,307 V350"/>
+  <text x="904" y="334" class="small">同一规则交给模拟后端执行</text>
+  <rect x="644" y="350" width="492" height="100" rx="9" fill="#eef8f3" stroke="#a7d2bc"/>
+  <text x="660" y="380" class="head">③ 模拟后端执行结果（Home记录）</text>
+  <text x="660" y="411" class="value">t=1：净化器实际为off</text>
+  <text x="660" y="437" class="small">没有触发脚本，没有turn_on调用</text>
+  <path class="flow" d="M270,450 V505"/>
+  <path class="flow" d="M890,450 V505"/>
+  <!-- 中文：比较对象是相同测试时刻的设备状态与动作，输出才是评测结果。 -->
+  <rect x="24" y="505" width="1112" height="108" rx="9" fill="#fff4f1" stroke="#d9b1a4"/>
+  <text x="40" y="535" class="head">⑤ 评测对比（grade）：对齐同一测试时刻的设备状态与动作</text>
+  <text x="40" y="564">t=1要求on且开启1次，模拟后端记录off且0次，所以这个测试场景失败。</text>
+  <text x="40" y="593" class="small">Q001原评测结果：同一规则在6个测试场景中通过4个、失败2个，因此整题失败。</text>
+  <text x="24" y="642" class="small">t的单位为虚拟秒；模拟后端未连接HA。此图解释Q001阈值错误，50题历史成绩的评分系统限制见文档第5节。</text>
+</svg>
+

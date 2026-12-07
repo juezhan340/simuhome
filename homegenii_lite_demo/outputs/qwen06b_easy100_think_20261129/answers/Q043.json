@@ -1,0 +1,202 @@
+{
+  "id": "Q043",
+  "family": "time_single",
+  "query": "每天09:18，对玄关灯（light.easy3_hall）调用turn_off一次；当天只执行一次，其他时间和传感器变化不触发。其他设备不动，不发送通知。",
+  "prompt": {
+    "system": "你是增强TAP规则生成器，只返回JSON对象，不加Markdown。\n不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n字段严格为name(短名称)、trigger(对象)、script(Python脚本字符串)、intent(一句话)、plan(字符串列表)。\n触发器kind只可选time/state/numeric_state/interval。\ntime包含at=HH:MM；state包含entity_id(字符串或列表)、to，可选from与for_seconds；\nnumeric_state包含entity_id、above或below，可选for_seconds；interval包含seconds。\nscript不定义函数，不import、不while、不用列表推导、lambda、异常或动态执行；使用赋值、if/elif/else、for遍历devices即可。\n可用API：hass.states.get(entity_id).state是字符串；hass.services.call(domain,service,dict)。\n已开放switch/light的turn_on/turn_off，参数只能有entity_id；notify.demo的参数只能有字符串message。\ndevices是全部设备的字典列表，字段entity_id/domain/tags/state/name；不要凭空假设标签。\nhome.weather()返回本地演示天气{rain:bool,source:demo_fixture}。\nmemory是每条规则持久化的字典，读可用memory.get(key,default)，写用memory[key]=value。\nevent包含entity_id、time(虚拟秒)，状态事件还含old_state/new_state。\n可调用float/int/str/len/sum/min/max/abs/round；可用列表、字典、运算和比较。\n使用环境里真实存在的实体和服务；只执行用户要求的操作，保留无关设备。\n查询/例子经压缩仅供参考，用户原需求为准；不要把专家例子直接照抄。\n\n只根据用户需求执行。参考来自另一个家庭，参考实体ID、阈值和时间不能直接照搬；请适配当前家庭。禁止使用+=或-=。notify.demo的message可自由撰写非空中文，评测不要求固定措辞。",
+    "user": "用户需求：每天09:18，对玄关灯（light.easy3_hall）调用turn_off一次；当天只执行一次，其他时间和传感器变化不触发。其他设备不动，不发送通知。\n当前测试家庭：{\"entities\": {\"sensor.easy3_air\": {\"name\": \"客厅PM10\", \"state\": \"25\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy3_temperature\": {\"name\": \"客厅温度\", \"state\": \"23\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy3_study_temperature\": {\"name\": \"书房温度\", \"state\": \"24\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.easy3_humidity\": {\"name\": \"卧室湿度\", \"state\": \"50\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.easy3_purifier\": {\"name\": \"客厅净化器\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy3_fan\": {\"name\": \"客厅风扇\", \"state\": \"off\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy3_heater\": {\"name\": \"电暖器\", \"state\": \"on\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy3_dehumidifier\": {\"name\": \"卧室除湿机\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy3_irrigation\": {\"name\": \"花园浇水\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy3_tv\": {\"name\": \"电视\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.easy3_coffee\": {\"name\": \"咖啡机\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"light.easy3_hall\": {\"name\": \"玄关灯\", \"state\": \"off\", \"tags\": [\"welcome\"], \"attributes\": {}, \"domain\": \"light\"}, \"light.easy3_night\": {\"name\": \"夜灯\", \"state\": \"on\", \"tags\": [\"welcome\"], \"attributes\": {}, \"domain\": \"light\"}, \"binary_sensor.easy3_door\": {\"name\": \"入户门\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.easy3_motion\": {\"name\": \"走廊人体传感器\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"input_select.easy3_mode\": {\"name\": \"家庭模式\", \"state\": \"home\", \"tags\": [], \"attributes\": {}, \"domain\": \"input_select\"}}, \"weather\": {\"rain\": false, \"source\": \"demo_fixture\"}, \"memory\": {}}\n检索的参考（来自另一个家庭，请适配实体）：[{\"description\":\"每天09:11关闭玄关灯并打开夜灯，当天只执行一次。\",\"trigger\":{\"kind\":\"time\",\"at\":\"09:11\"},\"script\":\"if memory.get('last_run_date') != event['time']:\\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.refeasy_night'})\\n    memory['last_run_date'] = event['time']\"},{\"description\":\"每天09:11关闭玄关灯一次，当天不重复执行。\",\"trigger\":{\"kind\":\"time\",\"at\":\"09:11\"},\"script\":\"if memory.get('done_date') != event['time']:\\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\\n    memory['done_date'] = event['time']\"}]"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate": {
+        "name": "09:18操作",
+        "trigger": {
+          "kind": "time",
+          "at": "09:18"
+        },
+        "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+        "intent": "执行特定时间操作，仅当天一次",
+        "plan": [
+          {
+            "name": "执行操作",
+            "trigger": {
+              "kind": "time",
+              "at": "09:18"
+            },
+            "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+            "plan": [
+              {
+                "name": "记录日期",
+                "trigger": {
+                  "kind": "time",
+                  "at": "09:18"
+                },
+                "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+                "plan": []
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "provider": "local",
+        "model": "qwen3-0.6b-q4_0-local",
+        "thinking_enabled": true,
+        "reasoning_chars": 2282,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 1211,
+          "prompt_tokens": 1305,
+          "total_tokens": 2516,
+          "prompt_tokens_details": {
+            "cached_tokens": 440
+          }
+        },
+        "seconds": 22.1631,
+        "raw_call": "raw_calls/Q043_1.json",
+        "timings": {
+          "cache_n": 440,
+          "prompt_n": 865,
+          "prompt_ms": 95.74,
+          "prompt_per_token_ms": 0.11068208092485549,
+          "prompt_per_second": 9034.886149989556,
+          "predicted_n": 1211,
+          "predicted_ms": 21856.37,
+          "predicted_per_token_ms": 18.063115702479337,
+          "predicted_per_second": 55.36143467556598
+        },
+        "max_tokens_requested": 5500
+      },
+      "error": "ValueError: 意图及计划类型错误"
+    },
+    {
+      "attempt": 2,
+      "candidate": {
+        "name": "09:18操作",
+        "trigger": {
+          "kind": "time",
+          "at": "09:18"
+        },
+        "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+        "intent": "执行特定时间操作，仅当天一次",
+        "plan": [
+          {
+            "name": "执行操作",
+            "trigger": {
+              "kind": "time",
+              "at": "09:18",
+              "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+              "plan": []
+            }
+          },
+          {
+            "name": "记录日期",
+            "trigger": {
+              "kind": "time",
+              "at": "09:18",
+              "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+              "plan": []
+            }
+          }
+        ]
+      },
+      "model": {
+        "provider": "local",
+        "model": "qwen3-0.6b-q4_0-local",
+        "thinking_enabled": true,
+        "reasoning_chars": 606,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 640,
+          "prompt_tokens": 1609,
+          "total_tokens": 2249,
+          "prompt_tokens_details": {
+            "cached_tokens": 1305
+          }
+        },
+        "seconds": 9.7724,
+        "raw_call": "raw_calls/Q043_2.json",
+        "timings": {
+          "cache_n": 1305,
+          "prompt_n": 304,
+          "prompt_ms": 57.637,
+          "prompt_per_token_ms": 0.18959539473684212,
+          "prompt_per_second": 5274.389714940056,
+          "predicted_n": 640,
+          "predicted_ms": 9647.792,
+          "predicted_per_token_ms": 15.098266040688575,
+          "predicted_per_second": 66.23277118743854
+        },
+        "max_tokens_requested": 5500
+      },
+      "error": "ValueError: 意图及计划类型错误"
+    },
+    {
+      "attempt": 3,
+      "candidate": {
+        "name": "09:18操作",
+        "trigger": {
+          "kind": "time",
+          "at": "09:18"
+        },
+        "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+        "intent": "执行特定时间操作，仅当天一次",
+        "plan": [
+          {
+            "name": "执行操作",
+            "trigger": {
+              "kind": "time",
+              "at": "09:18",
+              "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+              "plan": []
+            }
+          },
+          {
+            "name": "记录日期",
+            "trigger": {
+              "kind": "time",
+              "at": "09:18",
+              "script": "if memory.get('last_run_date') != event['time']:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.refeasy_hall'})\n    memory['last_run_date'] = event['time']",
+              "plan": []
+            }
+          }
+        ]
+      },
+      "model": {
+        "provider": "local",
+        "model": "qwen3-0.6b-q4_0-local",
+        "thinking_enabled": true,
+        "reasoning_chars": 688,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 713,
+          "prompt_tokens": 1610,
+          "total_tokens": 2323,
+          "prompt_tokens_details": {
+            "cached_tokens": 1431
+          }
+        },
+        "seconds": 10.6678,
+        "raw_call": "raw_calls/Q043_3.json",
+        "timings": {
+          "cache_n": 1431,
+          "prompt_n": 179,
+          "prompt_ms": 50.426,
+          "prompt_per_token_ms": 0.2817094972067039,
+          "prompt_per_second": 3549.75607821362,
+          "predicted_n": 713,
+          "predicted_ms": 10585.824,
+          "predicted_per_token_ms": 14.867730337078653,
+          "predicted_per_second": 67.25976173418337
+        },
+        "max_tokens_requested": 5500
+      },
+      "error": "ValueError: 意图及计划类型错误"
+    }
+  ],
+  "first_passed": false,
+  "passed": false,
+  "semantic_feedback_used": false,
+  "seconds": 42.7823
+}

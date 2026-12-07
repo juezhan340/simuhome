@@ -1,0 +1,2635 @@
+{
+  "scope": "仅新100题、1.7B与4B；不调用模型，不修改正式成绩。",
+  "models": {
+    "qwen17b": {
+      "off_first": 92,
+      "on_first": 77,
+      "off_final": 97,
+      "on_final": 87,
+      "regression_ids": [
+        "Q002",
+        "Q005",
+        "Q009",
+        "Q017",
+        "Q023",
+        "Q028",
+        "Q029",
+        "Q031",
+        "Q037",
+        "Q038",
+        "Q039",
+        "Q045",
+        "Q093"
+      ],
+      "gain_ids": [
+        "Q032",
+        "Q051",
+        "Q098"
+      ],
+      "both_fail_ids": [],
+      "off_categories": {
+        "passed": 97,
+        "behavior": 1,
+        "static": 2
+      },
+      "on_categories": {
+        "passed": 87,
+        "runtime": 2,
+        "static": 7,
+        "behavior": 4
+      },
+      "first_request_differences": {
+        "Q001": [
+          "chat_template_kwargs"
+        ],
+        "Q002": [
+          "chat_template_kwargs"
+        ],
+        "Q003": [
+          "chat_template_kwargs"
+        ],
+        "Q004": [
+          "chat_template_kwargs"
+        ],
+        "Q005": [
+          "chat_template_kwargs"
+        ],
+        "Q006": [
+          "chat_template_kwargs"
+        ],
+        "Q007": [
+          "chat_template_kwargs"
+        ],
+        "Q008": [
+          "chat_template_kwargs"
+        ],
+        "Q009": [
+          "chat_template_kwargs"
+        ],
+        "Q010": [
+          "chat_template_kwargs"
+        ],
+        "Q011": [
+          "chat_template_kwargs"
+        ],
+        "Q012": [
+          "chat_template_kwargs"
+        ],
+        "Q013": [
+          "chat_template_kwargs"
+        ],
+        "Q014": [
+          "chat_template_kwargs"
+        ],
+        "Q015": [
+          "chat_template_kwargs"
+        ],
+        "Q016": [
+          "chat_template_kwargs"
+        ],
+        "Q017": [
+          "chat_template_kwargs"
+        ],
+        "Q018": [
+          "chat_template_kwargs"
+        ],
+        "Q019": [
+          "chat_template_kwargs"
+        ],
+        "Q020": [
+          "chat_template_kwargs"
+        ],
+        "Q021": [
+          "chat_template_kwargs"
+        ],
+        "Q022": [
+          "chat_template_kwargs"
+        ],
+        "Q023": [
+          "chat_template_kwargs"
+        ],
+        "Q024": [
+          "chat_template_kwargs"
+        ],
+        "Q025": [
+          "chat_template_kwargs"
+        ],
+        "Q026": [
+          "chat_template_kwargs"
+        ],
+        "Q027": [
+          "chat_template_kwargs"
+        ],
+        "Q028": [
+          "chat_template_kwargs"
+        ],
+        "Q029": [
+          "chat_template_kwargs"
+        ],
+        "Q030": [
+          "chat_template_kwargs"
+        ],
+        "Q031": [
+          "chat_template_kwargs"
+        ],
+        "Q032": [
+          "chat_template_kwargs"
+        ],
+        "Q033": [
+          "chat_template_kwargs"
+        ],
+        "Q034": [
+          "chat_template_kwargs"
+        ],
+        "Q035": [
+          "chat_template_kwargs"
+        ],
+        "Q036": [
+          "chat_template_kwargs"
+        ],
+        "Q037": [
+          "chat_template_kwargs"
+        ],
+        "Q038": [
+          "chat_template_kwargs"
+        ],
+        "Q039": [
+          "chat_template_kwargs"
+        ],
+        "Q040": [
+          "chat_template_kwargs"
+        ],
+        "Q041": [
+          "chat_template_kwargs"
+        ],
+        "Q042": [
+          "chat_template_kwargs"
+        ],
+        "Q043": [
+          "chat_template_kwargs"
+        ],
+        "Q044": [
+          "chat_template_kwargs"
+        ],
+        "Q045": [
+          "chat_template_kwargs"
+        ],
+        "Q046": [
+          "chat_template_kwargs"
+        ],
+        "Q047": [
+          "chat_template_kwargs"
+        ],
+        "Q048": [
+          "chat_template_kwargs"
+        ],
+        "Q049": [
+          "chat_template_kwargs"
+        ],
+        "Q050": [
+          "chat_template_kwargs"
+        ],
+        "Q051": [
+          "chat_template_kwargs"
+        ],
+        "Q052": [
+          "chat_template_kwargs"
+        ],
+        "Q053": [
+          "chat_template_kwargs"
+        ],
+        "Q054": [
+          "chat_template_kwargs"
+        ],
+        "Q055": [
+          "chat_template_kwargs"
+        ],
+        "Q056": [
+          "chat_template_kwargs"
+        ],
+        "Q057": [
+          "chat_template_kwargs"
+        ],
+        "Q058": [
+          "chat_template_kwargs"
+        ],
+        "Q059": [
+          "chat_template_kwargs"
+        ],
+        "Q060": [
+          "chat_template_kwargs"
+        ],
+        "Q061": [
+          "chat_template_kwargs"
+        ],
+        "Q062": [
+          "chat_template_kwargs"
+        ],
+        "Q063": [
+          "chat_template_kwargs"
+        ],
+        "Q064": [
+          "chat_template_kwargs"
+        ],
+        "Q065": [
+          "chat_template_kwargs"
+        ],
+        "Q066": [
+          "chat_template_kwargs"
+        ],
+        "Q067": [
+          "chat_template_kwargs"
+        ],
+        "Q068": [
+          "chat_template_kwargs"
+        ],
+        "Q069": [
+          "chat_template_kwargs"
+        ],
+        "Q070": [
+          "chat_template_kwargs"
+        ],
+        "Q071": [
+          "chat_template_kwargs"
+        ],
+        "Q072": [
+          "chat_template_kwargs"
+        ],
+        "Q073": [
+          "chat_template_kwargs"
+        ],
+        "Q074": [
+          "chat_template_kwargs"
+        ],
+        "Q075": [
+          "chat_template_kwargs"
+        ],
+        "Q076": [
+          "chat_template_kwargs"
+        ],
+        "Q077": [
+          "chat_template_kwargs"
+        ],
+        "Q078": [
+          "chat_template_kwargs"
+        ],
+        "Q079": [
+          "chat_template_kwargs"
+        ],
+        "Q080": [
+          "chat_template_kwargs"
+        ],
+        "Q081": [
+          "chat_template_kwargs"
+        ],
+        "Q082": [
+          "chat_template_kwargs"
+        ],
+        "Q083": [
+          "chat_template_kwargs"
+        ],
+        "Q084": [
+          "chat_template_kwargs"
+        ],
+        "Q085": [
+          "chat_template_kwargs"
+        ],
+        "Q086": [
+          "chat_template_kwargs"
+        ],
+        "Q087": [
+          "chat_template_kwargs"
+        ],
+        "Q088": [
+          "chat_template_kwargs"
+        ],
+        "Q089": [
+          "chat_template_kwargs"
+        ],
+        "Q090": [
+          "chat_template_kwargs"
+        ],
+        "Q091": [
+          "chat_template_kwargs"
+        ],
+        "Q092": [
+          "chat_template_kwargs"
+        ],
+        "Q093": [
+          "chat_template_kwargs"
+        ],
+        "Q094": [
+          "chat_template_kwargs"
+        ],
+        "Q095": [
+          "chat_template_kwargs"
+        ],
+        "Q096": [
+          "chat_template_kwargs"
+        ],
+        "Q097": [
+          "chat_template_kwargs"
+        ],
+        "Q098": [
+          "chat_template_kwargs"
+        ],
+        "Q099": [
+          "chat_template_kwargs"
+        ],
+        "Q100": [
+          "chat_template_kwargs"
+        ]
+      }
+    },
+    "qwen4b": {
+      "off_first": 100,
+      "on_first": 97,
+      "off_final": 100,
+      "on_final": 97,
+      "regression_ids": [
+        "Q001",
+        "Q002",
+        "Q018"
+      ],
+      "gain_ids": [],
+      "both_fail_ids": [],
+      "off_categories": {
+        "passed": 100
+      },
+      "on_categories": {
+        "behavior": 3,
+        "passed": 97
+      },
+      "first_request_differences": {
+        "Q001": [
+          "chat_template_kwargs"
+        ],
+        "Q002": [
+          "chat_template_kwargs"
+        ],
+        "Q003": [
+          "chat_template_kwargs"
+        ],
+        "Q004": [
+          "chat_template_kwargs"
+        ],
+        "Q005": [
+          "chat_template_kwargs"
+        ],
+        "Q006": [
+          "chat_template_kwargs"
+        ],
+        "Q007": [
+          "chat_template_kwargs"
+        ],
+        "Q008": [
+          "chat_template_kwargs"
+        ],
+        "Q009": [
+          "chat_template_kwargs"
+        ],
+        "Q010": [
+          "chat_template_kwargs"
+        ],
+        "Q011": [
+          "chat_template_kwargs"
+        ],
+        "Q012": [
+          "chat_template_kwargs"
+        ],
+        "Q013": [
+          "chat_template_kwargs"
+        ],
+        "Q014": [
+          "chat_template_kwargs"
+        ],
+        "Q015": [
+          "chat_template_kwargs"
+        ],
+        "Q016": [
+          "chat_template_kwargs"
+        ],
+        "Q017": [
+          "chat_template_kwargs"
+        ],
+        "Q018": [
+          "chat_template_kwargs"
+        ],
+        "Q019": [
+          "chat_template_kwargs"
+        ],
+        "Q020": [
+          "chat_template_kwargs"
+        ],
+        "Q021": [
+          "chat_template_kwargs"
+        ],
+        "Q022": [
+          "chat_template_kwargs"
+        ],
+        "Q023": [
+          "chat_template_kwargs"
+        ],
+        "Q024": [
+          "chat_template_kwargs"
+        ],
+        "Q025": [
+          "chat_template_kwargs"
+        ],
+        "Q026": [
+          "chat_template_kwargs"
+        ],
+        "Q027": [
+          "chat_template_kwargs"
+        ],
+        "Q028": [
+          "chat_template_kwargs"
+        ],
+        "Q029": [
+          "chat_template_kwargs"
+        ],
+        "Q030": [
+          "chat_template_kwargs"
+        ],
+        "Q031": [
+          "chat_template_kwargs"
+        ],
+        "Q032": [
+          "chat_template_kwargs"
+        ],
+        "Q033": [
+          "chat_template_kwargs"
+        ],
+        "Q034": [
+          "chat_template_kwargs"
+        ],
+        "Q035": [
+          "chat_template_kwargs"
+        ],
+        "Q036": [
+          "chat_template_kwargs"
+        ],
+        "Q037": [
+          "chat_template_kwargs"
+        ],
+        "Q038": [
+          "chat_template_kwargs"
+        ],
+        "Q039": [
+          "chat_template_kwargs"
+        ],
+        "Q040": [
+          "chat_template_kwargs"
+        ],
+        "Q041": [
+          "chat_template_kwargs"
+        ],
+        "Q042": [
+          "chat_template_kwargs"
+        ],
+        "Q043": [
+          "chat_template_kwargs"
+        ],
+        "Q044": [
+          "chat_template_kwargs"
+        ],
+        "Q045": [
+          "chat_template_kwargs"
+        ],
+        "Q046": [
+          "chat_template_kwargs"
+        ],
+        "Q047": [
+          "chat_template_kwargs"
+        ],
+        "Q048": [
+          "chat_template_kwargs"
+        ],
+        "Q049": [
+          "chat_template_kwargs"
+        ],
+        "Q050": [
+          "chat_template_kwargs"
+        ],
+        "Q051": [
+          "chat_template_kwargs"
+        ],
+        "Q052": [
+          "chat_template_kwargs"
+        ],
+        "Q053": [
+          "chat_template_kwargs"
+        ],
+        "Q054": [
+          "chat_template_kwargs"
+        ],
+        "Q055": [
+          "chat_template_kwargs"
+        ],
+        "Q056": [
+          "chat_template_kwargs"
+        ],
+        "Q057": [
+          "chat_template_kwargs"
+        ],
+        "Q058": [
+          "chat_template_kwargs"
+        ],
+        "Q059": [
+          "chat_template_kwargs"
+        ],
+        "Q060": [
+          "chat_template_kwargs"
+        ],
+        "Q061": [
+          "chat_template_kwargs"
+        ],
+        "Q062": [
+          "chat_template_kwargs"
+        ],
+        "Q063": [
+          "chat_template_kwargs"
+        ],
+        "Q064": [
+          "chat_template_kwargs"
+        ],
+        "Q065": [
+          "chat_template_kwargs"
+        ],
+        "Q066": [
+          "chat_template_kwargs"
+        ],
+        "Q067": [
+          "chat_template_kwargs"
+        ],
+        "Q068": [
+          "chat_template_kwargs"
+        ],
+        "Q069": [
+          "chat_template_kwargs"
+        ],
+        "Q070": [
+          "chat_template_kwargs"
+        ],
+        "Q071": [
+          "chat_template_kwargs"
+        ],
+        "Q072": [
+          "chat_template_kwargs"
+        ],
+        "Q073": [
+          "chat_template_kwargs"
+        ],
+        "Q074": [
+          "chat_template_kwargs"
+        ],
+        "Q075": [
+          "chat_template_kwargs"
+        ],
+        "Q076": [
+          "chat_template_kwargs"
+        ],
+        "Q077": [
+          "chat_template_kwargs"
+        ],
+        "Q078": [
+          "chat_template_kwargs"
+        ],
+        "Q079": [
+          "chat_template_kwargs"
+        ],
+        "Q080": [
+          "chat_template_kwargs"
+        ],
+        "Q081": [
+          "chat_template_kwargs"
+        ],
+        "Q082": [
+          "chat_template_kwargs"
+        ],
+        "Q083": [
+          "chat_template_kwargs"
+        ],
+        "Q084": [
+          "chat_template_kwargs"
+        ],
+        "Q085": [
+          "chat_template_kwargs"
+        ],
+        "Q086": [
+          "chat_template_kwargs"
+        ],
+        "Q087": [
+          "chat_template_kwargs"
+        ],
+        "Q088": [
+          "chat_template_kwargs"
+        ],
+        "Q089": [
+          "chat_template_kwargs"
+        ],
+        "Q090": [
+          "chat_template_kwargs"
+        ],
+        "Q091": [
+          "chat_template_kwargs"
+        ],
+        "Q092": [
+          "chat_template_kwargs"
+        ],
+        "Q093": [
+          "chat_template_kwargs"
+        ],
+        "Q094": [
+          "chat_template_kwargs"
+        ],
+        "Q095": [
+          "chat_template_kwargs"
+        ],
+        "Q096": [
+          "chat_template_kwargs"
+        ],
+        "Q097": [
+          "chat_template_kwargs"
+        ],
+        "Q098": [
+          "chat_template_kwargs"
+        ],
+        "Q099": [
+          "chat_template_kwargs"
+        ],
+        "Q100": [
+          "chat_template_kwargs"
+        ]
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "model": "qwen17b",
+      "id": "Q002",
+      "failure_category": "runtime",
+      "original_candidate": {
+        "name": "客厅温度阈值关闭风扇",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy2_temperature",
+          "above": 33
+        },
+        "script": "if hass.states.get('switch.easy2_fan').state == 'on' and (hass.states.get('sensor.easy2_temperature').state > 33):\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy2_fan'}),\n    memory['trigger_condition'] = True",
+        "intent": "当客厅温度传感器进入严格大于33区间时，仅在客厅风扇为on时关闭风扇",
+        "plan": [
+          "检测温度是否大于33",
+          "若满足条件且风扇状态为on，则关闭风扇",
+          "避免重复触发（温度等于33时不触发）",
+          "不改变其他设备状态"
+        ]
+      },
+      "manual_change": "仅把重复的数值比较左侧转换为float。",
+      "diagnostic_candidate": {
+        "name": "客厅温度阈值关闭风扇",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy2_temperature",
+          "above": 33
+        },
+        "script": "if hass.states.get('switch.easy2_fan').state == 'on' and (float(hass.states.get('sensor.easy2_temperature').state) > 33):\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy2_fan'}),\n    memory['trigger_condition'] = True",
+        "intent": "当客厅温度传感器进入严格大于33区间时，仅在客厅风扇为on时关闭风扇",
+        "plan": [
+          "检测温度是否大于33",
+          "若满足条件且风扇状态为on，则关闭风扇",
+          "避免重复触发（温度等于33时不触发）",
+          "不改变其他设备状态"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q005",
+      "failure_category": "runtime",
+      "original_candidate": {
+        "name": "客厅温度阈值触发",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy5_temperature",
+          "above": 36
+        },
+        "script": "if hass.states.get('switch.easy5_fan').state == 'off' and (hass.states.get('sensor.easy5_temperature').state > 36 or (hass.states.get('sensor.easy5_temperature').state == 36 and memory.get('temperature_check', 0) == 0)):\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy5_fan'})\n    memory['temperature_check'] = 1",
+        "intent": "当客厅温度传感器超过36度且风扇关闭时启动风扇",
+        "plan": [
+          "检测温度是否超过36度",
+          "检查风扇当前状态是否为关闭",
+          "判断是否为首次进入阈值区间",
+          "若满足条件则启动风扇",
+          "记录阈值状态以避免重复触发"
+        ]
+      },
+      "manual_change": "仅把重复的数值比较左侧转换为float。",
+      "diagnostic_candidate": {
+        "name": "客厅温度阈值触发",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy5_temperature",
+          "above": 36
+        },
+        "script": "if hass.states.get('switch.easy5_fan').state == 'off' and (float(hass.states.get('sensor.easy5_temperature').state) > 36 or (hass.states.get('sensor.easy5_temperature').state == 36 and memory.get('temperature_check', 0) == 0)):\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy5_fan'})\n    memory['temperature_check'] = 1",
+        "intent": "当客厅温度传感器超过36度且风扇关闭时启动风扇",
+        "plan": [
+          "检测温度是否超过36度",
+          "检查风扇当前状态是否为关闭",
+          "判断是否为首次进入阈值区间",
+          "若满足条件则启动风扇",
+          "记录阈值状态以避免重复触发"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q009",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "卧室除湿机开启触发",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy9_humidity",
+          "above": 70
+        },
+        "script": "if hass.states.get('switch.easy9_dehumidifier').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy9_dehumidifier'}):\n        # 防止重复触发\n        if not memory.get('humidity_triggered', False):\n            memory['humidity_triggered'] = True",
+        "intent": "当卧室湿度超过70%且除湿机关闭时自动开启除湿机",
+        "plan": [
+          "检测卧室湿度是否超过70%",
+          "检查除湿机当前状态是否为关闭",
+          "若同时满足条件则调用除湿机on服务",
+          "防止重复触发并记录状态"
+        ]
+      },
+      "manual_change": "删除服务调用结尾多余的冒号，并将其后误缩进的记忆代码退一级。",
+      "diagnostic_candidate": {
+        "name": "卧室除湿机开启触发",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy9_humidity",
+          "above": 70
+        },
+        "script": "if hass.states.get('switch.easy9_dehumidifier').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy9_dehumidifier'})\n    # 防止重复触发\n    if not memory.get('humidity_triggered', False):\n        memory['humidity_triggered'] = True",
+        "intent": "当卧室湿度超过70%且除湿机关闭时自动开启除湿机",
+        "plan": [
+          "检测卧室湿度是否超过70%",
+          "检查除湿机当前状态是否为关闭",
+          "若同时满足条件则调用除湿机on服务",
+          "防止重复触发并记录状态"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q017",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "pm10_purifier_control",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy7_air",
+          "below": 73
+        },
+        "script": "pm10 = float(hass.states.get('sensor.easy7_air').state)\nif pm10 < 73:\n    if hass.states.get('switch.easy7_purifier').state == 'off':\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy7_purifier'}),\n    else:\n        pass",
+        "intent": "当客厅PM10低于73时，仅在净化器关闭时启动净化器",
+        "plan": "1. 监控PM10值是否低于73 2. 检查净化器状态是否为关闭 3. 执行净化器启动操作"
+      },
+      "manual_change": "仅将plan字符串包装成字符串列表。",
+      "diagnostic_candidate": {
+        "name": "pm10_purifier_control",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy7_air",
+          "below": 73
+        },
+        "script": "pm10 = float(hass.states.get('sensor.easy7_air').state)\nif pm10 < 73:\n    if hass.states.get('switch.easy7_purifier').state == 'off':\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy7_purifier'}),\n    else:\n        pass",
+        "intent": "当客厅PM10低于73时，仅在净化器关闭时启动净化器",
+        "plan": [
+          "1. 监控PM10值是否低于73 2. 检查净化器状态是否为关闭 3. 执行净化器启动操作"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q023",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "入户门触发玄关灯开关",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy3_door",
+          "to": "on"
+        },
+        "script": "if event.get('old_state') != 'on':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy3_hall'})*",
+        "intent": "当入户门变为on时自动开启玄关灯",
+        "plan": [
+          "检查入户门状态是否为on",
+          "若非初始状态则调用玄关灯turn_on"
+        ]
+      },
+      "manual_change": "仅删除脚本结尾孤立的*。",
+      "diagnostic_candidate": {
+        "name": "入户门触发玄关灯开关",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy3_door",
+          "to": "on"
+        },
+        "script": "if event.get('old_state') != 'on':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy3_hall'})",
+        "intent": "当入户门变为on时自动开启玄关灯",
+        "plan": [
+          "检查入户门状态是否为on",
+          "若非初始状态则调用玄关灯turn_on"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 3,
+        "total_scenarios": 3,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q028",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "走廊人体传感器off触发夜灯关闭",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy8_motion",
+          "to": "off"
+        },
+        "script": "if event.get('old_state') != 'on':\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.easy8_night'})",
+        "intent": "当走廊人体传感器变为off时，关闭夜灯",
+        "plan": [
+          "检查传感器状态是否为off",
+          "若为off且非初始状态，调用夜灯turn_off",
+          "忽略加载时已为off的情况",
+          "不触发其他设备变化",
+          "不发送通知"
+        ]
+      },
+      "manual_change": "仅将old_state与on的比较由!=改为==。",
+      "diagnostic_candidate": {
+        "name": "走廊人体传感器off触发夜灯关闭",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy8_motion",
+          "to": "off"
+        },
+        "script": "if event.get('old_state') == 'on':\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.easy8_night'})",
+        "intent": "当走廊人体传感器变为off时，关闭夜灯",
+        "plan": [
+          "检查传感器状态是否为off",
+          "若为off且非初始状态，调用夜灯turn_off",
+          "忽略加载时已为off的情况",
+          "不触发其他设备变化",
+          "不发送通知"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 3,
+        "total_scenarios": 3,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q029",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "入户门触发玄关灯开关",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy9_door",
+          "to": "on"
+        },
+        "script": "if event.get('old_state') != 'on':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy9_hall'}劝",
+        "intent": "入户门变为on时自动打开玄关灯",
+        "plan": [
+          "触发器：状态变化检测",
+          "脚本：条件判断并执行开关操作",
+          "忽略初始状态和非相关变化"
+        ]
+      },
+      "manual_change": "将调用结尾的劝替换成缺失的右括号。",
+      "diagnostic_candidate": {
+        "name": "入户门触发玄关灯开关",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy9_door",
+          "to": "on"
+        },
+        "script": "if event.get('old_state') != 'on':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy9_hall'})",
+        "intent": "入户门变为on时自动打开玄关灯",
+        "plan": [
+          "触发器：状态变化检测",
+          "脚本：条件判断并执行开关操作",
+          "忽略初始状态和非相关变化"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 3,
+        "total_scenarios": 3,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q031",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "easy1_hall_turn_on",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy1_door",
+          "to": "on"
+        },
+        "script": "if hass.states.get('input_select.easy1_mode').state == 'away':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy1_hall'}劝退",
+        "intent": "当入户门变为on且家庭模式为away时打开玄关灯",
+        "plan": [
+          "检测入户门状态变化为on",
+          "检查家庭模式是否为away",
+          "若满足条件则调用玄关灯turn_on",
+          "忽略初始状态为on的情况",
+          "不触发其他设备变化"
+        ]
+      },
+      "manual_change": "将调用结尾的劝退替换成缺失的右括号。",
+      "diagnostic_candidate": {
+        "name": "easy1_hall_turn_on",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy1_door",
+          "to": "on"
+        },
+        "script": "if hass.states.get('input_select.easy1_mode').state == 'away':\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy1_hall'})",
+        "intent": "当入户门变为on且家庭模式为away时打开玄关灯",
+        "plan": [
+          "检测入户门状态变化为on",
+          "检查家庭模式是否为away",
+          "若满足条件则调用玄关灯turn_on",
+          "忽略初始状态为on的情况",
+          "不触发其他设备变化"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_change_alone",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q037",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "玄关灯触发规则",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy7_door",
+          "to": "on"
+        },
+        "script": "if hass.states.get('input_select.easy7_mode').state == 'away' and hass.states.get('light.easy7_hall').state == 'off': hass.services.call('light', 'turn_on', {'entity_id': 'light.easy7_hall'})",
+        "intent": "当入户门变为on且家庭模式为away时，自动打开玄关灯",
+        "plan": [
+          "1. 监控入户门状态变化",
+          "2. 检查家庭模式状态",
+          "3. 确认玄关灯状态",
+          "4. 触发玄关灯turn_on"
+        ]
+      },
+      "manual_change": "仅删除用户未要求的灯必须为off条件。",
+      "diagnostic_candidate": {
+        "name": "玄关灯触发规则",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy7_door",
+          "to": "on"
+        },
+        "script": "if hass.states.get('input_select.easy7_mode').state == 'away': hass.services.call('light', 'turn_on', {'entity_id': 'light.easy7_hall'})",
+        "intent": "当入户门变为on且家庭模式为away时，自动打开玄关灯",
+        "plan": [
+          "1. 监控入户门状态变化",
+          "2. 检查家庭模式状态",
+          "3. 确认玄关灯状态",
+          "4. 触发玄关灯turn_on"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_change_alone",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q038",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "走廊人体传感器关闭夜灯",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy8_motion",
+          "to": "off"
+        },
+        "script": "if event.get('old_state') != 'on' and hass.states.get('input_select.easy8_mode').state == 'sleep': \n    hass.services.call('light', 'turn_off', {'entity_id': 'light.easy8_night'})",
+        "intent": "当走廊人体传感器变为off且家庭模式为sleep时关闭夜灯",
+        "plan": [
+          "检测走廊人体传感器状态变化为off",
+          "检查家庭模式是否为sleep",
+          "若满足条件则调用夜灯turn_off",
+          "忽略加载时已为off的情况"
+        ]
+      },
+      "manual_change": "仅将old_state与on的比较由!=改为==。",
+      "diagnostic_candidate": {
+        "name": "走廊人体传感器关闭夜灯",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy8_motion",
+          "to": "off"
+        },
+        "script": "if event.get('old_state') == 'on' and hass.states.get('input_select.easy8_mode').state == 'sleep': \n    hass.services.call('light', 'turn_off', {'entity_id': 'light.easy8_night'})",
+        "intent": "当走廊人体传感器变为off且家庭模式为sleep时关闭夜灯",
+        "plan": [
+          "检测走廊人体传感器状态变化为off",
+          "检查家庭模式是否为sleep",
+          "若满足条件则调用夜灯turn_off",
+          "忽略加载时已为off的情况"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_change_alone",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q039",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "玄关灯开启规则",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy9_door",
+          "to": "on"
+        },
+        "script": "if hass.states.get('input_select.easy9_mode').state == 'home' and hass.states.get('light.easy9_hall').state == 'off': \n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy9_hall'})",
+        "intent": "当入户门变为on且家庭模式为home时开启玄关灯",
+        "plan": [
+          "检查入户门状态是否变为on",
+          "检查家庭模式是否为home",
+          "若满足条件则开启玄关灯",
+          "忽略初始状态已开启的玄关灯",
+          "不触发其他设备变化"
+        ]
+      },
+      "manual_change": "仅删除用户未要求的灯必须为off条件。",
+      "diagnostic_candidate": {
+        "name": "玄关灯开启规则",
+        "trigger": {
+          "kind": "state",
+          "entity_id": "binary_sensor.easy9_door",
+          "to": "on"
+        },
+        "script": "if hass.states.get('input_select.easy9_mode').state == 'home': \n    hass.services.call('light', 'turn_on', {'entity_id': 'light.easy9_hall'})",
+        "intent": "当入户门变为on且家庭模式为home时开启玄关灯",
+        "plan": [
+          "检查入户门状态是否变为on",
+          "检查家庭模式是否为home",
+          "若满足条件则开启玄关灯",
+          "忽略初始状态已开启的玄关灯",
+          "不触发其他设备变化"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "scenarios": [
+          {
+            "name": "two_cycles",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initial_target_state",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_change_alone",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q045",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "花园浇水定时关闭",
+        "trigger": {
+          "kind": "time",
+          "at": "07:24"
+        },
+        "script": "import time\n\ncurrent_time = time.time()\ntrigger_time = 7 * 3600 + 24 * 60\ntime_diff = trigger_time - current_time\nif time_diff > 0:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy5_irrigation'})",
+        "intent": "每天07:24触发，关闭花园浇水开关，其他设备保持状态，不发送通知",
+        "plan": [
+          "设置时间触发器在07:24触发",
+          "调用switch.easy5_irrigation的turn_off方法",
+          "确保其他设备状态不变",
+          "不发送任何通知"
+        ]
+      },
+      "manual_change": "删除import与自行计时整段逻辑，保留原time触发器及服务动作；此项是整段简化。",
+      "diagnostic_candidate": {
+        "name": "花园浇水定时关闭",
+        "trigger": {
+          "kind": "time",
+          "at": "07:24"
+        },
+        "script": "hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy5_irrigation'})",
+        "intent": "每天07:24触发，关闭花园浇水开关，其他设备保持状态，不发送通知",
+        "plan": [
+          "设置时间触发器在07:24触发",
+          "调用switch.easy5_irrigation的turn_off方法",
+          "确保其他设备状态不变",
+          "不发送任何通知"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 3,
+        "total_scenarios": 3,
+        "scenarios": [
+          {
+            "name": "time_and_next_day",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "sensor_event_before",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "jump_over_time",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen17b",
+      "id": "Q093",
+      "failure_category": "static",
+      "original_candidate": {
+        "name": "客厅风扇控制",
+        "trigger": {
+          "kind": "time",
+          "at": "09:18"
+        },
+        "script": "living = float(hass.states.get('sensor.easy3_temperature').state)\nstudy = float(hass.states.get('sensor.easy3_study_temperature').state)\navg = (living + study) / 2\nif avg > 34:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy3_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy3_fan'})",
+        "intent": "每天09:18根据客厅和书房温度平均值控制客厅风扇开关",
+        "plan": [
+          "获取客厅和书房温度",
+          "计算平均值",
+          "判断是否大于34度",
+          "调用风扇开关",
+          "仅当天执行一次"
+        ],
+        "memory": {
+          "last_avg": 34.5,
+          "fan_state": "off"
+        }
+      },
+      "manual_change": "仅删除JSON顶层多出的memory字段，script完全不改。",
+      "diagnostic_candidate": {
+        "name": "客厅风扇控制",
+        "trigger": {
+          "kind": "time",
+          "at": "09:18"
+        },
+        "script": "living = float(hass.states.get('sensor.easy3_temperature').state)\nstudy = float(hass.states.get('sensor.easy3_study_temperature').state)\navg = (living + study) / 2\nif avg > 34:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy3_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy3_fan'})",
+        "intent": "每天09:18根据客厅和书房温度平均值控制客厅风扇开关",
+        "plan": [
+          "获取客厅和书房温度",
+          "计算平均值",
+          "判断是否大于34度",
+          "调用风扇开关",
+          "仅当天执行一次"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 4,
+        "total_scenarios": 4,
+        "scenarios": [
+          {
+            "name": "above",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "equal",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "below",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "sensor_change_only",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen4b",
+      "id": "Q001",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "客厅PM10进入高阈值触发净化器",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy1_air",
+          "above": 67
+        },
+        "script": "pm10 = float(hass.states.get('sensor.easy1_air').state)\nif pm10 > 67:\n    if 'sensor_easy1_air_triggered' not in memory:\n        if hass.states.get('switch.easy1_purifier').state == 'off':\n            hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy1_purifier'})\n            memory['sensor_easy1_air_triggered'] = True",
+        "intent": "当客厅PM10传感器新进入严格大于67的区间时，若净化器处于关闭状态则开启净化器。",
+        "plan": [
+          "监测客厅PM10传感器状态",
+          "当状态超过67时触发",
+          "检查净化器状态",
+          "若净化器关闭则开启"
+        ]
+      },
+      "manual_change": "删除脚本自加的记忆门控及其读写，保留原trigger与设备动作。",
+      "diagnostic_candidate": {
+        "name": "客厅PM10进入高阈值触发净化器",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy1_air",
+          "above": 67
+        },
+        "script": "pm10 = float(hass.states.get('sensor.easy1_air').state)\nif pm10 > 67:\n    if hass.states.get('switch.easy1_purifier').state == 'off':\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.easy1_purifier'})",
+        "intent": "当客厅PM10传感器新进入严格大于67的区间时，若净化器处于关闭状态则开启净化器。",
+        "plan": [
+          "监测客厅PM10传感器状态",
+          "当状态超过67时触发",
+          "检查净化器状态",
+          "若净化器关闭则开启"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen4b",
+      "id": "Q002",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "客厅温度触发风扇关闭",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy2_temperature",
+          "above": 33
+        },
+        "script": "state = float(hass.states.get('sensor.easy2_temperature').state)\nif state > 33 and not memory.get('temperature_over_33', False):\n    if hass.states.get('switch.easy2_fan').state == 'on':\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy2_fan'})\n    memory['temperature_over_33'] = True",
+        "intent": "当客厅温度新进入严格大于33的区间时，若风扇开启则关闭",
+        "plan": [
+          "检查温度是否大于33",
+          "检查风扇状态",
+          "关闭风扇"
+        ]
+      },
+      "manual_change": "删除脚本自加的记忆门控及其读写，保留原trigger与设备动作。",
+      "diagnostic_candidate": {
+        "name": "客厅温度触发风扇关闭",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy2_temperature",
+          "above": 33
+        },
+        "script": "state = float(hass.states.get('sensor.easy2_temperature').state)\nif state > 33:\n    if hass.states.get('switch.easy2_fan').state == 'on':\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy2_fan'})",
+        "intent": "当客厅温度新进入严格大于33的区间时，若风扇开启则关闭",
+        "plan": [
+          "检查温度是否大于33",
+          "检查风扇状态",
+          "关闭风扇"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    },
+    {
+      "model": "qwen4b",
+      "id": "Q018",
+      "failure_category": "behavior",
+      "original_candidate": {
+        "name": "客厅温度触发风扇关闭",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy8_temperature",
+          "below": 39
+        },
+        "script": "current_temp = float(hass.states.get('sensor.easy8_temperature').state)\nprev_temp = memory.get('temperature_state', None)\nif current_temp < 39 and (prev_temp is None or prev_temp >= 39):\n    fan_state = hass.states.get('switch.easy8_fan').state\n    if fan_state == 'on':\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy8_fan'})\n    memory['temperature_state'] = current_temp",
+        "intent": "当客厅温度新进入严格低于39的区间时，仅在客厅风扇为on的情况下关闭风扇。",
+        "plan": [
+          "检查温度是否新进入严格低于39的区间",
+          "如果满足且风扇为on则关闭风扇"
+        ]
+      },
+      "manual_change": "删除脚本自加的记忆门控及其读写，保留原trigger与设备动作。",
+      "diagnostic_candidate": {
+        "name": "客厅温度触发风扇关闭",
+        "trigger": {
+          "kind": "numeric_state",
+          "entity_id": "sensor.easy8_temperature",
+          "below": 39
+        },
+        "script": "current_temp = float(hass.states.get('sensor.easy8_temperature').state)\nif current_temp < 39:\n    fan_state = hass.states.get('switch.easy8_fan').state\n    if fan_state == 'on':\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.easy8_fan'})",
+        "intent": "当客厅温度新进入严格低于39的区间时，仅在客厅风扇为on的情况下关闭风扇。",
+        "plan": [
+          "检查温度是否新进入严格低于39的区间",
+          "如果满足且风扇为on则关闭风扇"
+        ]
+      },
+      "diagnostic_behavior": {
+        "passed": true,
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "scenarios": [
+          {
+            "name": "cross_equal_stay",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "wrong_side",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "gate_false",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "initially_inside",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "second_cycle",
+            "passed": true,
+            "failure": null
+          },
+          {
+            "name": "unrelated_event",
+            "passed": true,
+            "failure": null
+          }
+        ]
+      },
+      "official_result_unchanged": true
+    }
+  ],
+  "sources": {
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q001.json": "39ab5f5b83eb95f8a867c1e31efd8b34897a91cc60e7d44c124487f1d701fb14",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q001_1.json": "2e8e85effa1a4bba19c05451e5d4a6f9e67e52b9ad430d1bd540c065395bd458",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q002.json": "fbeb804751ec89ea7968ce2a664d2ce54bb5b4418fe37fb583bde337372762ab",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q002_1.json": "8beb2a23c0ac128db28cfa01d61b63195057cec4e9214f1a336d241d31752011",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q003.json": "226ae4e4bf4b758e95ab94ec1122e9b4d009fd7377764adb66748710bd77030b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q003_1.json": "afe619aff81bcd19886fad0b23a99c9f32c7cbb66c3cf5bd0502d992ebb2feef",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q004.json": "40586ab1178a66fad71bcf18c0951b760704d81a6408fe065a113bdc6c9352aa",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q004_1.json": "def920350a0176986147b60866d60d76b33a1c5a24f56fa5ee73ef7a97c81e36",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q005.json": "fd141aedec0c0581fe8f2584b7211f34813ea3e0a57f3e093aa91859564d0b87",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q005_1.json": "ce32ccc914ba70e1f9ced1ab40c718137bc3f70441c0f8e9221fa123634a24c7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q006.json": "b472fc14b1f3c401f5bf6b2cd183b2a31883e20b2b876162e6aa618669753f98",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q006_1.json": "5c82001cbd1532d32fa1745778a04eb97c8d1727b370a139494f3cfcdafed75b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q007.json": "c3a32a1f9c07232ba1c31368c9582a462cb645b53a361c464506d53b8ff9ff76",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q007_1.json": "c2a1f4fbefe19cd5a7ecdc805a6cb675303bc5a8fbc6fa5ffc41b8f9d4b6d258",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q008.json": "b6da09bd3d94d5a1244c7a278cdc03ede47eda1c9be2756979346d5b034ed3be",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q008_1.json": "6aa4376e8c5593803a247fbab4dab29ddf1163bdfec605e55ddb501acdef867d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q009.json": "20ae94b4d245034fa72da650dae7f884d98415a3c7ca50b97aa93d379977a7a1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q009_1.json": "daa6e52db63de032c6ccf67fe8a360bd66dcf107c599c35a56286c77a2d33203",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q010.json": "1b10bf3690a6a99afefb890760b69ae386af6e7839c349231d81c25512d4e28f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q010_1.json": "6bcb53859750602c74abfacf64ed58fb7de204e42558995e0730e805a5f9b81c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q011.json": "62173ae84fce7b697ae95982df71c2471a3d4959f6842d6b2e9c5de86d7ef7f0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q011_1.json": "d44bc3b512a42f440b6b721e1e45a1a018ed547cc666b8a94da0c39cdeee5be9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q012.json": "977ffc4c933e97c7677feb0105d5224ffff4f8a25cb373f1af1e0343a97aa1a9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q012_1.json": "4ceb20aebd77fbf7f527c20112b9606841fb44a979fb318146d41bf492fdc55e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q013.json": "c89666d89c5b7aa9a988a606cab42572b3761af6f61bf3985ff6a4ca49df2a39",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q013_1.json": "e740011dda57617a17a63b846ed25ea7acd9ce8004123009c7b23539a2df2c3e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q014.json": "73ad70de887958ff3c9636b8a85bea4e05b908bfc0d6f4ef7550ed581bbf17ab",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q014_1.json": "9f9b6aeeb2656bdd78ede1bc813681a4d5ce0970562e29291d79b253970ac455",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q015.json": "6ad063fe92e227042eeab1235d32041170dd9dc9d292569fcd2df695e0ea7438",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q015_1.json": "f3bbd44abdf0136946c17dd3da65daa5ce2277e61bc800c18806ab5112486ae4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q016.json": "376d7dee2439d1882dd466097cdbfbb0464f34761806ed6a7198d7565755fa5a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q016_1.json": "d9359659fbe02bc737b87eb34b988ba68f1240e0ba3e6fe3784857ff1832ad59",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q017.json": "b1c0c314aca5724659e6be724f77a84627641ccd927371dc8bfd6ac78dbe92c4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q017_1.json": "352f0f51f4da4c79643b52bf2dc0934b8201f264da38e0eef0f4e39007040853",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q018.json": "6813b7ebd6d0d276f8581fcb461c7bf6cbe47cea0f13bd2894811024e738c259",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q018_1.json": "e677ab52f4369f1c310eb611e084135dd238b7502147737a24b3f1219664819a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q019.json": "853376b34c5dcf3bc961f1c3225d65f94ec3c8b9413d506d69788b18ec7a4a86",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q019_1.json": "5f38681645d30777a1c3e8b90200958cc10b25c4a73d41a840e56ac89d119150",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q020.json": "09d0750968e672a07f24c44afc0093a65b6f62608302c78ae2b61b542bd84256",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q020_1.json": "c1b37f7e821c45d632ad77701ab2a51d2efb2b34bea63f05d13c1da06e5b403a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q021.json": "873282720c7b42949fb14a342794a3276520af69fb438f3081aa85c95caf8d3c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q021_1.json": "eaf45318f2f970edac4fe7fdb3d47d44f376c9fdf98b4cc098b2ea4dbf257544",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q022.json": "318b5d1b13624412b398a1c55b4a2481776dc823e1edd4d779344bf509abc9ca",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q022_1.json": "a8c1902f275614ae53fcf28f3e4ac39d11181bfeafbf5f91699ab916f2ef2c14",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q023.json": "5a6040a32a41830878dd724661be897758376ed7a063f39571e4917b572539f0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q023_1.json": "7ca243e80181df8e3813808031dcadeddd2ea04d58226d87707ebfd78077d7f0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q024.json": "2edbe29bbb75b9641c5a39bb91b56a36eec2defcaa131d6d8f0d65e73400e6e9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q024_1.json": "3c2e3165bff3f2eac6276407eaf1f16bf85d3eaeb9d3d64832ea81c35ab10193",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q024_2.json": "340f9a082a51c274b5dc9749515985ee188c8f8669e507db851667d5c57d15e1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q025.json": "ca54bc2c878aac687f632ee04e4761a9712cc2f1d855e8215d47909b16626643",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q025_1.json": "1553d63f47762fe72812718cccc1443755a1e26331eaa8a90961481270a2a7df",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q026.json": "d625813e89edc3a88341f86ccf8569b1606820970fd01d43faf42a4e72ad3181",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q026_1.json": "253c5220c46b683aaa58c22d75be492e8891b3156e1d6720547ee7a7c88f8e03",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q026_2.json": "8cf84f27fe0575f94416479cdcaab9b2a673a50fa22e66d944c98ce91a7c6a12",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q027.json": "521fdb48af4e2a2fa2abe271c28fba8c968b9754e2532e0204a36bde24df96ae",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q027_1.json": "b09effbc8bd73b55d5813b61368bb18e184160572afc1fc02ee198343c3fb976",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q028.json": "106c66fc2b48bb2b3b2196f104ae07defc702803f9685afa7daadb0fbd81112e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q028_1.json": "1156c046bd4cd1a835a1a5742487201fd8b33596b264a14ffdb6849527630620",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q029.json": "f57ceeeb0c73b74d92561dbdf857b99aa39327159bb7825312fbf93db4b2a4ba",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q029_1.json": "6227d5f87e36a4943e3df51cf0115788ed39f1cd61c8ae8ed4c4dd25cec290a4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q030.json": "cca671b6cc4e926f5ed93f591edd1cee85ba359eac20efef0ac27d062340bbfd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q030_1.json": "9ee24e3332e097809d955047d64f9f840915607e5a46aea26d48047b7ac0794b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q030_2.json": "2a411e549e2f66c8c11a9b8fd9a951cc5ebd7323e00d25d9ec2ecab43fd80b0a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q031.json": "86d5eeeead879b3a78b6697f00fcf914a1e3e63c856b41d537479a8b1eeb90ef",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q031_1.json": "0aa3b9078195fac418b4022ca54460e0f98aa1466868228d492081b543e76de6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q032.json": "9950ea2ab45fb3a3b654944297caf8157c3a631c1aa01e6467a17e67f1c6906c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q032_1.json": "54e0831587263f3065486fc68f10c82c85e549af051b8d9410ea52a14c600a5e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q033.json": "5742f2a3e6407b8a8dcc49120fcd8ed805b84b4174e9cad1ce9ed0bc908cc27d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q033_1.json": "1cd8847dba01178c3442f29114376e499d58e6176c1489cebab90d9dad1933c6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q034.json": "8393a0975e979229eca13eac9614ec9aef424943ab9bcf1e83348003cf701234",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q034_1.json": "cef3083a06343e4fd59106e44d44719fae247eaedec43a983b2881379c543f36",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q034_2.json": "c4aa4d5e926a6372eda28ac6e1277b01db61d9f2af178527d90ace2f3c140cc2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q035.json": "b7184447792b48290f1ca99786b503cbbf3410d23f116d98fc1fe16050604f40",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q035_1.json": "7fd5d6c10c739d4b7eed5a8c6bc11109744f6b04cecaa3ffb151c772a3c61f82",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q036.json": "73d7afd490dadf40610e45a476b1201c901c3871490b10b75bd79fb0cf824ccd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q036_1.json": "ae74add7a566941966480b7504c672ae054ac3556a48dda29724f77ebb25ad85",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q037.json": "7309bfa668686b540891ee9f204db562f73d393c351c7b9c076f858402a87c36",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q037_1.json": "50673dd25e922344ebc6979f9646d15ef443efa3e15d604f1265f57377e4744d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q038.json": "ff2b10cb9b6413ad298109f345757d88ed6215aa7bf581f307966630aea48546",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q038_1.json": "e61fecf07151866f0bf8db967f12975a108331e0abf663920e2c10599d5993f6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q039.json": "a9a6f9b10c2d6130ebd64590ef234b2bd7d4f1c698e079eaf3a37c3601ae105a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q039_1.json": "116e108baedb6f00eb06528f5d090e40b94886ce145960c97cdd51681a7cbf2b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q040.json": "29c21535f5c53072095b0ce28a702a7a113c40a1b121fce6ef2d0220f6be8cf3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q040_1.json": "63a71e1d43521afa63f4db86a90a4591b42a9e34444e0ee5918fec96e6acf861",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q040_2.json": "4d067560a8e46469b34af14803b52c5d038fc4c989a5b68cc0f8cc115ccfa879",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q041.json": "5a6662b4c6d128d4417136308bc9e96d8420eb1872df26a93e210ba15af34529",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q041_1.json": "4317040091dd8a18a3229702224196dd74230780d9224cc278210229103e5ed3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q042.json": "9762d4e9ca99926de8ffbabc079722196ddf875947913254f89354f4e77a7c14",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q042_1.json": "e53ff51670ecb008278bafe640132d4301163a82afcae6e6624429d27e03b712",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q043.json": "f762dc2dbdb1bc7deac176084f264c0c72ac3778119dd042f905c5d2dbd9547c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q043_1.json": "c14f9868eaef6fad4ea5a21357709476d7599c024b2ac0e0930de314caba400c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q044.json": "0746dc5cae86bb69c5e5bd3ad35fada13a485ed9fa65c97197983c013bbb163a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q044_1.json": "26278e80d1a2e8038d73ada73cb99354d1f17d6d83f6143055972524830ff3f0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q045.json": "9aa4bacf632b888e2b27a4a81063a23e018d2df0f671850bc589ac574d5aee44",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q045_1.json": "1ae51095a4ddc38a6c8a8f2d9694e3427e0bc498b47de9d9145d351ed22aabde",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q046.json": "5542e71aab70a0a9d911b8a7a60b01bfca5a145d41d62549c4087648af6b2a22",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q046_1.json": "fb42fc277648600fd3cc00ffb3b59521097ae98d22f7b9c62997b54e1e23e276",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q047.json": "17d0cdf59917f28e06369ce40861f90941e03ee5004acf98d0260d3e6e35dc5a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q047_1.json": "3ed8e922161bce34d67b4ffb2a9b11ebf87b7b25cb63cde3d8687ced24b65a49",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q048.json": "8ff4507edaab16573a6e12cdc557f48d662c7b3ce58e483cb4968f7dbb9b17fe",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q048_1.json": "25b7ed5f23f0011f630bd7e640ddf802dd0e99ec964ac6260e2f02075d26a082",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q049.json": "05777b35e6195fa5075688b417943a414f8e0eeb11c38f49900ee3fd16380a39",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q049_1.json": "29ce0836e7e228f8009b62afd5bdb3323e516eafc4f8663d37fb3c7e59d11e08",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q050.json": "e1482a822ab438eac1913b426862c5793d25545e3dcbd5c176f42d7afd6e3f6f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q050_1.json": "a512efcea7e3eec873f46527e9ea31fbf395a52f6308f5e9677a83395426fb04",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q051.json": "c5252c46ebc98a6ac02a5ea19726a1da75bf1a1d2ecfd0f274c8213954c7a204",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q051_1.json": "ba108f0fe2519130567f5dd029e702da350029d39f6d155a18f147e12679a679",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q051_2.json": "1b81e787d3a88509041af210e4f59be77f924472f0dc77ff3ddd8a500a85a113",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q051_3.json": "441257ae128fb50bc799fcc045c11333c8baa4bb305c9e71bebb8408a77a0ad3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q052.json": "461d19ff1756355d7e7fdbf1f041b39e3664255371dc2ed2998ace6c494c45bb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q052_1.json": "c1719756702d47ef2715607a3181ba33d9778ffd77108db77785b28e087abffa",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q053.json": "66d805fb460406bf616f39bd3f6bd7083bdb227af91098c2a0b0fdb5e2a99591",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q053_1.json": "ed0770cbc5e5bd073a92a5294172fdaf79932c913afeda441de4da3fa37aea1e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q054.json": "87c95232bca28f889694369096303163a650be19c383de3979c973c7b18ef157",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q054_1.json": "c76a03ec43375f5fae25705eaf6424cc881f775073b2e0c795a9c0820135fb4d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q055.json": "cfc517dc41bfdde1854ee84542638b63b6f1a19c5a93f166b03bce2e00d20451",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q055_1.json": "d94e3319b904988a18e63ba7ecb6e74a5788c13fa7250bd4fe96c730f4205320",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q056.json": "8988b2163f29ddc8eaa1f9b1996e5b7fec7458851ddbbb81e4765e4bdd724613",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q056_1.json": "3d0a1e5557957e10983a201c455e63aa4b5b44afbd89eec7be0778e3a98ffcca",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q057.json": "2b69acf67c7af1b05ad2b8bb0c29503636a6e7ca7fd859d2b41354e63c65e848",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q057_1.json": "d9c9f30818f558fd05f94364983052677ac0e15a0c775173fcd1c126e8fc54f4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q058.json": "04a02fcacb3f2b410877c24ecccd60f0d72b46d097eef9cd9a494052eb1c9fcf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q058_1.json": "e9faed487ee94d9fd037fe967dccd1f352fc97ebd581af2ac6e480d2d4ac66e8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q059.json": "40803760d3fa42756365fb392861065699a2406e95b447d98bd2fd626add60c1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q059_1.json": "1ae77c35c3b75becfffb14f417d5ae8f9d1eb0bd7010a4f3ffc5fb92784844ff",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q060.json": "a5e6c8e6bf69d6264c607764e209b165fb04b095d768c8baa1cca94325ada020",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q060_1.json": "670a983add5c67054b21bb2e7fd2a2f6827eb348315d4cb6c4759d92f44dcac3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q061.json": "541936aeb0dc4a051eb640ae0ecbba3cf746e9a3d2ae95ad23994ca476766950",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q061_1.json": "4ff7880708f7bf2bdd2d1b4de3df6edcf9c7255338fb64e0f335cb26cb2ed6ed",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q062.json": "25aebb5c6e950a3dbb46d303135429e484176f6a1ee3340fd803058aeb9ab939",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q062_1.json": "822d957e4dd45c767d2cd771f8c63f132790f811c8940e7c6b22d5835eda67c5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q063.json": "00041026c92fa44432d222f415c64ee377d0ba9912d19bfe64f3d28e969c1f88",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q063_1.json": "c6317c07d934a3f05043b01a52238d1e543d591e2dacb0916054ff8b60be8953",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q064.json": "abdf8c9499ff4af2059590cc83332a4aa2841f20b8afb6c4bc8760ff917e1ee6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q064_1.json": "2430064b5b94a565cd1d5c985b3d96bc55a74a1434a1313590c4a1bf779a7132",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q065.json": "21094580f48b246e254b8efd40d0d2f656bb2524387ac7e0883579b5be8294c4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q065_1.json": "9afcb08a10eb44fc3a0764d7ad267e1db82906cdafb60f5456fe41e49dd364db",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q066.json": "a4c558141afe6b8096826c62d7f9e3dd9f45c6586975d873656c180bdfa4ba42",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q066_1.json": "42fb382189bad8124670f341551fc9672020f7f0e0d08f3da6129478440447bc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q067.json": "9ac91036afe54f47f40d5a5e0a9e463f6945ff1aee7707e5879dbfdfe2201b6c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q067_1.json": "91a541a5499b505947fa2dc34b45b6a9508953a42a866987e07aa600c78c6a17",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q068.json": "062000bc0478fed4c29044342218093ef4cb8c48213d3da1147e405e83c88007",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q068_1.json": "37a96cfc39b5ca7d423c2340f3a1378bd087d67ca2be2a7b79fb0656f1ae3603",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q069.json": "498c6e798226b10eadd5c5932e587f6bf0a83db58a9d2220369c022a24011610",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q069_1.json": "6f4a06cfb0af954bd9fecee661dc755add63653cdc5532cfb3ebbc61d9bfbbdd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q070.json": "f63b835fbdec21b43af474be3f3da6f7a56bb4269e82efbabff421c69b1f9d66",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q070_1.json": "cb32013578a97c7466fa5941f96a23542aa8d0b5974aa5439149e1335b5a3fec",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q071.json": "5d77d0b10c1777b690108c9334a5b4d3f470e0a07163fcdda0a0c9ac47034d2b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q071_1.json": "72b5c0038818c287163806505b2e21fc74e433fc0ac0dec4337164d5a5af79a8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q072.json": "644697d7bb5193256ec1b6b264777d80a0ee02aa90ff37a596bccc5fde336e24",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q072_1.json": "a788592b03b9a8aadc2ace59666e7aab9fb7521853bd8b5e68e7d22f52f861e3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q073.json": "2f18d44de5c4629140f3362991fc61c7e1a65a28a61dc749123422062d51d615",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q073_1.json": "724eff9920c12884dccd25471fdbbf87825da9f04d778bf50052e6af07687be5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q074.json": "d424164b9cc1f0ed16ad891e008d3c4ad00dcd191761777b90dff0f5ef138d7a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q074_1.json": "659c3f7cd7ec9d31a611456d59c6ff114d694cf34298201e6ca4ebe1050653a8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q075.json": "941292263b44b4f231c448e06762aa1e50bafb8a12192814b614627e80e72bf0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q075_1.json": "8f62640107565e93bb95b11c35648d8b4018f70a0dd7f6c5f39b7dda1044ff04",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q076.json": "2c3cfe96075d173f4bac83f5d8e8be797fa162b7a5e20d5417e11174472e6c5e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q076_1.json": "a11a509f9dfea83d6ab9bb30b605c9350dcaf50519e12ff66b952f983412afd7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q077.json": "7610bbcc82a58ba54035e386de1ecc417b593052ef21aab0fc39ac65744a8fd0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q077_1.json": "633ceacb558536114db8bc2205c48743e75160cb48470eb1e60f32b9e97a0b8f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q078.json": "1614346a20c10468e729515d68707dc0bce2d2e8f33ebc06acf8f75f236da18e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q078_1.json": "1cb5ef7006e7c379fcc918da925dcfaa6a3d5a8bae3c4b9da90833057846346a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q079.json": "2534709187c045ed0bde525cb891f2cc9552d3375d62b7518c276e6f4f4e910f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q079_1.json": "5708dc6a47be3fb142b70ccb604da4ae7d2aa8fb1b89c6f5933de6c58c25585e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q080.json": "b17f19152008d21f433407f49cffaa7e73b9f9b72441ea94f3c29104d6ea165d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q080_1.json": "63840c457566cda5682ea52584812fbf22c32975dbaa833165bcd6c87bcbdffc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q081.json": "2b29bf71ea17d0f499869f948a2af52ac248e196d3d27baf7fb31d6fc8e517f6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q081_1.json": "c86c4b5b35e597a0d294e76049b038e6a2e1d78a3a31095fac451e8fe40d1f62",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q082.json": "ebb50e4f68ee446149ec535f50c4eea5eefb970d480d23aea5242fc621e9018d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q082_1.json": "4c64d873dee88b008fa810f748583bbd285f80355f2b4080b6203b6804061334",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q083.json": "9ef146a6cb76e907c46cb6ae20528c012155762388842669ed9718e903f86f90",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q083_1.json": "acc82c25ba32827ede8771271e62d1deaf07690f560c294477058ff7bd74beaa",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q084.json": "53912a288a56bbd78d2640af668a14a91e41194665064c70b5a792af2bd057a2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q084_1.json": "f70e1301c176a07bbe380ff4f3d67755ebdc5ad56b2c092c066e38ddb318608c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q085.json": "52c7618d2f33ff86f811b691fb026593120f8c094a72c9411eb8a4b22bb7b5df",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q085_1.json": "19c556f0cd3132bb6dd85063874271b60637a06c23aa3fa8434aa2cac82fd2a5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q086.json": "8364513b039f2bbd782995c24ecc56620dc95091ab6ad26b117afe96bf03d64f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q086_1.json": "0eb4ed4afedc070ee8e17c9e3d67e83722b2bd370aa6ecb5acbea45c08aac332",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q087.json": "342a4da8b4383ef3d08aea4ccdd0a0a5faeceb07057a8b013554bc7a69f3d61a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q087_1.json": "cb2823fcd3ad0451865e5e3dd7d1e6c919ab7e9ac5491d35b838f5ef327aef16",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q088.json": "d6ead169eb2ccd32c48a205e78b265e8edf043d5631191ab7c372b49bd010452",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q088_1.json": "a3bef8967f04a0005dc898f0c55fefcd137a523ff80ccea1cb9217ab89818224",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q089.json": "18546a71bbf24714a5b8963811149f1516639face5de22013b2c7deccd601952",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q089_1.json": "7a432142c4352891cdbfc585332be9252b9072d1734244a4a95fe86ab27c99dd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q090.json": "fa6e51a9b6874901258c1f6358135b11743d08ff60fb67e14797b10eaccb0afe",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q090_1.json": "db832c2d0de80be9a1bfb761294522f8a46efc0c612b072185b0ab44014c670f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q091.json": "7bfce36491d9187748a150896ba39e2d4b0402cf75cc76e3ad4874b64b985bbb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q091_1.json": "d249a4f3eb1e81ee03583a66467bb5b8af7529b528cdfeeb58d089c148eef19d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q092.json": "513aa3ecf56aafcf6a53f14bf7c498a1843dd3329e3dccd04fa5b3f1b23f6c2d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q092_1.json": "540dc36393a8ef03de20f2d172e498d16179178368dc3e9d5fd2dcdde50c69f7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q093.json": "3adc06a06dcee6452e40363ee3fe590cfeb6fc0b6639e4b9526969d859ed2169",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q093_1.json": "8a3f8b9be97e3e283c6ad7d745bace644cb1d4f44cb3b9ed53918cf6b35d6bf8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q094.json": "53a58d92a96a0e0d66f37aaab21ed18c95412dc29b862fade230fa90ad7c6e9a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q094_1.json": "deffd5a0af4c495e75a2da90a86d5d2fe4bb5b4d69685470dcb3ea0891131661",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q095.json": "adae98e159fe6f5a4e7d997abfd109dc7910cf3e3b8dfa5b58df8b308ae59969",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q095_1.json": "ad6026e7d01ea8c8b04087018d40f496800426f17c5fd3fce035b6f17ab15bf8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q096.json": "cb0a6ba847550e3ea07275a8d74a0c4dc349890ec708e30d8a1b6b4d4699e77e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q096_1.json": "4e79db1d469abd266a844aa6b128e6cf2624b7994f41698e080c300395e77807",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q097.json": "2951ca8697384887b0ed604b4d0a2d481b3ac7b12edd17a9033152b58217baf8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q097_1.json": "666b455970f79434da6ad469f0892442cecbd4dc10a7f43a32e1981f724ca0fd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q098.json": "d11ebea31ecfaf2bd410226ed77f6541956e7036ddde2af4d9d8b0f7dd216acf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q098_1.json": "d249025d35f28403f2258fc1aaabb7fe8f107b7ed55ca0ee77666676482065e3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q098_2.json": "2bbff316e9c2470e6c15f0eed4c2522a7793b9c3a4e6b1695f4fba027c5281c4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q098_3.json": "4b9b9101b34a153e84561a43bca9c5c0c1623f7c05ec034cf42efd233d982d54",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q099.json": "5e05cf01ff5e500c3662d9112bf5d5d4820ccd23acb3f0da7d4b371cbb73ba0e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q099_1.json": "a877795a4ca186f72e5922f687be94d535e64995def8a832fdb3c347dad716ef",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\answers\\Q100.json": "678a91bd19c6f5e1f98b45be4731b3a70c1f934fbcb9e6d2a3ad83c456dd3cef",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_nothink\\raw_calls\\Q100_1.json": "0649da679cddce624db63e07e989ce3868f9b73762f4439e94b39008ac46e3b6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q001.json": "d156e9d99b0de32658d6241b8060ce2231a2760ab52e9068d3f84cbe8daee3b9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q001_1.json": "6b0f7c2415355a9a6d820a80ef034d91b64a5c10aa92620e86e27a90ad9c4ab4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q002.json": "60828004a1ab7736dd11b74604ae66feaf5898d285a017dd0f6357347a75c384",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q002_1.json": "e43681928fa35e45a609478a2abe399a232df09be7a19baaa688894140b5d418",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q002_2.json": "32e45a814d6353c540a7137fee7e8119ca785e78e45dc429c7bdde68b3f2152a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q003.json": "dc52a7a4b4083016155b0a9331fc9c35aa5298f9c0abcad3088b9788ffb91f28",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q003_1.json": "5b66e90935361d18b26806048c5749dcd2600873ea19c54d398dafe2306ac442",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q004.json": "3e9bab32203fc45a389394c37175540f529c1260b5f4f2bbde020cb064e4f567",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q004_1.json": "9718825916444a2b3f170f3ce481db93d282cbd48004f3e6a36544ba97c22d2d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q005.json": "f198609804afcae561a9fc4bf84f7201b005267e3ab81d56869ae03a94614455",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q005_1.json": "a90399427304d2f35e768f544277bb877e04b4db768531a6109e8f97a4abd427",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q006.json": "41d78d970f03ff97b90f19154df692eed5ac9fbe58363466321ce372dee25d26",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q006_1.json": "4435141a96444ab3c781dfae2a2510d4ffe51f1c07e7e203f78c32306722c300",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q007.json": "6e4d7074efffe2d066de17a29bd73ef58e769372e8976c331afdce0e16ddf4c2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q007_1.json": "bef58920fd09eea39eed7d7be11ddeb04626adb270f2833416a59a6a05abac1c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q008.json": "12686fe4ac19746d2e2ead58989c2d180642fd026fece7b26c965144ab2f20c4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q008_1.json": "f6b4aee87d33b39379ab75d97d994e94c74a9b637ce6fe2f8bbaab91e5791444",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q009.json": "df0450d1985bbad86510e54455a25fadad3cea2706201cc1b768d4970f0aff01",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q009_1.json": "caa423beee14c7c5c32e0feb6e8869d911d921cadd4509a588482c104102781e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q009_2.json": "32ba31266b52f2e462ec693ab807af0f81ada76f4e143245112633bd7111d020",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q009_3.json": "3db291a5185e7ace08133e882d85b7aec5e271b594643ccda067f9267a2aa37e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q010.json": "bb4c98c4760941136729a6fcb133dca5a7cb13da8dc0995fae5a26d5b8a1c9d7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q010_1.json": "1fcd5555f590f5aeac5bee2e411478ffdf087e771ba2c532994a642b7a280bfc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q011.json": "31654c2b8f7ae866ba74edb7bb8e577e76f1f11c62ffe0d92e31ebe37e2f6292",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q011_1.json": "51891095445ec92cb69274dafcd5015c81b9042da33e0b6f63a3daecae0b15ed",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q012.json": "6f6178901a199c4f0987885226e8cc98207bced72aaf48932b7f6cc04970bdee",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q012_1.json": "e556e655ea7cca33848fe06c57f2bf83884414ffa507c7a0aa5073f885bd39cf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q013.json": "8e1c727939e8b3d448ef123a1c3be39f34d17079a8a0939e4e1e59774f3d6099",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q013_1.json": "eb26b372c3e2c7625d307a1dabbd3e459e9ff685bfefda0701a495a52e3a5301",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q014.json": "43e364378c420b66bd3c8d7bd3c7b78f8ecf67910d9b9cf21d74b39eb8a53594",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q014_1.json": "4e0f97cca5940c1d2da903cdab772deb39d8ffa738b36930b3cc8f3a7c910bcf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q015.json": "3f9de2d0467d539ec93011ee8aad5940496051f0bb1ff5c08daf6ddbbeb6c7e9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q015_1.json": "2e3a501426ae5cd6c797cdb859a9712db175342c22b583b4a0fc8b9cda6027b4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q016.json": "ea0572cb3ba840b0653898b549f9d5342d3b9c4deb3747d301c18e6b217429b1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q016_1.json": "f05e5b4f19ac198e0e543cc9b4d30af311261d053d584727c61ee3f5259a329b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q016_2.json": "6c2aa1f9cd7f646c9c1b705d0014d1639d8b72b06887d6314e7ca4e0e633b147",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q017.json": "b2ec8d40c1211eaea60b79f3ae3389cbae919a799bd21d801b7d39b2a5fd53de",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q017_1.json": "ec18e0e48c9ccf889c08f29fb0b2d9817a77b8cd56c5557609d12f0f8271b587",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q017_2.json": "f949afc9860025b5db4fb89451f2ad5eb0a681d39beff319acde9277f15bc839",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q017_3.json": "ab2791b5705ec54efb0c56171eaff9d2d3e67fcaeecefa1544e55a50974ca071",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q018.json": "6250ab3f402f32f9271f44a20d6699200653126f0d0123e7ffd3be2cde1545fb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q018_1.json": "e92ad754353d3c3282b4116f171d3cbc7d0c2692d18bf968f66a1140e6fd5f3a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q019.json": "d6f7f2f6cff92a4e2025621cc6ecc961f21db93eee43608df60b9061f4e1506a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q019_1.json": "57b9d4f3bc44c03df1558a413445cf743461474815b8c3293823d5225c363a23",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q020.json": "f83c7571d2e9ca15d3176bcec0604061efa3a170352239789e4539018679e286",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q020_1.json": "def763bcf9a10010694a213bbbe81c9a43b49a546944f446df37162de92bf100",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q021.json": "ff59f12bdb082dde7e805e61d530ab6c2ecb000ca25154773a0d206fc14b127f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q021_1.json": "34f999ef05f5c790d532cec665dc384419f4e651340a8bbf02f255e297012f5f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q022.json": "1264a0bc1dbc0ac1912ba07c16871e197a92a7d2cf49ac3fedb822f65426aa6f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q022_1.json": "26b2878e583ac46f245b00c25d094800cdd235d45d5989e11be19074d4b0c37e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q023.json": "cdacfd9ed3afa9a42b6d3e558dbbb7bf372903db62b5b8a1d412ed85dc034848",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q023_1.json": "d1da68c2e859439baa3b05805a39f945a9d9469458fd856cb1f50985d391fb5a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q023_2.json": "173a6eb86c1edaad17b51a03b2516193b3426810a723193ef09141e0b986a59e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q023_3.json": "57b28ea18068339bb27c01a133d683f097d5b8264f116c68bc549de28ef0caa5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q024.json": "4e12fc52adead20be0d3b83bdca98034f7e29c91a838fdc06695d95ae621a7fb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q024_1.json": "2455369ba25676ad2e8cd5481f8d6189b5a3ab8acbb02477ea613796ec930c35",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q025.json": "d185754d2002a8b0e75d999b1b4429b2bdaf28c56c43dac0b7d7629be9fa99a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q025_1.json": "87c083f6e969e1410079ab9e82186e87f973570224988c288e3845597bb2837e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q025_2.json": "85942757de9a44f56c98ae118d1f20482eb2cac8c64c86e661deda033565d3dd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q025_3.json": "f3787e14a4f5501c0b11205544279ea823a30bb35971f268b55a0c4d405aec7a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q026.json": "833213d6933d0f4025d5e862ea2217d0d977695add0205cef62b614b1334448d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q026_1.json": "7edf2e0eeeaa35718864549e7edf537854aa13e23985026e875f1234bf820b66",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q027.json": "4847e39443869eb2ffc53a622e23cdec62377e0e2d34eb687fa89ef7c1328310",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q027_1.json": "766eac265ebce5f71cb64d792892fddedd8e4bd5c5dbc197d27fd1cf56436e8b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q028.json": "928cc8f8c4df60de9437ce7bc0a86a6a6fc98aa37e66db263d74400c6fe99f50",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q028_1.json": "87970554cd926f4cde42157efe77da9d547b30a2ae7008e508354cd2f6576911",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q029.json": "3772d71a3d135f610c8d4e92ca7284e4cf9366ce6e146001ab5b1a4ffc8abaa3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q029_1.json": "cb4cca32dd442bf4f8e478e37cef36c6949ad27bc51482b5fecce50f393f1527",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q029_2.json": "c842b5c78c55da5efb9984b89412d79614da23e88ff377208ff6ce4d9df6d15e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q029_3.json": "6d5aab017758c9bbd59f93b03290e612e5d1038af5a4e7c2ae03d6ad100d7212",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q030.json": "069154b07c287ea337cc2e6d044eb1658336c5ec133303d2f415a81b66e058af",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q030_1.json": "196a995b48dfc542986697e0203413c37017efbd43cb599a1e5a918df62731db",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q031.json": "944a27da219a8a0bec13e8db485b1ef06ce68affcc674e7e60a7f3d4e48c5e54",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q031_1.json": "5c38601a38eb830dc9ab98e62983330024e4925a4f37c4331fd80daa18974b3e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q031_2.json": "753022c441037f0addf5b59b2bcaf1e05324033b5cc15eecb7e0317f4d2e995f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q031_3.json": "5f7ce65eb833cd7df781b2925385da501adb8c8b178ed037ff2e2e74b2a9621b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q032.json": "01f8248a5da64dcf58c92eb7d626ca7edc5b439e7ccd7862f88b6e637d224206",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q032_1.json": "4b5c26a7c35e03d7b3d3812ef25c76202e0918ae7d3ee0bd677baee284fefbee",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q033.json": "16ada62c8078eb45c5e67c900d35d034cef258668cd0557cb8f5c563de621781",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q033_1.json": "bd20d4b20f986ea57add07abde6a2b1eafcc24525412423789588b3529615442",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q034.json": "253a346c9a5e473d76cd0f84a6ab8fe14ae280ebe747ee7460c1ce378fadfcba",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q034_1.json": "6eb3692573d5de9c22fce5738ee161c83597d689862ba69aa7f091d229fe21eb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q034_2.json": "7ed8346c35ea95409f90ec8bf9b3040490e528a22ddb9624c484f3b1e0c5ddda",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q034_3.json": "5c1ea8a671719b1dca826abb239ae0ae991680c5e74fb8ab3f044fd3c244f70b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q035.json": "399fee6db0c2975c0c5607916950ce00ad2a76928f0ed254c8d321e7df4977a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q035_1.json": "42bd33d03d41b1205145dbdd620279a42de95d866740df608f8f1103adb9fb85",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q035_2.json": "f6a574cb6b4fb376f25313567370ce91ee153346f581cd7122545c879ae0e771",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q035_3.json": "a5d386dcd21ce4e9d48d2c13738ad9e65ad1c9f2c854525a15a41861b6dbb869",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q036.json": "e62ff84b59fe469c734cea0094097729fd35217397d29e95246df529f2ea836c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q036_1.json": "d522ea6470ed56bb4e90e63a446edc587cc9dce559c368869686692978b14f78",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q037.json": "98cf3862b001f79d45755be8ed111c2a76c72d8a0fac3db72fb0f6ec5001b8b2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q037_1.json": "62858102c64a553f07e87d43bc52eb52bc1f2c6f95c43d5862a1638e9397ab55",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q037_2.json": "d2420199ade9998c86e0170ce4cb48f787e38aa0ee149da8e5c3bba9ba2f4466",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q037_3.json": "aa5784421fb7d188999b9c2bf73f20aa5dc2ddf224230d1557e1f253c5f2447e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q038.json": "3f90e7f5c7ea8c0591ae903d4276b6af38e4fe4825ac0361dcf0677c13d2f5d4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q038_1.json": "b3b1c6a3362be8622fd63a71dadf1b5390e7ff08d8d475fdffaa04ae10e700b9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q039.json": "4c0c047654e130175b9e6b479fb68b2703b80a5204022dc42ff76349fe25a1e2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q039_1.json": "b089f045460e91ab4bb5334afefc37edd06f53fb35122a68e71ec987a2e9a697",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q039_2.json": "02fc83d8e890a3f518f46d1fd83c19a654c98fb05101f41e5d71406df36dca4d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q039_3.json": "1b4922a84b4bea4b2d809d80b645170797c3f6e30e930dc936630b5fde9610e5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q040.json": "ccbbc8c5de03e18cd12a38ff1a346f6d93f6cadc44bfe278d06bb7e308a59445",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q040_1.json": "12e6af005f9005b72c864ec35a89bcbf760366db2b438d3df60a46acd8504972",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q041.json": "dddf50e1cedf8710209573ec47f174cb42f85330fa53c01f5b89ccace3ba74a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q041_1.json": "5c04d34159a90bab2137ec1a74d2bd136c7238abbf6c14a4c0b4e17174642e55",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q042.json": "3527c8aedae944ed6751afa20b18423a64598b00bcfc96a71331460b2df0919f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q042_1.json": "3d8ea48e422884ef5d14e3c4a0457ca3051adb748fdce5960f9a3471db263f0d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q043.json": "9f970bf6d533c7bdce513eb195ec206f1e3a6e68ab26bb8f16f25d03918b04fc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q043_1.json": "74a54b2d53295b5002e5f78c81f0994d102fed4699044a04b616ca4b50ebc299",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q044.json": "1f2a43d830da9072df4f401b8877e0c7ccd1a460df0b9232eb627d804b5ed0aa",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q044_1.json": "2d01383c8dec2ad8e82251fcbea7d6e634da5103a35bc4b0fbfabc3740cd21a2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q045.json": "c42d35ba7c476fca6d984ed1e5724a41b709c6d6fc4562ed355259dbf48dd4e7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q045_1.json": "7b7b9c4f6da552d61983bb327c49ec1bf9f74c38e4b6f7597a6cbc39f2ab1316",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q045_2.json": "4c3001f2dcf88747c8c47d166724102f3d8e90322dbaaf7d19d4535549ad076b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q045_3.json": "a0589b1f5b3fbda4ebde3bf4959b81bd1592bdba7d0c26ec3d8c2aa20659d958",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q046.json": "c6544a6cbae0fdee85c59244397524130b32b8eb8082d6f2a05d171b08a7da4b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q046_1.json": "ca8967545afd04924a1e801f065e8a748738ace119a3275e34db74d3a6108f64",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q047.json": "5d0f46cd04e0f45cf0ccc7592fdbd8b48ed67558853985ab1b6a9f3285d9b1e4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q047_1.json": "eaa62185840165937c77af334ef4f58ff40f92e6cd41f47334e82f89b8db112a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q048.json": "4051631b63637fb71ec208ae51a3a8a57a7a1997f7fbfa8d79152bf733fa5844",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q048_1.json": "e85f98e47d235d55eb65fc02e42164746fc6747d758bd81b98b6db52d4e52ed3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q049.json": "7f3e04f5e2da7fc8bf7856e362e721d46d77af435b5eca12cf07c3bf6bb808ae",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q049_1.json": "8ca80d32085a46e4285f3e5cd3d64c523e2b25b77bbbd69be8bfd4e796bc9660",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q050.json": "ac9bb50260671e45ac0ece95ddd21beee52acf0b7197745fb0e061bfe130182d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q050_1.json": "5077dd5418398f296688831b216b9b8d6b568c60b82b7e2438b58dd07c1b3893",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q050_2.json": "8ed4e1d7c526cb181113a76736a230c5a3b57cc7e7ccabfb2a2fe23e0eab09eb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q051.json": "7106cd09587b7910f593ae5fadcac570cfd3a68d47ce73071743afabefe5ac34",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q051_1.json": "0e942ad170e680f2a718a8cb97e5d2eb300ed4708bdd4835ae7d005aaf3ffed7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q052.json": "d6690cc223a4b9c63a5b016652bdd50e730053f03730f205c3402b2d1761638c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q052_1.json": "f3d719bac97b20a1e5a815d977d195b266a2ce0534bea833e2e828ef5392abb7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q052_2.json": "c5aefda2aa13ce128303a625ee89c6d16cd52c0337597f8f0d993aec43faf344",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q053.json": "f0586da88008502258449b1897e33358c5fbf22447ccc59afcd47cef16d3baff",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q053_1.json": "d2855cfef26c709956e9089c12e9aecef83f7c236573f6e4621dcc507ae7ebbd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q054.json": "09286f40cc658a98cba1ef39f074db53efbb3c464e9604b328fef3d3f8c03bf1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q054_1.json": "5c578f9604ad96d56c694ac988e9ab62e0d400fcc5fa28c56c9e5d9e14f1cb58",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q055.json": "12f13a0c2a73b91fb3414cc0ec93f0fb89534b7ded96045fca4b763855c16532",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q055_1.json": "230e9d9f2083635e9a535fb8ea6abb65832b23488553add0bdcb6ead56ebcd9a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q056.json": "3d0c31b3c28a13b868dd1099f13225a89445c22564b7afbf7bc367992d51e2dc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q056_1.json": "e7c1a0b7290fec942b7ffcdf58ed1cfe3f95b2b191af700ef2048d8d4b453638",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q057.json": "affd433b1f084b5861d06acd5835fb0f5ebea5edc0b336ca036ff43254186336",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q057_1.json": "9d3289878cc4ffa87636a047a162ae94bee33905b25a2dc11da2c3ec241d4ae9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q058.json": "63567865ef444f133c0adc6cc36857d7edb251441c08736a5dce50c6659862ff",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q058_1.json": "55b64f7a3d1983bf24ea540c644861c95b07e6c346c3e870382b6c2eb23e12d8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q059.json": "e6bbcfc1a5b0b9874ee64f69434b66919d5d85528d8dd26f7e4368aa42880560",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q059_1.json": "1cf3aa8cbb723c55b37eebe175240ceb40d260693e663a970a87fb5c1fe8f55c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q060.json": "b4185219faa7f405bf901c463c822cb83c0c5c5cba68fee95d2c4444bcad50df",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q060_1.json": "e0485ccfe43a57809b7094dd9e7040e55c68cd2d43e3469f4070356c60e7f5e6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q060_2.json": "87033ec36c070625228b9a46d9fa8258b7524159781a8b629e9f5f27e8f0102c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q061.json": "bde1c600e09a20db914f2c275364b01d38e912a996a847c887dd1377bf35cc6e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q061_1.json": "8c0fd3309a95b6cbebb87d7dac0ac801e0543a973e3e683d94658b8353d2d267",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q062.json": "e34f0ce708acc5417814ae603e23868b0ea02e96fe746e389e0c7e288df805fc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q062_1.json": "f46fd697fc9916703b7e30278acf4cd27e81c2e5fc59ce0ffaacd5a8cc109fd4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q063.json": "89c870d6f964d8506249e950ef9fa1e89fe32e377dd4c46f847a81a6d6189ce4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q063_1.json": "a2c6664cd958276dca4f1e5200847ec5de579e9c9c5a3fde4ab2aaecf9ea351e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q064.json": "13e79084857cfd29bdf971a3885515f0bb9dd077feb27c413d24179d93248005",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q064_1.json": "954a2fc98caf82d6a0303cacbd9f1a1f57e60337ca0fc5883d66f9135c047424",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q065.json": "43667c4774f89225d91c452b1196c5431dc6fb4bb5270b2d5dfad934c52ec200",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q065_1.json": "90c3c3fc86d09a79373c624f090798e29e856d125203dbc024cfecb77b30d7a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q066.json": "b5e0b3405593ef26b0eceed4798214fe935baa8de4226dded5f3ff0d17f217ff",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q066_1.json": "793fdf2d9818553db64a9067e3460a9c07500aa61812223f0b4726a6131e313a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q067.json": "cf52680b6bec3fdbdaa66316a191e0d3de3e8bd30e9247a9313f2d9e5f9c2e58",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q067_1.json": "4fbea7f63bf1556424654e14c7173b77c93402f17381efe6377797c6d4b54ebe",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q068.json": "3eaae8a2ee339ceac401083c21cedfc8507f2b71addb5e3d6e983dd6f2c14e9f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q068_1.json": "ad475a72c867fa8004ba4248694205ab74c57a970cff8c58c78318fe1f6125a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q069.json": "ed564216633635ee94151a5fbb02dae648d5496c9c8654a50bdc3f2a394e919c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q069_1.json": "920d44a29eaa79f9eeb999420842e0dab48f4fc3c899b6a9cb394d0e6f4fbea4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q069_2.json": "90960310b50d1c2fc9ca22987789286df9f0b97da9b7728470137fbb94bb894e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q070.json": "ffc62b923f5f308d8feff4e85b9c256f0caee4ac17e5c6dfd8dc96f285d9fc33",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q070_1.json": "8c77d41779368a7c5b9dee37ba7054a7367af9532eee6432e1f17e4afd1d8c3b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q071.json": "ab24cd818175cb48ba3aa796f9a1dc511654c0d5d9598568987c5f3fadfd84ca",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q071_1.json": "08d22035d34939fd8ca4a6a613357eaead78f526d0995b7c4d3c568b0f3111e1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q072.json": "c5441cddb54999a90d458e414aece61066e6a2354bc39046755f2221a23aa6bf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q072_1.json": "0dcb92916ca28edb823aa4b693a78c24ed4295c88b4b5e8af3019cadc32d8d68",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q073.json": "4ec304d9e5053cc7896eebc63d90dc2f4968eb7bda091296766ef018948b2bf6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q073_1.json": "b1bf740d456902db9557320a200bdfc07afd8fae9bf9e4f3b2ea154e16888685",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q074.json": "5faef89d18051bc950ace949df1a350987ea81e8e4c1f98d07f4e4cffae2690b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q074_1.json": "43d08d56ced0bef6015ae7be6633f0ac27f990a73c3cb33d701bcf44fed67e09",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q075.json": "5e1428347af9caed4f94a15f8f9063c0891bcef1db9d90a7bde1fb3f1f2d4867",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q075_1.json": "358911fad5e9df42497d99a8b80e7d56c3e874c511877c6f343579f1b9621b95",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q076.json": "d7c66ea7022b636be6c2a1041ab37be0aa4f0b86709cbf1e6dc548f894b20cb8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q076_1.json": "84f96caea46e68694f5a3ebd5c8a2852faa1e5bcf3223e25ed5570d22fc7531b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q077.json": "f414f196badb09dbfb9597ddf93625e77b1aeec10889c86549c1328b02094cc5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q077_1.json": "3914537eabadc91d507631cd42b27615eb573d4fc4b5f5ecb8c056138f8c8c4d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q078.json": "8e99749923e7e7e3a490be283e6370104db8e67b944fcbd54145011404010197",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q078_1.json": "5a5890d3574d8855aca0fdd983ab90aab643b96ea33d0cc655881df210c99bba",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q078_2.json": "5408c3a725b1f71361751e35d74c6e45fb02b00038ef4f3f6cdadf9a6eda6f74",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q078_3.json": "f2868baf408083658472e06e43dd9fff774a25f94eef7717306ba967863667bb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q079.json": "11d3baa3d849a1de58a72aa971168632e52ffbdd33f7aa730695312c539f6bcb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q079_1.json": "a56a857e9e070d4e5345523618d482de87e151f9c777d4fa8ebcc9bf84700813",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q080.json": "1ad08a577a9f32e9ab10cfd81165015de7b889c83676336cd5f1563034ce2e0b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q080_1.json": "e2c0f2674eebbec43169d08216adbfaf909e5380ab007f6ac1fa8e7724dd7445",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q081.json": "5d771c7957db1ad39b48689f216ea4f8b643571766e2e87563faea7990502bd2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q081_1.json": "79c98595a4e5a03c03aba3a22d294e6b568e3a559fc524905926eee80978fab9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q082.json": "731baee4a86fceea4f8c0d5b6d632acea458eea0ef0ea1ce36f827e180fe28b2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q082_1.json": "3328defd8d37e39db432ae9c1bc21f2ea909ffc6e72ca7602924892f9559263f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q083.json": "a44ac640024705f8d1894807bfafef238dedee6580fdfeff30ec08b21334c8a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q083_1.json": "72b72cec652518a165c827c59a21dcb033f7feeadb999c505094bfbcd88aa301",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q083_2.json": "a41ea602ce29ff73350d6cb3952555f5021e65393f54a817bb275d67c946f5a0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q083_3.json": "0affb0d1a0a86e21d030678c0d8cd6536dfb6d6daa89312baf8d57c690b2681a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q084.json": "c6215b63a2731a1b894f4db9c57a418dd51b7957ca94c2b4ba434765c9d4a95b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q084_1.json": "90db266a324a234375d024c25dfb2d986a98fe8982913718efc18bdbc7c763d6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q085.json": "36f4422d491056c533c6eb57b5a7ebcf74ee6d4dbbe85557f0e11dfb0e6f23dd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q085_1.json": "9a7bfee4a08ca82cb73e01c45e4bfc710174102f58d015f3629ba9c42f5d3420",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q086.json": "d1baa27153343aa2957ed59dd279e285121c06b3ec7a4e39f3ebf194e57459f0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q086_1.json": "6130502552b71802b2ae9f46215d995da20b6d49f7b82909959b4fe3618a36e4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q087.json": "af9e86d8556c3dcb656ba82201816a59ebbc470daecacbac5dcbe7c5e3f21398",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q087_1.json": "31521dec1f9685c8ccc1845b96de7e5f88aac3f8d4dd06f1afa61aec68053b1a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q088.json": "8730a618284e7655191dbc0e0472d0897f09f569b735d3441af92165450d5a88",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q088_1.json": "f61a2b680797fba423f9e22b0f651dbc7a208015bd3538e6340fcbab5e0fcb7c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q089.json": "8cce367864a98cacdcc5f310286392e4dfed6830b3b4979d705dcdef549c6f83",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q089_1.json": "d20c08d8e7b6be38b49566e729ae3b68245956cd59ca6c541fcd28a1e04b8e67",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q090.json": "d96dd32e3cef8f07f1c6bf4fcfd5224e8e83dc5a15dab7b93071b9e95274bd51",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q090_1.json": "de4b2d169cbff0c9936601ea02d974caa26195e04237eeb7207b9d0280184b84",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q091.json": "b8aef8722f37eabaff69f83b12fbc527cecfe14d12eb81f44b21a1e706b79357",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q091_1.json": "47654e4f16068aa008bbb3b5bee6a719a56e8bada18bfd5ff4fdc8608a5b9cdd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q092.json": "b340df223ad2630e9f1c9309b03d46dc73b0df3e63ee141952e946d08d4b4f26",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q092_1.json": "838a1b040833c8acaba8b51deca601fd35a03a4b2f64400e59ddfb769c6807b5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q093.json": "3fadcbcfdd820599d701454407ed242bfb891b1e0af5fe751c951c6be2afc404",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q093_1.json": "be9d8d16ad18e7d0e994bb00ca3daf4fb8d2656acb8d67913d07327fa8be7a80",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q093_2.json": "fad229812fe7d7ff0d8ef7c3994cee97d46af7a53f3628313d726135c7de77c6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q093_3.json": "a98ed41dd5d48f2cd97715aae46d59171ed436335c43c65ee81918647f0bf686",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q094.json": "73c75249fbd5dc98851a9c4202a4dca271b13ad986d2949483fa9933ddf047e4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q094_1.json": "7e059ce6dcf010b4d36c9ac487ac62d658f78bf4485e883527f54dac835d17ec",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q095.json": "c2f65bba3327939083096baeb5b84161e3217431e1e568a70d77de23fd599007",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q095_1.json": "ed40b7889654c826ba1929aa826268a35e171f00c876b6b0110f89f881141d95",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q096.json": "5f43f0a4b2ead18da6d07250e3f19ed5183f918a9f70daa1b82d9d9801238d8c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q096_1.json": "2b3f59f8a6b64845c4cd31f485a234c1481466b528e64c728ff4b25c2d3c05bb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q097.json": "96a3756ab1fc4db517851cc9da63c6064e884eb2203a6eeb28522967aed08f9b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q097_1.json": "f6f36ba8d0f1153fa5ce70a3384b00434f183ba1f5447166516f215681683137",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q098.json": "fc0ca370e2f649511f45a36378ec209b8307d527dcb4c6796d8cfc2f56b6cd45",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q098_1.json": "d681f090063abf515743e4b87fbf03e1c7c7254ea351069fe13122f2d7018d8e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q099.json": "8079f4d2bcb60cb9753bdeb16159b32bad6b0bcd9eb6067134cdacc63d037fa4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q099_1.json": "e988b1ced0b50914c0b636de0520be2da4bacc02bb93814c9f6a37c9ca42ef7f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\answers\\Q100.json": "6ec093c4ce3851d74cc27d4c8af30ec79fb30fb608a42457c6367658da62ebe8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen17b_easy100_think\\raw_calls\\Q100_1.json": "9fb883f681617f84b4c8148169cf1096bac82ac418c0a4cb0382210c149d3443",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q001.json": "b7cfb22cea5faff3b5cd190cc0b4e6787968b5969e26b48b448058fb57581d3b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q001_1.json": "c972a8c8b6c8c4fcaccceff78027361531713fe2ea913781be589c24d098889e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q002.json": "85ccdf1e8e9588d2048c1121fba84b8daea9c19d536fcd105106fb722ada901b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q002_1.json": "caf9dc6492393866e4697754c3e7eaaae1e3e2d62f36b7155fff6bc1c023769d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q003.json": "cd374bdf881fe4bbbc329b768b794f34381f702f9c137a7f51d4d31f83bfd21e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q003_1.json": "6a30850608954d6fe0c153ab87eedec1989987e7dd034ab42e939093a0fa28d8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q004.json": "be2aa9e14b810f26117cc462daf6844f350b5fbe8967d7802cd8fab1416c0827",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q004_1.json": "3069fde17c61679ecfec42937056780c0cb651bd781eb43d5c1fd2734e04ac34",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q005.json": "9fe1b558989c52b3a8f793db0ad2defabb099131de624b7cd4504e386e0cd781",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q005_1.json": "38f22084cbf8dc0f94b7f1e2e4c7f2ff71d5eebeb04723712cb1d135bfb329f2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q006.json": "4dd128c73f2ba980a2925c959858d69bbd557096a059c9564d709baa0df0199c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q006_1.json": "f98036b0cd2b69dcdafeebb98c72e9586caac5c9028a50ea8ded6fb737b3868c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q007.json": "d714fc7d2dbf8c36ea6dd97d1206ec002c69bf458bbe8af108af6a4a533f8265",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q007_1.json": "545c21f88ea8de6fe55d4e7b7a69328cbee2f9e0f01a375580bfba305d16594d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q008.json": "594c7675d67523bf334785024501a096635bb312b8176a34b2d9b39fedba033d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q008_1.json": "40953e18a233187dc96fc50ac3430f312d39df7b19e955ee81e9ff7c06c20538",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q009.json": "e9cfbf99df60dfdc28ce0bfbb8b0d6f1f2105ab4bbe1b8da34dd39da729219c1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q009_1.json": "03a2022f2ee53897e3273598267a16db17dffdd1a0c33547f78ff65fedebc456",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q010.json": "e959501400895027121392f4e896d21982fc211985543dbc8cd0f0a94d31bb38",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q010_1.json": "590764550ea534b4a583054ad3eea81a70b225d16b0d364c44aff52a9d32e428",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q011.json": "2887367f11d4b32e163126fa71cf0a0ffcc64067a8082d4c7ddfe1b701cfe2ca",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q011_1.json": "139f6cb2ad26193428b0a70da9c1212b8b1dafdf934f186e05092364451ea6e5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q012.json": "7470aba6f4e4e7533c765268a21675e9a581d569092eb9738d15e97551f54a7b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q012_1.json": "b1ea7b0ab09d3398322217314dd66f1e74112a6252f56495f6aafb9b73ea7d48",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q013.json": "4b8a728a19ebe8fbe96c951f2b48b61e60c9a78700a1f05c3fe58284e68eee8c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q013_1.json": "25194ee36e0fbbf9475a4e6a6099c5c6391ff315e7315d9d0a666cbaab02e1bc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q014.json": "06451a0320e398baf957fb7c32dd9486e4148c62d118e2d2e0630f517065c0ac",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q014_1.json": "1528b06a7d58786652f046d89c6adc8cfbb0aad0f3342aa4dcc513442bee47a9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q015.json": "043a008023b25dde49371d1a9212d6d01777130de00a46795daee337970c9295",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q015_1.json": "2592447309622e3d1cb619403a608725e8ec73da21bb0bd9a32b649e7555c6e9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q016.json": "9a3136574816485ca6c08503d5c79111ebc9fa49052f269ddeb3386a8d049865",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q016_1.json": "1ab4dee07fe5fc3cb22b3dec2e991323bff1e72027089f9030718a8d7ffc7b1b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q017.json": "23b8ede80063dfd49e55ad843dd1d3a17f7bdd838a1c98867fd272631aacb454",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q017_1.json": "ae44b775c2fabbf36db30b52257051e0adef1001abd8dfe5042d5fcfb04caf8d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q018.json": "a7dec29c9a68639a656b9e0a5d1176ea0bcfacb02421fbb41c95d598180d3205",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q018_1.json": "43238260aa8b058ad6de584a710b82d17799181171eefd0b5a71c0e268cf906d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q019.json": "3be4047e9e0c6cc933ed8d0f854bc431e1605eeea471a4c48f7b49bb74d09f5b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q019_1.json": "422b9b17c6b18ae837f75ec8206f66e204a15ca124ce3b3413eec47537dab1e4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q020.json": "fb3bae9efb65d812d3ed7ae0acb925f7d4c4aa1fcfb53c65b42172f0e4ce9ecb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q020_1.json": "31399b1203a01b5bef333bdafc5556a5725d5951ce616d97868731ae534deb58",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q021.json": "5e722520913da4c1931628d4677a120b4b630e17456570be2bdf6cf50ddf8c42",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q021_1.json": "fa81eee0aff41005428601a241e5e3ff58b333fd038136f1e0ef4cc85684dca3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q022.json": "ed6a85fb5cdf79a91dc871fca3ef156732798ddc96628e22968d3a23dad3b8bd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q022_1.json": "db6d464c06397a3c206d609ced311dabb45f19bed543c408439c4bbb00464d26",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q023.json": "e233df98b28efc1cc5cb5ffaa95a86f1b8567ece0debabfea338229ca10f3b8a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q023_1.json": "1fe3ce55bd2f2c92cd8e7a96fb8161f728404a1bfb3f7d725e7cdc758ba76112",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q024.json": "e8dbd8addbdc33af4e0b4acec8a1b500b607310c5927f2ef085f65d14120e8a2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q024_1.json": "b108871d3ea94daacb3164993e9beee198c639b7be6a859647dc799ffc2f0ccb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q025.json": "5b438f86b0b7b1e4c9ba86fac6b071f32bb21cd284ff2f47da111709d3534ff5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q025_1.json": "ceef38f570056d1be470881358a29e8e3e995e3dd9fa19f1492295934b5fd94f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q026.json": "e32006a8889a4a89f97b2d8aaca75d32aab64b5fdf18491575b521d33007a863",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q026_1.json": "364a4c0a1e715fdc08cabc66cb239d652a0c35a7522fd03bc2e7519b53ec7b17",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q027.json": "82bf84fe2ceef890d01a11da22c820a116ff9b862db26cc2ba4807b78bd0d6a4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q027_1.json": "fc671ee76340b141795ffd2b495699e8941236357a3f6e001171533ac8137240",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q028.json": "7b45c8ebaa9af0920157245f5103000c65815a6116e015676b6583ff932c1c55",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q028_1.json": "75865d8d20c72e3fe4d41584e8a44aea8a06ce29a5c4b913901ee940b948708f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q029.json": "62e346f4cdab94335a67f0c3d9ebe44b313f592331ca81903fdeee029de6baea",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q029_1.json": "a6682c430747fb7928aac0149ddd35af4e9764ed6407c089da9eada35e185280",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q030.json": "98b65098c3d4d1b9a4cf1a02725621fc3d79dbdc0458e7a3104da03a171fc819",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q030_1.json": "eedc5306c3170ee1afe74a012e7bb49b44a7a8948b070bceedc5e3312a322f09",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q031.json": "445a6b472c4c5808354c77b2c2f568a30bf49557ca973f90a0fb8ddeca34467d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q031_1.json": "96650bbfe573b77fb46130d2b47442c82cba185833bf1d1806b393564c09ae8f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q032.json": "72c42a32c056ae5508cca7565fcf49e114254f0b0568a94776bba2600b7e1ef9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q032_1.json": "356e8fe1a5a37e8694cac4b1133280a6ae77c882deb7363f174ace09bfeb2bb2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q033.json": "902a2198512bdc0904204f5aa06396b82845a2da00554505dea7a2cc0680c82e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q033_1.json": "5f2444d8ffa6e7906591d36ce409d4849c3d0b08eff92d877864e966569defe6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q034.json": "614da72f17f3647998495f88e2379cf5e2fa2f59d8797f39ddb34e9766b971f4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q034_1.json": "1986ef9d612a4dfeb97d586b9e4280d287657b7fc6195ce283089c2cd39e48e5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q035.json": "9f818161e425cb2c1097b44bc31bfc4074467e0427dce9ba6ca6b9a08182f52a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q035_1.json": "574278d8f2878d6a3c7407211ce2b155976fe78e8f50d0c4e7c1afabdaea8114",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q036.json": "33279ddef992d1e60215aeab98b4e02dfcb26d4b88fd02b2ddd0e1efcc0104f2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q036_1.json": "2af745d545af5771d5f012c2ff1900c0b8464b12c3fcabcee953bc87f4b818cc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q037.json": "a821685eafce92d9dccf139ebc3258f74a88a17232f7f9033241a7fd510a6ce6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q037_1.json": "224046c8fe680b16150c1d4ab11689fbdb1e692b6cd6a957cdf19451236b5aaf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q038.json": "63ab6f70907afb32b9acad48baf345355ac26b8c74b7df905a0d11bf3fa23a17",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q038_1.json": "cdf65532a85b0523baaa5f79eb859e4c018e8f21f3957d7f40d28913f744d64a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q039.json": "7e5e61ec2d276dd1f69b6b3cbeb99b00ae88c254e93d42541813c6a0fdfb4bb6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q039_1.json": "a9c3a50a9886ceab4c7ac1a531a9dcc002a0b458cb51fd6d611664318cd5b170",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q040.json": "33fa8cd4574a3f3bd59921ccf8c3b725878d0fee101d4ebd4c65b137a2dc88de",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q040_1.json": "df90bd7167f0100080d3d918b7571881f422565f23e7f0ae6a9316ab484f0f63",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q041.json": "3c65a06ed4f363895d58301a33c961c0490a0024bd4fea8364b255812def6564",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q041_1.json": "990714570fd3c9d756f9bd6755071dbca783c7297086184d66437b150f89c88e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q042.json": "c6483dc6475f7528a58b6c1eee5bbcf331f41ea346bdcb02e770f3990455a7fe",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q042_1.json": "3860c5542891415bbc53b5ea08f660156543569ce23761ac2e601cddfadaf14e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q043.json": "208dc331a8bd035213fe959f4b9ec18c1510325bda9a4f73d96d13be48784918",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q043_1.json": "b0ce8aac92a9cc79b0a08aa2049df2394927e500e920c3d0db873f00536a1828",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q044.json": "81a5d7a789b8a96b9aaab2ceb38fa5aacff4fb6192c3882c1ce6a87805fe5a10",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q044_1.json": "53ed9b2ea6f48860a160b9c8bf47430f3aef6efbe146e086359f65cd053d267d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q045.json": "296d23a9d0efbf8453b5af654dfb5591d1a71647d5d9b0a4df28d9e3b733d842",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q045_1.json": "bf27ebd71e18eba01393d0399c340278ae5a689c664c3f70f0b3ba351f88df7a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q046.json": "4e22e3c388d579831e3685b1c80c2a00be6e2b872800917b3a677e11e3516cf5",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q046_1.json": "c4f1dbaf7b780d7e2ed66f521c81c367523f11026949c8eb57012f514bd81fa9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q047.json": "2b076619ccc7d8a14a09bccfed0ffc105df60be0223a870395b26c6ac7c7f384",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q047_1.json": "68d2c979fcd2965b2ce317dc0db0e7375ac7be96cde4c7a14c997215dd1dfb21",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q048.json": "a9a95b3a8687d69df66295d9f4204b87164e90489968508e13c2b902b9cdf8c2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q048_1.json": "a5f169a8250ce9e0cbc55809abeae3074d58bab4b13aaf02c8b1714c73e8c012",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q049.json": "ce7cb3385ad9d1cd03e66ad6bd6ae652238c0054de038061a2d6a0d3dc6b7e80",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q049_1.json": "32da5b2122bd907a680f250f507c3d0838ceb64c66dfaf7f2dc635268d204b28",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q050.json": "001fc42a72d281d5fe9d55838734c4f44d04b0c9cde9a8bf5ead22b50f89ac3a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q050_1.json": "c91059b99b8c84fbbeb17403cfec34f0437b2b8400aac8326accd1f5596f1911",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q051.json": "700050c2f168d266bd03b2f3d6b577c97c884b9aa0bd70f983b5097ab50fe5e8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q051_1.json": "ad48543b0e1e90b1ac76774b1156739e2540c035eeb2c9ea6f98c88dfaeb9b5d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q052.json": "3671e8443410b9cd17e545ddd391213fe444b3613a088dfa3ff03a49e5bceb7e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q052_1.json": "1eca0976317656821a28e8d5c7411ccaef722ae678b27d8e5872e0c41cd90460",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q053.json": "5a5dfae96ac2a2a4f8ab3bea58a56149ce947dc5cf694b85393c86aa82d4c235",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q053_1.json": "f810eff6557a6fb472d7e6ad62c4d98306ff7f3a074b21d708f6f36cdf444b14",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q054.json": "bd0707d7baded110e87786d71f7d1e22e36287c9adaf4cc97219c431040dd01d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q054_1.json": "71f0e606b7eff51f0faaf2102bfec30cabad6ba63723ffc29b99e977fb417f88",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q055.json": "609837e95a5ca99f8e3a561698431985ea8e15418d12f408bf69901197b7f49a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q055_1.json": "e45c9d2b47e04b535045cca160aeab81a6e44e983b3b7077b9e626dea3367000",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q056.json": "9f369b9a22072f621de01ad4277c7d48f1fdfd73c750085ef1f48d6ba1750b27",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q056_1.json": "cb2a0706c8a0919dea4daaef9036fda956ad2f202dd9a009fbd503fe8012b847",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q057.json": "1870aa5c32ec89cf1ec65811b21f39726ca64dd5279a23e4d3e1c8cfbca9bb2e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q057_1.json": "baf7133ae4b08a922160f4337c5d1a18dc0939427137191c8abc440065b3f2eb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q058.json": "5abdf7d47f7ed1545f1dcb9e3a00ee7ffe1fe73b15459e4077b09d23dbbc75ad",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q058_1.json": "67248f8ef206678c16ed5643bbd0d64339bcc2cafd858534f0d00cafdc3a930a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q059.json": "22f916b6bd4e98985365af9452bbbdffd28eaf13174a4b01674e8d7ff5d9a492",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q059_1.json": "3b64a4fbae0bb0f562dc82441e1180bc64e55e97d94e8f84cc0b9aa898850e73",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q060.json": "f72c3da75fd89ef4907f0806365ed87a33e502d4f2278a98929977ec48c5394a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q060_1.json": "c3ccd20748d9aab8d3457467d5f6fc5390408d37f18dc4b6aae75a6ed1ea9ae3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q061.json": "a1bad1792c6eccfa2c9eaf64291d38ad179574dc0a4e72038ee5105d31765193",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q061_1.json": "535dd826fdafa9d40863fa4780656f42c731c5124ee25a9d32afb7967edc3601",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q062.json": "378e431827b6b73f28f7616a39a63d19c595b5fda6d43094ec7f3cdd1acaa2db",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q062_1.json": "6c36873ee33a6ad137598562c26fa4b386671cdbf341626a0e80cab66be45e6d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q063.json": "4e34b1b72044917b1b17fccd41d15596e144644ad267a85ff28bbc1ae2883bc9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q063_1.json": "d267728f616e66ad85585aa0ed663d6a8a9e81f6181e071d6ebee081039a9c1d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q064.json": "c4c634d4498447338919e0c178859a369c29b4459ed47eb9d0664400082fb94e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q064_1.json": "1833ec7fe048953ae821766f777aa14abe257e2bc5eecf6df34251f2e84522dc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q065.json": "bb86680f3243276832af10e2be4247f1449cbe863596380ba0f51d56cdcd39f8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q065_1.json": "68272ee404aaee304cb0c834d2cc961034103bc9a7d97bf308dd5471a2738258",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q066.json": "b396587071089b2e6128cfcd3dbdfe6f3cca06d8089572cbdc07a8f9b7a52729",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q066_1.json": "bb7c57f3150b2c6432c73dc89718b19f478fc7c361ad660ba45a325c8afe259b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q067.json": "f56492de9cfc0ecffc98781a3ff74159770bd44aff6c60354ef871a5a7240031",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q067_1.json": "8790b4d3ba4654a3647f03e511e24b56fb27f751dbcf970c25208869d28855d7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q068.json": "63b14cba57f6b75b7e4341a2524a6fd2e44f40d7618347f696a4436395b4c615",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q068_1.json": "577cbceba6b5b8e2c5c64ae7f21058c36c1c7880de9f1e1273bca0506e923f4c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q069.json": "621587ccb25db628ff3f5e8910773765349acbed92bb3acffedc1617382dc17e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q069_1.json": "06c18230f29dec46223fe5356966bc8229fe01bb5a7f55cdfef7583c62965d34",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q070.json": "a234ae7663e640078063ef2f7a9710c4a60767f5540027b65d3af0ec90ddb39d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q070_1.json": "b9a83b916a97a8ff04f8632d71c4f8d7e8db11a18a6521730ffbcfb94031ff8b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q071.json": "f29d03073ef096e296b351b47b2f0a849ac7e06abb2fa28e0b7de55610229ff9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q071_1.json": "a45610e717afdcd8b4e025a1d2ba6d59f5a2f10eb58a549beae8b99d2db4b81a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q072.json": "05926021fd4dd1b2963939e6a137d4fbbda315dd1e07779c9c83fa143d4a6acc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q072_1.json": "098ed531eda28066a0d5b92fa6933fb592c253d7e626eda7c2ce69eae41bfcc2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q073.json": "e99d15da3d7f4d8d85afd97cc60aa89d632e7a0cd8fa61ac13fb51b0f9ea1e69",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q073_1.json": "ceea3d4aa1fd559a83e2c2b5dc4c6eb7762d1865c763dd9bbd4a836505beccab",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q074.json": "7e1040ff837bc6626d290f4ed6c1a9ec0f7c361dee53360bdebf6545ea734b1a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q074_1.json": "bb160a3f588bd821d75a8afab08fff5c57064df933c103b3f4fc475d2903e377",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q075.json": "0bc1d355f8fe7205ceb62ab65d130c12e10eb9c59ff47ab600b540001432d5bd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q075_1.json": "38acdef122361d5d7ca3c66bfa47defa245be71912b542c00bc3975b19e87c05",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q076.json": "f0aa4884203471e195b5048e8e024f59a0de9e66477f423456c34660fdde959d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q076_1.json": "2259637bc08211683228d32b7c3130059073791b61e671e7f7a094aec5607ac9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q077.json": "6bdf7ddae36771958df8da3218282acefcaf7315760b9e4f3ca054ec1af4a7a1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q077_1.json": "7f8fc16ce2fd901830650e26e13a92e194ced57d365cf5d57e650c5b61056d12",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q078.json": "fcebf6119072301df44aca4fde2628f8b55dd4b4e6f0bc0055d424eea05ba5c1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q078_1.json": "d6ee5e237de9ff6f75dc3cc992f7fc164846db2aa4ddf50eefeede7d25baefa9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q079.json": "9c653463f385c5983de0e7852cbe83ab135da746ae5e7734497be4230e6a4347",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q079_1.json": "bd183107276ae31a6a5eefa5e605ee5b74007604b96f0c999ff43750a9e7893e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q080.json": "04d389d61ce53ad71323a66105abd9693b114421c70041c40d3c46765ed80c01",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q080_1.json": "93aedd5779ae6b58d3f9a0bdd0910309b197b096740edbcf4c115067150bc8de",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q081.json": "93a4e476914f269c71dbde2ce12352c6c7f36dbb711e41717c265274a4607064",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q081_1.json": "a0693607c80f9b0a3b1623e17d2557dd1dd7b7aa0dc7f07e4229f53cc0ddca38",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q082.json": "af1055fb7e166e33c09253f429e24ac92623b9fbd23d70799791472050b7d1b9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q082_1.json": "43d192c24fceada2f649f6ad515cec862efcc8767eebd6e15e8674e68f0ab4ad",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q083.json": "8f3bfa709ec0af39740cd16a5c84beb5c3972c92fdf8d87ceb6fc669e3f5b909",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q083_1.json": "4cc3814d954f87eabc298c60bddf14e8cd26fe0f3b57ad0b166d2a3aa2607290",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q084.json": "1ca93f5a662af6548c598eb99e88d9a0a0cffd241dbbb6a358703988ad3e646a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q084_1.json": "035250f259eb066e851b03da08e0eb1270f77efe222f4f511d8ee99b531d419b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q085.json": "ac62ceece88569644fd169ed49e2c5fef1d40fe92b37ac0702bf4a3653f4b237",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q085_1.json": "92eccac6f977a7535b231d634cd529de066b2ec7a9195c182d923cea20a0a547",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q086.json": "7337d06e976ce6a203c36c1938b3f42ecea1a7b200284f06d7c34680b1191028",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q086_1.json": "21864efa36da7ab82637b7ae05ba3ea8797cc826a4fa7ab62d1de1dea3fb3d3f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q087.json": "2bf72c0aa735cd3e9f261e2524e97e91b06d0a78e572c40a728abb40c38cd2ae",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q087_1.json": "9de46f3e75011529c6325aa23c0ecd680b0975c387e3f0610b265bb7ee5059f9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q088.json": "b58e4a37fdea7aebeac2e1c018c32dd18c852f673a8ad2296f646b99ca8270d2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q088_1.json": "7186f2b93ad0e3dfd34c73a08fb1f34cb26f54865e848abc96c80ccbd2869f57",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q089.json": "658dce579114b4033fb8c3c2ac29268bd93e0b189668eff33ff6bbdcd8b8188d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q089_1.json": "ba7cefdde3bf4d0eb2ad82c46ed9892b24e751458c371705674b339bb8695400",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q090.json": "2a1242ba1ec9d6177b3d8c98f9c35d6034a3e6cd8d62516de40f25f387703c82",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q090_1.json": "0b6fba6619622fedf1c61aad634ceed8538fb9330e0747ff8f7fea2586acdb3b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q091.json": "13b1ea93347fdc86a5a24b92dc4d385656a0956a052ef045efe1faa1cf09da9c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q091_1.json": "4ce953bcdfa5669b8a0c9bbcbd1d58b95c8d82c5ae8122aa9bca70403831948f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q092.json": "6a262dd1542ba9b90a6dfb59953aadfb4f7529e76f9a85a748231afbcf2618ad",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q092_1.json": "23c7a6972aabb2ddeff5258a4595be8ce236a0b96849990dfe3a30220c67f520",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q093.json": "8d265195e1105467e63c09b4755e21a48792fb7f81189d3441d951718665cc56",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q093_1.json": "a764634b49649bef335a90396af438bd3300bedb43c76f9c65f9148e342b9c3e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q094.json": "f671fb1787eba2913e01275bf855b04f756e0b46ca5e3d1c4702cca6c805cb85",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q094_1.json": "533ac9e5fb2f2da43b22923155286fab107157d5bfc77acb64ac2b4ade38a973",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q095.json": "a14447dec6127fbbfd9d37db29558791f09df0b0262defefe938d92343c1905c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q095_1.json": "8a9a38ed8c31119e9851c4564e9805ea3f628e6fb727c4310ed2e6b575fb1ae4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q096.json": "ba09954ffc37cd1d34dcfeae7f0c282a1253a28eb641e1a0e5a3985e6429427c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q096_1.json": "a72ddd60af70df4d06c662f4edafb771490e0c3977dc6b1902e6e275ffe7c236",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q097.json": "c07ec29de1eca4be909e37fe5cfeece9eb9a89cb6170b052ccf45b2be4a2b1f0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q097_1.json": "50cd7dadd6c78f6aadb909d020f7b782a12c7b9fa7f50af6e5f8813e1ddf9ec6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q098.json": "1274fb83a4388c8e4f786266e5c8c95ca0d4da461ae53328c356baaedd5fc2c0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q098_1.json": "1d2f14dac772d4299da9f66b2dc170211331726d03120b46d2cd70a30ca559aa",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q099.json": "96ec759b7ab058853b99595701d0faab496f909679739a488becf75770285ab4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q099_1.json": "70c9079807b9897e699c06d190db60ba5100f98947a10b8d7d590db6bc264ec2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\answers\\Q100.json": "6024a1a7b6e5334f83cdaa016d67b60a377eaa4820323866011bdc4eb3ab6468",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_nothink\\raw_calls\\Q100_1.json": "bff14b7d0dd76712df81b67a9d967aefb27d1dd77b29a0df43718648ae2de3b8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q001.json": "d8aac6ec681543935a220116cd01bae73bea69b5e1da55fca8f5403e5494f5c3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q001_1.json": "0386b6d3e1b0c9551e9fc1d12bc43513cfe44a99002424eed3d6e25a221c0b24",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q002.json": "e4563a91111aa1a69e670541b4f1af31a013a030d8c0e7ba2ed41e2c7adaae18",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q002_1.json": "35196b37d7d93b31c8e7a9bbf169004bfc38ee0d52ba5b6f46fbd6dd9d2847fe",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q003.json": "e2431cc0fb4a06ffaec23da9b74da4fdd3705d33abf4ed90ffc394447f1e2759",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q003_1.json": "6bd9df3f24eac1b85dc8668f6a5dd9825262d92036f4dfb1809c93326d335821",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q004.json": "1ee37d4d96e6c36fb042b784bc944b4e6a9843ec3ff343374638c95a2e1b9132",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q004_1.json": "4d28427757f50d7fbef8d012f07f43e3da4d3e928727233577e736153b84b50e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q005.json": "1428c21e3eef6b24fe5c057c25c40a81ddf58fe2f2b87d6c614920696ab5e2a6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q005_1.json": "307db62f382a369d7542f4afb7fd5d9522c63cd34806449628540549075f8879",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q006.json": "1c5c5ff2d51e110fef0490c70a11ea5e51dfa9542d1853ef3abc3b37bfad40c6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q006_1.json": "e9d9595e01aaacfa48b0f9498d614dd05b68774445779e8c8b66ffb1b581c6ba",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q007.json": "b8c967b40f724bee753fcd58cab1ff71eff13bcef563cc93b1d3cc6d7da2a049",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q007_1.json": "76c4a57b19c5949261f2baea3ababb39e192334a31677b0eadf46cb02673edd0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q008.json": "44e933354df90695277cab4887fb3984d94937d0d71ebd97d8ead5c45d20980d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q008_1.json": "133143efeabf62cc736666ef6497dfc97d76015b34788344369666ce81fab87b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q009.json": "6d217f52e01cceec6c773d79a23d0456d11c5d9c75f69cdf2b8edb25ad1cc87b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q009_1.json": "59641fccce013286e7b5b272413829b9fedb8fa1072cef3a7e74aba7325a02f9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q010.json": "dbe31adc37052020cd4429bee94a8a86c685fd596e873ebdeb333faffa800582",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q010_1.json": "2b2af470f2711230c5ced59c0c0ced405a54d6bf8457275dd27c8ff8aaab84ee",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q011.json": "98e284a38741e46c3833a9f50717bd99c771164035ff1ddac1b2920c76d33b51",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q011_1.json": "443c2ffd53af29a1a7c823e9d6c94eaf295c0c5d752ab49193f087c737e9600a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q012.json": "cdc17eb458e658199292c87f901f4f4845d6225652ea21cd548c09703251b6f7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q012_1.json": "55729a92be9cb6350f8a96459c9b80ab96367cde6f21894bd2912435dc55e9ab",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q013.json": "a2b9abf858608ed5fdd089d6bbb6b832b7d3be15c250757cc3719f0b4c912c91",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q013_1.json": "23cc50cc922f77fdcb2a097d20ed57923de42ad5c3f8a7aeaf9678989cc1ce11",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q014.json": "c75ef0f796bd51b42bcf23e1f3363d4479cb38beb633a19e386d11368142c521",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q014_1.json": "c412c8a9eeea629abce31ca64e380bb1df6a0515fca3fd25ad37e668bc2943f6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q015.json": "b2638d5a13df2e00e70f850d237142c96390f6b31690776b315c09535a85e587",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q015_1.json": "e0110a34c4329a4582827d87b0022465517f13ddfbfd3cec136e9137b4e0c6c2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q016.json": "c634334e74d19e91c8cb29174470e92653e0994560f355593d5629e1560a2029",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q016_1.json": "e6fe6e7fe0fd7bb807732388db8d5a6411ead306528b84e8381aea0fef961e80",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q017.json": "8f9e590ab262ec74fe95332f888ec9cfb78e59a539e71b4e33e939b983b2e747",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q017_1.json": "19295ecd0e69ff4d2d56d1644871e1f356ba0acdf66084cc99d849649cffdfde",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q018.json": "21148ba291f3b32f6c834766cee1b2f690e329e7ba2b36ae26c2671a12586ed2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q018_1.json": "addd46272cbe29ad1e5abef43899891dc17b2fd7826fdcf94944cb57747d9d5a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q018_2.json": "0d9f7234b0927c5ad5be3c03757cb5f2c7d31545d2bed979a393856541835116",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q019.json": "e6d3e8920c6b5f06da873308f501596e5e94b80d8db56841038bda4afd65c2e4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q019_1.json": "a9e0283a80cf4b9bfe70f3a77fb612e17736ddcf2923f3c00862dcc879961328",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q020.json": "5a5f179236ef4ea18a6c5475cfa657c5c0423102efd39abbfcf1a884c66b9f48",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q020_1.json": "da0fee9c895f1c5491068ffc415b216e4eeaf5951970326453498051aaa1fa84",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q021.json": "e0c7b821bc5e1fd93cab3b1e18adf5732ff2d77494b715a2494a697471e033a6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q021_1.json": "46ff6ae4744d50870a7738808d4f32f5758a736eb8bfe11fd49cd6acce72150f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q022.json": "da84192ea9278d235e6d4caf56cb6fc006e5d9833db12559f028af912d852de8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q022_1.json": "0ed086ec44d1bed4337e018f79202276242acd5327d8eb3b14b12f14366a9899",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q023.json": "1890ffb8de19d3c2738caecac2c732da12bae02c8f05c999cce276cfb70d77b1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q023_1.json": "94afd138437caa8170e8479f756d79595227b54f42c3813e8d62fc0e34e5b144",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q024.json": "364aef5683514a588f7e7ba7bb6ddb419d42e3553e0965452c93fea119144a18",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q024_1.json": "15b0881408bc4c6bbb9b80d767ac85bd5e209899b8814907d7d04ec914ec8412",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q025.json": "9370d68dbddb33aea20302c1f523d2e579d6a9c8d5817d598942e8c660d46232",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q025_1.json": "d2dbf79feb309ce5adde70c338c3500a89c104306dcc1cf4e7221209e636643b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q026.json": "f049ab2a2dea0518c4615badb2449544f3ed3a7d994c57a288e8fed56cb86f4b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q026_1.json": "77a786970534d3a2a4aafd82a450c5bb720cb98e97459ea7a7ebf928eeb67faf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q027.json": "eee63566937d1c14e9c6f4a9d7d87cf0cc35db561e2c30ee4d5d65b62f24c63e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q027_1.json": "ceccbe12b8ad449c447c5df7e7f15aa4e6ad25b6007be120dc9d2732e39ac10f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q028.json": "0c750921f4cc583476c2a1fecb632a428bb9ca6da032a193b048f8ab8df7fc76",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q028_1.json": "b93ccd6de7991296fbc6bd953210032a06010bc38a4d2e018b973b942e5ee822",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q029.json": "4bf5e54a056b81389cf2214bd8c34f39685c5cd0298995ebb1446a706b411c2f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q029_1.json": "ea83a56b8528c98a855af98dc7a5e5fa640c3e1b69250d099c15bbf5d0be4894",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q030.json": "fd26f94996a40f52273998fdb3477ccabffb67cb28428ebe82e3932072c8d894",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q030_1.json": "144bf202932c91cc2c07241bbdd423414437b12d0ffbf12ae26a6bddaa03ca52",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q031.json": "7f570fae214b20fe486b18160c8d1ebfd4873a8adde25b030163bd83598eebea",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q031_1.json": "82f2fff2ea44468c933983ce4bbde6a428f4e87a7aef950448e886c1ebeee3ca",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q032.json": "7a57cf3e9072813b54892ac800661ea412f87c93186cf18506bc659d3b78ae22",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q032_1.json": "185f0d6cc39027738b80dc5304cf6ada9f6bc890ff0a21a8792dac92d5956819",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q033.json": "1aef48dac84ce3523c2442fa7d399218ca0a0e2a419e5d613a23a7c1476414c9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q033_1.json": "f896a4c4b0ee17ef39c4cd0c19f888f45561b1014d2db05d065d378bec5631df",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q034.json": "5a869d316f4a557a45f6ab5d7536fe0579774095fe8ad2e0286fb00d05f98784",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q034_1.json": "ad86df1eed4c81e5312af11ddb4df11d4742299484796a77a62546851a80dd8a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q035.json": "c79ad7b3d686f2c640d8cbe4026e91386011b8fd9e8b48f25388b757c0a6859e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q035_1.json": "78f9facbf02a730f650c4a78059d77d3d515b8655330dcb9d80e68e84a43ca8d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q036.json": "add76f6e1ef2e5e082261f2d0d54a519c0d007dd5f98a93591ede70ffdd5e8e8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q036_1.json": "25a2f766df339a75e18331df3e4c0695fd9792ba66bd6bc4a84446cb69a02f2e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q037.json": "a3fe55f3f3f8d3a4a8e5109a6bdddca0e1c785057c5f9b574d9d58cb024a4fa8",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q037_1.json": "5b75e45452ba6fbfc4da4feac879198b7978e6457969ee50f3a7a1077bd35f4a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q038.json": "89cf9e084c0d8a09fff4b102200b138240f1ad50a0d8b634a91fb377f115647d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q038_1.json": "05d6017e93a2e84eb4ec8983f782141f0c3489ae9c04e1704828ea7dd8099768",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q039.json": "5ff263431862c2e88aa8ca8818c938fb2b2567b51f2ee9153993ac3f8450cce9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q039_1.json": "02115714c0e23a3d48fa32ef268d45efc547a38be79c98138fa0f20d9002c7b3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q040.json": "4b70aaaf80b685bd1284e3a47dc216ca697988922713f01787672edfaa9fd124",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q040_1.json": "1c4b1e64e866059c796377d086a93d9481ff7193171fddc9721198d6eded022f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q041.json": "5cc28f589df10487730abfd32854331e98759190493add9bbadfc1856ae65a62",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q041_1.json": "9f87cb8efa447837547074c497b45357d28eb8e679e55ab32bf9c4e29358fa34",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q042.json": "e2f560fcafdf19c34c7aacac5098fa3554ce7b2b6dc86269ccd4d9b4bd9e50f7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q042_1.json": "ea57ad3e927c823fba8687d4d9824c69375d4313534ebefbe375cb67ff1ff1dc",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q043.json": "b7bc99e049352f2bc9d1218f76029ba84c992706fd2c0a18324d8014c0a88da2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q043_1.json": "12e77a0086370888f4747f4c87c03b0a94ca46716fd4d9536ace9ba81eb2a09d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q044.json": "0114f53b119cdf753fe29d5c90b71e1a0640a32e1f4ea314f8414297890f6edb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q044_1.json": "0ea42342d839692507a8381daa1a83a5c06d14426d1128452d26c4feb53b0035",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q045.json": "b85379b629a9c126ccd1d059876b8ab673ea1d877cd4cd527841abf1f975df5f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q045_1.json": "9c06c42d7f9a8eeec33c4f53d5ba2576069bdd97ec792bc1e3755911b895526f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q046.json": "c14f5f09aa2bd309faa685d10843aa5c5473ddf910d895862d311cfca247e8ff",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q046_1.json": "93d92f84ae52dc52a2f8d2a66662a55f278135b8ef68ff278261fa7a3ec68c15",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q047.json": "3a23724837424adef24591bccec2049841315f245ea256d102b4b082a0b75523",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q047_1.json": "bc0734d831fcf8dcc83ff9eb015dc7181e69c1f5a6d97466522c1d89be9c7e16",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q048.json": "3397da4b8948ab314bdc9ea4bc3a99951313082c8534ec53dfbbe6e7bd01bd53",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q048_1.json": "183b04e82e70f716d46fee85be81892b3c76e936234539304c0d0a3cb249ab4b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q049.json": "3f9adea1fb141aee6b220a9de49ae994ae7c0f5ce78ef7ef5c95a769d66f1ba6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q049_1.json": "20d0e0947670a107daffd7ab7c5d1a057f7dd9f0ac934e65b76c00ed1fad8f1c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q050.json": "7df1723d8cd627b6a1e6a27168de1ac2bbd049f510fbd69a07307e68da2093e6",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q050_1.json": "cb98e834c17741b0bf8e1d140054bd86e67e23a164275e999f3aa758c75616fb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q051.json": "6b64174a81117458074dd66964fce7c3bc0edcff5a6b4ab4b6c7a2f6fcff24c1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q051_1.json": "a49cbf607eaf1bf1f7a78955a547ec057abc294a01cf99231313f5f9d7a4a067",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q052.json": "06eeef99d0d7871489fd8e8bd054a80c25e93290e8482b47aff0c1c0fa9adfb1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q052_1.json": "93ce9144e0e5746c0332be7d9e62fab7828017f7f63d4b077a7a1d84fd7006bf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q053.json": "9b14c21f3d61d312b8d23aa2acd558b48ba1deec4cd2390aec7ed61a9082feda",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q053_1.json": "f8d55cbbb249ca837a2eda20a046d1956d348aaaec99c60ffa3e7462b304a24f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q054.json": "85e0dd4d02d74841ea9ebaf2156b630f7e546b7ade91b56b701c61599723390f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q054_1.json": "66740ad5e10fef0164d1f0e52da217d8a3cf95de0cbbf43b337d33ad557ab5e1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q055.json": "be995690db885d95e868d16657da69cd855ce3d627cf5d0ac425b48950023cc0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q055_1.json": "7b2640ed07b70fdb04f3bc02d7933e4e777f979aea6e8c3c1d0f61ae0be78066",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q056.json": "20da91fd84130a5ee8b92d25f885be5a753e419aa49bbd9d025d537dbc75711e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q056_1.json": "fee5d38daec9cb909bc10c2bd8c7d8ba41e1fd5e60ad124cf4885e4b478e9c2a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q057.json": "216b4560da94f576ef0b6de55f2cd13af2468133eb8d5f55de35169b823dfd2c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q057_1.json": "cac6e5cfcb60c9b32eacc80119a5642cb6af0f580fc2804c2d827eedac2d063b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q058.json": "b1214c801eb34550deb36eb861fbf6d032735c10df59a04db76a12fa00f59ac1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q058_1.json": "d182c59470a630224f5363c92c9d2052a763507f04f5dd06ee336422e277a389",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q059.json": "2d895c735d1c726298625426ddb575b1da7289c14278cf02b67fc30118277683",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q059_1.json": "c5b3ae93f0cec1e2d0f5a73793365bf0fef47eb142858b2f039529576f1a1942",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q060.json": "22cc5b0d7a2f0fb34de18b09a9111d41fd7b86ca7fe314d2e296dfda0a4c9211",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q060_1.json": "e7cef2b566f1eb460fb7b05540ca34c706ff7e42e0415694689b6fb9e39cb402",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q061.json": "3b556391035386c508da9e536cd5ae855b4eadfc7e61b4cc8338fdf68e79aac0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q061_1.json": "e1da35257364eabdbccdb78e349aae6e9d29a4dd44b8be2054ab5798213af82a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q062.json": "b1318dc0e9158440354e08c64084b59888e8d57584a9dd3dce3f6e20137e040f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q062_1.json": "dd1b5b0f6e3e1e43c74a3b0b46b878c122aacd17116d332f2bf01d9f747eab91",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q063.json": "892877b5e4027bf30ae2d5fdfe9054f8b1234b53eb9dbbb14bd3b1764d1f2bb0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q063_1.json": "74847e2e238f7b03e3da31427a56f41709784debc2184ab94069ddc8a5e766fa",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q064.json": "50a4e3f895d8619277b488695abd095243533e352b3867ad43164280879209ab",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q064_1.json": "62f532df563d16648575ff0345e69e3a1da006a258f2bb20fe6cec81196e1ac7",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q065.json": "d32e7ea5464fb468cecfbaaa9801810ed74cfa0abf4b3ce6a8d666dd66485b27",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q065_1.json": "f90571e33227c18aedc8210a78dfe95e03c9110a17c54715ed8707f88eec3229",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q066.json": "37e4013136d0250f1a728bb5991ee7d6a1f012c793eacb266cc6db24a0e4751c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q066_1.json": "25514d0875cbd87e3356ccbdd4d7f8139ccbc74fa490f33151143d4f56d2fd4a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q067.json": "2d7eaf22cbe2834330a335d68b0cb7bf4e66c55e95786dafd49c445594d8f9dd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q067_1.json": "9bc0965d39e814f8720ac7fc8713c05cd83c8148825402e67ebc32b887cd36e4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q068.json": "5d34f9919fae346be66e422d03a3491ce39c4379b4b5ce43fb18b2fc5b5e17fb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q068_1.json": "cd946542f4c3320507645914e74153e7e86398fb8d47f64cd3d68a9a46c644d1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q069.json": "4ca06a505ac9a1ac8bfd15a8cdf63969eaf3d1a0046bc25b91bebd78a1f9e025",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q069_1.json": "ab6b3cf07cbbcc6f5ebe2d89dbdcc400a8477db29190aa22225272f254ca50ba",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q070.json": "163ab3927a4f6b64f9f39260117f7f420c00b11d4b80d5a24c559a1ac8b5c21b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q070_1.json": "e464de190d6d9cb9ef6acecd90b5de8a7a95799863f226244da35e7a7baa7223",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q071.json": "569afe8f8e720d584a411e2f85476db6c8fd545789e2c56fa366ae00ab42c8d4",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q071_1.json": "6f45ddb0194323d956c5c741740cbd2268fcf2a8bd2a8763cc1d6fadbec0055c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q072.json": "8408d66471ad13911728761a2fea5b1e1f68f51ef02e3f2f31bbeb1db64b9681",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q072_1.json": "0787e70fa490777efb3353ee5a138762e783546cab2875ce4923ce857d60a15d",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q073.json": "4ffd9faddfc0bb8897f7ce5e5082a3f3b36124b39e569242f60c8dac4ffb437e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q073_1.json": "4fa6ac85693a03811368c45b4ca268c2f62e18906dbf8bf96ad779891ef3720c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q074.json": "6681182e6e3d60618ddbac6e5d8e857f9c8945faa4e508f70a3c499da943df5c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q074_1.json": "f3a207c6e9cf17fe4847ddf96af4e5d3fa4937e1bd840e4518c1f3baa9b85083",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q075.json": "5f3c2faf054fe63936c44b46b2e0d24d6c8d610695234f5a867274d57156cd19",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q075_1.json": "4d4ee7fbc2d533abcb09471c7fba0b4daa86e66a0604c593d99200f589aa01ae",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q076.json": "888d14ecbe0c16e8e86590f8f1e7b6f647dc3ca624fe780b5ace13cfd83ff129",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q076_1.json": "e14f4f30acb34ff365027c360ad1c367e406a5e02a5671b691d92e722c22bfc0",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q077.json": "5564f76ecf4fd1bdfbb45aeccd2728685c064ac3ba905a2d6cde691df0a58c87",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q077_1.json": "6d88f46f316be33aa9703a33b1b6a030f2f736fc336d55aad3d7551f43c43091",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q078.json": "6dc4af9a49b3eb620a8909c1b75cf4fabe306d36aa0a716987b147d671c79288",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q078_1.json": "9b278d6ca5407d57ee536a5ea9049aa729e462be592858bbe6372eeaebcd364c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q079.json": "a8ce161aad217f35490e7f7c6997f2a4b14b738c967e93fd5dedae5f68591994",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q079_1.json": "2d6e38c892b2a333122e1c72eb6c5009eeb20055fd430e865cc00885402322c2",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q080.json": "425a8c011e2477bc268c2986a9e16a0161cbc04e64d6b6a1d415ab4b0da8425b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q080_1.json": "daf19bc6e4f1c97b9a50d5f8578c529fc545d6bf87258e6c00266781b042d830",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q081.json": "edd20f40235133fda14aa7b7c9f7254574e26728afaafa7560b79fee5b37bd8f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q081_1.json": "19e35165a6c27845b0764f1bacac12973f5aa589a00946f5405bfa6a6a14382c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q082.json": "bc612fd991d318a89c4396636c271ce104bfd7a65682a6ff1b1748f0f15f69c1",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q082_1.json": "68aec3b10361065622512453b9d44f103b2314f11d903ea03e0250526fba8ded",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q083.json": "c488d7e723c2d80028f12ba5ef578434c7e181bdd3d07ee020549b957a2af802",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q083_1.json": "12595de44bc449a301f41602ec443cea14fb9f59ea1f61c0e26f5cd604beab36",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q084.json": "6d07d18b40f58833c41cddd4a9573bf44de1f3ee47611caa8454d26a60fa1844",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q084_1.json": "5569f6802009217a5949875609190b6c91f2d59b3e5a6a834a1fa9fe1c1bd2ca",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q085.json": "c5a9fe2ad7dafffa60f0024b63210b19e06e5e0e22c4a887e193bfdf163d6b4f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q085_1.json": "07d29dcdb6247f40533cdbfb4b1b4cc27a2dcf2d6bdc4b55b175bffe210580ff",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q086.json": "a132a4807ca359592c93bbf1b2b3bb8c66e0ba4474d11c4b4fc252c1212d7b58",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q086_1.json": "e3723a95d5a710f769cee69af9582565a5e6e4f4e0de1803cc44b8bd98462a99",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q087.json": "02e70e31820ff1a6c431b08181ac075a1413d4e597d4a204963eef29590f9363",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q087_1.json": "5e331fd80a9e9f723cd2f7c49b5ac6d8a4abcf8fc83368a66c7c9716a1fe133c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q088.json": "225fb6f30cf40f9b3bb4bbf64ca6b4e189b54abb58359b1c1f0cd5aa827b80a9",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q088_1.json": "09bcf275463e7c62a2861f98b4a41632c3a5e6722ab02ae322fc7fec84cf6e73",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q089.json": "dc403c9b016af946cd52698053b2c5edad2b1b3b901d7f7bfa30e28118781f04",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q089_1.json": "1d57d49f42de9b30f96837dbc22b589f87dd35a065b60b1c3cfce652ab538e2a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q090.json": "7d62c836e39d41656a17839088524b6ff82bbeb5d99e636d3e68cf9fba3835bb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q090_1.json": "7d0f974f9e8f63e1f9efc29e964d3d33181cffe422bbad9a5d4da50b93fe532e",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q091.json": "2731d087cce78b132990d01059645698d162ffa61a02079a32c8a3538e354bbe",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q091_1.json": "b94b5362cb39bb5ff16d4a06c2e9870fabd1a41757f56f3f7851925f7ee8778a",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q092.json": "2989ecccff6eeeb787d6672f526f60d5cb3d917b6f5eecfb270abe05791de00c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q092_1.json": "79c8d562d44658573f178549129dd110759a0393f65aa42d4f6db562e7975127",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q093.json": "f6b56d938cb7294be4f5e833fa77b3c4476fdfcfa291207a602cf011f943dcf3",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q093_1.json": "bab357a0601241b881595f9b2e69ece5f95e73a831adfda4608a2235ce487c76",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q094.json": "1524c06d620196e94a5f3295fdb6a5f995ce59d07d369ec8bb0cb64315942a38",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q094_1.json": "67be6918a79178e189196180b0c70fca95af7e0134a236f8620e96d4e897e349",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q095.json": "8483d1a58e20b29ccee117d85a25c24f423ce5c79f94a3e628293fe4d5e50cfd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q095_1.json": "5c4763a9e2e6ab0a3559cef26778a9495d2976c5cf85a183aebf0fdc4c953f3c",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q096.json": "ca91ddd493f7f804d5e50d946cc261bc095e744f7c6d9dfb5aa35e04314c38bf",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q096_1.json": "ee1da794e970b2bbdb5c826cb5534ccef2a70f58be6496967254d08b6a51cd9b",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q097.json": "8b42e8b5eff161ffd17c81c44b8cb6509ecd415d72d7009efeaf88620f2c3bbd",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q097_1.json": "4ce7327092fa43d30389726778aeb70cad36cf8b317d5bfa944bda54999e067f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q098.json": "def248cd1a53903ca2e3bea7cd02a0833aa12efab7e6b30e744cc7c5e110d939",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q098_1.json": "3fb4bcbf412b5b2935b5e0104cfd7f69cf834b0047e5547ef0b328c5e76e005f",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q099.json": "5745d92a1d5206086ad316f6f980e85909b673d1c74e3579b8e6b2526d2d7cda",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q099_1.json": "48645c34de37a22dcb1ffc51d4c0f0805d1de96b45d8382963363024b1ceeadb",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\answers\\Q100.json": "72f76a185390be595f0177918364c60bbfd45e54d8c91e022a90808723e9fb60",
+    "outputs\\qwen17b4b_matrix_20261129\\qwen4b_easy100_think\\raw_calls\\Q100_1.json": "7de98317c71b721df5bd3b4aa687d0db5548d80e74f93b070e18992856c675f8"
+  },
+  "answers_checked": 400,
+  "raw_calls_checked": 444,
+  "original_behavior_replays": 391,
+  "manual_diagnostics_passed": 16
+}

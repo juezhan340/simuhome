@@ -1,0 +1,168 @@
+{
+  "id": "D020",
+  "command": "把咖啡机关掉",
+  "gold_category": "DIRECT",
+  "strategy": "adaptive",
+  "generation": {
+    "strategy": "adaptive",
+    "category": "DIRECT",
+    "cod": false,
+    "route_attempts": [
+      {
+        "text": "{\"category\":\"DIRECT\"}",
+        "meta": {
+          "label": "adaptive_D020_classify1",
+          "seconds": 0.1829,
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 142,
+            "total_tokens": 148,
+            "prompt_tokens_details": {
+              "cached_tokens": 130
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "category": "DIRECT"
+      }
+    ],
+    "plan_attempts": [
+      {
+        "text": "{\"coffee_maker\":{\"status\":\"off\"}}",
+        "meta": {
+          "label": "adaptive_D020_plan1",
+          "seconds": 0.3666,
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 362,
+            "total_tokens": 371,
+            "prompt_tokens_details": {
+              "cached_tokens": 275
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": null,
+          "draft_words": 0,
+          "action": {
+            "coffee_maker": {
+              "status": "off"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": null,
+      "draft_words": 0,
+      "action": {
+        "coffee_maker": {
+          "status": "off"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 0.5495,
+    "calls": 2,
+    "usage": {
+      "prompt_tokens": 504,
+      "completion_tokens": 15,
+      "total_tokens": 519
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": true,
+    "targets_met": true,
+    "unrelated_changes": {},
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "on"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "actions": {
+        "coffee_maker": {
+          "status": "off"
+        }
+      },
+      "changed": [
+        "coffee_maker"
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1120" viewBox="0 0 1540 1120">
+<title>CIDER原论文核心架构：离线知识、在线意图解析、规划与选择</title>
+<desc>上行为家庭资料到知识图谱。在线分两行依次解释意图解析、子图检索、必需或候选计划、规则检查选优与设备执行。虚线包含论文案例中的冲突后修订计划；这条回路未在本次demo实现。</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#536980"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif"><rect width="1540" height="1120" fill="white"/>
+<text x="20" y="43" text-anchor="start" font-size="40" font-weight="700" fill="#234c83">离线：先建立家庭知识</text>
+<rect x="20" y="65" width="450" height="230" rx="18" fill="#eaf2ff"/>
+<text x="245" y="113" text-anchor="middle" font-size="40" font-weight="700" fill="#234c83">① 家庭资料</text>
+<text x="245" y="167" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">living.light：亮度30</text>
+<text x="245" y="216" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">偏好亮度：37</text>
+<text x="245" y="265" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">人工固定15个设备</text>
+<rect x="545" y="65" width="450" height="230" rx="18" fill="#e7f4ec"/>
+<text x="770" y="113" text-anchor="middle" font-size="40" font-weight="700" fill="#18563d">② DeepSeek离线构建</text>
+<text x="770" y="167" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">关系发现＋规则格式化</text>
+<text x="770" y="216" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">生成3条禁止、3条协同</text>
+<rect x="1070" y="65" width="450" height="230" rx="18" fill="#fff1dc"/>
+<text x="1295" y="113" text-anchor="middle" font-size="40" font-weight="700" fill="#79501e">③ RDF图谱</text>
+<text x="1295" y="167" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">134条三元组</text>
+<text x="1295" y="216" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">设备状态＋偏好＋规则</text>
+<path d="M 478 180 H 537" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1003 180 H 1062" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1400 301 V 392" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#head)"/>
+<text x="1030" y="321" text-anchor="middle" font-size="32" font-weight="500" fill="#536980">本次将知识交给⑤检索</text>
+<text x="20" y="365" text-anchor="start" font-size="40" font-weight="700" fill="#18563d">在线：按指令类型组织推理</text>
+<rect x="20" y="400" width="450" height="230" rx="18" fill="#eaf2ff"/>
+<text x="245" y="448" text-anchor="middle" font-size="40" font-weight="700" fill="#234c83">C017 用户请求</text>
+<text x="245" y="502" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">客厅灯调成我平时</text>
+<text x="245" y="551" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">喜欢的亮度</text>
+<rect x="545" y="400" width="450" height="230" rx="18" fill="#e7f4ec"/>
+<text x="770" y="448" text-anchor="middle" font-size="40" font-weight="700" fill="#18563d">④ 本机Qwen解析</text>
+<text x="770" y="502" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">本轮实际类别：c</text>
+<text x="770" y="551" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">识别light与living</text>
+<text x="770" y="600" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">Qwen填模板，程序映射</text>
+<rect x="1070" y="400" width="450" height="230" rx="18" fill="#fff1dc"/>
+<text x="1295" y="448" text-anchor="middle" font-size="40" font-weight="700" fill="#79501e">⑤ 程序检索</text>
+<text x="1295" y="502" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">以living.light为种子</text>
+<text x="1295" y="551" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">保留客厅8个设备</text>
+<text x="1295" y="600" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">附带偏好亮度37</text>
+<path d="M 478 515 H 537" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1003 515 H 1062" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1295 638 V 690 H 245 V 742" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="770" y="678" text-anchor="middle" font-size="34" font-weight="500" fill="#536980">④的类别与意图 ＋ ⑤检索出的证据</text>
+<rect x="20" y="750" width="450" height="230" rx="18" fill="#eaf2ff"/>
+<text x="245" y="798" text-anchor="middle" font-size="40" font-weight="700" fill="#234c83">⑥ Qwen候选计划</text>
+<text x="245" y="852" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">候选0：brightness=37</text>
+<text x="245" y="901" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">候选1：power=true</text>
+<text x="245" y="950" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">两份动作均由模型生成</text>
+<rect x="545" y="750" width="450" height="230" rx="18" fill="#e7f4ec"/>
+<text x="770" y="798" text-anchor="middle" font-size="40" font-weight="700" fill="#18563d">⑦ 检查与选优</text>
+<text x="770" y="852" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">程序检查：两份均合法</text>
+<text x="770" y="901" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">Qwen选择候选0</text>
+<text x="770" y="950" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">理由：符合平时偏好</text>
+<rect x="1070" y="750" width="450" height="230" rx="18" fill="#fff1dc"/>
+<text x="1295" y="798" text-anchor="middle" font-size="40" font-weight="700" fill="#79501e">⑧ 模拟状态写入</text>
+<text x="1295" y="852" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">brightness：30 → 37</text>
+<text x="1295" y="901" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">power仍为false</text>
+<text x="1295" y="950" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">只有亮度发生变化</text>
+<path d="M 478 865 H 537" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1003 865 H 1062" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="770" y="1030" text-anchor="middle" font-size="32" font-weight="500" fill="#64748b">本次未实现冲突后重规划；候选全被拒绝时停止。</text>
+<text x="770" y="1096" text-anchor="middle" font-size="32" font-weight="600" fill="#536980">⑨事后评分：亮度37通过；④应为d，分类仍记错误。</text>
+</g></svg>

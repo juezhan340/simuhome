@@ -1,0 +1,3074 @@
+[
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的最大值是多少？",
+    "assistant": "100",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "50",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":100}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_1>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的英文名称是什么？",
+    "assistant": "brightness",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的最大值是多少？",
+    "assistant": "10",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":10}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_7>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"brightness\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最小值是多少？",
+    "assistant": "16",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的最大值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":16,\"max\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "23",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_2>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":16}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的英文名称是什么？",
+    "assistant": "temperature",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最小值是多少？",
+    "assistant": "18",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的最大值是多少？",
+    "assistant": "26",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":18,\"max\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "22",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":26}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_3>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"temperature\",\"value\":18}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最小值是多少？",
+    "assistant": "30",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的最大值是多少？",
+    "assistant": "80",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":30,\"max\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":80}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_4>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":30}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的英文名称是什么？",
+    "assistant": "humidity",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最小值是多少？",
+    "assistant": "40",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的最大值是多少？",
+    "assistant": "70",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":40,\"max\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "55",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":70}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_5>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"humidity\",\"value\":40}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的最大值是多少？",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "2",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":3}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_8>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的英文名称是什么？",
+    "assistant": "speed",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最小值是多少？",
+    "assistant": "1",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的最大值是多少？",
+    "assistant": "5",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作允许的范围是什么？只输出JSON。",
+    "assistant": "{\"min\":1,\"max\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n是否允许power动作？只回答true或false。",
+    "assistant": "true",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n主要数值动作的中间值是多少？向下取整。",
+    "assistant": "3",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最高时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":5}",
+    "kind": "spec_qa"
+  },
+  {
+    "system": "你在学习设备规格。按问题要求输出答案，不重复同一结论，不输出解释、总结或emoji。",
+    "user": "设备规格：<spec_token_6>\n调到最低时动作和值是什么？只输出JSON。",
+    "assistant": "{\"action\":\"speed\",\"value\":1}",
+    "kind": "spec_qa"
+  }
+]

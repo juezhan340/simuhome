@@ -1,0 +1,68 @@
+{
+  "backend": "local",
+  "label": "pref_cozy_shift_weighted_01_classify1",
+  "request": {
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "让家里更温馨一些"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 110,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42,
+    "top_p": 1,
+    "top_k": 1
+  },
+  "time": "2026-11-29 21:51",
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"category\":\"AMBIGUOUS\"}"
+        }
+      }
+    ],
+    "created": 1795960291,
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 143,
+      "total_tokens": 152,
+      "prompt_tokens_details": {
+        "cached_tokens": 142
+      }
+    },
+    "id": "chatcmpl-e9Gqr4UsakMDZQwXbTMF7JvOPRpRyful",
+    "timings": {
+      "cache_n": 142,
+      "prompt_n": 1,
+      "prompt_ms": 24.578,
+      "prompt_per_token_ms": 24.578,
+      "prompt_per_second": 40.68679306697046,
+      "predicted_n": 9,
+      "predicted_ms": 177.859,
+      "predicted_per_token_ms": 22.232375,
+      "predicted_per_second": 44.97945001377495
+    }
+  },
+  "seconds": 0.2676
+}

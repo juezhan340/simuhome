@@ -1,0 +1,68 @@
+{
+  "backend": "local",
+  "label": "pref_cozy_shift_recent_12_classify1",
+  "request": {
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nYou classify a smart-home request. Return only {\"category\":\"DIRECT|INDIRECT|AMBIGUOUS\"}.\nDIRECT: explicit target device and action, e.g. turn on bedroom light.\nINDIRECT: implied goal resolvable from current context, e.g. room is too hot.\nAMBIGUOUS: subjective, preference-dependent or routine-like request with several valid interpretations, e.g. I want to relax.\nChoose exactly one category. Do not generate actions.\nReturn valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "把氛围弄得温馨点"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 110,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42,
+    "top_p": 1,
+    "top_k": 1
+  },
+  "time": "2026-11-29 21:51",
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"category\":\"AMBIGUOUS\"}"
+        }
+      }
+    ],
+    "created": 1795960297,
+    "model": "adahome-qwen3-1.7b-q8_0",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 143,
+      "total_tokens": 152,
+      "prompt_tokens_details": {
+        "cached_tokens": 130
+      }
+    },
+    "id": "chatcmpl-KdwDSxP8lPjajV0s84LrzoNCkRCyuKmO",
+    "timings": {
+      "cache_n": 130,
+      "prompt_n": 13,
+      "prompt_ms": 34.674,
+      "prompt_per_token_ms": 2.6672307692307693,
+      "prompt_per_second": 374.92068985406934,
+      "predicted_n": 9,
+      "predicted_ms": 112.508,
+      "predicted_per_token_ms": 14.0635,
+      "predicted_per_second": 71.10605468055606
+    }
+  },
+  "seconds": 0.208
+}

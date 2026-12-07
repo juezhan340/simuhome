@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1120" viewBox="0 0 1540 1120">
+<title>CIDER原论文核心架构：离线知识、在线意图解析、规划与选择</title>
+<desc>上行为家庭资料到知识图谱。在线分两行依次解释意图解析、子图检索、必需或候选计划、规则检查选优与设备执行。虚线包含论文案例中的冲突后修订计划；这条回路未在本次demo实现。</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#536980"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif"><rect width="1540" height="1120" fill="white"/>
+<text x="20" y="43" text-anchor="start" font-size="40" font-weight="700" fill="#234c83">离线：先建立家庭知识</text>
+<rect x="20" y="65" width="450" height="230" rx="18" fill="#eaf2ff"/>
+<text x="245" y="113" text-anchor="middle" font-size="40" font-weight="700" fill="#234c83">① 家庭资料</text>
+<text x="245" y="167" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">设备／房间／能力／状态</text>
+<text x="245" y="216" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">用户偏好与自动化</text>
+<rect x="545" y="65" width="450" height="230" rx="18" fill="#e7f4ec"/>
+<text x="770" y="113" text-anchor="middle" font-size="40" font-weight="700" fill="#18563d">② 离线知识构建</text>
+<text x="770" y="167" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">组织家庭资料并补常识</text>
+<text x="770" y="216" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">程序＋云端LLM</text>
+<rect x="1070" y="65" width="450" height="230" rx="18" fill="#fff1dc"/>
+<text x="1295" y="113" text-anchor="middle" font-size="40" font-weight="700" fill="#79501e">③ 本体知识图谱</text>
+<text x="1295" y="167" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">实体、关系与动态状态</text>
+<text x="1295" y="216" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">偏好、协同与冲突规则</text>
+<path d="M 478 180 H 537" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1003 180 H 1062" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1295 301 V 330 H 770 V 392" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#head)"/>
+<path d="M 1400 301 V 392" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#head)"/>
+<text x="1030" y="321" text-anchor="middle" font-size="32" font-weight="500" fill="#536980">知识辅助解析与检索</text>
+<text x="20" y="365" text-anchor="start" font-size="40" font-weight="700" fill="#18563d">在线：按指令类型组织推理</text>
+<rect x="20" y="400" width="450" height="230" rx="18" fill="#eaf2ff"/>
+<text x="245" y="448" text-anchor="middle" font-size="40" font-weight="700" fill="#234c83">在线输入</text>
+<text x="245" y="502" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">用户原句</text>
+<text x="245" y="551" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">位置／占用／现场状态</text>
+<rect x="545" y="400" width="450" height="230" rx="18" fill="#e7f4ec"/>
+<text x="770" y="448" text-anchor="middle" font-size="40" font-weight="700" fill="#18563d">④ 意图解析</text>
+<text x="770" y="502" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">小模型填语义模板</text>
+<text x="770" y="551" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">程序映射a—e五类</text>
+<text x="770" y="600" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">结合知识消解目标</text>
+<rect x="1070" y="400" width="450" height="230" rx="18" fill="#fff1dc"/>
+<text x="1295" y="448" text-anchor="middle" font-size="40" font-weight="700" fill="#79501e">⑤ 相关子图检索</text>
+<text x="1295" y="502" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">按意图找到相关实体</text>
+<text x="1295" y="551" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">提供设备、偏好与规则</text>
+<path d="M 478 515 H 537" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1003 515 H 1062" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1295 638 V 690 H 245 V 742" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="770" y="678" text-anchor="middle" font-size="34" font-weight="500" fill="#536980">④的类别与意图 ＋ ⑤检索出的证据</text>
+<rect x="20" y="750" width="450" height="230" rx="18" fill="#eaf2ff"/>
+<text x="245" y="798" text-anchor="middle" font-size="40" font-weight="700" fill="#234c83">⑥ 计划生成</text>
+<text x="245" y="852" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">a/e：必需计划集</text>
+<text x="245" y="901" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">b/c/d：候选计划集</text>
+<text x="245" y="950" text-anchor="middle" font-size="36" font-weight="500" fill="#234c83">由本地小模型生成</text>
+<rect x="545" y="750" width="450" height="230" rx="18" fill="#e7f4ec"/>
+<text x="770" y="798" text-anchor="middle" font-size="40" font-weight="700" fill="#18563d">⑦ 检查与选优</text>
+<text x="770" y="852" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">程序检查知识约束</text>
+<text x="770" y="901" text-anchor="middle" font-size="36" font-weight="500" fill="#18563d">本地小模型评价有效计划</text>
+<rect x="1070" y="750" width="450" height="230" rx="18" fill="#fff1dc"/>
+<text x="1295" y="798" text-anchor="middle" font-size="40" font-weight="700" fill="#79501e">⑧ 设备执行</text>
+<text x="1295" y="852" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">选中计划交给执行端</text>
+<text x="1295" y="901" text-anchor="middle" font-size="36" font-weight="500" fill="#79501e">设备状态变化更新③</text>
+<path d="M 478 865 H 537" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 1003 865 H 1062" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" marker-end="url(#head)"/>
+<path d="M 770 988 V 1038 H 245 V 988" fill="none" stroke="#536980" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 9" marker-end="url(#head)"/>
+<text x="505" y="1021" text-anchor="middle" font-size="34" font-weight="500" fill="#536980">冲突时修订计划</text>
+<text x="770" y="1096" text-anchor="middle" font-size="32" font-weight="600" fill="#536980">①—⑧是论文主流程；⑨独立评分在后文另画，不混入在线决策。</text>
+</g></svg>

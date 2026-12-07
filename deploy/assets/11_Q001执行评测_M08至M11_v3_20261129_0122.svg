@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="898" viewBox="0 0 1160 898">
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#23374d}.title{font-size:23px;font-weight:700}.head{font-size:18px;font-weight:700}.body{font-size:16px}.small{font-size:14px;fill:#45627e}.edge{fill:none;stroke:#7088a1;stroke-width:2;marker-end:url(#arrow)}.loop{fill:none;stroke:#a07645;stroke-width:2;stroke-dasharray:6 4;marker-end:url(#back)}</style><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="#7088a1"/></marker><marker id="back" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="#a07645"/></marker></defs><rect width="1160" height="898" fill="#fff"/>
+<text x="24" y="35" class="title">图2｜执行评测：比较各测试时刻的预期与模拟后端执行结果（M08—M11）</text>
+<text x="24" y="65" class="small">输入是图1经M07放行的同一份规则。Q001的六个测试场景复用它，不为每个场景重新调用模型。</text>
+<rect x="24" y="91" width="1112" height="126" rx="11" fill="#fff5e9" stroke="#dfb789"/><text x="40" y="120" class="head">M08 准备测试场景与预期</text><text x="40" y="148" class="body">每个场景重置家庭初始状态和规则记忆；oracle按题目规格与测试输入计算预期，不读取生成的规则。</text><text x="40" y="173" class="body">Q001正常场景：初始PM10=73、净化器off；t=1时PM10变为76。</text><text x="40" y="198" class="small">各测试时刻的预期设备状态与动作：t=1净化器on，调用一次turn_on；其他设备不动，没有额外通知。</text>
+<path d="M280 217 V268" class="edge"/>
+<text x="305" y="249" class="small">按测试输入推进当前测试时刻</text>
+<rect x="24" y="270" width="526" height="154" rx="11" fill="#eef9f3" stroke="#a7d4bc"/><text x="40" y="299" class="head">M09 模拟后端执行</text><text x="40" y="327" class="body">Engine／Interpreter／Home执行当前时刻</text><text x="40" y="352" class="body">Q001规则阈值60：73→76没有新跨越</text><text x="40" y="377" class="small">模拟后端执行结果：t=1净化器off</text><text x="40" y="402" class="small">没有turn_on调用；没有运行异常</text>
+<rect x="610" y="270" width="526" height="154" rx="11" fill="#eef9f3" stroke="#a7d4bc"/><text x="626" y="299" class="head">M10 评测对比</text><text x="626" y="327" class="body">同一测试时刻比较全部状态与动作</text><text x="626" y="352" class="body">Q001：预期on、开启1次；实际off、0次</text><text x="626" y="377" class="small">不一致 → 当前测试场景失败并停止</text><text x="626" y="402" class="small">执行报错也记失败；隐藏预期不回送模型</text>
+<path d="M550 347 H608" class="edge"/>
+<path d="M873 424 V463 H280 V426" class="loop"/>
+<text x="335" y="490" class="small">本时刻通过且还有测试时刻 → 继续M09，再立即做M10</text>
+<rect x="24" y="518" width="1112" height="133" rx="11" fill="#f5f7fa" stroke="#bdcddd"/>
+<text x="40" y="548" class="head">场景循环：失败停止当前场景，其他场景仍继续</text>
+<text x="40" y="580" class="body">还有测试场景 → 回M08，重新设置该场景初始状态和规则记忆；全部场景处理完 → M11。</text>
+<text x="40" y="608" class="body">Q001原记录：6个测试场景通过4个、失败2个；任一场景失败，整题就失败。</text>
+<text x="40" y="634" class="small">持续上涨场景在t=1已失败，因此后续t=2没有执行或评分；不能将原4/6计为一道通过题。</text>
+<path d="M1090 424 V516" class="edge"/>
+<path d="M580 651 V696" class="edge"/>
+<rect x="24" y="698" width="1112" height="114" rx="11" fill="#fff4ef" stroke="#ddb7a5"/><text x="40" y="727" class="head">M11 保存整题结果、汇总50题并回收服务</text><text x="40" y="755" class="body">保存每题提示、检索记录、生成轮次、规则及评测结果；50题按五路并发处理，最后汇总并停止本轮模型服务。</text><text x="40" y="780" class="body">Q001整题失败；Qwen原记录通过5/50，DeepSeek原记录通过47/50。</text><text x="40" y="805" class="small">这些是原评分系统下的历史结果；测试覆盖与虚拟时间处理的已知缺陷见正文第5章。</text>
+<text x="24" y="848" class="small">t的单位为虚拟秒。本图的隐藏测试输入73→76，与图1中模型可见快照PM10=25分别用于评测和作答。</text>
+<text x="24" y="875" class="small">本轮执行的是自写模拟后端，没有连接HA或SimuHome；这里不表示评分代码缺陷已修复。</text>
+</svg>

@@ -1,0 +1,102 @@
+{
+  "task": "Q050",
+  "attempt": 1,
+  "request": {
+    "model": "qwen3-4b-q4_k_m-local",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是增强TAP规则生成器，只返回JSON对象，不加Markdown。\n不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n字段严格为name(短名称)、trigger(对象)、script(Python脚本字符串)、intent(一句话)、plan(字符串列表)。\n触发器kind只可选time/state/numeric_state/interval。\ntime包含at=HH:MM；state包含entity_id(字符串或列表)、to，可选from与for_seconds；\nnumeric_state包含entity_id、above或below，可选for_seconds；interval包含seconds。\nscript不定义函数，不import、不while、不用列表推导、lambda、异常或动态执行；使用赋值、if/elif/else、for遍历devices即可。\n可用API：hass.states.get(entity_id).state是字符串；hass.services.call(domain,service,dict)。\n已开放switch/light的turn_on/turn_off，参数只能有entity_id；notify.demo的参数只能有字符串message。\ndevices是全部设备的字典列表，字段entity_id/domain/tags/state/name；不要凭空假设标签。\nhome.weather()返回本地演示天气{rain:bool,source:demo_fixture}。\nmemory是每条规则持久化的字典，读可用memory.get(key,default)，写用memory[key]=value。\nevent包含entity_id、time(虚拟秒)，状态事件还含old_state/new_state。\n可调用float/int/str/len/sum/min/max/abs/round；可用列表、字典、运算和比较。\n使用环境里真实存在的实体和服务；只执行用户要求的操作，保留无关设备。\n查询/例子经压缩仅供参考，用户原需求为准；不要把专家例子直接照抄。\n\n只根据用户需求执行。参考来自另一个家庭，参考实体ID、阈值和时间不能直接照搬；请适配当前家庭。禁止使用+=或-=。notify.demo的message可自由撰写非空中文，评测不要求固定措辞。"
+      },
+      {
+        "role": "user",
+        "content": "用户需求：每90秒汇总电视功率 power watt（sensor.test2_tv_power）和咖啡机功率 power watt（sensor.test2_coffee_power）的功率；当总和严格大于1700且咖啡机 coffee maker（switch.test2_coffee）当前为on时，仅关闭该低优先设备；若该设备已关闭则不重复操作，其他设备保持。\n当前测试家庭：{\"entities\": {\"sensor.test2_pm10\": {\"name\": \"客厅PM10空气质量 air quality\", \"state\": \"25\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.test2_purifier\": {\"name\": \"客厅净化器 purifier\", \"state\": \"off\", \"tags\": [\"air\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test2_fan\": {\"name\": \"卧室风扇 fan\", \"state\": \"off\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"sensor.test2_bedroom_temperature\": {\"name\": \"卧室温度 temperature\", \"state\": \"30\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test2_study_temperature\": {\"name\": \"书房温度 temperature\", \"state\": \"29\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.test2_tv\": {\"name\": \"电视 television\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test2_coffee\": {\"name\": \"咖啡机 coffee maker\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"light.test2_night\": {\"name\": \"夜灯 night light\", \"state\": \"off\", \"tags\": [\"essential\"], \"attributes\": {}, \"domain\": \"light\"}, \"switch.test2_camera\": {\"name\": \"安防摄像头 security camera\", \"state\": \"off\", \"tags\": [\"essential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test2_irrigation\": {\"name\": \"花园浇水 irrigation\", \"state\": \"on\", \"tags\": [\"irrigation\"], \"attributes\": {}, \"domain\": \"switch\"}, \"binary_sensor.test2_door\": {\"name\": \"门传感器 door\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test2_motion\": {\"name\": \"运动传感器 motion\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"input_select.test2_home_mode\": {\"name\": \"家庭模式 home away\", \"state\": \"home\", \"tags\": [], \"attributes\": {}, \"domain\": \"input_select\"}, \"light.test2_hall\": {\"name\": \"玄关灯 hall welcome guest\", \"state\": \"off\", \"tags\": [\"welcome\", \"guest\"], \"attributes\": {}, \"domain\": \"light\"}, \"switch.test2_heater\": {\"name\": \"电暖器 heater\", \"state\": \"on\", \"tags\": [\"vacation_off\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test2_dehumidifier\": {\"name\": \"除湿机 dehumidifier\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"sensor.test2_humidity\": {\"name\": \"卧室湿度 humidity\", \"state\": \"50\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test2_outdoor_temperature\": {\"name\": \"室外温度 outdoor temperature\", \"state\": \"20\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"binary_sensor.test2_motion_2\": {\"name\": \"第二运动传感器 motion vote\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test2_motion_3\": {\"name\": \"第三运动传感器 motion vote\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test2_presence\": {\"name\": \"到家存在传感器 arrival presence\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"sensor.test2_tv_power\": {\"name\": \"电视功率 power watt\", \"state\": \"150\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test2_coffee_power\": {\"name\": \"咖啡机功率 power watt\", \"state\": \"1200\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"binary_sensor.test2_smoke\": {\"name\": \"烟雾传感器 smoke\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test2_leak\": {\"name\": \"漏水传感器 water leak\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"switch.test2_main_valve\": {\"name\": \"总进水阀 main water valve\", \"state\": \"on\", \"tags\": [\"water_valve\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test2_garden_valve\": {\"name\": \"花园水阀 garden water valve\", \"state\": \"on\", \"tags\": [\"water_valve\"], \"attributes\": {}, \"domain\": \"switch\"}, \"sensor.test2_heater_power\": {\"name\": \"电暖器功率\", \"state\": \"600\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test2_fan_power\": {\"name\": \"风扇功率\", \"state\": \"80\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}}, \"weather\": {\"rain\": true, \"source\": \"demo_fixture\"}, \"memory\": {}}\n检索的参考（来自另一个家庭，请适配实体）：[{\"description\":\"每30秒检查电视与咖啡机总功率，超过800W且咖啡机开启时仅关闭咖啡机。\",\"trigger\":{\"kind\":\"interval\",\"seconds\":30},\"script\":\"power_tv = float(hass.states.get('sensor.ref_tv_power').state)\\npower_coffee = float(hass.states.get('sensor.ref_coffee_power').state)\\ntotal_power = power_tv + power_coffee\\ncoffee_state = hass.states.get('switch.ref_coffee').state\\nif total_power > 800 and coffee_state == 'on':\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_coffee'})\"},{\"description\":\"每45秒检查咖啡机与电暖器功率总和，超过1000W且电暖器开启时关闭电暖器。\",\"trigger\":{\"kind\":\"interval\",\"seconds\":45},\"script\":\"coffee = float(hass.states.get('sensor.ref_coffee_power').state)\\nheater_power = float(hass.states.get('sensor.ref_heater_power').state)\\ntotal = coffee + heater_power\\nheater_state = hass.states.get('switch.ref_heater').state\\nif total > 1000 and heater_state == 'on':\\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_heater'})\"}]"
+      }
+    ],
+    "max_tokens": 5500,
+    "temperature": 0.6,
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "seed": 42
+  },
+  "thinking": true,
+  "prompt_template_tokens": 1980,
+  "concurrency_at_start": 3,
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"name\": \"power_check_and_shutdown\",\n  \"trigger\": {\n    \"kind\": \"interval\",\n    \"seconds\": 90\n  },\n  \"script\": \"power_tv = float(hass.states.get('sensor.test2_tv_power').state)\\npower_coffee = float(hass.states.get('sensor.test2_coffee_power').state)\\ntotal_power = power_tv + power_coffee\\ncoffee_state = hass.states.get('switch.test2_coffee').state\\nif total_power > 1700 and coffee_state == 'on':\\n    if 'coffee_closed' not in memory or not memory['coffee_closed']:\\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\\n        memory['coffee_closed'] = True\",\n  \"intent\": \"每90秒检查电视和咖啡机功率总和，当总和超过1700且咖啡机开启时关闭该设备\",\n  \"plan\": [\n    \"每90秒汇总电视和咖啡机的功率\",\n    \"当总和严格大于1700且咖啡机处于on状态时\",\n    \"仅关闭该低优先设备（咖啡机）\",\n    \"若设备已关闭则不重复操作\"\n  ]\n}",
+          "reasoning_content": "好的，我需要处理用户的需求，生成符合要求的JSON对象。首先，用户的需求是每90秒汇总电视和咖啡机的功率，当总和严格大于1700且咖啡机处于on时，仅关闭低优先级设备。其他设备保持原状，如果设备已关闭则不重复操作。\n\n首先，确定触发器的类型。用户要求每90秒执行一次，所以触发器的kind应该是interval，seconds设为90。\n\n接下来，脚本部分需要获取电视和咖啡机的功率。根据用户提供的实体ID，电视的功率是sensor.test2_tv_power，咖啡机是sensor.test2_coffee_power。需要将它们转换为浮点数相加，判断总和是否大于1700。\n\n然后，检查咖啡机的状态是否为on。如果总和大于1700且咖啡机开启，需要关闭该设备。但用户提到“仅关闭该低优先设备”，这里的“低优先”可能指的是标签中的非必要设备。在参考的另一个家庭中，咖啡机的标签是[\"nonessential\"]，所以可能需要检查设备的标签是否包含\"nonessential\"。\n\n不过用户当前测试家庭中的设备标签可能不同，需要根据实际设备的标签来判断。例如，咖啡机的标签是[\"nonessential\"]，而电视的标签是[\"nonessential\"]。但用户需求中提到“仅关闭该低优先设备”，可能指的是咖啡机，因为咖啡机的标签是nonessential，而电视可能也是，但需要确认。\n\n不过用户的需求中明确提到“当总和严格大于1700且咖啡机 coffee maker（switch.test2_coffee）当前为on时，仅关闭该低优先设备”，这里的“该低优先设备”可能指的是咖啡机，因为咖啡机的标签是nonessential，而电视可能也有标签，但需要确认。\n\n不过根据用户提供的测试家庭中的设备信息，switch.test2_coffee的标签是[\"nonessential\"]，而switch.test2_tv的标签是[\"nonessential\"]。但用户需求中提到的是“仅关闭该低优先设备”，可能指的是咖啡机，因为咖啡机的标签是nonessential，而电视可能也是，但需要明确。\n\n不过根据用户的需求，当条件满足时，仅关闭低优先设备，可能指的是咖啡机，因为咖啡机的标签是nonessential，而电视可能也有，但需要根据实际情况判断。不过用户的需求中明确提到“咖啡机 coffee maker（switch.test2_coffee）当前为on时，仅关闭该低优先设备”，所以这里的“该低优先设备”应该指的是咖啡机，因为咖啡机的标签是nonessential，而电视可能也有，但用户可能希望只关闭咖啡机。\n\n不过可能需要更准确的判断。根据用户提供的测试家庭中的设备信息，switch.test2_coffee的标签是[\"nonessential\"]，而switch.test2_tv的标签是[\"nonessential\"]。但用户的需求中提到的是“仅关闭该低优先设备”，可能指的是咖啡机，因为咖啡机的标签是nonessential，而电视可能也有，但用户可能希望只关闭咖啡机。或者可能需要根据设备的标签来判断，但用户的需求中并没有明确说明，所以可能需要根据标签中的“nonessential”来判断，即关闭咖啡机，因为它的标签是nonessential，而电视可能也有，但用户可能希望只关闭咖啡机。\n\n不过可能需要更仔细地分析。用户的需求中说“当总和严格大于1700且咖啡机 coffee maker（switch.test2_coffee）当前为on时，仅关闭该低优先设备”，这里的“该低优先设备”应该指的是咖啡机，因为咖啡机是被提到的设备。因此，当条件满足时，关闭咖啡机，如果它处于on状态。但需要确保只有咖啡机被关闭，而电视如果也是低优先设备，可能也需要关闭？但用户的需求中可能希望只关闭咖啡机，因为咖啡机是被提到的设备。或者可能需要根据标签中的“nonessential”来判断，但用户可能希望关闭咖啡机，因为它的标签是nonessential，而电视可能也是，但用户可能希望只关闭咖啡机。\n\n不过根据用户提供的参考例子，例如另一个家庭中的例子，当条件满足时关闭咖啡机。因此，可能需要关闭咖啡机，如果它处于on状态，并且总和大于1700。但用户的需求中说“仅关闭该低优先设备”，可能指的是咖啡机，所以需要关闭咖啡机，而电视可能不被关闭，除非它也是低优先设备。但需要根据设备的标签来判断。\n\n根据测试家庭中的设备信息，switch.test2_coffee的标签是[\"nonessential\"]，而switch.test2_tv的标签是[\"nonessential\"]。所以，当条件满足时，可能需要关闭这两个设备中的一个，但用户的需求中明确提到的是咖啡机，所以可能只关闭咖啡机。\n\n但用户的需求中说“仅关闭该低优先设备”，可能指的是咖啡机，所以当条件满足时，关闭咖啡机，如果它处于on状态。但需要确保只关闭咖啡机，而电视如果也是低优先设备，可能不需要关闭。但用户的需求中可能希望只关闭咖啡机，所以需要只关闭咖啡机。\n\n因此，脚本中需要检查咖啡机的状态是否为on，如果总和大于1700且咖啡机是on，那么关闭咖啡机。但需要确保如果咖啡机已经关闭，则不重复操作。因此，在脚本中需要检查咖啡机的当前状态是否为on，如果是，则关闭，否则不操作。\n\n但用户的需求中说“当总和严格大于1700且咖啡机当前为on时，仅关闭该低优先设备”，所以当条件满足时，关闭该设备（咖啡机）。因此，脚本中需要检查咖啡机的状态是否为on，如果是，则关闭。但需要确保只有在咖啡机是on的情况下才关闭，而如果已经关闭，则不重复操作。\n\n因此，脚本的结构应该是：\n\n获取电视和咖啡机的功率总和，判断是否大于1700。\n\n如果总和大于1700，并且咖啡机的状态是on，那么关闭咖啡机。\n\n但需要确保如果咖啡机已经关闭，则不重复操作。\n\n所以，在脚本中，首先获取咖啡机的状态，如果状态是on，那么关闭它。但需要检查是否已经关闭过，或者是否需要记录状态。\n\n不过用户的需求中提到“若该设备已关闭则不重复操作”，所以可能需要记录是否已经关闭过该设备。例如，如果咖啡机已经被关闭过，那么不需要再次关闭。因此，在脚本中需要检查咖啡机的当前状态是否为on，如果是，则关闭，否则不操作。\n\n但用户的需求中可能希望每次触发时，如果条件满足，就关闭该设备，但若设备已经关闭，则不重复操作。因此，在脚本中需要检查咖啡机的当前状态是否为on，如果是，则关闭，否则不操作。\n\n所以，脚本的结构应该是：\n\npower_tv = float(hass.states.get('sensor.test2_tv_power').state)\n\npower_coffee = float(hass.states.get('sensor.test2_coffee_power').state)\n\ntotal_power = power_tv + power_coffee\n\ncoffee_state = hass.states.get('switch.test2_coffee').state\n\nif total_power > 1700 and coffee_state == 'on':\n\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\n\n但需要确保如果咖啡机已经关闭，则不重复操作。但根据用户的需求，当条件满足时，仅关闭该设备，如果它已经关闭则不重复操作。所以，可能需要记录是否已经关闭过。例如，在memory中存储咖啡机的状态，如果已经关闭，则不重复操作。但用户的需求中没有提到需要记录，可能只是检查当前状态是否为on，如果是，则关闭，否则不操作。但用户的需求中提到“若该设备已关闭则不重复操作”，所以可能需要检查是否已经关闭过，但可能需要在memory中存储状态。\n\n不过用户提供的参考例子中，可能没有使用memory，所以可能需要在脚本中检查当前状态是否为on，如果是，则关闭，否则不操作。但用户的需求中提到“仅关闭该低优先设备”，可能指的是咖啡机，所以当条件满足时，关闭咖啡机，如果它处于on状态，否则不操作。\n\n但用户的需求中可能希望每次触发时，如果条件满足，就关闭该设备，但若已关闭则不重复操作。因此，可能需要记录设备的状态，比如在memory中存储是否已关闭。例如，当关闭咖啡机时，设置memory['coffee_closed'] = True，然后在下次触发时，检查是否已关闭，如果已关闭则不操作。\n\n但用户的需求中没有提到需要记录，所以可能需要在脚本中检查当前状态是否为on，如果是，则关闭，否则不操作。但用户的需求中提到“若该设备已关闭则不重复操作”，所以可能需要在脚本中检查是否已经关闭过，但可能需要使用memory来记录。\n\n因此，可能需要在脚本中添加：\n\nif total_power > 1700 and coffee_state == 'on':\n\n    if 'coffee_closed' not in memory or not memory['coffee_closed']:\n\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\n\n        memory['coffee_closed'] = True\n\n但用户的需求中没有提到需要记录，所以可能不需要。或者可能用户希望每次触发时，如果条件满足，就关闭，但若已关闭则不重复操作。因此，在脚本中需要检查是否已经关闭过，但可能需要使用memory。\n\n不过根据用户提供的参考例子，可能不需要使用memory，所以可能直接关闭设备，但用户的需求中提到“若该设备已关闭则不重复操作”，所以可能需要检查是否已经关闭过。\n\n但根据用户提供的参考例子中的脚本，可能没有使用memory，所以可能直接关闭设备，但用户的需求中需要避免重复操作，所以可能需要在脚本中添加判断。\n\n综上，可能的脚本是：\n\npower_tv = float(hass.states.get('sensor.test2_tv_power').state)\n\npower_coffee = float(hass.states.get('sensor.test2_coffee_power').state)\n\ntotal_power = power_tv + power_coffee\n\ncoffee_state = hass.states.get('switch.test2_coffee').state\n\nif total_power > 1700 and coffee_state == 'on':\n\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\n\n但需要确保如果咖啡机已经关闭，则不重复操作。因此，在脚本中需要检查是否已经关闭过，比如：\n\nif total_power > 1700 and coffee_state == 'on':\n\n    if 'coffee_closed' not in memory or not memory['coffee_closed']:\n\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\n\n        memory['coffee_closed'] = True\n\n但用户的需求中没有提到memory的使用，所以可能不需要。或者可能用户希望每次触发时，如果条件满足，就关闭，但若已关闭则不重复操作，所以需要记录状态。\n\n不过根据用户提供的参考例子中的脚本，可能没有使用memory，所以可能直接关闭设备，但用户的需求中可能需要避免重复操作，所以可能需要添加判断。\n\n但根据用户提供的测试家庭中的设备信息，switch.test2_coffee的状态是on，所以当条件满足时，关闭它。但用户的需求中提到“若该设备已关闭则不重复操作”，所以可能需要记录状态。\n\n因此，最终的脚本可能包括检查memory中的状态。\n\n不过用户的需求中没有明确提到使用memory，但根据参考例子中的脚本，可能没有使用memory，所以可能直接关闭设备，但用户的需求中需要避免重复操作，所以可能需要添加判断。\n\n可能用户希望每次触发时，如果条件满足，就关闭该设备，但若已关闭则不重复操作。因此，在脚本中需要检查是否已经关闭过，比如：\n\nif total_power > 1700 and coffee_state == 'on':\n\n    if not memory.get('coffee_closed', False):\n\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\n\n        memory['coffee_closed'] = True\n\n但用户的需求中可能不需要memory，所以可能直接关闭设备，但用户的需求中说“若该设备已关闭则不重复操作”，所以可能需要记录状态。\n\n综上，可能需要使用memory来记录是否已经关闭过该设备。\n\n因此，最终的脚本可能如下：\n\npower_tv = float(hass.states.get('sensor.test2_tv_power').state)\n\npower_coffee = float(hass.states.get('sensor.test2_coffee_power').state)\n\ntotal_power = power_tv + power_coffee\n\ncoffee_state = hass.states.get('switch.test2_coffee').state\n\nif total_power > 1700 and coffee_state == 'on':\n\n    if 'coffee_closed' not in memory or not memory['coffee_closed']:\n\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\n\n        memory['coffee_closed'] = True\n\n但用户的需求中可能不需要memory，所以可能直接关闭设备，但用户的需求中提到“若该设备已关闭则不重复操作”，所以可能需要记录。\n\n综上，可能用户希望当条件满足时，关闭该设备，但若已关闭则不重复操作，因此需要使用memory。\n\n因此，最终的JSON对象应该是：\n\n{\n  \"name\": \"power_check_and_shutdown\",\n  \"trigger\": {\n    \"kind\": \"interval\",\n    \"seconds\": 90\n  },\n  \"script\": \"power_tv = float(hass.states.get('sensor.test2_tv_power').state)\\npower_coffee = float(hass.states.get('sensor.test2_coffee_power').state)\\ntotal_power = power_tv + power_coffee\\ncoffee_state = hass.states.get('switch.test2_coffee').state\\nif total_power > 1700 and coffee_state == 'on':\\n    if 'coffee_closed' not in memory or not memory['coffee_closed']:\\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.test2_coffee'})\\n        memory['coffee_closed'] = True\",\n  \"intent\": \"每90秒检查电视和咖啡机功率总和，当总"
+        }
+      }
+    ],
+    "created": 1795893959,
+    "model": "qwen3-4b-q4_k_m-local",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3346,
+      "prompt_tokens": 1980,
+      "total_tokens": 5326,
+      "prompt_tokens_details": {
+        "cached_tokens": 439
+      }
+    },
+    "id": "chatcmpl-hubCbUOfOwopENalLEPmSQgoDgTysblq",
+    "timings": {
+      "cache_n": 439,
+      "prompt_n": 1541,
+      "prompt_ms": 606.507,
+      "prompt_per_token_ms": 0.39358014276443865,
+      "prompt_per_second": 2540.7785895298816,
+      "predicted_n": 3346,
+      "predicted_ms": 50220.475,
+      "predicted_per_token_ms": 15.013594917787742,
+      "predicted_per_second": 66.6062995222566
+    }
+  },
+  "metadata": {
+    "provider": "local",
+    "model": "qwen3-4b-q4_k_m-local",
+    "thinking_enabled": true,
+    "reasoning_chars": 6925,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 3346,
+      "prompt_tokens": 1980,
+      "total_tokens": 5326,
+      "prompt_tokens_details": {
+        "cached_tokens": 439
+      }
+    },
+    "seconds": 51.3262,
+    "raw_call": "raw_calls/Q050_1.json",
+    "timings": {
+      "cache_n": 439,
+      "prompt_n": 1541,
+      "prompt_ms": 606.507,
+      "prompt_per_token_ms": 0.39358014276443865,
+      "prompt_per_second": 2540.7785895298816,
+      "predicted_n": 3346,
+      "predicted_ms": 50220.475,
+      "predicted_per_token_ms": 15.013594917787742,
+      "predicted_per_second": 66.6062995222566
+    },
+    "max_tokens_requested": 5500
+  },
+  "seconds": 51.3263
+}

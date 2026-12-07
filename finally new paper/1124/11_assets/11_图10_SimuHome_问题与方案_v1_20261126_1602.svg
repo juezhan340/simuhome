@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">静态API评测看不到时间、环境变化和不可行请求，怎样检验家居Agent？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">Matter接地的模拟器</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">设备操作影响环境变量</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">保留设备能力与运行约束</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">支持API交互和状态观察</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">时间加速与调度</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">推进模拟时间执行工作流</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">检验时间依赖与操作顺序</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">无需等待真实小时级过程</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">可行与不可行任务评测</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">查询、隐含意图与控制</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">加入工作流和冲突情形</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">按状态与判断协议评估</text>
+</g></svg>

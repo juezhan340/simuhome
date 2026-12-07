@@ -1,0 +1,69 @@
+最后修改：2026-12-04 17:11（Asia/Shanghai）
+
+真实模型调用；离线DeepSeek与在线本地Qwen分开记录，不含认证头或凭据。
+
+```json
+{
+  "time": "2026-12-04 17:11",
+  "provider": "local_qwen4b",
+  "request": {
+    "model": "cider-qwen3-4b-q4_k_m",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Do not repeat conclusions. No emoji or status reports. Return only the requested JSON. 不重复结论，不输出汇报、寒暄或emoji。\n请解析用户原句并只填JSON模板，不直接输出分类字母：\n{\"is_query\":false,\"goal_driven\":false,\"context_required\":false,\"target_explicit\":false,\"action_explicit\":true,\"target_types\":[],\"room\":null,\"goal\":\"原意概括\"}。\n所有前5项必须是布尔。target_types仅从给定设备类型中选，可填写推断的候选类型；target_explicit只看原句有没有明确设备类别。\nis_query=主要询问当前状态。goal_driven=高层场景/舒适/闷热/看护等目标，需考虑多设备，优先于位置词。\ncontext_required=句子明确依赖这里/所在房间/上次/平时/今天早上等特定位置、历史或偏好。单纯“它”省略设备属于action_specific，不因此把context_required设true。\n“空调到23度”是目标明确；“亮一点/打开它”是动作明确但目标类型省略；“这里的灯/按上次”是上下文依赖；“有点闷/观影环境”是高层目标。\nroom从living客厅、bedroom卧室、study书房、hall入口中选；没有明确房间时可用当前用户位置。不要输出计划。"
+      },
+      {
+        "role": "user",
+        "content": "{\"utterance\": \"卧室空调现在设的是多少度？\", \"user_context\": {\"id\": \"demo_user\", \"room\": \"living\", \"focus\": \"living.tv\"}, \"devices\": [{\"id\": \"living.light\", \"type\": \"light\", \"room\": \"living\"}, {\"id\": \"bedroom.light\", \"type\": \"light\", \"room\": \"bedroom\"}, {\"id\": \"study.light\", \"type\": \"light\", \"room\": \"study\"}, {\"id\": \"hall.light\", \"type\": \"light\", \"room\": \"hall\"}, {\"id\": \"living.ac\", \"type\": \"ac\", \"room\": \"living\"}, {\"id\": \"bedroom.ac\", \"type\": \"ac\", \"room\": \"bedroom\"}, {\"id\": \"living.heater\", \"type\": \"heater\", \"room\": \"living\"}, {\"id\": \"living.window\", \"type\": \"window\", \"room\": \"living\"}, {\"id\": \"bedroom.window\", \"type\": \"window\", \"room\": \"bedroom\"}, {\"id\": \"living.blind\", \"type\": \"blind\", \"room\": \"living\"}, {\"id\": \"living.purifier\", \"type\": \"purifier\", \"room\": \"living\"}, {\"id\": \"living.tv\", \"type\": \"tv\", \"room\": \"living\"}, {\"id\": \"hall.camera\", \"type\": \"camera\", \"room\": \"hall\"}, {\"id\": \"hall.lock\", \"type\": \"lock\", \"room\": \"hall\"}, {\"id\": \"living.sensor\", \"type\": \"sensor\", \"room\": \"living\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 450,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42
+  },
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"is_query\":true,\"goal_driven\":false,\"context_required\":true,\"target_explicit\":true,\"action_explicit\":false,\"target_types\":[\"ac\"],\"room\":\"bedroom\",\"goal\":\"询问卧室空调当前温度设置\"}"
+        }
+      }
+    ],
+    "created": 1796375493,
+    "model": "cider-qwen3-4b-q4_k_m",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 645,
+      "total_tokens": 694,
+      "prompt_tokens_details": {
+        "cached_tokens": 644
+      }
+    },
+    "id": "chatcmpl-ViiBZwOUJyqTN5fu2cGLapy68fCMcsLr",
+    "timings": {
+      "cache_n": 644,
+      "prompt_n": 1,
+      "prompt_ms": 17.23,
+      "prompt_per_token_ms": 17.23,
+      "prompt_per_second": 58.038305281485776,
+      "predicted_n": 49,
+      "predicted_ms": 606.167,
+      "predicted_per_token_ms": 12.628479166666667,
+      "predicted_per_second": 79.18609888034156
+    }
+  },
+  "seconds": 0.8265,
+  "transport_retry": 0
+}
+```

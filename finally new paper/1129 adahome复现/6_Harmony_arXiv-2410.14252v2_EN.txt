@@ -1,0 +1,280 @@
+    Harmony: A Human-Aware, Responsive, Modular Assistant with a
+                 Locally Deployed Large Language Model
+
+                      Ziqi YIN                  Mingxin Zhang              Daisuke Kawahara
+                 yinziqi2001@toki.waseda.jp          m.zhang@hapis.k.u-tokyo.ac.jp             dkw@waseda.jp
+                  Waseda University              The University of Tokyo               Waseda University
+                       Tokyo, Japan                        Tokyo, Japan                        Tokyo, Japan
+
+        Abstract                                                     high-performance models like GPT-4 [7] via cloud APIs, where
+           Large Language Models (LLMs) offer powerful capabilities for natu-      user inputs and contextual data (e.g., sensor states, schedules, and
+             ral language understanding, enabling more intelligent smart home      preferences) are sent to external servers for processing.
+            assistants. However, existing systems often rely on cloud-based        However, this paradigm raises several critical concerns. First, the
+         LLMs, raising concerns around user privacy and system depen-      transmission of sensitive, fine-grained data to third-party servers
+          dency on external connectivity. In this work, we present Harmony,      introduces serious privacy risks. Second, the reliance on remote2025
+          a privacy-preserving and robust smart home assistant powered      servers reduces robustness—loss of connectivity or API limits can
+         by the locally deployable Llama3-8B model. Beyond protecting      severely degrade system availability. Third, commercial LLMs are
+           user data, Harmony also addresses reliability challenges of smaller      often closed-source, expensive, and legally restricted, limiting trans-Aug    models, such as hallucination and instruction misinterpretation,     parency and reproducibility. These issues underscore the need for
+          through structured prompting and modular agent design. Experi-     a more secure, reliable, and user-controllable alternative.
+          mental results in both virtual environments and user studies show       To address these challenges, we present Harmony, a smart home11
+            that Harmony achieves performance comparable to GPT-4-based       assistant powered by a lightweight, open-weight LLM (Llama3-8B)
+           systems, while enabling offline, proactive, and personalized smart      running entirely on local hardware. Harmony aims to maintain
+        home interaction.                                                   the natural language understanding and contextual reasoning ca-
+                                                                                           pabilities of state-of-the-art LLMs, while enhancing data privacy,
+      CCS Concepts                                                    operational robustness, and user adaptability. It is designed to proac-
+                                                                                           tively respond to environmental cues and user patterns, even in the
+              • Human-centered computing →Ubiquitous and mobile com-[cs.HC]                                                                    absence of explicit commands.          puting systems and tools; Ubiquitous and mobile computing design
+                                                                                      Technically, Harmony adopts a modular architecture that sep-
+          and evaluation methods; • Computing methodologies →Natural
+                                                                                   arates user intent recognition, decision-making, and execution.
+           language processing.
+                                                             By combining structured prompting (e.g., ReAct [11], Chain-of-
+                                                                   Thought [10]) with rule-based post-processing, Harmony over-       Keywords
+                                                                  comes key limitations of small LLMs such as hallucination, in-
+          Smart home, Large language models, Edge computing, Privacy-                                                                                  struction forgetting, and inconsistent formatting [3]. This makes
+           preserving systems, Natural language interaction                                                                                                                  it practical for on-device deployment in real-world smart home
+       ACM Reference Format:                                                 scenarios.
+             Ziqi YIN, Mingxin Zhang, and Daisuke Kawahara. 2025. Harmony: A Human-        This paper aims to explore two key research questions (RQ):
+           Aware, Responsive, Modular Assistant with a Locally Deployed Large Lan-
+           guage Model. In Companion of the the 2025 ACM International Joint Con-
+             ference on Pervasive and Ubiquitous Computing (UbiComp Companion ’25),         • RQ1. What are the obstacles to applying small models to
+            October 12–16, 2025, Espoo, Finland. ACM, New York, NY, USA, 5 pages.           smart homes?
+             https://doi.org/10.1145/3714394.3754356                                  • RQ2. Can smart home assistants proactively understand and
+                                                                             respond to users’ implicit needs without speaking rather
+        1  Introduction                                                  than relying solely on user instructions?arXiv:2410.14252v2
+         The integration of Large Language Models (LLMs) into smart home
+            assistants has enabled systems to interpret natural and often am-
+          biguous commands—for example, “make the living room comfort-    2  Related Work
+          able”—and take appropriate actions. Most of these systems leverage
+                                                                  2.1  LLMs for Smart Home Assistants
+             Permission to make digital or hard copies of all or part of this work for personal or
+              classroom use is granted without fee provided that copies are not made or distributed      Recent systems such as Sasha [5] demonstrate how GPT-based
+                for profit or commercial advantage and that copies bear this notice and the full citation      agents can interpret complex commands and automate smart home
+            on the first page. Copyrights for components of this work owned by others than the      actions with greater flexibility than traditional rule-based plat-
+               author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+                republish, to post on servers or to redistribute to lists, requires prior specific permission      forms [12] or voice assistants. However, most LLM-powered assis-
+             and/or a fee. Request permissions from permissions@acm.org.                        tants rely on cloud-based models like GPT-4 [7], requiring sensitive
+            UbiComp Companion ’25, Espoo, Finland.                                       user data to be transmitted externally, raising well-known privacy
+         © 2025 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+         ACM ISBN 979-8-4007-1477-1/25/10                                               risks [2, 8]. Additionally, such reliance introduces latency and lim-
+               https://doi.org/10.1145/3714394.3754356                                                   its customizability. To address this, we explore the use of locally
+
+UbiComp Companion ’25, October 12–16, 2025, Espoo, Finland.                                                                                             Yin et al.
+
+
+deployable lightweight models (e.g., Llama3-8B). Yet these mod-      address hallucination, instruction-following issues, and formatting
+els suffer from hallucination and instruction forgetting [1, 3, 4, 6],       instability. Our two key techniques are:
+making robust prompting and architecture design essential.                1. Structured, localized reasoning. Unlike Sasha’s simple
+                                                                        three-stage chain of thought, we strictly limited the LLM’s response
+2.2  Prompting Techniques and LLM-based            range without compromising its reasoning ability. We adjusted our
+    Agents                                              prompts to the model based on its responses. Thus, the model al-
+                                                       ways finds clear instructions at the end of the prompt, leading toPrompt engineering techniques have been widely explored to im-
+                                                        more compliant actions.prove the reliability and interpretability of LLM behavior. Methods
+                                                                               2. ReAct-style context grounding. To further enhance deci-such as Chain-of-Thought (CoT) [10] and ReAct [11] explicitly struc-
+                                                                    sion quality, we incorporated ReAct-style prompting, where theture reasoning steps to guide decision-making, which has proven
+                                                         model must first explain its interpretation of the user’s situationhelpful in reducing hallucination and improving alignment with
+                                                                     before generating actions. This encourages deeper grounding anduser intent.
+                                                                 reduces overconfidence in vague scenarios—an issue commonly  LLM-based agents are designed to perceive their environment,
+                                                                observed in smaller models.reason through context, and take autonomous actions [9, 13]. In
+                                                               Based on the above content, we propose the Harmony frame-the context of smart homes, such agents are expected not only to
+                                                              work, shown in Figure 2. Unlike smart home assistants such asunderstand commands but to proactively infer user needs based
+                                                                     Sasha, Harmony adopts a design that relies solely on small LLMson historical interaction data and sensor inputs. This requires a
+                                                                          that can run locally. This framework can be divided into three parts,delicate balance between flexibility, accuracy, and interpretabil-
+                                                              each designed with detailed steps to effectively suppress halluci-ity—especially when using small-scale models in privacy-sensitive
+                                                                   nations in small-scale LLMs and promote correct behavior andenvironments.
+                                                                      proactive user service. These three parts are the Message Handler,
+3  Method                                                    Agent, and Controller.
+                                                          Message Handler The Message Handler assesses the urgency of
+3.1  Challenges of Lightweight LLMs in Smart         events and infers user intent using short-term memory shared with
+   Home Scenarios                                          the Agent. It interprets sensor data in context to a real world activity.
+Prior research indicates that smaller LLMs are more prone to hallu-     This inference will be passed to the Agent for further action.
+cination and formatting errors. To quantify this in a smart home       Agent The Agent manages appliances based on inferred user
+context, we replicated Sasha’s framework using CoT prompts and      needs. It updates memory or takes action depending on the message.
+tested both GPT-4 and Llama3-8B on a set of IFTTT routines in a         If the message requires action, it checks feasibility and either runs
+richly equipped virtual environment (Figure. 1).                      a scenario or controls devices directly. Persistent actions are stored
+                                                                     as rules. After execution, it summarizes the interaction for future
+        Table 1: Preliminary Experimental Result                 reference.
+                                                                 Controller The Controller converts the Agent’s task plans into
+           Model    Device FP  Room FP  FN              JSON commands for the smart home system. It uses rule-based
+          Llama3-8B      7          1       6                     logic and LLMs, parsing structured plans and assigning actions to
+           GPT-4        0          0       4                      specific rooms.
+
+  As shown in Table 1, Llama3-8B exhibits significantly higher    4  Virtual Environment Experiment
+error rates, including hallucinated devices and excessive strictness.      In the virtual environment experiment, we used a highly diverse
+Inconsistent JSON formatting is also observed in Llama3-8B. Given      smart home environment containing lights, security, environment
+these findings, we have identified several core challenges in using      controlling and entertainment devices, a vacuum robot, and extra
+smaller LLMs in smart space scenarios to answer RQ1:                  devices, as shown in Figure 1. Each room is equipped with at least
+    • More severe hallucinations.                               one light and motion sensor. Climate sensors are also equipped
+    • Difficulty in following instructions.                              in living areas. We used IFTTT routines for virtual environment
+    • Inability to generate correctly formatted JSON without spe-      evaluation by recording the assistant decision of each instruction
+       cialized fine-tuning.                                              in the IFTTT routines for automatic and manual evaluation.
+These limitations highlight the need for techniques that can en-
+hance the robustness of small LLMs in context-rich, real-time envi-     4.1  Automatic Evaluation
+ronments. The goal of our work is to design prompting strategies                                                                                     4.1.1  Method. We used Sasha’s relevance evaluation method, which
+and system-level safeguards that enable such models to perform                                                                     focuses solely on assessing the executability of the task plans gen-
+reliably and safely, which form the core of our proposed Harmony                                                                      erated by the smart home assistant without considering subjective
+framework.                                                                  impressions of task plans. We used IFTTT routines for evaluating
+                                                                        False Positive, False Negative, and Accuracy.
+3.2  Harmony Architecture
+To improve the reliability of small models like Llama3-8B in the        4.1.2   Result. The result is shown in Table 2. Harmony and Sasha
+smart home setting, we designed prompting strategies tailored to      (GPT-4) perform equally well in false positive and accuracy, while
+
+Harmony: A Human-Aware, Responsive, Modular Assistant with a Locally Deployed Large Language Model    UbiComp Companion ’25, October 12–16, 2025, Espoo, Finland.
+
+
+
+
+
+                                               Figure 1: Home Template
+
+
+
+                                 Incident                                                Harmony
+
+                                              Message Handler   Shared               Agent                                   Controller
+          "Help me            User                                          Short
+                                                                  Memory      Short-        sleep better"          Utterance     🤖                                                                                            term        Memory   Clarifying     🤖
+                                                                            Rules                  Memory                                                                                                                                               JSON                                                                                                                               Command
+
+                                                                                                                                                                                                                                                                                                           off                Light:                                                                                                                                                                                                                       0                     🤖 Operation   Filtering      Natural          Lights                            Sensor                                                If source==user                                                                                         Long-
+                         message                                              If source ==           Rich       term         Planning  Exectuing   Language     AC to cool           AC, cool
+                                Triggers                                              ......              Information  Memory                       Command               ......                                          ......
+                                                                                         of Incident
+
+
+
+                                                      Home Automation Platform
+
+
+                                                                    Triggers   Sensors  Rooms    Devices
+
+
+
+                                           Figure 2: Illustration of Harmony
+
+
+          Table 2: Automatic Evaluation Result                          CI)4.5
+                                                                                 95%4.0
+                      False Positive   False Negative  Accuracy     ±3.5
+    Harmony            0.08            0            0.92
+                                                                                                                                                3.0   Sasha (GPT-4)          0.10            0            0.90                            (Mean
+ Sasha (Llama3-8b)        0.19             0.18           0.63                            Score2.52.0
+                                                                               Harmony     Sasha (GPT-4) Sasha (Llama3-8b)
+Sasha (Llama3-8b) has a higher false positive and false negative                       Friedman test:  ²(2) = 27.44, p < .001
+rate, resulting in a lower accuracy.
+                                                                   Figure 3: Result of questionnaire-based survey
+
+4.2  Manual Evaluation
+4.2.1  Method. We employed a questionnaire-based survey method.                                                                          Likert scale, evaluating how well the action fulfilled the instruction.
+Each questionnaire consisted of multiple items, and each item was                                              We collected questionnaire data from 18 participants and conducted
+composed of two parts: the first part presented a user instruction                                                               a repeated measure ANOVA to compare the performance across
+representative of an IFTTT routine (e.g., “Turn on the light for me”),                                                                    the three assistants.
+and the second part showed the corresponding assistant’s action.
+As the study involved three different assistants, three separate        4.2.2   Result. The evaluation results of Harmony and the two base-
+questionnaires were randomly presented to participants without       line assistants are presented in Figure 3. Statistical analysis revealed
+offering the assistant’s name.                                      a significant effect of assistant on user satisfaction (𝜒2(2)=27.44, p
+   In the questionnaire, participants were asked to take the user’s     < .001). Among the three, Harmony received the highest average
+perspective. They then rated the assistant’s action on a 5-point      score (3.91±0.37), significantly outperforming both Sasha (GPT-4)
+
+UbiComp Companion ’25, October 12–16, 2025, Espoo, Finland.                                                                                             Yin et al.
+
+
+Table 3: Demographic characteristics of user study experi-
+                                                                  P1: Returning homement participants
+                                                                         Lights are off, curtains are closed
+                                                                            20:30 Harmony detected backing home
+      ID   Age   Education  Smart Home Familiarity
+                                                                                              -> Turned on lights in the livingroom
+      P1   18-25   Graduate           Very                       P1: Great. But it seems better to open the curtain.
+      P2   26-35   Bachelor        Moderately
+      P3   26-35    Doctor         Moderately                                                                  P2: Morning wash-up
+      P4   18-25   Bachelor         Not at all
+                                                              User woke up at morning. Light in the bathroom is off      P5   18-25   Graduate            Slightly
+                                                                            06:37 Harmony detected movement in bathroom
+                                                                                              -> Turned on lights in the bathroom
+                                                       P2 Comment: Looks great. Very smart.
+
+(3.21±0.55, p < .001) and Sasha (Llama3-8b) (2.80±0.58, p < .001).
+These findings suggest that Harmony can deliver a user experience        P3: Returning Home
+that not only rivals but even exceeds that of GPT-4-based assistants,         Lights are off, curtains are closed
+thanks to effective prompting and task adaptation.                         19:30 Harmony detected backing home
+                                                                                              -> Turned on lights in the living room
+                                                                  P3: It should turn on the light in the entrance5  User Study
+5.1  User Study Procedure                                  P5: Relax at evening
+We constructed the experimental environment with reference to         User need to watch TV. Harmony turned on the TV and closed the
+Figure 1. A total of N = 5 participants were recruited via word-         curtain to 50%.
+                                                                    Main light in the living room is 50%. The hue of the lights is different.of-mouth and social media to assess the interaction capabilities
+of Harmony across several daily life scenarios. Each experimen-        P5: It's a little dark in the living room.
+                                                                                               -> I increased the brightness.
+tal session lasted approximately 90–120 minutes. Each participant
+                                                                   P5: Why the curtain is half open?completed the experiment following these steps:
+                                                                                               -> I closed the curtain to 0%.
+    (1) Introduction and Demonstration: A briefing was pro-        P5: I want the hue uniformed.
+      vided on the procedures and usage instructions.                               -> I’ve set 2700K to all lights.
+    (2) Execution of Three Preset Scenarios: Returning Home,
+     Morning Routine, and Hosting a Party.
+    (3) Selection and Execution of a Customized Scenario.                     Figure 4: Examples of user study
+    (4) Interview Session: Participants shared their experiences
+      and reflections on the interaction process.               6  Limitation and Future Work
+Participants were asked to design a scenario based on their own     While Harmony achieves promising results, several limitations
+daily routines and interact with Harmony until they felt the assis-      remain. The inference capabilities of the local LLM (Llama3-8b) are
+tant had adequately satisfied their goal. Throughout all scenarios,        still unstable in complex scenarios, and the system lacks a robust
+participants were allowed to interact with Harmony using any kind     mechanism for learning and adapting to user preferences over
+of command and were encouraged to provide comment in real-time.      time. Future work will explore continuous learning approaches to
+                                                                       personalizing behavior and improve contextual understanding. We
+5.2  Results                                                       also plan to expand the scope of experiments with more diverse
+                                                                      users and environments to validate scalability and generalizability.We present common themes from user study in Figure 4. Headers in-
+dicate the participant, followed by the scenario that the interaction
+                                               7  Conclusionoccurred in.
+  We observed three points to answer RQ2:                         This paper presented Harmony, a smart home assistant powered
+                                                         by a locally deployed lightweight LLM. By combining structured
+    (1) Proactive Assistance Enhances User Satisfaction: When
+                                                            prompting and a modular agent architecture, Harmony achieves
+       the assistant offered help proactively through commonsense
+                                                                      privacy-preserving, proactive assistance without relying on cloud
+      reasoning on sensor status change, user experience signifi-
+                                                                 computation. Both virtual and user evaluations suggest that Har-
+       cantly improved. particularly among participants who were
+                                                   mony can deliver a satisfying and responsive experience, compara-
+        initially skeptical about voice-based interaction.
+                                                                         ble to GPT-4-based systems. Our results highlight the potential of
+    (2) Understanding User Preferences is Crucial: Failure to
+                                                                             local LLMs in everyday environments, opening new directions for
+      accurately infer user preferences led to noticeable dissatis-
+                                                                    secure and personalized ubiquitous computing.
+       faction, especially when users issued ambiguous commands.
+    (3) Interaction Logs as Preference Knowledge: Interaction    Acknowledgments
+       histories accumulated over multiple sessions helped the sys-
+                                                                  This work was partially supported by JSPS KAKENHI Grant Num-     tem better adapt to individual user preferences.
+                                                                   ber JP24H00727.
+
+Harmony: A Human-Aware, Responsive, Modular Assistant with a Locally Deployed Large Language Model    UbiComp Companion ’25, October 12–16, 2025, Espoo, Finland.
+
+References                                                                              [7] OpenAI, Josh Achiam, Steven  Adler, Sandhini Agarwal, Lama Ahmad,
+ [1]  Yijie Chen, Yijin Liu, Fandong Meng, Yufeng Chen, Jinan Xu, and Jie Zhou. 2023.              Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt,
+     Improving Translation Faithfulness of Large Language Models via Augmenting          Sam Altman, Shyamal Anadkat,  et  al. 2024.   GPT-4 Technical Report.
+      Instructions. arXiv:2308.12674 [cs.CL] https://arxiv.org/abs/2308.12674                     arXiv:2303.08774 [cs.CL] https://arxiv.org/abs/2303.08774
+ [2] Ulrik Ekman, Jay David Bolter, Lily Díaz, Morten Søndergaard, and Maria Engberg.          [8] Weisong Shi, Jie Cao, Quan Zhang, Youhuizi Li, and Lanyu Xu. 2016. Edge
+     2016. Ubiquitous Computing, Complexity and Culture. 408 pages. doi:10.4324/           Computing: Vision and Challenges. IEEE Internet of Things Journal 3, 5 (2016),
+     9781315781129                                                                        637–646. doi:10.1109/JIOT.2016.2579198
+ [3] Giwon Hong, Aryo Pradipta Gema, Rohit Saxena, Xiaotang Du, Ping Nie, Yu          [9] Lei Wang, Chengbang Ma, Xueyang Feng, Zeyu Zhang, Hao ran Yang, Jingsen
+     Zhao, Laura Perez-Beltrachini, Max Ryabinin, Xuanli He, Clémentine Fourrier,           Zhang, Zhi-Yang Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao,
+     and Pasquale Minervini. 2024. The Hallucinations Leaderboard – An Open Effort           Zhewei Wei, and Ji rong Wen. 2024. A survey on large language model based
+     to Measure Hallucinations in Large Language Models. arXiv:2404.05904 [cs.CL]           autonomous agents. Frontiers of Computer Science 18, 6 (2024), 186345. doi:10.
+     https://arxiv.org/abs/2404.05904                                                       1007/s11704-024-40231-1
+ [4] Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian        [10] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei
+    Wang, Qianglong Chen, Weihua Peng, Xiaocheng Feng, Bing Qin, and Ting              Xia, Ed Chi, Quoc Le, and Denny Zhou. 2023. Chain-of-Thought Prompting
+      Liu. 2023. A Survey on Hallucination in Large Language Models: Principles,               Elicits Reasoning in Large Language Models. arXiv:2201.11903 [cs.CL] https:
+    Taxonomy, Challenges, and Open Questions. arXiv:2311.05232 [cs.CL] https:             //arxiv.org/abs/2201.11903
+     //arxiv.org/abs/2311.05232                                                             [11] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+ [5] Evan King, Haoxiang Yu, Sangsu Lee, and Christine Julien. 2024. Sasha: Creative           and Yuan Cao. 2023. ReAct: Synergizing Reasoning and Acting in Language
+     Goal-Oriented Reasoning in Smart Homes with Large Language Models. Pro-            Models. arXiv:2210.03629 [cs.CL] https://arxiv.org/abs/2210.03629
+     ceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies        [12] Haoxiang Yu, Jie Hua, and Christine Julien. 2021. Analysis of IFTTT Recipes to
+      8, 1 (March 2024), 1–38. doi:10.1145/3643505                                          Study How Humans Use Internet-of-Things (IoT) Devices. In Proceedings of the
+ [6] Mengqi Miao, Fandong Meng, Yijin Liu, Xiao-Hua Zhou, and Jie Zhou. 2021. Pre-             19th ACM Conference on Embedded Networked Sensor Systems (SenSys ’21). ACM.
+     vent the Language Model from being Overconfident in Neural Machine Transla-             doi:10.1145/3485730.3494115
+      tion. In Proceedings of the 59th Annual Meeting of the Association for Computational        [13] Wayne Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou,
+      Linguistics and the 11th International Joint Conference on Natural Language Pro-            Yingqian Min, Beichen Zhang, Junjie Zhang, Zican Dong, Yifan Du, Chen Yang,
+      cessing (Volume 1: Long Papers), Chengqing Zong, Fei Xia, Wenjie Li, and Roberto           Yushuo Chen, Zhipeng Chen, Jinhao Jiang, Ruiyang Ren, Yifan Li, Xinyu Tang,
+     Navigli (Eds.). Association for Computational Linguistics, Online, 3456–3468.           Zikang Liu, Peiyu Liu, Jian-Yun Nie, and Ji-Rong Wen. 2023. A Survey of Large
+     doi:10.18653/v1/2021.acl-long.268                                                 Language Models. arXiv:2303.18223 [cs.CL] https://arxiv.org/abs/2303.18223

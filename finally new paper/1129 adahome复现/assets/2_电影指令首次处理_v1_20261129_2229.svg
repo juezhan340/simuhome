@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1030" viewBox="0 0 1200 1030">
+<title>电影指令首次处理：从输入到已确认偏好</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:18px}.code{font-family:Consolas,monospace;font-size:20px}.arrow{stroke:#8195ab;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker></defs>
+<rect width="1200" height="1030" fill="#f5f7fb"/>
+<text x="35" y="45" class="title">第一次：“我想准备看电影了，帮我弄一下。”</text>
+<text x="35" y="80" class="small">真实命令行验收；题面与A001相同。下方原始提议、用户纠正和实际执行分别记录。</text>
+<rect x="35" y="106" width="1130" height="100" rx="14" fill="#eaf1fb" stroke="#bacde4"/>
+<text x="57" y="143" class="head">① 读取输入：命令行参数＋当前家庭</text>
+<text x="57" y="181" class="body">电视off、客厅灯off，其他10设备off；没有已确认偏好。不向模型发送题目预期。</text>
+<path d="M300 206V234" class="arrow"/>
+<rect x="35" y="245" width="510" height="132" rx="14" fill="#edf6f1" stroke="#b0cfbe"/>
+<text x="57" y="282" class="head">② Qwen提取意图 → 宿主检索</text>
+<text x="57" y="321" class="code">{"core_intent":"movie night"}</text>
+<text x="57" y="354" class="body">SQLite没有历史反馈，继续分类。</text>
+<path d="M545 310H644" class="arrow"/><text x="557" y="292" class="small">未命中</text>
+<rect x="655" y="245" width="510" height="132" rx="14" fill="#eaf1fb" stroke="#bacde4"/>
+<text x="677" y="282" class="head">③ Qwen分类：选择规划方式</text>
+<text x="677" y="321" class="code">{"category":"AMBIGUOUS"}</text>
+<text x="677" y="354" class="body">真实预测模糊类，走短草稿规划。</text>
+<path d="M910 377V400H380V419" class="arrow"/>
+<rect x="35" y="430" width="700" height="149" rx="14" fill="#f0effc" stroke="#c8c1e7"/>
+<text x="57" y="467" class="head">④ Qwen一次生成草稿＋动作</text>
+<text x="57" y="509" class="code">Draft: Turn on living_room_light</text>
+<text x="57" y="545" class="code">Action: {"living_room_light":{"status":"on"}}</text>
+<path d="M735 503H775" class="arrow"/>
+<rect x="786" y="430" width="379" height="149" rx="14" fill="#ffffff" stroke="#ccd7e5"/>
+<text x="806" y="467" class="head">⑤ 程序校验通过</text>
+<text x="806" y="505" class="body">格式、设备、status合法。</text>
+<text x="806" y="538" class="body">没有验证“只开灯就够”。</text>
+<text x="806" y="565" class="small">本例首轮通过，没有重试。</text>
+<path d="M976 579V605H290V624" class="arrow"/>
+<rect x="35" y="635" width="510" height="160" rx="14" fill="#fff3e8" stroke="#dfc3a7"/>
+<text x="57" y="672" class="head">⑥ preview先暂存，用户明确纠正</text>
+<text x="57" y="712" class="body">原始“灯on”没有执行。</text>
+<text x="57" y="748" class="body">用户改为：电视on、客厅灯off。</text>
+<text x="57" y="778" class="small">再次校验纠正动作，通过后才允许执行。</text>
+<path d="M545 716H644" class="arrow"/>
+<rect x="655" y="635" width="510" height="160" rx="14" fill="#eaf5fa" stroke="#b2cedc"/>
+<text x="677" y="672" class="head">⑦ 实际执行纠正后的动作</text>
+<text x="677" y="712" class="body">电视：off → on；客厅灯：off → off。</text>
+<text x="677" y="748" class="body">其他设备保持off，保存前后状态。</text>
+<text x="677" y="778" class="small">本地模拟家庭，不连接真实HA或SimuHome。</text>
+<path d="M910 795V826" class="arrow"/>
+<rect x="35" y="837" width="1130" height="99" rx="14" fill="#edf6f1" stroke="#b0cfbe"/>
+<text x="57" y="874" class="head">⑧ 执行成功后写入1条已确认偏好</text>
+<text x="57" y="912" class="body">核心意图movie night＋电视on／客厅灯off＋确认时间；未保存原始“灯on”作为用户偏好。</text>
+<text x="35" y="979" class="small">原始提议是否正确、用户纠正后是否执行正确，是两个指标；不能把纠正后的成功算给模型原始回答。</text>
+<text x="35" y="1010" class="small">步骤①—⑧与合并文档第1章一一对应；下一次相同请求接步骤⑨。</text>
+</svg>

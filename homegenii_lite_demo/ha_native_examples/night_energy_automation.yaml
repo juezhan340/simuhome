@@ -1,0 +1,8 @@
+# 中文：解释产物1如何调用产物2；仅为项目留档，尚未保存到当前HA。
+alias: 客厅夜间控制具体示例
+triggers:
+  - trigger: time              # 时间触发器，每天到指定时间启动一轮
+    at: "23:00:00"
+actions:
+  - action: python_script.night_energy  # 调用同名night_energy.py，不再传抽象名单
+mode: single                  # 上一轮没执行完时，不再并发启动同一条规则

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">丰富家居交互缺少可验证训练轨迹，怎样形成数据与模型改进闭环？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">可执行家庭与任务目标</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">HomeEnv＋HomeMaker</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">Blueprint编译用户意图</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">用状态条件表达任务成功</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">搜索并验证多轮轨迹</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">MCTS-Flow展开交互分支</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">环境反馈筛选可行轨迹</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">减少纯文本合成的虚假成功</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">SFT与逐步执行反馈RL</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">轨迹监督建立领域能力</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">Step-wise RLVE继续优化</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">在动态交互中迭代改进</text>
+</g></svg>

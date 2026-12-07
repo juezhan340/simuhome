@@ -1,0 +1,648 @@
+{
+  "full_mean": 398.3359375,
+  "compressed_mean": 175.0859375,
+  "input_reduction": 0.56045658697315,
+  "all_spec_tokens_single_token": true,
+  "rows": [
+    {
+      "id": "test_humidifier_mid_02_1",
+      "full": 399,
+      "compressed": 183
+    },
+    {
+      "id": "test_fan_min_00_0",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_max_02_1",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_light_max_00_1",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_fan_off_01_1",
+      "full": 406,
+      "compressed": 170
+    },
+    {
+      "id": "test_light_off_02_1",
+      "full": 378,
+      "compressed": 171
+    },
+    {
+      "id": "test_humidifier_min_02_1",
+      "full": 395,
+      "compressed": 179
+    },
+    {
+      "id": "test_fan_max_02_1",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_mid_03_1",
+      "full": 385,
+      "compressed": 178
+    },
+    {
+      "id": "test_humidifier_off_02_1",
+      "full": 393,
+      "compressed": 177
+    },
+    {
+      "id": "test_humidifier_off_01_1",
+      "full": 393,
+      "compressed": 177
+    },
+    {
+      "id": "test_fan_max_03_1",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_mid_00_1",
+      "full": 386,
+      "compressed": 179
+    },
+    {
+      "id": "test_light_max_02_0",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_light_off_02_0",
+      "full": 378,
+      "compressed": 171
+    },
+    {
+      "id": "test_humidifier_mid_00_1",
+      "full": 399,
+      "compressed": 183
+    },
+    {
+      "id": "test_light_off_00_1",
+      "full": 379,
+      "compressed": 172
+    },
+    {
+      "id": "test_climate_mid_03_0",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_climate_min_02_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_max_03_1",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_climate_min_01_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_min_03_1",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_light_off_01_0",
+      "full": 379,
+      "compressed": 172
+    },
+    {
+      "id": "test_climate_mid_01_1",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_climate_off_00_0",
+      "full": 404,
+      "compressed": 170
+    },
+    {
+      "id": "test_climate_off_01_0",
+      "full": 405,
+      "compressed": 171
+    },
+    {
+      "id": "test_climate_off_02_1",
+      "full": 404,
+      "compressed": 170
+    },
+    {
+      "id": "test_climate_max_00_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_fan_min_01_0",
+      "full": 408,
+      "compressed": 172
+    },
+    {
+      "id": "test_fan_off_03_0",
+      "full": 404,
+      "compressed": 168
+    },
+    {
+      "id": "test_fan_min_02_1",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_off_03_1",
+      "full": 393,
+      "compressed": 177
+    },
+    {
+      "id": "test_climate_off_02_0",
+      "full": 404,
+      "compressed": 170
+    },
+    {
+      "id": "test_light_off_01_1",
+      "full": 379,
+      "compressed": 172
+    },
+    {
+      "id": "test_humidifier_mid_03_1",
+      "full": 398,
+      "compressed": 182
+    },
+    {
+      "id": "test_light_max_03_1",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_fan_off_03_1",
+      "full": 404,
+      "compressed": 168
+    },
+    {
+      "id": "test_climate_mid_00_1",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_light_mid_00_0",
+      "full": 386,
+      "compressed": 179
+    },
+    {
+      "id": "test_fan_mid_02_1",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_off_00_0",
+      "full": 392,
+      "compressed": 176
+    },
+    {
+      "id": "test_light_mid_01_1",
+      "full": 384,
+      "compressed": 177
+    },
+    {
+      "id": "test_humidifier_off_03_0",
+      "full": 393,
+      "compressed": 177
+    },
+    {
+      "id": "test_climate_min_00_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_max_02_0",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_climate_max_01_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_mid_02_0",
+      "full": 399,
+      "compressed": 183
+    },
+    {
+      "id": "test_light_max_02_1",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_light_min_02_1",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_climate_off_01_1",
+      "full": 405,
+      "compressed": 171
+    },
+    {
+      "id": "test_light_max_01_1",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_fan_off_01_0",
+      "full": 406,
+      "compressed": 170
+    },
+    {
+      "id": "test_climate_max_01_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_min_00_1",
+      "full": 383,
+      "compressed": 176
+    },
+    {
+      "id": "test_climate_max_02_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_fan_mid_00_0",
+      "full": 413,
+      "compressed": 177
+    },
+    {
+      "id": "test_fan_off_00_1",
+      "full": 406,
+      "compressed": 170
+    },
+    {
+      "id": "test_climate_off_03_0",
+      "full": 405,
+      "compressed": 171
+    },
+    {
+      "id": "test_light_mid_01_0",
+      "full": 384,
+      "compressed": 177
+    },
+    {
+      "id": "test_climate_max_03_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_max_01_0",
+      "full": 395,
+      "compressed": 179
+    },
+    {
+      "id": "test_light_mid_02_0",
+      "full": 384,
+      "compressed": 177
+    },
+    {
+      "id": "test_light_min_01_0",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_humidifier_off_01_0",
+      "full": 393,
+      "compressed": 177
+    },
+    {
+      "id": "test_light_off_00_0",
+      "full": 380,
+      "compressed": 173
+    },
+    {
+      "id": "test_fan_min_03_1",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_max_00_0",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_light_off_03_1",
+      "full": 380,
+      "compressed": 173
+    },
+    {
+      "id": "test_fan_mid_00_1",
+      "full": 413,
+      "compressed": 177
+    },
+    {
+      "id": "test_fan_min_00_1",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_min_02_0",
+      "full": 395,
+      "compressed": 179
+    },
+    {
+      "id": "test_light_min_00_0",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_mid_01_1",
+      "full": 398,
+      "compressed": 182
+    },
+    {
+      "id": "test_humidifier_off_02_0",
+      "full": 393,
+      "compressed": 177
+    },
+    {
+      "id": "test_fan_min_02_0",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_fan_max_01_1",
+      "full": 408,
+      "compressed": 172
+    },
+    {
+      "id": "test_climate_max_03_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_off_03_0",
+      "full": 380,
+      "compressed": 173
+    },
+    {
+      "id": "test_climate_off_00_1",
+      "full": 404,
+      "compressed": 170
+    },
+    {
+      "id": "test_climate_min_01_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_climate_max_00_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_fan_off_00_0",
+      "full": 406,
+      "compressed": 170
+    },
+    {
+      "id": "test_humidifier_max_00_0",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_fan_max_01_0",
+      "full": 408,
+      "compressed": 172
+    },
+    {
+      "id": "test_humidifier_off_00_1",
+      "full": 392,
+      "compressed": 176
+    },
+    {
+      "id": "test_climate_min_02_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_max_01_1",
+      "full": 395,
+      "compressed": 179
+    },
+    {
+      "id": "test_fan_max_00_0",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_min_01_1",
+      "full": 395,
+      "compressed": 179
+    },
+    {
+      "id": "test_humidifier_mid_03_0",
+      "full": 398,
+      "compressed": 182
+    },
+    {
+      "id": "test_climate_mid_01_0",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_humidifier_mid_01_0",
+      "full": 398,
+      "compressed": 182
+    },
+    {
+      "id": "test_fan_mid_02_0",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_mid_00_0",
+      "full": 399,
+      "compressed": 183
+    },
+    {
+      "id": "test_climate_mid_02_1",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_fan_max_02_0",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_light_mid_02_1",
+      "full": 385,
+      "compressed": 178
+    },
+    {
+      "id": "test_light_min_03_0",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_climate_max_02_0",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_climate_min_03_1",
+      "full": 406,
+      "compressed": 172
+    },
+    {
+      "id": "test_light_min_02_0",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_climate_min_03_0",
+      "full": 406,
+      "compressed": 172
+    },
+    {
+      "id": "test_fan_mid_03_0",
+      "full": 412,
+      "compressed": 176
+    },
+    {
+      "id": "test_light_max_03_0",
+      "full": 382,
+      "compressed": 175
+    },
+    {
+      "id": "test_climate_mid_03_1",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_fan_off_02_1",
+      "full": 405,
+      "compressed": 169
+    },
+    {
+      "id": "test_fan_mid_01_0",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_light_max_01_0",
+      "full": 381,
+      "compressed": 174
+    },
+    {
+      "id": "test_climate_mid_02_0",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_climate_mid_00_0",
+      "full": 410,
+      "compressed": 176
+    },
+    {
+      "id": "test_fan_mid_03_1",
+      "full": 412,
+      "compressed": 176
+    },
+    {
+      "id": "test_fan_min_03_0",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_min_00_0",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_fan_off_02_0",
+      "full": 405,
+      "compressed": 169
+    },
+    {
+      "id": "test_humidifier_min_03_1",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_humidifier_min_00_1",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_fan_mid_01_1",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_humidifier_min_01_0",
+      "full": 395,
+      "compressed": 179
+    },
+    {
+      "id": "test_fan_min_01_1",
+      "full": 408,
+      "compressed": 172
+    },
+    {
+      "id": "test_light_mid_03_0",
+      "full": 385,
+      "compressed": 178
+    },
+    {
+      "id": "test_fan_max_03_0",
+      "full": 409,
+      "compressed": 173
+    },
+    {
+      "id": "test_humidifier_max_00_1",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_humidifier_min_03_0",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_humidifier_max_03_0",
+      "full": 396,
+      "compressed": 180
+    },
+    {
+      "id": "test_fan_max_00_1",
+      "full": 411,
+      "compressed": 175
+    },
+    {
+      "id": "test_climate_min_00_1",
+      "full": 407,
+      "compressed": 173
+    },
+    {
+      "id": "test_climate_off_03_1",
+      "full": 405,
+      "compressed": 171
+    },
+    {
+      "id": "test_light_min_01_1",
+      "full": 381,
+      "compressed": 174
+    }
+  ]
+}

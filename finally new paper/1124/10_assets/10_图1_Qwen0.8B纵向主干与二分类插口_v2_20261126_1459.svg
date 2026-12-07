@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1660" viewBox="0 0 1100 1660">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#546b84"/></marker></defs>
+<rect width="1100" height="1660" fill="#fff"/>
+<text x="550" y="29" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#20324b">蓝色：Qwen原有部件　　橙色：新增并训练的小头　　虚线：残差旁路／备选读出</text>
+<rect x="330" y="50" width="440" height="78" rx="12" fill="#f4f6fa" stroke="#b8c6d8" stroke-width="1.7"/>
+<text x="550.0" y="81" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">文字指令＋必要上下文</text>
+<text x="550.0" y="111" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#20324b">例：按现有睡眠规则修改周末例外</text>
+<rect x="330" y="165" width="440" height="78" rx="12" fill="#f4f6fa" stroke="#b8c6d8" stroke-width="1.7"/>
+<text x="550.0" y="196" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">Tokenizer</text>
+<text x="550.0" y="226" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#20324b">文字 → token ID序列</text>
+<path d="M550 128 V165" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="330" y="280" width="440" height="78" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="311" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">Token Embedding</text>
+<text x="550.0" y="341" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#20324b">T个token → [T, 1024]向量</text>
+<path d="M550 243 V280" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="200" y="399" width="700" height="669" rx="16" fill="#f5f8fd" stroke="#9eb5d2" stroke-width="2"/>
+<text x="550" y="432" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">因果混合主干：以下块重复24层，各层有独立参数</text>
+<text x="550" y="461" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#20324b">(3层GatedDeltaNet＋1层全注意力) × 6组</text>
+<path d="M550 358 V399" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="330" y="482" width="440" height="65" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="513" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">RMSNorm</text>
+<path d="M550 547 V579" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="295" y="579" width="510" height="128" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="610" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">Token Mixer：每层按配置使用一种</text>
+<text x="550.0" y="640" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">18层：GatedDeltaNet（线性注意力）</text>
+<text x="550.0" y="667" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">6层：Q/K/V因果全注意力</text>
+<text x="550.0" y="694" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">全注意力关注当前与历史token</text>
+<path d="M550 707 V737" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="365" y="737" width="370" height="57" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="768" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">Add：与输入残差相加</text>
+<path d="M550 794 V824" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<path d="M550 476 H242 V765 H365" fill="none" stroke="#546b84" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="330" y="824" width="440" height="57" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="855" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">RMSNorm</text>
+<path d="M550 881 V911" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="330" y="911" width="440" height="78" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="942" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">SwiGLU前馈网络／MLP</text>
+<text x="550.0" y="972" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">1024 → 3584 → 1024</text>
+<path d="M550 989 V1018" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="365" y="1018" width="370" height="40" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="1049" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">Add：残差相加</text>
+<path d="M735 796 H855 V1038 H735" fill="none" stroke="#546b84" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="330" y="1115" width="440" height="78" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="1146" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">最终RMSNorm</text>
+<text x="550.0" y="1176" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#20324b">输出隐藏表示 H：[T,1024]</text>
+<path d="M550 1068 V1115" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="330" y="1230" width="440" height="78" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="550.0" y="1261" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">取最后一个有效输入token的向量 h</text>
+<text x="550.0" y="1291" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#20324b">h维度为1024；跳过padding位置</text>
+<path d="M550 1193 V1230" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="920" y="897" width="160" height="124" rx="12" fill="#f4f6fa" stroke="#9caabe" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="1000.0" y="928" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">可选 h_k</text>
+<text x="1000.0" y="958" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#20324b">第k层输出</text>
+<text x="1000.0" y="985" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#20324b">另训读出头</text>
+<text x="1000.0" y="1012" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#20324b">效果待验证</text>
+<path d="M550 1063 H913 V961 H920" fill="none" stroke="#546b84" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<path d="M550 1308 V1340 H295 V1368" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<path d="M550 1340 H840 V1368" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="70" y="1368" width="450" height="130" rx="12" fill="#eaf3ff" stroke="#88aee0" stroke-width="1.7"/>
+<text x="295.0" y="1399" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">路线B：使用原有LM head</text>
+<text x="295.0" y="1429" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">1024 → 248320词表分数</text>
+<text x="295.0" y="1456" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">按提示生成0／1或FAST／DEEP</text>
+<text x="295.0" y="1483" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">不新增分类网络；标签可含多个token</text>
+<rect x="630" y="1368" width="420" height="130" rx="12" fill="#fff1dc" stroke="#d7af6a" stroke-width="1.7"/>
+<text x="840.0" y="1399" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">路线A：新加二分类头</text>
+<text x="840.0" y="1429" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">Linear(1024, 2)＋Softmax</text>
+<text x="840.0" y="1456" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">带偏置共2050个可训练参数</text>
+<text x="840.0" y="1483" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#20324b">冻结原主干，先只训练此头</text>
+<path d="M295 1498 V1533" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<path d="M840 1498 V1533" fill="none" stroke="#546b84" stroke-width="2.1" marker-end="url(#a)"/>
+<rect x="70" y="1533" width="450" height="68" rx="12" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.7"/>
+<text x="295.0" y="1564" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">标签文本 → 程序解析</text>
+<rect x="630" y="1533" width="420" height="68" rx="12" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.7"/>
+<text x="840.0" y="1564" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="700" fill="#20324b">两类分数 → FAST／DEEP</text>
+<text x="550" y="1640" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#20324b">只画文字路线；原有视觉Encoder、MTP和部分门控细节未展开。新增头的参数少，不代表主干prefill免费。</text>
+</svg>

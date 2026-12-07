@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1170" viewBox="0 0 1280 1170">
+<title>M01：Controller原始输出多了动作，宿主按计划修正后执行</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1170" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">M01：Controller原始输出多了动作，宿主按计划修正后执行</text>
+<text x="35" y="91" class="note">本图对应③④，明确区分模型原始命令、规则绑定结果和模拟家庭实际状态。</text>
+<rect x="35" y="120" width="1210" height="155" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">②传来的唯一设备计划：客厅灯brightness=37</text>
+<text x="57" y="216" class="body">room=living、kind=light、field=brightness、value=37。</text>
+<text x="57" y="258" class="body">Agent没有要求操作其他房间、空调或窗帘。</text>
+<path d="M640 275V320" class="flow"/>
+<rect x="35" y="335" width="1210" height="200" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="382" class="head">③ Controller真实调用Qwen，却输出了5条命令</text>
+<text x="57" y="431" class="body">正确的一条：living.light.brightness=37。</text>
+<text x="57" y="473" class="body">另外夹带：卧室灯、浴室灯、卧室空调和客厅窗帘的操作。</text>
+<text x="57" y="515" class="body">这些是原始响应中的额外动作，不能视为忠实转换。</text>
+<path d="M640 535V580" class="flow"/>
+<rect x="35" y="595" width="1210" height="190" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="642" class="head">宿主规则绑定：按②的房间、类别和参数唯一查找实体</text>
+<text x="57" y="691" class="body">只保留living.light的brightness=37；原始命令与绑定结果分别保存。</text>
+<text x="57" y="733" class="body">本例repaired=true；规则不读原句与expected，不替Agent修正错误语义。</text>
+<path d="M640 785V830" class="flow"/>
+<rect x="35" y="845" width="1210" height="190" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="892" class="head">④ 原子提交合法命令，再读取模拟家庭状态</text>
+<text x="57" y="941" class="body">brightness：50 → 37；power仍为false，其余设备字段均不变。</text>
+<text x="57" y="983" class="body">这一轮act才进入设备通道；remember、rule等走各自记忆通道。</text>
+<text x="57" y="1025" class="body">未连接HA、MQTT或SimuHome，结果统一称模拟家庭执行后设备状态。</text>
+<text x="35" y="1115" class="body">这个成功属于Qwen＋宿主规则的系统结果，不能说Controller自己一次就答对。</text>
+</svg>

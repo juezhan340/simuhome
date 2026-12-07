@@ -1,0 +1,10 @@
+{
+  "already_loaded": true,
+  "ha_version": "2026.6.4",
+  "loaded": true,
+  "services": [
+    [
+      "reload"
+    ]
+  ]
+}

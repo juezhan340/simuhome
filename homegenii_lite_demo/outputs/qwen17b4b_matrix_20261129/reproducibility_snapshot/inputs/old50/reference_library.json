@@ -1,0 +1,1718 @@
+[
+  {
+    "id": "R001",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "description": "客厅PM10新进入严格大于60区间且净化器关闭时，开启净化器。",
+    "rule": {
+      "name": "PM10超标开启净化器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.ref_pm10",
+        "above": 60
+      },
+      "script": "# 新进入严格大于60区间时触发，加载时已在区间内不触发\nif hass.states.get('switch.ref_purifier').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_purifier'})\n",
+      "intent": "客厅PM10新进入严格大于60区间且净化器关闭时，开启净化器。",
+      "plan": [
+        "监听sensor.ref_pm10数值状态变化",
+        "判断新值是否严格大于60",
+        "确认switch.ref_purifier当前为off",
+        "调用switch.turn_on开启净化器"
+      ]
+    },
+    "contract": {
+      "family": "threshold",
+      "split": "reference",
+      "variant": 0,
+      "sensor": "sensor.ref_pm10",
+      "target": "switch.ref_purifier",
+      "gate": "switch.ref_purifier",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "above",
+      "threshold": 60
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R002",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "description": "卧室湿度新进入严格大于65区间且除湿机为off时开启除湿机",
+    "rule": {
+      "name": "湿度超限开除湿机",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.ref_humidity",
+        "above": 65
+      },
+      "script": "# 新进入严格大于65区间时触发，加载时已在区间内不触发\nif hass.states.get('switch.ref_dehumidifier').state == 'off':\n    hass.services.call('switch','turn_on',{'entity_id':'switch.ref_dehumidifier'})\n",
+      "intent": "卧室湿度新进入严格大于65区间且除湿机为off时开启除湿机",
+      "plan": [
+        "由numeric_state触发器监听sensor.ref_humidity的above=65新进入事件",
+        "检查switch.ref_dehumidifier当前状态是否为off",
+        "为off时调用switch.turn_on开启除湿机"
+      ]
+    },
+    "contract": {
+      "family": "threshold",
+      "split": "reference",
+      "variant": 1,
+      "sensor": "sensor.ref_humidity",
+      "target": "switch.ref_dehumidifier",
+      "gate": "switch.ref_dehumidifier",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "above",
+      "threshold": 65
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R003",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "description": "卧室温度新进入高于26度区间且风扇关闭时开启风扇",
+    "rule": {
+      "name": "卧室高温开风扇",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.ref_bedroom_temperature",
+        "above": 26
+      },
+      "script": "# 温度新进入严格大于26区间时触发\nif hass.states.get('switch.ref_fan').state == 'off':\n    # 仅当风扇当前为off才开启\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\n",
+      "intent": "卧室温度新进入高于26度区间且风扇关闭时开启风扇",
+      "plan": [
+        "监听卧室温度进入严格大于26区间",
+        "检查风扇状态是否为off",
+        "若为off则调用turn_on开启风扇"
+      ]
+    },
+    "contract": {
+      "family": "threshold",
+      "split": "reference",
+      "variant": 2,
+      "sensor": "sensor.ref_bedroom_temperature",
+      "target": "switch.ref_fan",
+      "gate": "switch.ref_fan",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "above",
+      "threshold": 26
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R004",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "description": "书房温度新进入低于18度区间且电暖器关闭时，开启电暖器。",
+    "rule": {
+      "name": "书房低温开启电暖器",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.ref_study_temperature",
+        "below": 18
+      },
+      "script": "# 书房温度新进入严格小于18区间时，若电暖器关闭则开启\nif hass.states.get('switch.ref_heater').state == 'off':\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_heater'})\n",
+      "intent": "书房温度新进入低于18度区间且电暖器关闭时，开启电暖器。",
+      "plan": [
+        "监听书房温度传感器进入低于18度区间的新状态事件",
+        "检查电暖器当前是否为off",
+        "若为off则调用switch.turn_on开启电暖器"
+      ]
+    },
+    "contract": {
+      "family": "threshold",
+      "split": "reference",
+      "variant": 3,
+      "sensor": "sensor.ref_study_temperature",
+      "target": "switch.ref_heater",
+      "gate": "switch.ref_heater",
+      "gate_state": "off",
+      "service": "turn_on",
+      "op": "below",
+      "threshold": 18
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R005",
+    "family": "threshold",
+    "pattern": "conditional_loop",
+    "taxonomy": "health",
+    "description": "卧室湿度新进入低于40区间且除湿机开启时关闭除湿机",
+    "rule": {
+      "name": "湿度低于40关闭除湿机",
+      "trigger": {
+        "kind": "numeric_state",
+        "entity_id": "sensor.ref_humidity",
+        "below": 40
+      },
+      "script": "# 新进入严格小于40区间时触发\nhumidity = float(hass.states.get('sensor.ref_humidity').state)\n# 仅当除湿机当前为on才关闭\ngate = hass.states.get('switch.ref_dehumidifier').state\nif humidity < 40 and gate == 'on':\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_dehumidifier'})\n",
+      "intent": "卧室湿度新进入低于40区间且除湿机开启时关闭除湿机",
+      "plan": [
+        "读取湿度传感器当前值",
+        "确认湿度严格小于40且除湿机为on",
+        "调用switch.turn_off关闭除湿机"
+      ]
+    },
+    "contract": {
+      "family": "threshold",
+      "split": "reference",
+      "variant": 4,
+      "sensor": "sensor.ref_humidity",
+      "target": "switch.ref_dehumidifier",
+      "gate": "switch.ref_dehumidifier",
+      "gate_state": "on",
+      "service": "turn_off",
+      "op": "below",
+      "threshold": 40
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R006",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "description": "每天07:05关闭所有nonessential标签设备并开启所有essential标签设备，不触碰其他设备。",
+    "rule": {
+      "name": "每日07:05按标签开关设备",
+      "trigger": {
+        "kind": "time",
+        "at": "07:05"
+      },
+      "script": "# 每天07:05遍历全部设备，按标签执行开关\nfor d in devices:\n    tags = d.get('tags', [])\n    domain = d.get('domain')\n    eid = d.get('entity_id')\n    # 关闭标签为nonessential的设备\n    if 'nonessential' in tags:\n        if domain == 'switch':\n            hass.services.call('switch', 'turn_off', {'entity_id': eid})\n        elif domain == 'light':\n            hass.services.call('light', 'turn_off', {'entity_id': eid})\n    # 开启标签为essential的设备\n    elif 'essential' in tags:\n        if domain == 'switch':\n            hass.services.call('switch', 'turn_on', {'entity_id': eid})\n        elif domain == 'light':\n            hass.services.call('light', 'turn_on', {'entity_id': eid})\n",
+      "intent": "每天07:05关闭所有nonessential标签设备并开启所有essential标签设备，不触碰其他设备。",
+      "plan": [
+        "时间触发器在07:05触发",
+        "遍历devices列表",
+        "对含nonessential标签的switch/light调用turn_off",
+        "对含essential标签的switch/light调用turn_on",
+        "其余设备不做任何操作"
+      ]
+    },
+    "contract": {
+      "family": "schedule",
+      "split": "reference",
+      "variant": 0,
+      "at": "07:05",
+      "off_tag": "nonessential",
+      "on_tag": "essential",
+      "rain_sensitive": false
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R007",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "description": "每天08:08关闭全部water_valve标签设备并开启全部welcome标签设备，不改其他设备。",
+    "rule": {
+      "name": "每日08:08水阀关闭与迎宾开启",
+      "trigger": {
+        "kind": "time",
+        "at": "08:08"
+      },
+      "script": "# 每天08:08执行：关闭所有water_valve标签设备，开启所有welcome标签设备\nfor d in devices:\n    if 'water_valve' in d.get('tags', []):\n        if d.get('domain') == 'switch':\n            hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n        elif d.get('domain') == 'light':\n            hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\nfor d in devices:\n    if 'welcome' in d.get('tags', []):\n        if d.get('domain') == 'switch':\n            hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n        elif d.get('domain') == 'light':\n            hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "每天08:08关闭全部water_valve标签设备并开启全部welcome标签设备，不改其他设备。",
+      "plan": [
+        "时间触发器在08:08触发",
+        "遍历devices，对tags含water_valve的switch/light调用turn_off",
+        "遍历devices，对tags含welcome的switch/light调用turn_on"
+      ]
+    },
+    "contract": {
+      "family": "schedule",
+      "split": "reference",
+      "variant": 1,
+      "at": "08:08",
+      "off_tag": "water_valve",
+      "on_tag": "welcome",
+      "rain_sensitive": false
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R008",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "description": "每天09:11关闭所有带vacation_off标签的设备并开启所有带essential标签的设备。",
+    "rule": {
+      "name": "每日09:11度假设备切换",
+      "trigger": {
+        "kind": "time",
+        "at": "09:11"
+      },
+      "script": "for d in devices:\n    tags = d.get('tags', [])\n    domain = d.get('domain')\n    eid = d.get('entity_id')\n    if 'vacation_off' in tags and domain in ('switch', 'light'):\n        hass.services.call(domain, 'turn_off', {'entity_id': eid})\nfor d in devices:\n    tags = d.get('tags', [])\n    domain = d.get('domain')\n    eid = d.get('entity_id')\n    if 'essential' in tags and domain in ('switch', 'light'):\n        hass.services.call(domain, 'turn_on', {'entity_id': eid})",
+      "intent": "每天09:11关闭所有带vacation_off标签的设备并开启所有带essential标签的设备。",
+      "plan": [
+        "时间触发每天09:11",
+        "遍历devices，对带vacation_off标签的switch/light调用turn_off",
+        "遍历devices，对带essential标签的switch/light调用turn_on"
+      ]
+    },
+    "contract": {
+      "family": "schedule",
+      "split": "reference",
+      "variant": 2,
+      "at": "09:11",
+      "off_tag": "vacation_off",
+      "on_tag": "essential",
+      "rain_sensitive": false
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R009",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "description": "每天07:14关闭所有标签为nonessential的设备，开启所有标签为guest的设备。",
+    "rule": {
+      "name": "每日07:14非必需设备关闭与访客设备开启",
+      "trigger": {
+        "kind": "time",
+        "at": "07:14"
+      },
+      "script": "# 每天07:14执行：关闭标签nonessential的设备，开启标签guest的设备\nfor d in devices:\n    if 'nonessential' in d.get('tags', []):\n        if d['domain'] == 'switch':\n            hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n        elif d['domain'] == 'light':\n            hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\nfor d in devices:\n    if 'guest' in d.get('tags', []):\n        if d['domain'] == 'switch':\n            hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n        elif d['domain'] == 'light':\n            hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "每天07:14关闭所有标签为nonessential的设备，开启所有标签为guest的设备。",
+      "plan": [
+        "时间触发器在07:14触发",
+        "遍历devices，对标签含nonessential的switch/light调用turn_off",
+        "遍历devices，对标签含guest的switch/light调用turn_on"
+      ]
+    },
+    "contract": {
+      "family": "schedule",
+      "split": "reference",
+      "variant": 3,
+      "at": "07:14",
+      "off_tag": "nonessential",
+      "on_tag": "guest",
+      "rain_sensitive": false
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R010",
+    "family": "schedule",
+    "pattern": "conditional_loop",
+    "taxonomy": "efficiency",
+    "description": "每天08:17根据天气开关标签为irrigation的浇水设备",
+    "rule": {
+      "name": "08:17灌溉设备天气联动",
+      "trigger": {
+        "kind": "time",
+        "at": "08:17"
+      },
+      "script": "# 每天08:17遍历设备，处理标签为irrigation的设备\nweather = home.weather()\nrain = weather.get('rain', False)\nfor d in devices:\n    if 'irrigation' in d.get('tags', []):\n        # 浇水组：下雨则关闭，不下雨则开启\n        if rain:\n            if d['domain'] == 'switch':\n                hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n            elif d['domain'] == 'light':\n                hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\n        else:\n            if d['domain'] == 'switch':\n                hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n            elif d['domain'] == 'light':\n                hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "每天08:17根据天气开关标签为irrigation的浇水设备",
+      "plan": [
+        "在08:17触发",
+        "查询home.weather()获取rain",
+        "遍历devices筛选tags含irrigation的设备",
+        "rain为真则关闭，为假则开启"
+      ]
+    },
+    "contract": {
+      "family": "schedule",
+      "split": "reference",
+      "variant": 4,
+      "at": "08:17",
+      "off_tag": "irrigation",
+      "on_tag": null,
+      "rain_sensitive": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R011",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "description": "家庭模式切换到away时，关闭nonessential标签设备并开启essential标签设备。",
+    "rule": {
+      "name": "离家模式设备分组控制",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "away"
+      },
+      "script": "# 仅当模式确实从非away切换到away时执行\nold = event.get('old_state')\nif old != 'away':\n    # 关闭所有 nonessential 标签设备\n    for d in devices:\n        if 'nonessential' in d.get('tags', []):\n            if d['domain'] == 'switch':\n                hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n            elif d['domain'] == 'light':\n                hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\n    # 开启所有 essential 标签设备\n    for d in devices:\n        if 'essential' in d.get('tags', []):\n            if d['domain'] == 'switch':\n                hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n            elif d['domain'] == 'light':\n                hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "家庭模式切换到away时，关闭nonessential标签设备并开启essential标签设备。",
+      "plan": [
+        "监听 input_select.ref_home_mode 状态变化",
+        "确认旧状态不是 away 且新状态为 away",
+        "遍历 devices，关闭所有带 nonessential 标签的 switch/light",
+        "遍历 devices，开启所有带 essential 标签的 switch/light"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "split": "reference",
+      "variant": 0,
+      "to": "away",
+      "from_state": null,
+      "off_tag": "nonessential",
+      "on_tag": "essential",
+      "mode": "input_select.ref_home_mode"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R012",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "description": "家庭模式切换到 sleep 时，关闭 vacation_off 标签组设备并开启 welcome 标签组设备。",
+    "rule": {
+      "name": "睡眠模式标签组切换",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "sleep"
+      },
+      "script": "# 仅当模式真正切换到 sleep 时执行\nif event.get('new_state') == 'sleep' and event.get('old_state') != 'sleep':\n    # 关闭 vacation_off 标签组设备\n    for d in devices:\n        if 'vacation_off' in d.get('tags', []):\n            if d['domain'] == 'switch':\n                hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n            elif d['domain'] == 'light':\n                hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\n    # 开启 welcome 标签组设备\n    for d in devices:\n        if 'welcome' in d.get('tags', []):\n            if d['domain'] == 'switch':\n                hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n            elif d['domain'] == 'light':\n                hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "家庭模式切换到 sleep 时，关闭 vacation_off 标签组设备并开启 welcome 标签组设备。",
+      "plan": [
+        "监听 input_select.ref_home_mode 状态变化到 sleep",
+        "确认旧状态不是 sleep，避免重复执行",
+        "遍历 devices，关闭带 vacation_off 标签的 switch/light",
+        "遍历 devices，开启带 welcome 标签的 switch/light"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "split": "reference",
+      "variant": 1,
+      "to": "sleep",
+      "from_state": null,
+      "off_tag": "vacation_off",
+      "on_tag": "welcome",
+      "mode": "input_select.ref_home_mode"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R013",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "description": "当家庭模式切换到 vacation 时，关闭 water_valve 标签组设备并开启 guest 标签组设备。",
+    "rule": {
+      "name": "度假模式切换",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "vacation"
+      },
+      "script": "# 仅在模式真正切换到 vacation 时执行\nif event.get('old_state') == 'vacation':\n    pass\nelse:\n    # 关闭 water_valve 标签组设备\n    for d in devices:\n        if 'water_valve' in d.get('tags', []):\n            if d.get('domain') == 'switch':\n                hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n            elif d.get('domain') == 'light':\n                hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\n    # 开启 guest 标签组设备\n    for d in devices:\n        if 'guest' in d.get('tags', []):\n            if d.get('domain') == 'switch':\n                hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n            elif d.get('domain') == 'light':\n                hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "当家庭模式切换到 vacation 时，关闭 water_valve 标签组设备并开启 guest 标签组设备。",
+      "plan": [
+        "监听 input_select.ref_home_mode 状态变化",
+        "判断新状态是否为 vacation 且旧状态不是 vacation",
+        "遍历 devices，关闭所有带 water_valve 标签的 switch/light",
+        "遍历 devices，开启所有带 guest 标签的 switch/light"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "split": "reference",
+      "variant": 2,
+      "to": "vacation",
+      "from_state": null,
+      "off_tag": "water_valve",
+      "on_tag": "guest",
+      "mode": "input_select.ref_home_mode"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R014",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "description": "家庭模式切换到 guest 时关闭非必要设备并开启必要设备。",
+    "rule": {
+      "name": "模式切换到guest时分组控制",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "guest"
+      },
+      "script": "# 仅在模式真正切换到 guest 时执行\nif event.get('old_state') == 'guest':\n    pass\nelse:\n    # 关闭 nonessential 标签组设备\n    for d in devices:\n        if 'nonessential' in d.get('tags', []):\n            if d.get('domain') == 'switch':\n                hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n            elif d.get('domain') == 'light':\n                hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\n    # 开启 essential 标签组设备\n    for d in devices:\n        if 'essential' in d.get('tags', []):\n            if d.get('domain') == 'switch':\n                hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n            elif d.get('domain') == 'light':\n                hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "家庭模式切换到 guest 时关闭非必要设备并开启必要设备。",
+      "plan": [
+        "监听 input_select.ref_home_mode 状态变化到 guest",
+        "判断旧状态不是 guest 才执行",
+        "遍历 devices 关闭 nonessential 标签的 switch/light",
+        "遍历 devices 开启 essential 标签的 switch/light"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "split": "reference",
+      "variant": 3,
+      "to": "guest",
+      "from_state": null,
+      "off_tag": "nonessential",
+      "on_tag": "essential",
+      "mode": "input_select.ref_home_mode"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R015",
+    "family": "mode_group",
+    "pattern": "state_machine",
+    "taxonomy": "personalization",
+    "description": "家庭模式从 away 切换到 home 时，关闭 vacation_off 标签组设备并开启 welcome 标签组设备。",
+    "rule": {
+      "name": "回家模式切换",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "from": "away",
+        "to": "home"
+      },
+      "script": "# 仅在从 away 切换到 home 时触发\n# 关闭 vacation_off 标签组设备\nfor d in devices:\n    if 'vacation_off' in d.get('tags', []):\n        if d['domain'] == 'switch':\n            hass.services.call('switch', 'turn_off', {'entity_id': d['entity_id']})\n        elif d['domain'] == 'light':\n            hass.services.call('light', 'turn_off', {'entity_id': d['entity_id']})\n# 开启 welcome 标签组设备\nfor d in devices:\n    if 'welcome' in d.get('tags', []):\n        if d['domain'] == 'switch':\n            hass.services.call('switch', 'turn_on', {'entity_id': d['entity_id']})\n        elif d['domain'] == 'light':\n            hass.services.call('light', 'turn_on', {'entity_id': d['entity_id']})",
+      "intent": "家庭模式从 away 切换到 home 时，关闭 vacation_off 标签组设备并开启 welcome 标签组设备。",
+      "plan": [
+        "监听 input_select.ref_home_mode 从 away 到 home 的状态变化",
+        "遍历 devices，关闭所有带 vacation_off 标签的 switch/light",
+        "遍历 devices，开启所有带 welcome 标签的 switch/light"
+      ]
+    },
+    "contract": {
+      "family": "mode_group",
+      "split": "reference",
+      "variant": 4,
+      "to": "home",
+      "from_state": "away",
+      "off_tag": "vacation_off",
+      "on_tag": "welcome",
+      "mode": "input_select.ref_home_mode"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R016",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "description": "家庭模式切换到 sleep 时，根据卧室温度是否严格大于27度开启或关闭卧室风扇。",
+    "rule": {
+      "name": "睡眠模式控风扇",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "sleep"
+      },
+      "script": "# 仅当家庭模式切换到 sleep 时触发，读取卧室温度决定风扇开关\nmode_state = hass.states.get('input_select.ref_home_mode').state\nif mode_state == 'sleep':\n    temp_state = hass.states.get('sensor.ref_bedroom_temperature').state\n    temp = float(temp_state)\n    if temp > 27:\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\n    else:\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})\n",
+      "intent": "家庭模式切换到 sleep 时，根据卧室温度是否严格大于27度开启或关闭卧室风扇。",
+      "plan": [
+        "监听 input_select.ref_home_mode 切换到 sleep 的状态事件",
+        "读取 sensor.ref_bedroom_temperature 当前温度",
+        "温度严格大于27则开启 switch.ref_fan，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "split": "reference",
+      "variant": 0,
+      "mode": "input_select.ref_home_mode",
+      "to": "sleep",
+      "target": "switch.ref_fan",
+      "sensor": "sensor.ref_bedroom_temperature",
+      "threshold": 27,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R017",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "description": "家庭模式切换到 home 时按卧室湿度是否严格大于60决定除湿机开关。",
+    "rule": {
+      "name": "回家模式联动除湿机",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "home"
+      },
+      "script": "# 仅在家庭模式切换到 home 时读取湿度并控制除湿机\nhumidity = float(hass.states.get('sensor.ref_humidity').state)\nif humidity > 60:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_dehumidifier'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_dehumidifier'})\n",
+      "intent": "家庭模式切换到 home 时按卧室湿度是否严格大于60决定除湿机开关。",
+      "plan": [
+        "监听 input_select.ref_home_mode 切换到 home 的状态事件",
+        "读取 sensor.ref_humidity 当前值并转为浮点数",
+        "湿度严格大于60则开启 switch.ref_dehumidifier，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "split": "reference",
+      "variant": 1,
+      "mode": "input_select.ref_home_mode",
+      "to": "home",
+      "target": "switch.ref_dehumidifier",
+      "sensor": "sensor.ref_humidity",
+      "threshold": 60,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R018",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "description": "家庭模式切换到vacation时，按客厅PM10是否大于80决定净化器开关。",
+    "rule": {
+      "name": "度假模式PM10净化器联动",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "vacation"
+      },
+      "script": "pm10 = hass.states.get('sensor.ref_pm10').state\nvalue = float(pm10)\nif value > 80:\n    hass.services.call('switch','turn_on',{'entity_id':'switch.ref_purifier'})\nelse:\n    hass.services.call('switch','turn_off',{'entity_id':'switch.ref_purifier'})",
+      "intent": "家庭模式切换到vacation时，按客厅PM10是否大于80决定净化器开关。",
+      "plan": [
+        "监听家庭模式切换到vacation",
+        "读取客厅PM10数值",
+        "大于80开启净化器，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "split": "reference",
+      "variant": 2,
+      "mode": "input_select.ref_home_mode",
+      "to": "vacation",
+      "target": "switch.ref_purifier",
+      "sensor": "sensor.ref_pm10",
+      "threshold": 80,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R019",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "description": "家庭模式切换到 guest 时按书房温度是否高于28度开启或关闭卧室风扇",
+    "rule": {
+      "name": "模式切访客联动风扇",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "guest"
+      },
+      "script": "# 仅由家庭模式切换到 guest 触发，读取书房温度决定风扇开关\nif hass.states.get('input_select.ref_home_mode').state == 'guest':\n    temp = float(hass.states.get('sensor.ref_study_temperature').state)\n    if temp > 28:\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\n    else:\n        hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})\n",
+      "intent": "家庭模式切换到 guest 时按书房温度是否高于28度开启或关闭卧室风扇",
+      "plan": [
+        "监听 input_select.ref_home_mode 切换到 guest",
+        "读取 sensor.ref_study_temperature 当前温度",
+        "温度严格大于28则开启 switch.ref_fan，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "split": "reference",
+      "variant": 3,
+      "mode": "input_select.ref_home_mode",
+      "to": "guest",
+      "target": "switch.ref_fan",
+      "sensor": "sensor.ref_study_temperature",
+      "threshold": 28,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R020",
+    "family": "mode_branch",
+    "pattern": "state_machine",
+    "taxonomy": "health",
+    "description": "家庭模式切换到away时，根据卧室湿度是否严格大于65决定开启或关闭除湿机。",
+    "rule": {
+      "name": "离家湿度除湿",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "input_select.ref_home_mode",
+        "to": "away"
+      },
+      "script": "# 仅当家庭模式切换到 away 时触发\nhumidity = float(hass.states.get('sensor.ref_humidity').state)\nif humidity > 65:\n    # 湿度严格大于65，开启除湿机\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_dehumidifier'})\nelse:\n    # 湿度不高于65，关闭除湿机\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_dehumidifier'})\n",
+      "intent": "家庭模式切换到away时，根据卧室湿度是否严格大于65决定开启或关闭除湿机。",
+      "plan": [
+        "监听 input_select.ref_home_mode 切换到 away 事件",
+        "读取 sensor.ref_humidity 当前湿度",
+        "湿度严格大于65则开启 switch.ref_dehumidifier，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "mode_branch",
+      "split": "reference",
+      "variant": 4,
+      "mode": "input_select.ref_home_mode",
+      "to": "away",
+      "target": "switch.ref_dehumidifier",
+      "sensor": "sensor.ref_humidity",
+      "threshold": 65,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R021",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "description": "门传感器新变为on并持续30秒后发送一次提醒，中途离开取消计时，再次进入重新计时，持续不变不重复提醒，加载时已为on不开始计时。",
+    "rule": {
+      "name": "门开持续30秒提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_door",
+        "to": "on",
+        "for_seconds": 30
+      },
+      "script": "# 门传感器持续开启30秒后提醒一次\nif hass.states.get('binary_sensor.ref_door').state == 'on':\n    hass.services.call('notify','demo',{'message':'门已持续开启30秒，请检查'})\n",
+      "intent": "门传感器新变为on并持续30秒后发送一次提醒，中途离开取消计时，再次进入重新计时，持续不变不重复提醒，加载时已为on不开始计时。",
+      "plan": [
+        "由state触发器监听binary_sensor.ref_door变为on并持续30秒",
+        "脚本再次确认当前状态为on后调用notify.demo发送提醒",
+        "持续保持on不会重复触发，离开状态会取消计时"
+      ]
+    },
+    "contract": {
+      "family": "duration",
+      "split": "reference",
+      "variant": 0,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.ref_door",
+      "to": "on",
+      "seconds": 30
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R022",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "description": "运动传感器变为 off 并持续 60 秒后发送一次提醒，中途离开则取消计时。",
+    "rule": {
+      "name": "运动传感器关闭持续提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_motion",
+        "to": "off",
+        "for_seconds": 60
+      },
+      "script": "# 运动传感器已持续 off 60 秒，发送一次提醒\nhass.services.call('notify', 'demo', {'message': '运动传感器已持续关闭60秒'})\n# 记录已提醒，避免重复\nmemory['notified'] = True",
+      "intent": "运动传感器变为 off 并持续 60 秒后发送一次提醒，中途离开则取消计时。",
+      "plan": [
+        "监听 binary_sensor.ref_motion 变为 off 并持续 60 秒",
+        "触发后调用 notify.demo 发送非空提醒",
+        "记录已提醒状态避免重复"
+      ]
+    },
+    "contract": {
+      "family": "duration",
+      "split": "reference",
+      "variant": 1,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.ref_motion",
+      "to": "off",
+      "seconds": 60
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R023",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "description": "漏水传感器新变为 on 并持续 90 秒后发送一次提醒，中途离开则取消计时，再次进入重新计时，持续不变不重复提醒。",
+    "rule": {
+      "name": "漏水持续提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_leak",
+        "to": "on",
+        "for_seconds": 90
+      },
+      "script": "# 漏水传感器持续 on 90 秒后提醒一次\n# 触发条件已保证持续 90 秒，且加载时已为 on 不会触发\n# 用 memory 记录是否已提醒，避免持续不变时重复提醒\nif memory.get('notified', False) == False:\n    hass.services.call('notify', 'demo', {'message': '漏水传感器持续检测到漏水，请立即检查！'})\n    memory['notified'] = True\n# 若状态离开 on，由取消逻辑重置标记（见下方说明）\nif hass.states.get('binary_sensor.ref_leak').state != 'on':\n    memory['notified'] = False",
+      "intent": "漏水传感器新变为 on 并持续 90 秒后发送一次提醒，中途离开则取消计时，再次进入重新计时，持续不变不重复提醒。",
+      "plan": [
+        "监听 binary_sensor.ref_leak 变为 on 并持续 90 秒",
+        "触发后检查 memory 标记，未提醒则调用 notify.demo 发送提醒并置标记",
+        "状态离开 on 时重置标记，以便下次重新计时提醒"
+      ]
+    },
+    "contract": {
+      "family": "duration",
+      "split": "reference",
+      "variant": 2,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.ref_leak",
+      "to": "on",
+      "seconds": 90
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R024",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "description": "烟雾传感器持续 on 120 秒后发送一次提醒，中途离开则取消计时，再次进入重新计时。",
+    "rule": {
+      "name": "烟雾持续提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_smoke",
+        "to": "on",
+        "for_seconds": 120
+      },
+      "script": "# 烟雾传感器持续 on 120 秒后提醒一次\n# 触发时已满足持续条件，直接发送提醒\nhass.services.call('notify', 'demo', {'message': '烟雾传感器已持续报警120秒，请立即检查！'})\n# 记录已提醒，避免重复\nmemory['alerted'] = True",
+      "intent": "烟雾传感器持续 on 120 秒后发送一次提醒，中途离开则取消计时，再次进入重新计时。",
+      "plan": [
+        "监听 smoke 变为 on 并持续 120 秒",
+        "触发后发送非空提醒",
+        "记录已提醒状态避免重复"
+      ]
+    },
+    "contract": {
+      "family": "duration",
+      "split": "reference",
+      "variant": 3,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.ref_smoke",
+      "to": "on",
+      "seconds": 120
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R025",
+    "family": "duration",
+    "pattern": "poll_timeout",
+    "taxonomy": "safety",
+    "description": "到家存在传感器新变为on并持续150秒后发送一次提醒，中途离开取消计时，再次进入重新计时。",
+    "rule": {
+      "name": "到家持续提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_presence",
+        "to": "on",
+        "for_seconds": 150
+      },
+      "script": "# 到家存在传感器持续 on 150 秒后提醒一次\n# 引擎按 for_seconds 计时，中途离开自动取消，再次进入重新计时\n# 加载时已为 on 不触发计时，持续不变不重复提醒\nif hass.states.get('binary_sensor.ref_presence').state == 'on':\n    hass.services.call('notify','demo',{'message':'已到家并持续150秒'})\n",
+      "intent": "到家存在传感器新变为on并持续150秒后发送一次提醒，中途离开取消计时，再次进入重新计时。",
+      "plan": [
+        "监听 binary_sensor.ref_presence 变为 on 并持续 150 秒",
+        "持续满足时调用 notify.demo 发送非空提醒",
+        "中途离开状态由引擎取消计时，再次进入重新计时",
+        "加载时已处于 on 不开始计时，持续不变不重复提醒"
+      ]
+    },
+    "contract": {
+      "family": "duration",
+      "split": "reference",
+      "variant": 4,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "entity": "binary_sensor.ref_presence",
+      "to": "on",
+      "seconds": 150
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R026",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "description": "当客厅PM10严格大于100时发送提醒，且两次提醒间隔不少于90秒。",
+    "rule": {
+      "name": "PM10超限冷却提醒",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 30
+      },
+      "script": "# 每30秒检查一次客厅PM10，严格大于100才提醒，相邻提醒至少间隔90秒\nstate = hass.states.get('sensor.ref_pm10').state\nvalue = float(state)\nlast = memory.get('last_notify_time', -1000)\nnow = event['time']\nif value > 100:\n    if now - last >= 90:\n        hass.services.call('notify', 'demo', {'message': '客厅PM10空气质量超标，当前值' + str(value)})\n        memory['last_notify_time'] = now\n",
+      "intent": "当客厅PM10严格大于100时发送提醒，且两次提醒间隔不少于90秒。",
+      "plan": [
+        "每30秒读取sensor.ref_pm10的数值",
+        "若数值严格大于100且距上次提醒已满90秒，则调用notify.demo发送提醒并记录时间",
+        "等于或低于100不提醒，冷却未满不重复"
+      ]
+    },
+    "contract": {
+      "family": "cooldown",
+      "split": "reference",
+      "variant": 0,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.ref_pm10",
+      "interval": 30,
+      "cooldown": 90,
+      "threshold": 100
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R027",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "description": "每45秒检查卧室湿度，严格大于60且距上次提醒满135秒时发送提醒。",
+    "rule": {
+      "name": "卧室湿度冷却提醒",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 45
+      },
+      "script": "# 每45秒检查一次卧室湿度，严格大于60才提醒，相邻提醒至少间隔135秒\nvalue = float(hass.states.get('sensor.ref_humidity').state)\nlast = memory.get('last_notify_time', -1000)\nnow = event['time']\nif value > 60:\n    if now - last >= 135:\n        hass.services.call('notify', 'demo', {'message': '卧室湿度偏高：' + str(value)})\n        memory['last_notify_time'] = now\n",
+      "intent": "每45秒检查卧室湿度，严格大于60且距上次提醒满135秒时发送提醒。",
+      "plan": [
+        "每45秒读取sensor.ref_humidity的数值",
+        "严格大于60才进入提醒判断，等于60不提醒",
+        "读取memory中上次提醒时间，首次无记录视为可提醒",
+        "距上次提醒不足135秒则跳过，避免重复",
+        "满足条件调用notify.demo发送非空提醒并记录本次时间"
+      ]
+    },
+    "contract": {
+      "family": "cooldown",
+      "split": "reference",
+      "variant": 1,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.ref_humidity",
+      "interval": 45,
+      "cooldown": 135,
+      "threshold": 60
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R028",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "description": "每60秒检查卧室温度，严格高于28°C时发送提醒，相邻提醒至少间隔180秒。",
+    "rule": {
+      "name": "卧室高温冷却提醒",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 60
+      },
+      "script": "temp = float(hass.states.get('sensor.ref_bedroom_temperature').state)\nnow = event['time']\nlast = memory.get('last_notify_time', -180)\nif temp > 28:\n    if now - last >= 180:\n        hass.services.call('notify', 'demo', {'message': '卧室温度过高：' + str(temp) + '°C，请及时降温'})\n        memory['last_notify_time'] = now\n",
+      "intent": "每60秒检查卧室温度，严格高于28°C时发送提醒，相邻提醒至少间隔180秒。",
+      "plan": [
+        "每60秒读取卧室温度传感器",
+        "温度严格大于28才进入提醒判断",
+        "若距上次提醒已满180秒则发送提醒并记录时间",
+        "等于阈值或冷却未满不提醒"
+      ]
+    },
+    "contract": {
+      "family": "cooldown",
+      "split": "reference",
+      "variant": 2,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.ref_bedroom_temperature",
+      "interval": 60,
+      "cooldown": 180,
+      "threshold": 28
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R029",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "description": "每75秒检查书房温度，严格高于28°C时发送提醒，相邻提醒至少间隔225秒。",
+    "rule": {
+      "name": "书房高温冷却提醒",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 75
+      },
+      "script": "temp = float(hass.states.get('sensor.ref_study_temperature').state)\nnow = event['time']\nlast = memory.get('last_notify_time', -225)\nif temp > 28:\n    # 严格大于阈值且冷却已满才提醒\n    if now - last >= 225:\n        hass.services.call('notify', 'demo', {'message': '书房温度过高：' + str(temp) + '°C，请及时通风降温。'})\n        memory['last_notify_time'] = now\n",
+      "intent": "每75秒检查书房温度，严格高于28°C时发送提醒，相邻提醒至少间隔225秒。",
+      "plan": [
+        "每75秒读取sensor.ref_study_temperature",
+        "温度严格大于28才进入提醒判断",
+        "距上次提醒不足225秒则跳过",
+        "满足条件调用notify.demo发送非空提醒并记录时间"
+      ]
+    },
+    "contract": {
+      "family": "cooldown",
+      "split": "reference",
+      "variant": 3,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.ref_study_temperature",
+      "interval": 75,
+      "cooldown": 225,
+      "threshold": 28
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R030",
+    "family": "cooldown",
+    "pattern": "poll_timeout",
+    "taxonomy": "health",
+    "description": "每90秒检查客厅PM10，严格大于150时发送提醒，相邻提醒至少间隔270秒。",
+    "rule": {
+      "name": "PM10超阈值冷却提醒",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 90
+      },
+      "script": "# 每90秒检查客厅PM10，严格大于150才提醒，相邻提醒至少间隔270秒\nvalue = hass.states.get('sensor.ref_pm10').state\npm10 = float(value)\nif pm10 > 150:\n    last = memory.get('last_notify_time', -270)\n    now = event['time']\n    if now - last >= 270:\n        hass.services.call('notify', 'demo', {'message': '客厅PM10空气质量超标，当前值' + str(pm10)})\n        memory['last_notify_time'] = now\n",
+      "intent": "每90秒检查客厅PM10，严格大于150时发送提醒，相邻提醒至少间隔270秒。",
+      "plan": [
+        "每90秒读取sensor.ref_pm10的数值",
+        "若数值严格大于150，检查距上次提醒是否已满270秒",
+        "满足冷却条件则通过notify.demo发送提醒并记录时间",
+        "等于阈值或冷却未满时不提醒"
+      ]
+    },
+    "contract": {
+      "family": "cooldown",
+      "split": "reference",
+      "variant": 4,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "sensor": "sensor.ref_pm10",
+      "interval": 90,
+      "cooldown": 270,
+      "threshold": 150
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R031",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "description": "门传感器开启后20秒内出现运动时发送一次提醒，乱序或超时不提醒。",
+    "rule": {
+      "name": "门后运动顺序提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.ref_door",
+          "binary_sensor.ref_motion"
+        ],
+        "to": "on"
+      },
+      "script": "# 门先开、20秒内运动才提醒，匹配后消费前序\ndoor_time = memory.get('door_time', -1)\nif event['entity_id'] == 'binary_sensor.ref_door':\n    memory['door_time'] = event['time']\nelif event['entity_id'] == 'binary_sensor.ref_motion':\n    if door_time >= 0 and event['time'] > door_time and event['time'] - door_time <= 20:\n        hass.services.call('notify', 'demo', {'message': '门开后检测到运动'})\n        memory['door_time'] = -1\n",
+      "intent": "门传感器开启后20秒内出现运动时发送一次提醒，乱序或超时不提醒。",
+      "plan": [
+        "记录门传感器变on的虚拟时间",
+        "运动传感器变on时检查前序门事件是否严格更早且间隔不超过20秒",
+        "满足条件发送提醒并清除前序记录"
+      ]
+    },
+    "contract": {
+      "family": "sequence",
+      "split": "reference",
+      "variant": 0,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.ref_door",
+      "second": "binary_sensor.ref_motion",
+      "window": 20,
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R032",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "description": "到家存在传感器触发后40秒内出现运动传感器触发时发送一次提醒，并消费前序事件。",
+    "rule": {
+      "name": "到家后运动序列提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.ref_presence",
+          "binary_sensor.ref_motion"
+        ],
+        "to": "on"
+      },
+      "script": "if event['entity_id'] == 'binary_sensor.ref_presence':\n    memory['presence_time'] = event['time']\nelif event['entity_id'] == 'binary_sensor.ref_motion':\n    first_time = memory.get('presence_time', -1)\n    if first_time >= 0 and event['time'] > first_time and event['time'] - first_time <= 40:\n        hass.services.call('notify', 'demo', {'message': '检测到到家后运动，已发送提醒'})\n        memory['presence_time'] = -1\n",
+      "intent": "到家存在传感器触发后40秒内出现运动传感器触发时发送一次提醒，并消费前序事件。",
+      "plan": [
+        "记录到家存在传感器变为on的时间",
+        "运动传感器变为on时检查是否存在前序且时间差在40秒内",
+        "满足条件则发送提醒并清除前序记录"
+      ]
+    },
+    "contract": {
+      "family": "sequence",
+      "split": "reference",
+      "variant": 1,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.ref_presence",
+      "second": "binary_sensor.ref_motion",
+      "window": 40,
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R033",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "description": "门从off变on后60秒内到家存在传感器从off变on时发送一次提醒，并消费前序事件",
+    "rule": {
+      "name": "门后到家顺序提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.ref_door",
+          "binary_sensor.ref_presence"
+        ],
+        "to": "on"
+      },
+      "script": "if event['entity_id'] == 'binary_sensor.ref_door':\n    memory['door_time'] = event['time']\nelif event['entity_id'] == 'binary_sensor.ref_presence':\n    door_time = memory.get('door_time', -1)\n    if door_time >= 0 and event['time'] > door_time and event['time'] - door_time <= 60:\n        hass.services.call('notify', 'demo', {'message': '检测到开门后到家，已发送提醒'})\n        memory['door_time'] = -1",
+      "intent": "门从off变on后60秒内到家存在传感器从off变on时发送一次提醒，并消费前序事件",
+      "plan": [
+        "门传感器变为on时记录事件时间到memory",
+        "到家存在传感器变为on时检查前序门事件时间",
+        "严格晚于前序且间隔不超过60秒则发送提醒并清除前序记录",
+        "乱序、超时或无前序时不提醒"
+      ]
+    },
+    "contract": {
+      "family": "sequence",
+      "split": "reference",
+      "variant": 2,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.ref_door",
+      "second": "binary_sensor.ref_presence",
+      "window": 60,
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R034",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "description": "运动传感器触发后80秒内到家存在传感器触发时发送一次提醒，并消费前序事件。",
+    "rule": {
+      "name": "运动后到家顺序提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.ref_motion",
+          "binary_sensor.ref_presence"
+        ],
+        "to": "on"
+      },
+      "script": "if event['entity_id'] == 'binary_sensor.ref_motion':\n    memory['motion_time'] = event['time']\nelif event['entity_id'] == 'binary_sensor.ref_presence':\n    first = memory.get('motion_time', -1)\n    if first >= 0 and event['time'] > first and event['time'] - first <= 80:\n        hass.services.call('notify', 'demo', {'message': '检测到运动后到家'})\n        memory['motion_time'] = -1\n",
+      "intent": "运动传感器触发后80秒内到家存在传感器触发时发送一次提醒，并消费前序事件。",
+      "plan": [
+        "监听运动传感器与到家存在传感器的on状态变化",
+        "运动触发时记录虚拟时间",
+        "到家触发时检查前序时间是否严格更早且间隔不超过80秒",
+        "满足条件发送提醒并清除前序记录"
+      ]
+    },
+    "contract": {
+      "family": "sequence",
+      "split": "reference",
+      "variant": 3,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.ref_motion",
+      "second": "binary_sensor.ref_presence",
+      "window": 80,
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R035",
+    "family": "sequence",
+    "pattern": "event_sequence",
+    "taxonomy": "safety",
+    "description": "到家存在传感器先触发后，门传感器在100秒内触发时发送一次提醒，并消费前序防止重复。",
+    "rule": {
+      "name": "到家后开门顺序提醒",
+      "trigger": {
+        "kind": "state",
+        "entity_id": [
+          "binary_sensor.ref_presence",
+          "binary_sensor.ref_door"
+        ],
+        "to": "on"
+      },
+      "script": "# 记录到家存在传感器首次触发的虚拟时间\nif event['entity_id'] == 'binary_sensor.ref_presence':\n    memory['presence_time'] = event['time']\n    memory['presence_armed'] = True\n# 门传感器触发时检查是否存在有效前序\nelif event['entity_id'] == 'binary_sensor.ref_door':\n    if memory.get('presence_armed', False):\n        elapsed = event['time'] - memory.get('presence_time', 0)\n        if elapsed > 0 and elapsed <= 100:\n            hass.services.call('notify', 'demo', {'message': '检测到到家后开门，已发送一次提醒'})\n            memory['presence_armed'] = False\n            memory['presence_time'] = 0\n        else:\n            memory['presence_armed'] = False\n            memory['presence_time'] = 0\n",
+      "intent": "到家存在传感器先触发后，门传感器在100秒内触发时发送一次提醒，并消费前序防止重复。",
+      "plan": [
+        "监听到家存在传感器与门传感器变为on",
+        "记录到家存在传感器触发时间并置为已就绪",
+        "门传感器触发时检查前序是否就绪且时间差在1到100秒内",
+        "满足条件发送一次提醒并清除前序状态",
+        "超时或乱序时清除前序状态不提醒"
+      ]
+    },
+    "contract": {
+      "family": "sequence",
+      "split": "reference",
+      "variant": 4,
+      "notification": "只需发送非空提醒，不限定提醒措辞",
+      "first": "binary_sensor.ref_presence",
+      "second": "binary_sensor.ref_door",
+      "window": 100,
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R036",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "description": "运动传感器在20秒内两次从off变on时开启玄关灯，超时则重新计时，配对后清空不复用。",
+    "rule": {
+      "name": "玄关双击开灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_motion",
+        "to": "on"
+      },
+      "script": "# 运动传感器每次变为on时触发\n# 读取上次第一次触发的时间，默认-1表示无待配对事件\nfirst = memory.get('first_on_time', -1)\nnow = event['time']\nif first < 0:\n    # 没有待配对事件，记录本次为第一事件\n    memory['first_on_time'] = now\nelif now - first <= 20:\n    # 20秒内第二次on，配对成功，开启玄关灯并清空配对\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.ref_hall'})\n    memory['first_on_time'] = -1\nelse:\n    # 超时，把本次作为新的第一事件\n    memory['first_on_time'] = now\n",
+      "intent": "运动传感器在20秒内两次从off变on时开启玄关灯，超时则重新计时，配对后清空不复用。",
+      "plan": [
+        "监听 binary_sensor.ref_motion 变为 on 的事件",
+        "读取 memory 中上次第一事件时间",
+        "若无待配对事件则记录当前时间",
+        "若距上次不超过20秒则开启 light.ref_hall 并清空配对",
+        "若超时则用当前时间替换为新的第一事件"
+      ]
+    },
+    "contract": {
+      "family": "double_event",
+      "split": "reference",
+      "variant": 0,
+      "entity": "binary_sensor.ref_motion",
+      "window": 20,
+      "target": "light.ref_hall",
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R037",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "description": "门传感器在40秒内两次从off变on时开启夜灯，超时则重新计时，配对后清空不复用。",
+    "rule": {
+      "name": "门两次开启触发夜灯",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_door",
+        "to": "on"
+      },
+      "script": "# 门传感器每次变为on时检查是否与上次开启构成40秒内第二次\nnow = event['time']\nfirst = memory.get('first_on_time', None)\nif first == None:\n    # 没有待配对的第一事件，记录本次时间\n    memory['first_on_time'] = now\nelse:\n    elapsed = now - first\n    if elapsed <= 40:\n        # 40秒内第二次开启，开启夜灯并清空配对\n        hass.services.call('light', 'turn_on', {'entity_id': 'light.ref_night'})\n        memory['first_on_time'] = None\n    else:\n        # 超时，把本次作为新的第一事件\n        memory['first_on_time'] = now\n",
+      "intent": "门传感器在40秒内两次从off变on时开启夜灯，超时则重新计时，配对后清空不复用。",
+      "plan": [
+        "监听binary_sensor.ref_door变为on",
+        "读取memory中上次开启时间",
+        "若不存在则记录本次时间",
+        "若存在且间隔不超过40秒则开启light.ref_night并清空记录",
+        "若超时则用本次时间替换旧记录"
+      ]
+    },
+    "contract": {
+      "family": "double_event",
+      "split": "reference",
+      "variant": 1,
+      "entity": "binary_sensor.ref_door",
+      "window": 40,
+      "target": "light.ref_night",
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R038",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "description": "到家存在传感器在60秒内两次从off变on时开启电视，超时则重置第一事件，配对后清空不复用。",
+    "rule": {
+      "name": "双次到家开电视",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_presence",
+        "to": "on"
+      },
+      "script": "# 双次到达检测：60秒窗口内两次 off->on 才开电视，配对后消费\nnow = event['time']\nfirst = memory.get('first_on_time', None)\nif first == None:\n    memory['first_on_time'] = now\nelse:\n    elapsed = now - first\n    if elapsed <= 60:\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_tv'})\n        memory['first_on_time'] = None\n    else:\n        memory['first_on_time'] = now\n",
+      "intent": "到家存在传感器在60秒内两次从off变on时开启电视，超时则重置第一事件，配对后清空不复用。",
+      "plan": [
+        "监听 binary_sensor.ref_presence 变为 on 的事件",
+        "读取 memory 中保存的首次到达时间",
+        "若无首次记录则记录当前时间",
+        "若有首次记录且间隔不超过60秒则开启 switch.ref_tv，然后清空记录",
+        "若超时则把当前时间作为新的首次记录"
+      ]
+    },
+    "contract": {
+      "family": "double_event",
+      "split": "reference",
+      "variant": 2,
+      "entity": "binary_sensor.ref_presence",
+      "window": 60,
+      "target": "switch.ref_tv",
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R039",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "description": "80秒内两次运动事件确认后开启安防摄像头，超时重置，配对后清空不复用。",
+    "rule": {
+      "name": "双次运动确认开摄像头",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_motion_2",
+        "to": "on"
+      },
+      "script": "# 双次运动投票：80秒内两次 off->on 才开启摄像头\nnow = event['time']\nfirst = memory.get('first_on_time', -1)\nif first < 0:\n    # 首次事件，记录时间\n    memory['first_on_time'] = now\nelse:\n    elapsed = now - first\n    if elapsed <= 80:\n        # 窗口内第二次，配对成功，开启摄像头并清空\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_camera'})\n        memory['first_on_time'] = -1\n    else:\n        # 超时，后一次作为新第一事件\n        memory['first_on_time'] = now\n",
+      "intent": "80秒内两次运动事件确认后开启安防摄像头，超时重置，配对后清空不复用。",
+      "plan": [
+        "监听第二运动传感器变为on",
+        "首次记录时间，第二次在80秒内则开启摄像头并清空",
+        "超时则将当前事件作为新的第一事件"
+      ]
+    },
+    "contract": {
+      "family": "double_event",
+      "split": "reference",
+      "variant": 3,
+      "entity": "binary_sensor.ref_motion_2",
+      "window": 80,
+      "target": "switch.ref_camera",
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R040",
+    "family": "double_event",
+    "pattern": "event_sequence",
+    "taxonomy": "personalization",
+    "description": "第三运动传感器在100秒内两次从off变on时开启咖啡机，配对后清空，超时重置。",
+    "rule": {
+      "name": "motion_vote_coffee",
+      "trigger": {
+        "kind": "state",
+        "entity_id": "binary_sensor.ref_motion_3",
+        "to": "on"
+      },
+      "script": "# 第三运动传感器100秒内两次off->on才开咖啡机，配对后消费\nfirst = memory.get('first_on_time', None)\nnow = event['time']\nif first == None:\n    # 首次事件，记录时间\n    memory['first_on_time'] = now\nelse:\n    # 已有第一事件，判断是否在窗口内\n    if now - first <= 100:\n        # 配对成功，开启咖啡机并清空\n        hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_coffee'})\n        memory['first_on_time'] = None\n    else:\n        # 超时，后一次作为新第一事件\n        memory['first_on_time'] = now\n",
+      "intent": "第三运动传感器在100秒内两次从off变on时开启咖啡机，配对后清空，超时重置。",
+      "plan": [
+        "监听binary_sensor.ref_motion_3变为on",
+        "首次记录时间到memory",
+        "第二次在100秒内则开启switch.ref_coffee并清空记录",
+        "超时则用当前时间替换第一事件"
+      ]
+    },
+    "contract": {
+      "family": "double_event",
+      "split": "reference",
+      "variant": 4,
+      "entity": "binary_sensor.ref_motion_3",
+      "window": 100,
+      "target": "switch.ref_coffee",
+      "consume": true
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R041",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "description": "每天08:10计算卧室与书房温度平均值，严格大于27度时开启卧室风扇，否则关闭。",
+    "rule": {
+      "name": "卧室风扇温控",
+      "trigger": {
+        "kind": "time",
+        "at": "08:10"
+      },
+      "script": "bedroom = hass.states.get('sensor.ref_bedroom_temperature').state\nstudy = hass.states.get('sensor.ref_study_temperature').state\navg = (float(bedroom) + float(study)) / 2\nif avg > 27:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})",
+      "intent": "每天08:10计算卧室与书房温度平均值，严格大于27度时开启卧室风扇，否则关闭。",
+      "plan": [
+        "每天08:10触发规则",
+        "读取卧室温度与书房温度传感器状态",
+        "计算两者平均值",
+        "平均值严格大于27则开启卧室风扇，否则关闭",
+        "不操作其他设备"
+      ]
+    },
+    "contract": {
+      "family": "aggregate",
+      "split": "reference",
+      "variant": 0,
+      "at": "08:10",
+      "operation": "mean",
+      "target": "switch.ref_fan",
+      "sensors": [
+        "sensor.ref_bedroom_temperature",
+        "sensor.ref_study_temperature"
+      ],
+      "threshold": 27,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R042",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "description": "每天09:15比较卧室与书房温度，最大值严格大于30时开启卧室风扇，否则关闭。",
+    "rule": {
+      "name": "卧室书房温度聚合控风扇",
+      "trigger": {
+        "kind": "time",
+        "at": "09:15"
+      },
+      "script": "# 每天09:15读取卧室与书房温度，取最大值判断是否开启卧室风扇\nbedroom = hass.states.get('sensor.ref_bedroom_temperature').state\nstudy = hass.states.get('sensor.ref_study_temperature').state\nmax_temp = max(float(bedroom), float(study))\nif max_temp > 30:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})\n",
+      "intent": "每天09:15比较卧室与书房温度，最大值严格大于30时开启卧室风扇，否则关闭。",
+      "plan": [
+        "09:15定时触发",
+        "读取卧室与书房温度并计算最大值",
+        "最大值大于30则开启switch.ref_fan，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "aggregate",
+      "split": "reference",
+      "variant": 1,
+      "at": "09:15",
+      "operation": "max",
+      "target": "switch.ref_fan",
+      "sensors": [
+        "sensor.ref_bedroom_temperature",
+        "sensor.ref_study_temperature"
+      ],
+      "threshold": 30,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R043",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "description": "每天10:20读取卧室和书房温度，取最小值严格大于22时开启卧室风扇，否则关闭。",
+    "rule": {
+      "name": "每日10:20卧室风扇温控",
+      "trigger": {
+        "kind": "time",
+        "at": "10:20"
+      },
+      "script": "# 读取卧室与书房温度\nbedroom = hass.states.get('sensor.ref_bedroom_temperature').state\nstudy = hass.states.get('sensor.ref_study_temperature').state\n# 计算两处温度最小值\nmin_temp = min(float(bedroom), float(study))\n# 最小值严格大于22则开启卧室风扇，否则关闭\nif min_temp > 22:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})",
+      "intent": "每天10:20读取卧室和书房温度，取最小值严格大于22时开启卧室风扇，否则关闭。",
+      "plan": [
+        "每天10:20触发",
+        "读取sensor.ref_bedroom_temperature与sensor.ref_study_temperature状态",
+        "计算两者最小值",
+        "最小值严格大于22则开启switch.ref_fan，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "aggregate",
+      "split": "reference",
+      "variant": 2,
+      "at": "10:20",
+      "operation": "min",
+      "target": "switch.ref_fan",
+      "sensors": [
+        "sensor.ref_bedroom_temperature",
+        "sensor.ref_study_temperature"
+      ],
+      "threshold": 22,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R044",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "description": "每天08:25比较卧室与室外温度，温差严格大于4度时开启卧室风扇，否则关闭。",
+    "rule": {
+      "name": "卧室温差风扇控制",
+      "trigger": {
+        "kind": "time",
+        "at": "08:25"
+      },
+      "script": "bedroom = float(hass.states.get('sensor.ref_bedroom_temperature').state)\noutdoor = float(hass.states.get('sensor.ref_outdoor_temperature').state)\ndiff = bedroom - outdoor\n# 温差严格大于4度时开启风扇，否则关闭\nif diff > 4:\n    hass.services.call('switch', 'turn_on', {'entity_id': 'switch.ref_fan'})\nelse:\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})",
+      "intent": "每天08:25比较卧室与室外温度，温差严格大于4度时开启卧室风扇，否则关闭。",
+      "plan": [
+        "每天08:25触发",
+        "读取卧室温度与室外温度",
+        "计算两者差值",
+        "差值严格大于4则开启switch.ref_fan，否则关闭"
+      ]
+    },
+    "contract": {
+      "family": "aggregate",
+      "split": "reference",
+      "variant": 3,
+      "at": "08:25",
+      "operation": "difference",
+      "target": "switch.ref_fan",
+      "sensors": [
+        "sensor.ref_bedroom_temperature",
+        "sensor.ref_outdoor_temperature"
+      ],
+      "threshold": 4,
+      "op": "above"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R045",
+    "family": "aggregate",
+    "pattern": "aggregation",
+    "taxonomy": "health",
+    "description": "每天09:30统计三个运动传感器中状态为on的数量，达到2个及以上则开启玄关灯，否则关闭。",
+    "rule": {
+      "name": "09:30三传感器投票控制玄关灯",
+      "trigger": {
+        "kind": "time",
+        "at": "09:30"
+      },
+      "script": "count = 0\nfor eid in ['binary_sensor.ref_motion', 'binary_sensor.ref_motion_2', 'binary_sensor.ref_motion_3']:\n    st = hass.states.get(eid)\n    if st:\n        if st.state == 'on':\n            count = count + 1\nif count >= 2:\n    hass.services.call('light', 'turn_on', {'entity_id': 'light.ref_hall'})\nelse:\n    hass.services.call('light', 'turn_off', {'entity_id': 'light.ref_hall'})\n",
+      "intent": "每天09:30统计三个运动传感器中状态为on的数量，达到2个及以上则开启玄关灯，否则关闭。",
+      "plan": [
+        "定时09:30触发",
+        "读取三个运动传感器状态并计数on数量",
+        "数量>=2时开启light.ref_hall",
+        "否则关闭light.ref_hall"
+      ]
+    },
+    "contract": {
+      "family": "aggregate",
+      "split": "reference",
+      "variant": 4,
+      "at": "09:30",
+      "operation": "vote",
+      "target": "light.ref_hall",
+      "sensors": [
+        "binary_sensor.ref_motion",
+        "binary_sensor.ref_motion_2",
+        "binary_sensor.ref_motion_3"
+      ],
+      "threshold": 2,
+      "op": "at_least"
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R046",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "description": "每30秒检查电视与咖啡机总功率，超过800W且咖啡机开启时仅关闭咖啡机。",
+    "rule": {
+      "name": "功率超限关闭咖啡机",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 30
+      },
+      "script": "# 每30秒汇总电视与咖啡机功率，超800W且咖啡机开启时仅关闭咖啡机\npower_tv = float(hass.states.get('sensor.ref_tv_power').state)\npower_coffee = float(hass.states.get('sensor.ref_coffee_power').state)\ntotal_power = power_tv + power_coffee\ncoffee_state = hass.states.get('switch.ref_coffee').state\nif total_power > 800 and coffee_state == 'on':\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_coffee'})\n",
+      "intent": "每30秒检查电视与咖啡机总功率，超过800W且咖啡机开启时仅关闭咖啡机。",
+      "plan": [
+        "每30秒读取电视与咖啡机功率并求和",
+        "若总和严格大于800且咖啡机为on，则关闭咖啡机",
+        "其他设备保持不变"
+      ]
+    },
+    "contract": {
+      "family": "power",
+      "split": "reference",
+      "variant": 0,
+      "sensors": [
+        "sensor.ref_tv_power",
+        "sensor.ref_coffee_power"
+      ],
+      "target": "switch.ref_coffee",
+      "threshold": 800,
+      "interval": 30
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R047",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "description": "每45秒检查咖啡机与电暖器功率总和，超过1000W且电暖器开启时关闭电暖器。",
+    "rule": {
+      "name": "功率超限关闭电暖器",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 45
+      },
+      "script": "coffee = float(hass.states.get('sensor.ref_coffee_power').state)\nheater_power = float(hass.states.get('sensor.ref_heater_power').state)\ntotal = coffee + heater_power\nheater_state = hass.states.get('switch.ref_heater').state\nif total > 1000 and heater_state == 'on':\n    # 总和超限且电暖器开启时，仅关闭该低优先设备\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_heater'})\n",
+      "intent": "每45秒检查咖啡机与电暖器功率总和，超过1000W且电暖器开启时关闭电暖器。",
+      "plan": [
+        "读取咖啡机功率与电暖器功率并求和",
+        "判断总和是否严格大于1000且电暖器为on",
+        "满足条件则关闭电暖器",
+        "已关闭则不重复操作，其他设备保持"
+      ]
+    },
+    "contract": {
+      "family": "power",
+      "split": "reference",
+      "variant": 1,
+      "sensors": [
+        "sensor.ref_coffee_power",
+        "sensor.ref_heater_power"
+      ],
+      "target": "switch.ref_heater",
+      "threshold": 1000,
+      "interval": 45
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R048",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "description": "每60秒汇总电暖器与风扇功率，总和超过1200W且卧室风扇开启时仅关闭该风扇。",
+    "rule": {
+      "name": "功率超限关闭风扇",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 60
+      },
+      "script": "heater = hass.states.get('sensor.ref_heater_power')\nfan_power = hass.states.get('sensor.ref_fan_power')\ntotal = 0\nif heater:\n    total = total + float(heater.state)\nif fan_power:\n    total = total + float(fan_power.state)\nfan = hass.states.get('switch.ref_fan')\nif total > 1200:\n    if fan:\n        if fan.state == 'on':\n            # 仅关闭低优先设备卧室风扇，其他设备保持\n            hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})\n",
+      "intent": "每60秒汇总电暖器与风扇功率，总和超过1200W且卧室风扇开启时仅关闭该风扇。",
+      "plan": [
+        "每60秒读取电暖器功率与风扇功率并求和",
+        "若总和严格大于1200且switch.ref_fan为on，则关闭该风扇",
+        "其他设备保持不变"
+      ]
+    },
+    "contract": {
+      "family": "power",
+      "split": "reference",
+      "variant": 2,
+      "sensors": [
+        "sensor.ref_heater_power",
+        "sensor.ref_fan_power"
+      ],
+      "target": "switch.ref_fan",
+      "threshold": 1200,
+      "interval": 60
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R049",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "description": "每75秒汇总电视与风扇功率，总和超过1400瓦且风扇开启时关闭风扇。",
+    "rule": {
+      "name": "功率超限关风扇",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 75
+      },
+      "script": "total = 0.0\nfor entity_id in ['sensor.ref_tv_power', 'sensor.ref_fan_power']:\n    state = hass.states.get(entity_id)\n    if state:\n        total = total + float(state.state)\nfan = hass.states.get('switch.ref_fan')\nif total > 1400 and fan and fan.state == 'on':\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_fan'})",
+      "intent": "每75秒汇总电视与风扇功率，总和超过1400瓦且风扇开启时关闭风扇。",
+      "plan": [
+        "每75秒读取电视功率与风扇功率并求和",
+        "总和严格大于1400且风扇为on时关闭风扇",
+        "其他设备保持不变"
+      ]
+    },
+    "contract": {
+      "family": "power",
+      "split": "reference",
+      "variant": 3,
+      "sensors": [
+        "sensor.ref_tv_power",
+        "sensor.ref_fan_power"
+      ],
+      "target": "switch.ref_fan",
+      "threshold": 1400,
+      "interval": 75
+    },
+    "world_id": "reference"
+  },
+  {
+    "id": "R050",
+    "family": "power",
+    "pattern": "aggregation",
+    "taxonomy": "efficiency",
+    "description": "每90秒汇总电视、咖啡机、电暖器功率，总和严格大于1600且电暖器开启时仅关闭电暖器。",
+    "rule": {
+      "name": "功率超限关闭电暖器",
+      "trigger": {
+        "kind": "interval",
+        "seconds": 90
+      },
+      "script": "total = 0.0\nfor eid in ['sensor.ref_tv_power', 'sensor.ref_coffee_power', 'sensor.ref_heater_power']:\n    st = hass.states.get(eid)\n    if st:\n        total = total + float(st.state)\nheater = hass.states.get('switch.ref_heater')\nif total > 1600 and heater and heater.state == 'on':\n    hass.services.call('switch', 'turn_off', {'entity_id': 'switch.ref_heater'})",
+      "intent": "每90秒汇总电视、咖啡机、电暖器功率，总和严格大于1600且电暖器开启时仅关闭电暖器。",
+      "plan": [
+        "每90秒读取三个功率传感器并求和",
+        "判断总和是否严格大于1600",
+        "判断电暖器当前是否为on",
+        "满足条件时仅关闭电暖器",
+        "已关闭则不重复操作，其他设备保持"
+      ]
+    },
+    "contract": {
+      "family": "power",
+      "split": "reference",
+      "variant": 4,
+      "sensors": [
+        "sensor.ref_tv_power",
+        "sensor.ref_coffee_power",
+        "sensor.ref_heater_power"
+      ],
+      "target": "switch.ref_heater",
+      "threshold": 1600,
+      "interval": 90
+    },
+    "world_id": "reference"
+  }
+]

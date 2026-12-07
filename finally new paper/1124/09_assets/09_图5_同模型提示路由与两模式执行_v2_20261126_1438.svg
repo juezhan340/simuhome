@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="325" viewBox="0 0 820 325">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#536983"/></marker></defs>
+<rect width="820" height="325" fill="#f7f9fc"/>
+<text x="20" y="32" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1c2e48">4.3｜把现有主模型当成生成式分类器</text>
+<text x="20" y="61" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">用分类提示约束输出；复用原有模型，不新增独立分类头。</text>
+<rect x="20" y="90" width="205" height="137" rx="11" fill="#fff" stroke="#b5c6da" stroke-width="1.5"/>
+<text x="34" y="119" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="700" fill="#1c2e48">分类输入</text>
+<text x="34" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">FAST／DEEP的说明</text>
+<text x="34" y="176" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">少量示例＋本次请求</text>
+<text x="34" y="203" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">只要求输出一个标签</text>
+<rect x="260" y="90" width="315" height="137" rx="11" fill="#eaf3ff" stroke="#8eafe0" stroke-width="1.5"/>
+<text x="274" y="119" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="700" fill="#1c2e48">现有主模型完成分类</text>
+<text x="274" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">prefill：理解输入与类别含义</text>
+<text x="274" y="176" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">原有输出层＋解码生成标签</text>
+<text x="274" y="203" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">标签可能由多个token组成</text>
+<rect x="615" y="90" width="185" height="137" rx="11" fill="#f0eafa" stroke="#af9bd6" stroke-width="1.5"/>
+<text x="629" y="119" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="700" fill="#1c2e48">标签出口</text>
+<text x="629" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">FAST 或 DEEP</text>
+<text x="629" y="176" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">程序读取标签</text>
+<text x="629" y="203" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1c2e48">进入对应路径</text>
+<path d="M225 159H260" fill="none" stroke="#536983" stroke-width="2" marker-end="url(#a)"/>
+<path d="M575 159H615" fill="none" stroke="#536983" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="269" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#1c2e48">“分类器”就是这次受提示约束的模型调用；主要成本是prefill与短标签解码。</text>
+<text x="20" y="299" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="400" fill="#536983">分类能力来自模型已有知识、类别说明与示例；是否需要额外微调，要看实测。</text>
+</svg>

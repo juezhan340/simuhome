@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1380" viewBox="0 0 1280 1380">
+<title>C017在线处理：按偏好检索，生成两份候选，再选亮度37</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1380" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">C017在线处理：按偏好检索，生成两份候选，再选亮度37</text>
+<text x="35" y="91" class="note">本图对应④—⑧；分类为c是模型实际错误，最终状态通过并不消除该错误。</text>
+<rect x="35" y="120" width="1210" height="170" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">④ Qwen填写模板，程序映射路径：本题实际被路由为c</text>
+<text x="57" y="216" class="body">识别到room=living、target_types=[light]，同时填了goal_driven=true。</text>
+<text x="57" y="258" class="body">模型仍能继续处理“平时喜欢”的要求；类别的对错留到⑨单独评判。</text>
+<path d="M640 290V332" class="flow"/>
+<rect x="35" y="345" width="1210" height="180" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="392" class="head">⑤ 宿主检索：从living.light种子出发，遍历3跳并限制客厅</text>
+<text x="57" y="441" class="body">访问31节点、遍历91条三元组；保留8个客厅设备。</text>
+<text x="57" y="483" class="body">材料附带normal_living_brightness=37；用户偏好整份附带，裁剪比论文粗。</text>
+<path d="M320 525V567" class="flow"/>
+<rect x="35" y="580" width="570" height="250" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="627" class="head">⑥ Qwen生成两份候选</text>
+<text x="57" y="676" class="body">候选0：设置客厅灯brightness=37。</text>
+<text x="57" y="718" class="body">候选1：只把客厅灯power设true。</text>
+<text x="57" y="760" class="body">两个候选都在公开设备能力内，</text>
+<text x="57" y="802" class="body">能执行不等于都满足本题。</text>
+<rect x="675" y="580" width="570" height="250" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="627" class="head">⑦ 程序检查后，Qwen选优</text>
+<text x="697" y="676" class="body">两份候选都过接口与禁止规则。</text>
+<text x="697" y="718" class="body">selected_index=0。</text>
+<text x="697" y="760" class="body">实际理由：符合用户平时</text>
+<text x="697" y="802" class="body">喜欢的亮度设置。</text>
+<path d="M605 705H660" class="flow"/>
+<path d="M960 830V870H640V897" class="flow"/>
+<rect x="35" y="910" width="1210" height="200" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="957" class="head">⑧ 只提交候选0，读取模拟家庭执行后的状态</text>
+<text x="57" y="1006" class="body">living.light.brightness：30 → 37；power仍为false，color_temp仍为4000。</text>
+<text x="57" y="1048" class="body">其他字段无变化；未选候选只在隔离副本试运行，不污染已提交状态。</text>
+<text x="57" y="1090" class="body">这里没有接真实HA或SmartThings，也没有模拟温度、光照的物理演化。</text>
+<text x="35" y="1185" class="body">对照：单步RAG同题也得到37；无图谱组没有偏好资料，实际给出70。</text>
+<text x="35" y="1245" class="note">当前简版缺少独立多步意图消解、逐设备草稿组合和冲突后的重新规划。</text>
+<text x="35" y="1300" class="note">发生候选全部被拒绝时，当前代码停止；它不具备上张论文图中的完整修订回路。</text>
+</svg>

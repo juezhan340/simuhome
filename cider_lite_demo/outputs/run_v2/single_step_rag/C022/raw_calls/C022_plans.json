@@ -1,0 +1,179 @@
+{
+  "time": "2026-12-04 17:17",
+  "provider": "local_qwen4b",
+  "request": {
+    "model": "cider-qwen3-4b-q4_k_m",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Do not repeat conclusions. No emoji or status reports. Return only the requested JSON. 不重复结论，不输出汇报、寒暄或emoji。\n你是本地家庭设备规划器。输入包含用户需求、当前设备状态、能力及可选知识图谱证据。严格只输出JSON {\"plans\":[{\"actions\":[...]}]}。\n每个动作仅为 {\"device\":\"完整设备ID\",\"op\":\"set\",\"field\":\"字段\",\"value\":合法值} 或 {\"device\":\"完整设备ID\",\"op\":\"get\",\"field\":\"字段\"}。\n查询只能get且不得set。设置参数仅修改列出的字段，不自动开机。布尔必须true/false，数值不能字符串。\n先识别用户实际目标，遵守偏好/历史和环境，不复制示例数值。高层目标要考虑协调动作，避免无关设备或多余字段。\n规则prohibit的atoms在同房间同时为真时禁止，每一步后的状态都必须合法，例如先关闭相冲突设备再开启目标。\nrecommend为可选协同参考。结合给定环境、用户偏好和设备能力推断动作，若具名场景在preferences中有配置则使用该配置。未提供偏好时不要编造其具体值。\n一份计划最多8步。按输入candidate_count输出对应数量的候选，候选可以采取不同合法途径；不得包含解释或给自己打分。"
+      },
+      {
+        "role": "user",
+        "content": "{\"utterance\": \"书房灯现在的亮度是多少？\", \"intent\": {\"room\": \"study\", \"target_types\": [\"light\"], \"goal_driven\": false}, \"evidence\": {\"devices\": [{\"id\": \"study.light\", \"type\": \"light\", \"room\": \"study\", \"state\": {\"power\": false, \"brightness\": 20, \"color_temp\": 4000}, \"fields\": {\"power\": \"bool\", \"brightness\": [0, 100], \"color_temp\": [1500, 6500]}}], \"context\": {\"user\": {\"id\": \"demo_user\", \"room\": \"living\", \"focus\": \"living.tv\"}, \"environment\": {\"outdoor_temperature\": 22, \"outdoor_pm10\": 20}, \"preferences\": {\"normal_living_brightness\": 37, \"morning_living_temperature\": 24, \"last_study_brightness\": 63, \"relax\": {\"brightness\": 25, \"color_temp\": 2700, \"tv_volume\": 12}, \"movie\": {\"brightness\": 15, \"blind_open\": false}, \"energy_saving\": true}}, \"rules\": [], \"retrieval\": {\"hops\": 3, \"seed_nodes\": [\"urn:cider-demo:study.light\"], \"visited_nodes\": 25, \"traversed_triples\": 58, \"full_graph_triples\": 134, \"room\": \"study\", \"selected_devices\": 1, \"knowledge_enabled\": true}}, \"candidate_count\": 1}"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 1500,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 42,
+    "response_format": {
+      "type": "json_object",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "device": {
+                            "type": "string",
+                            "enum": [
+                              "living.light",
+                              "bedroom.light",
+                              "study.light",
+                              "hall.light",
+                              "living.ac",
+                              "bedroom.ac",
+                              "living.heater",
+                              "living.window",
+                              "bedroom.window",
+                              "living.blind",
+                              "living.purifier",
+                              "living.tv",
+                              "hall.camera",
+                              "hall.lock",
+                              "living.sensor"
+                            ]
+                          },
+                          "field": {
+                            "type": "string"
+                          },
+                          "op": {
+                            "const": "set"
+                          },
+                          "value": {
+                            "type": [
+                              "boolean",
+                              "number"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "device",
+                          "field",
+                          "op",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "device": {
+                            "type": "string",
+                            "enum": [
+                              "living.light",
+                              "bedroom.light",
+                              "study.light",
+                              "hall.light",
+                              "living.ac",
+                              "bedroom.ac",
+                              "living.heater",
+                              "living.window",
+                              "bedroom.window",
+                              "living.blind",
+                              "living.purifier",
+                              "living.tv",
+                              "hall.camera",
+                              "hall.lock",
+                              "living.sensor"
+                            ]
+                          },
+                          "field": {
+                            "type": "string"
+                          },
+                          "op": {
+                            "const": "get"
+                          }
+                        },
+                        "required": [
+                          "device",
+                          "field",
+                          "op"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "actions"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "plans"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"plans\": [{\"actions\": [{\"device\": \"study.light\", \"field\": \"brightness\", \"op\": \"get\"}]}]}"
+        }
+      }
+    ],
+    "created": 1796375878,
+    "model": "cider-qwen3-4b-q4_k_m",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 636,
+      "total_tokens": 664,
+      "prompt_tokens_details": {
+        "cached_tokens": 300
+      }
+    },
+    "id": "chatcmpl-lpZsfhhdiCYkvPqKpcY8Ty3Q2PsA8FnC",
+    "timings": {
+      "cache_n": 300,
+      "prompt_n": 336,
+      "prompt_ms": 136.558,
+      "prompt_per_token_ms": 0.406422619047619,
+      "prompt_per_second": 2460.4929773429603,
+      "predicted_n": 28,
+      "predicted_ms": 370.85,
+      "predicted_per_token_ms": 13.735185185185186,
+      "predicted_per_second": 72.80571659700688
+    }
+  },
+  "seconds": 0.6945,
+  "transport_retry": 0
+}

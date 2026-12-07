@@ -1,0 +1,559 @@
+{
+  "id": "Q094",
+  "family": "time_mean",
+  "family_label": "定时计算两个读数平均值",
+  "variant": 3,
+  "contract": {
+    "family": "time_mean",
+    "variant": 3,
+    "split": "question",
+    "distractor": "switch.easy4_coffee",
+    "at": "10:21",
+    "interval": 42,
+    "sensors": [
+      "sensor.easy4_temperature",
+      "sensor.easy4_study_temperature"
+    ],
+    "target": "switch.easy4_fan",
+    "threshold": 35
+  },
+  "world_id": "easy4",
+  "world": {
+    "entities": {
+      "sensor.easy4_air": {
+        "name": "客厅PM10",
+        "state": "25",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy4_temperature": {
+        "name": "客厅温度",
+        "state": "23",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy4_study_temperature": {
+        "name": "书房温度",
+        "state": "24",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "sensor.easy4_humidity": {
+        "name": "卧室湿度",
+        "state": "50",
+        "tags": [],
+        "attributes": {},
+        "domain": "sensor"
+      },
+      "switch.easy4_purifier": {
+        "name": "客厅净化器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_fan": {
+        "name": "客厅风扇",
+        "state": "off",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_heater": {
+        "name": "电暖器",
+        "state": "on",
+        "tags": [
+          "comfort"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_dehumidifier": {
+        "name": "卧室除湿机",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_irrigation": {
+        "name": "花园浇水",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_tv": {
+        "name": "电视",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "switch.easy4_coffee": {
+        "name": "咖啡机",
+        "state": "on",
+        "tags": [
+          "nonessential"
+        ],
+        "attributes": {},
+        "domain": "switch"
+      },
+      "light.easy4_hall": {
+        "name": "玄关灯",
+        "state": "off",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "light.easy4_night": {
+        "name": "夜灯",
+        "state": "on",
+        "tags": [
+          "welcome"
+        ],
+        "attributes": {},
+        "domain": "light"
+      },
+      "binary_sensor.easy4_door": {
+        "name": "入户门",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "binary_sensor.easy4_motion": {
+        "name": "走廊人体传感器",
+        "state": "off",
+        "tags": [],
+        "attributes": {},
+        "domain": "binary_sensor"
+      },
+      "input_select.easy4_mode": {
+        "name": "家庭模式",
+        "state": "home",
+        "tags": [],
+        "attributes": {},
+        "domain": "input_select"
+      }
+    },
+    "weather": {
+      "rain": false,
+      "source": "demo_fixture"
+    },
+    "memory": {}
+  },
+  "requirements": "每天10:21读取客厅温度（sensor.easy4_temperature）和书房温度（sensor.easy4_study_temperature），计算两者数值平均值；严格大于35则对客厅风扇（switch.easy4_fan）调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发。其他设备不动，不发送通知。",
+  "test_scenarios": [
+    {
+      "name": "above",
+      "initial": {
+        "sensor.easy4_temperature": "37",
+        "sensor.easy4_study_temperature": "39"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 37259,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "37",
+            "sensor.easy4_study_temperature": "39",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": []
+        },
+        {
+          "time": 37260,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "37",
+            "sensor.easy4_study_temperature": "39",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "on",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": [
+            [
+              37260,
+              "switch",
+              "turn_on",
+              "switch.easy4_fan"
+            ]
+          ]
+        },
+        {
+          "time": 37261,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "37",
+            "sensor.easy4_study_temperature": "39",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "on",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": [
+            [
+              37260,
+              "switch",
+              "turn_on",
+              "switch.easy4_fan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "equal",
+      "initial": {
+        "sensor.easy4_temperature": "33",
+        "sensor.easy4_study_temperature": "37"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 37259,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "33",
+            "sensor.easy4_study_temperature": "37",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": []
+        },
+        {
+          "time": 37260,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "33",
+            "sensor.easy4_study_temperature": "37",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": [
+            [
+              37260,
+              "switch",
+              "turn_off",
+              "switch.easy4_fan"
+            ]
+          ]
+        },
+        {
+          "time": 37261,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "33",
+            "sensor.easy4_study_temperature": "37",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": [
+            [
+              37260,
+              "switch",
+              "turn_off",
+              "switch.easy4_fan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "below",
+      "initial": {
+        "sensor.easy4_temperature": "31",
+        "sensor.easy4_study_temperature": "37"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 37259,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "31",
+            "sensor.easy4_study_temperature": "37",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": []
+        },
+        {
+          "time": 37260,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "31",
+            "sensor.easy4_study_temperature": "37",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": [
+            [
+              37260,
+              "switch",
+              "turn_off",
+              "switch.easy4_fan"
+            ]
+          ]
+        },
+        {
+          "time": 37261,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "31",
+            "sensor.easy4_study_temperature": "37",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": [
+            [
+              37260,
+              "switch",
+              "turn_off",
+              "switch.easy4_fan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sensor_change_only",
+      "initial": {
+        "sensor.easy4_temperature": "32",
+        "sensor.easy4_study_temperature": "32"
+      },
+      "rain": null,
+      "steps": [
+        {
+          "time": 1,
+          "states": {
+            "sensor.easy4_temperature": "43"
+          },
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "43",
+            "sensor.easy4_study_temperature": "32",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": []
+        },
+        {
+          "time": 37259,
+          "states": {},
+          "expected_states": {
+            "sensor.easy4_air": "25",
+            "sensor.easy4_temperature": "43",
+            "sensor.easy4_study_temperature": "32",
+            "sensor.easy4_humidity": "50",
+            "switch.easy4_purifier": "off",
+            "switch.easy4_fan": "off",
+            "switch.easy4_heater": "on",
+            "switch.easy4_dehumidifier": "off",
+            "switch.easy4_irrigation": "off",
+            "switch.easy4_tv": "on",
+            "switch.easy4_coffee": "on",
+            "light.easy4_hall": "off",
+            "light.easy4_night": "on",
+            "binary_sensor.easy4_door": "off",
+            "binary_sensor.easy4_motion": "off",
+            "input_select.easy4_mode": "home"
+          },
+          "expected_calls": []
+        }
+      ]
+    }
+  ],
+  "accepted": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "question": "每天10:21读取客厅温度传感器sensor.easy4_temperature和书房温度传感器sensor.easy4_study_temperature的数值，计算两者的平均值；若平均值严格大于35，则对客厅风扇switch.easy4_fan调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发；其他设备不动，不发送通知。",
+        "requirements_echo": "每天10:21读取客厅温度（sensor.easy4_temperature）和书房温度（sensor.easy4_study_temperature），计算两者数值平均值；严格大于35则对客厅风扇（switch.easy4_fan）调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发。其他设备不动，不发送通知。"
+      },
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "thinking_enabled": false,
+        "reasoning_chars": 0,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 205,
+          "completion_tokens": 168,
+          "total_tokens": 373,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 205
+        },
+        "seconds": 2.5982,
+        "raw_call": "raw_calls/build_Q094_a1_1.json",
+        "timings": {},
+        "max_tokens_requested": 2200
+      },
+      "semantic_review": {
+        "response": {
+          "approved": true,
+          "issues": []
+        },
+        "model": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "thinking_enabled": false,
+          "reasoning_chars": 0,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 10,
+            "total_tokens": 270,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 260
+          },
+          "seconds": 1.8585,
+          "raw_call": "raw_calls/review_Q094_a1_1.json",
+          "timings": {},
+          "max_tokens_requested": 2200
+        }
+      }
+    }
+  ],
+  "prompt": {
+    "system": "你编写智能家居任务，只返回JSON对象。不重复：每个信息只出现一次，不汇报步骤，不用emoji。返回question和requirements_echo两个字符串。question用自然中文准确完整表达输入要求，不增删约束，不写代码或标准答案；保留实体ID、阈值、时间、模式值和标签。requirements_echo原样复制输入要求。不要写成抽象模块说明。",
+    "user": "写一条独立可理解的家庭用户需求指令。\n完整要求：每天10:21读取客厅温度（sensor.easy4_temperature）和书房温度（sensor.easy4_study_temperature），计算两者数值平均值；严格大于35则对客厅风扇（switch.easy4_fan）调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发。其他设备不动，不发送通知。"
+  },
+  "question": "每天10:21读取客厅温度传感器sensor.easy4_temperature和书房温度传感器sensor.easy4_study_temperature的数值，计算两者的平均值；若平均值严格大于35，则对客厅风扇switch.easy4_fan调用turn_on，否则调用turn_off，当天只调用一次；传感器单独变化不触发；其他设备不动，不发送通知。",
+  "pattern": "time_mean",
+  "taxonomy": "easy_moderate"
+}

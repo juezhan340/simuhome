@@ -1,0 +1,150 @@
+{
+  "id": "A004",
+  "command": "我准备出门了。",
+  "gold_category": "AMBIGUOUS",
+  "strategy": "always_cod",
+  "generation": {
+    "strategy": "always_cod",
+    "category": null,
+    "cod": true,
+    "route_attempts": [],
+    "plan_attempts": [
+      {
+        "text": "Draft: Close front door lock  \nAction: {\"front_door_lock\":{\"status\":\"on\"}}",
+        "meta": {
+          "label": "always_cod_A004_plan1",
+          "seconds": 0.4059,
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 404,
+            "total_tokens": 423,
+            "prompt_tokens_details": {
+              "cached_tokens": 390
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": "Close front door lock",
+          "draft_words": 4,
+          "action": {
+            "front_door_lock": {
+              "status": "on"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": "Close front door lock",
+      "draft_words": 4,
+      "action": {
+        "front_door_lock": {
+          "status": "on"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 0.4059,
+    "calls": 1,
+    "usage": {
+      "prompt_tokens": 404,
+      "completion_tokens": 19,
+      "total_tokens": 423
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": true,
+    "targets_met": true,
+    "unrelated_changes": {},
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "off"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "off"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "off"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "on"
+        }
+      },
+      "actions": {
+        "front_door_lock": {
+          "status": "on"
+        }
+      },
+      "changed": [
+        "front_door_lock"
+      ]
+    }
+  }
+}

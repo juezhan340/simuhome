@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1010" viewBox="0 0 1200 1010">
+<title>新100题：1.7B与4B开启思考后，错误从哪里进入</title>
+<desc>基于400份回答和444次调用的配对复核。4B三题均为重复的记忆门控阻断第二周期；1.7B十三题退步、三题改善，包含静态检查、运行与行为失败。</desc>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364e}.title{font-size:26px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:18px}.code{font-family:Consolas,monospace;font-size:20px}.arrow{stroke:#8498ae;stroke-width:2;fill:none}</style>
+<rect width="1200" height="1010" fill="#f5f7fb"/>
+<text x="32" y="46" class="title">只看新100题：开启思考后的下降，发生在哪一步？</text>
+<text x="32" y="80" class="small">相同冻结题目、首轮提示、采样与输出上限；每题最多三次生成，执行失败不返回模型。</text>
+<rect x="32" y="105" width="1136" height="111" rx="14" fill="#eaf0fb" stroke="#c7d5ec"/>
+<text x="52" y="140" class="head">逐题配对：比较最多三次生成后的整题结果</text>
+<text x="52" y="177" class="body">1.7B：97 → 87；13题由对变错，3题由错变对</text>
+<text x="652" y="177" class="body">4B：100 → 97；3题由对变错</text>
+<path d="M310 217V242 M305 235L310 242L315 235 M887 217V242 M882 235L887 242L892 235" class="arrow"/>
+<rect x="32" y="252" width="552" height="489" rx="14" fill="#fff2ec" stroke="#edb69f"/>
+<rect x="616" y="252" width="552" height="489" rx="14" fill="#edf2ff" stroke="#b9c9ea"/>
+<text x="52" y="290" class="head">① 4B Q001：防重复变成永不再执行</text>
+<text x="52" y="326" class="body">关闭思考：按触发器事件检查净化器off，</text>
+<text x="52" y="355" class="body">满足就开启；六个场景全部通过。</text>
+<text x="52" y="400" class="head">M06 开启思考额外增加记忆判断</text>
+<text x="52" y="434" class="body">记录“曾触发过”，此后都不再处理。</text>
+<text x="52" y="463" class="body">M07格式通过；M08初始化独立场景。</text>
+<text x="52" y="507" class="head">M09 同一场景内推进虚拟时间</text>
+<text x="52" y="542" class="body">t=1：首次跨越67，开启并写入标记。</text>
+<text x="52" y="573" class="body">t=2：退回66、净化器外部关闭，标记仍在。</text>
+<text x="52" y="604" class="body">t=3：再次跨越67，被记忆判断挡住。</text>
+<text x="52" y="649" class="head">M10 预期与模拟后端执行结果不符</text>
+<text x="52" y="684" class="body">预期on、累计2次；实际off、累计1次。</text>
+<text x="52" y="716" class="small">Q002与Q018也在第二周期漏动作，共3题。</text>
+<text x="636" y="290" class="head">② 1.7B Q002：修字段时改坏了脚本</text>
+<text x="636" y="326" class="body">关闭思考：阈值33，风扇on才关闭；</text>
+<text x="636" y="355" class="body">六个场景全部通过。</text>
+<text x="636" y="400" class="head">M06 开启思考首次生成</text>
+<text x="636" y="434" class="body">脚本逻辑可用，却多输出顶层memory。</text>
+<text x="636" y="463" class="body">M07拒绝：只允许五个固定字段。</text>
+<text x="636" y="507" class="head">M06 第二次生成：修正超出字段范围</text>
+<text x="636" y="542" class="body">删除多余字段，同时加上数值比较：</text>
+<text x="636" y="575" class="code">... .state &gt; 33</text>
+<text x="636" y="604" class="body">状态是字符串，遗漏float转换。</text>
+<text x="636" y="649" class="head">M07通过；M09运行时报TypeError</text>
+<text x="636" y="684" class="body">直接判失败；运行错误不再回传修正。</text>
+<text x="636" y="716" class="small">思考称要补阈值判断，未定位多余memory字段。</text>
+<rect x="32" y="769" width="1136" height="134" rx="14" fill="#ffffff" stroke="#d2dce9"/>
+<text x="52" y="805" class="head">1.7B的13道下降题：7道静态检查失败＋2道运行异常＋4道行为不符</text>
+<text x="52" y="842" class="body">静态：多余字段、plan类型、非法字符与import；行为：额外条件误挡正常事件。</text>
+<text x="52" y="875" class="body">人工对16份失败副本逐项修正后可通过原场景：仅用于定位，正式模型成绩保持原值。</text>
+<text x="32" y="942" class="small">已核对400份回答、444次原始调用，重放391份进入执行评测的规则，均与原记录一致。</text>
+<text x="32" y="972" class="small">这些调用均无HTTP错误、无输出截断；单次固定种子结果不足以断言思考模式普遍降低能力。</text>
+</svg>

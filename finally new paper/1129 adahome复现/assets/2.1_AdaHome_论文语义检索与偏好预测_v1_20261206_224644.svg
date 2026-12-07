@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1270" viewBox="0 0 1440 1270">
+<title>AdaHome原论文：整个意图编码、相似历史检索、加权预测与反馈更新</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:40px;font-weight:700}.head{font-size:34px;font-weight:700}.body{font-size:30px}.note{font-size:29px;fill:#526982}</style>
+<defs><marker id="normal" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8195ab"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#50907b"/></marker></defs>
+<rect width="1440" height="1270" fill="#f5f7fb"/>
+<text x="35" y="52" class="title">AdaHome原论文：语义检索历史，再加权预测设备偏好</text>
+<text x="35" y="97" class="note">依据§3.2、图3与附录C；下列短语是原理示意，未冒充本次模型输出。</text>
+<rect x="35" y="130" width="650" height="215" rx="15" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="174" class="head">① 当前请求：提取意图并编码</text>
+<text x="57" y="221" class="body">例如提取出movie night。</text>
+<text x="57" y="263" class="body">整个短语 → 一个句子向量v_new。</text>
+<text x="57" y="305" class="body">近义短语也按语义相似度匹配。</text>
+<rect x="755" y="130" width="650" height="215" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="777" y="174" class="head">② 历史库：用户已确认的交互</text>
+<text x="777" y="221" class="body">向量库：历史意图向量v_i。</text>
+<text x="777" y="263" class="body">关系库：设备状态x_i＋时间t_i。</text>
+<text x="777" y="305" class="body">历史动作来自用户确认或纠正。</text>
+<path d="M360 345V370H720V402" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1080 345V370H720V402" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="415" width="1370" height="170" rx="15" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="459" class="head">③ FAISS取最相似的10条历史，再用余弦相似度阈值过滤</text>
+<text x="57" y="506" class="body">用v_new比较历史v_i，保留相关交互，并关联取回设备状态与时间。</text>
+<text x="57" y="548" class="body">比的是完整意图的向量；movie与night不拆开各查一次，也不要求文字完全相同。</text>
+<path d="M300 585V647" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1020 585V647" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<text x="330" y="628" class="note">没有合适历史</text>
+<text x="1050" y="628" class="note">有合适历史</text>
+<rect x="35" y="660" width="535" height="220" rx="15" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="704" class="head">④a 未命中：回到规划流水线</text>
+<text x="57" y="751" class="body">先分类，选择直接或CoD规划。</text>
+<text x="57" y="793" class="body">由模型生成设备动作。</text>
+<text x="57" y="835" class="body">历史不匹配时仍有回退路径。</text>
+<rect x="635" y="660" width="770" height="220" rx="15" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="657" y="704" class="head">④b 命中：程序按相似度与时间加权</text>
+<text x="657" y="751" class="body">w_i＝相似度³ × exp(−0.1 × 间隔天数)。</text>
+<text x="657" y="793" class="body">每个设备：P(on)＝Σ(w_i × x_i)／Σw_i。</text>
+<text x="657" y="835" class="body">得到各设备的开／关偏好预测。</text>
+<path d="M300 880V910H720V942" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<path d="M1020 880V910H720V942" fill="none" stroke="#8195ab" stroke-width="3" marker-end="url(#normal)"/>
+<rect x="35" y="955" width="1370" height="170" rx="15" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="999" class="head">⑤ 必要确认／纠正 → 执行；将已确认交互写回历史库</text>
+<text x="57" y="1046" class="body">保存新意图向量、最终设备状态与时间，供下一次相近请求使用。</text>
+<text x="57" y="1088" class="body">检索历史并加权计算偏好；不把这些历史整段拼给规划模型。</text>
+<path d="M1405 1040H1420V237H1407" fill="none" stroke="#50907b" stroke-width="3" marker-end="url(#green)"/>
+<text x="35" y="1176" class="note">检索对象是已确认的交互记录；取回的核心是设备状态和时间，不是参考脚本。</text>
+<text x="35" y="1223" class="note">本图只画论文语义向量＋FAISS方案；我们的字符哈希简化检索不属于本图。</text>
+</svg>

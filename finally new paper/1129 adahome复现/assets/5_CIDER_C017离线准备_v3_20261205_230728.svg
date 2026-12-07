@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000">
+<title>C017离线准备：37来自家庭档案，DeepSeek补关系和规则</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1000" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">C017离线准备：37来自家庭档案，DeepSeek补关系和规则</text>
+<text x="35" y="91" class="note">本图对应①—③；题目与独立预期另行冻结，未混入在线输入。</text>
+<rect x="35" y="120" width="1210" height="200" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">① 固定家庭资料：4房间、15设备，客厅灯当前亮度30</text>
+<text x="57" y="216" class="body">目标设备living.light：power=false，brightness=30，color_temp=4000。</text>
+<text x="57" y="258" class="body">人工用户档案：normal_living_brightness=37。</text>
+<text x="57" y="300" class="body">本例需求：客厅灯调成我平时喜欢的亮度。</text>
+<path d="M320 320V362" class="flow"/>
+<rect x="35" y="375" width="570" height="240" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="422" class="head">② DeepSeek辅助建知识</text>
+<text x="57" y="471" class="body">发现设备之间的协同与冲突。</text>
+<text x="57" y="513" class="body">生成受限规则，再做离线审阅。</text>
+<text x="57" y="555" class="body">本轮登记3条禁止、3条推荐。</text>
+<text x="57" y="597" class="body">偏好37并非DeepSeek猜出的。</text>
+<rect x="675" y="375" width="570" height="240" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="697" y="422" class="head">③ RDFLib保存家庭知识</text>
+<text x="697" y="471" class="body">实体、房间、状态、偏好、规则。</text>
+<text x="697" y="513" class="body">本例完整图有134条三元组。</text>
+<text x="697" y="555" class="body">使用受限JSON规则解释器，</text>
+<text x="697" y="597" class="body">未实现完整OWL/SWRL工具链。</text>
+<path d="M605 495H660" class="flow"/>
+<path d="M960 615V655H640V683" class="flow"/>
+<rect x="35" y="695" width="1210" height="180" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="742" class="head">资料准备完成，后续④—⑧只调用本地Qwen4B</text>
+<text x="57" y="791" class="body">独立测试：五类各5题，共25题；DeepSeek改写与复核，预期由程序规格冻结。</text>
+<text x="57" y="833" class="body">同一家庭资料供三组对照使用；在线请求不含隐藏类别和标准答案。</text>
+<text x="35" y="945" class="note">真实数据与离线调用保留在cider_lite_demo；本次只重画说明，不重新生成数据。</text>
+</svg>

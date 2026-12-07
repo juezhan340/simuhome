@@ -1,0 +1,64 @@
+{
+  "id": "D008",
+  "command": "把咖啡机打开。",
+  "gold_category": "DIRECT",
+  "strategy": "always_cod",
+  "generation": {
+    "strategy": "always_cod",
+    "category": null,
+    "cod": true,
+    "route_attempts": [],
+    "plan_attempts": [
+      {
+        "text": "Draft: {\"coffee_maker\":{\"status\":\"on\"}}",
+        "meta": {
+          "label": "always_cod_D008_plan1",
+          "seconds": 0.289,
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 404,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 391
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "必须使用Draft:短草稿 换行 Action:JSON格式"
+      },
+      {
+        "text": "Draft: {\"coffee_maker\":{\"status\":\"on\"}}",
+        "meta": {
+          "label": "always_cod_D008_plan2",
+          "seconds": 0.2701,
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 451,
+            "total_tokens": 462,
+            "prompt_tokens_details": {
+              "cached_tokens": 400
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "必须使用Draft:短草稿 换行 Action:JSON格式"
+      }
+    ],
+    "plan": null,
+    "error": "planning_constraints_failed",
+    "seconds": 0.5591,
+    "calls": 2,
+    "usage": {
+      "prompt_tokens": 855,
+      "completion_tokens": 22,
+      "total_tokens": 877
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": false,
+    "error": "Action必须为非空设备状态JSON对象"
+  }
+}

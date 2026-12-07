@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52647b"/></marker></defs>
+<rect width="1280" height="1000" fill="#f6f8fc"/>
+<text x="40" y="50" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="30" font-weight="700" fill="#1b2b43">两模式切换：三条已有论文机制与共同适配环节</text>
+<text x="40" y="86" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#52647b">图为本文重绘；论文证明机制可行，0.8B家居与手机／Jetson时效仍需本项目验证。</text>
+<rect x="350" y="125" width="580" height="72" rx="15" fill="#e8eef8" stroke="#98add0" stroke-width="2"/>
+<text x="640" y="155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="600" fill="#1b2b43">输入：请求＋必要上下文＋可用能力＋时间预算</text>
+<text x="640" y="180" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#1b2b43">决策目标是完整运行配置，不仅是思考文本长度</text>
+<path d="M640 197 V225 H220 V265" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640 197 V225 H640 V265" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640 197 V225 H1060 V265" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="40" y="265" width="360" height="235" rx="15" fill="#eaf3ff" stroke="#84aee5" stroke-width="2"/>
+<text x="60" y="301" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="23" font-weight="700" fill="#1b2b43">A｜主模型学习选择</text>
+<text x="60" y="344" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b2b43">Thinkless／AdaptThink</text>
+<text x="60" y="382" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">已验证：1.5B推理模型</text>
+<text x="60" y="420" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">长短模式与任务表现联合训练</text>
+<text x="60" y="458" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">需迁移：家居数据与工具配置</text>
+<path d="M220 500 V530 H640 V565" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="460" y="265" width="360" height="235" rx="15" fill="#e7f4ec" stroke="#86bb99" stroke-width="2"/>
+<text x="480" y="301" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="23" font-weight="700" fill="#1b2b43">B｜外置路由模块</text>
+<text x="480" y="344" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b2b43">VCU-LLM／LocalIntent</text>
+<text x="480" y="382" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">已验证：编码器分类或LLM路由</text>
+<text x="480" y="420" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">Adaptive-GEPA再选择程序流程</text>
+<text x="480" y="458" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">需迁移：两模式标签与端侧成本</text>
+<path d="M640 500 V530 H640 V565" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="880" y="265" width="360" height="235" rx="15" fill="#fff4dc" stroke="#d5b267" stroke-width="2"/>
+<text x="900" y="301" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="23" font-weight="700" fill="#1b2b43">C｜主模型共享表示头</text>
+<text x="900" y="344" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="600" fill="#1b2b43">Sonata</text>
+<text x="900" y="382" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">已验证：最后层表示＋小MLP</text>
+<text x="900" y="420" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">预测思考需求并分配预算</text>
+<text x="900" y="458" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="19" font-weight="400" fill="#1b2b43">需迁移：0.8B与后端表示接入</text>
+<path d="M1060 500 V530 H640 V565" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="180" y="565" width="920" height="92" rx="15" fill="#fff" stroke="#98add0" stroke-width="2"/>
+<text x="640" y="601" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1b2b43">共同适配：Harness绑定模板、工具、thinking与生成预算</text>
+<text x="640" y="634" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#1b2b43">提示或工具表变化时，检查输入重建、状态保留和KV复用成本</text>
+<path d="M640 657 V688 H330 V720" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M640 657 V688 H950 V720" fill="none" stroke="#52647b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="60" y="720" width="540" height="125" rx="15" fill="#eaf3ff" stroke="#84aee5" stroke-width="2"/>
+<text x="85" y="759" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1b2b43">FAST｜快速模式</text>
+<text x="85" y="797" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#1b2b43">关闭thinking；五个基础工具；精简上下文</text>
+<text x="85" y="828" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#52647b">即时交互目标约3秒，完整流程计时</text>
+<rect x="680" y="720" width="540" height="125" rx="15" fill="#f0eafa" stroke="#ad97d4" stroke-width="2"/>
+<text x="705" y="759" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1b2b43">DEEP｜深入模式</text>
+<text x="705" y="797" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="20" font-weight="400" fill="#1b2b43">有限thinking；按需检索／read；任务验证</text>
+<text x="705" y="828" text-anchor="start" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="400" fill="#52647b">较长处理目标约10秒，升级不重置预算</text>
+<rect x="60" y="895" width="1160" height="65" rx="15" fill="#edf1f7" stroke="#cbd5e1" stroke-width="2"/>
+<text x="640" y="935" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="22" font-weight="600" fill="#1b2b43">规则判定、运行反馈升级和用户指定，可作为上述机制的控制与对照。</text>
+</svg>

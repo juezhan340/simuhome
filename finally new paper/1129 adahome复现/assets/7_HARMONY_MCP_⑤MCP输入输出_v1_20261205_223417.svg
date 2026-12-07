@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310">
+<title>⑤MCP：把领域Agent的请求送到设备接口</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#17324a}.title{font-size:39px;font-weight:700}.head{font-size:32px;font-weight:700}.body{font-size:31px}.note{font-size:29px;fill:#584d82}.flow{stroke:#6386a6;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#6386a6"/></marker></defs>
+<rect width="1200" height="310" fill="#f1f5f9"/>
+<text x="24" y="50" class="title">⑤MCP：把领域Agent的请求送到设备接口</text>
+<rect x="20" y="85" width="350" height="200" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="38" y="131" class="head">输入</text>
+<text x="38" y="183" class="body">Agent工具请求</text>
+<text x="38" y="227" class="body">工具名与参数</text>
+<rect x="425" y="85" width="350" height="200" rx="15" fill="#deedff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="443" y="131" class="head">⑤MCP工具层</text>
+<text x="443" y="183" class="body">发现与调用工具</text>
+<text x="443" y="227" class="body">路由设备接口</text>
+<rect x="830" y="85" width="350" height="200" rx="15" fill="#ffffff" stroke="#9eb5ca" stroke-width="2"/>
+<text x="848" y="131" class="head">输出</text>
+<text x="848" y="183" class="body">查询值或执行回执</text>
+<text x="848" y="227" class="body">返回Agent与总控</text>
+<path d="M380 190H412" class="flow"/>
+<path d="M785 190H817" class="flow"/>
+</svg>

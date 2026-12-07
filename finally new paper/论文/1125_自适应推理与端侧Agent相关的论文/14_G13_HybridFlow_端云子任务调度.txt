@@ -1,0 +1,2170 @@
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud
+LLM Inference
+Jiangwen Dong 1 Jiayu Li 1 Tianhang Zheng 2 Wanyu Lin 1
+Abstract
+Edge-cloud collaborative inference is crucial for
+LLM-powered edge devices, as on-device models
+often lack the required reasoning capability, while
+cloud-only inference can be costly and slow under
+strict latency and token/API budgets. However,
+existing edge-cloud collaboration methods typi-
+cally route input tasks based on their estimated
+difficulty. These static, coarse heuristics overlook
+subtask dependencies, missing opportunities for
+parallel execution and budget-adaptive routing.
+To this end, we propose HybridFlow, a resource-
+adaptive edge-cloud inference framework that en-
+ables parallel execution of interdependent sub-
+tasks. Specifically, we build a dependency-aware
+DAG for each input task, facilitating concurrent
+execution of subtasks once their dependencies
+are resolved, thereby reducing end-to-end latency.
+Additionally, we propose a dynamic benefit–cost
+utility model, optimizing the trade-off between
+accuracy, token/API cost, and latency in real-
+time. This dynamic routing minimizes unnec-
+essary cloud usage while preserving reasoning
+quality. Across GPQA, MMLU-Pro, AIME24,
+and LiveBench-Reasoning, HybridFlow improves
+the cost-accuracy trade-off, reducing latency and
+cloud API usage while maintaining competitive
+accuracy.
+Code:
+https://github.com/
+WanyuGroup/ICML2026_HybridFlow
+1. Introduction
+Large language models (LLMs) have recently demonstrated
+remarkable capabilities across a wide range of tasks, es-
+pecially those requiring multi-step reasoning, complex
+1Department of Computing, The Hong Kong Polytechnic Uni-
+versity, Hong Kong SAR, China 2State Key Lab. of Blockchain
+and Data Security, Zhejiang University, China. Correspondence to:
+Wanyu Lin <wan-yu.lin@polyu.edu.hk>.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+decision-making, and problem solving (Guo et al., 2025;
+Lin et al., 2025; Xiong et al., 2024; Yu et al., 2025). Yet,
+these gains come with substantial practical costs: high infer-
+ence latency, large memory footprints, and non-trivial API
+expenses when served from the cloud (Yuan et al., 2025;
+Jiang et al., 2025). Such costs are particularly prohibitive
+for latency-sensitive and resource-constrained edge devices,
+where the goal is to achieve acceptable accuracy under strict
+latency and cost budgets, rather than maximizing accuracy
+in isolation (Ye et al., 2025; Tian et al., 2025).
+A natural alternative is to deploy small models (SMs) on-
+device, benefiting from lightweight designs such as quanti-
+zation and distillation (Wang et al., 2025a; Qu et al., 2025).
+However, SM-only solutions often struggle on tasks that
+demand deep reasoning or broad knowledge due to limited
+model capacity. On the other hand, cloud-only LLM infer-
+ence often conflicts with practical deployment constraints,
+particularly API cost budgets; end-to-end latency can also
+become prohibitive under unfavorable network or service
+conditions. This tension motivates edge-cloud collabora-
+tion, where an on-device SM collaborates with a cloud LLM
+to balance accuracy, latency, and cost (Yuan et al., 2025;
+Akhauri et al., 2025).
+Despite its promise, existing edge-cloud collaboration meth-
+ods typically make coarse-grained decisions—e.g., routing
+at the query level or at a fixed reasoning-step granularity—
+based mainly on predicted task difficulty (Ding et al., 2024;
+Shao et al., 2025; Chen et al., 2024a). Two limitations
+follow. First, coarse routing may miss opportunities for
+fine-grained parallelism: many complex queries naturally
+decompose into interdependent parts, where unlocked parts
+could be executed concurrently, but coarse allocation forces
+largely sequential execution. Second, practical deployments
+face time-varying budgets and conditions (e.g., fluctuating
+network latency, dynamic API budgets, and varying edge
+load), while prior approaches often use static heuristics or
+fixed thresholds that do not adapt online. These gaps raise
+the following question: How can we design an edge-cloud
+framework that performs adaptive, budget-aware schedul-
+ing and routing at a fine granularity, enabling fast and
+API-efficient inference on complex reasoning tasks?
+To this end, we propose HybridFlow, a utility-driven edge-
+1
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Planner
+LLM
+Adaptive Allocation
+Router
+Ⅰ. Task Decomposition
+Ⅱ. Subtask Allocation
+Consider a rhombohedral 
+crystal, with the interatomic 
+distance of 10 Angstrom and 
+the angles α=β=γ=30°. What is
+the interplanar distance of the 
+(111) plane of the crystal?
+Task/Query
+qwen3-
+embedding
+Subtask Embedding
+Current Resource State
+Subtask Dependency
+SLM
+SLM
+You are a planning 
+agent. Decompose 
+the problem: xxx
+Utility Score
+task 1: “Explain the geometric 
+meaning of α=β=γ=30°.”
+zi
+Adaptive Threshold
+vs.
+API
+Time
+task 1
+task 2
+task 3
+task 4
+task 5
+Figure 1. Overview of the HybridFlow framework. (I) Task Decomposition: The planner decomposes a complex query into a directed
+acyclic graph of subtasks with explicit dependencies. (II) Subtask Allocation: The router encodes each subtask with semantic and resource
+features, predicts its utility score considering quality, latency, and API cost, and adaptively allocates it to either the edge SLM or the cloud
+LLM for efficient collaboration.
+cloud inference framework that performs subtask-level,
+dependency-aware collaboration. HybridFlow first decom-
+poses a complex query into a set of subtasks with explicit de-
+pendencies, represented as a directed acyclic graph (DAG).
+Then, as dependencies are resolved, HybridFlow schedules
+newly unlocked subtasks and routes each subtask online
+to either the edge SM or the cloud LLM using a learned
+benefit-cost utility predictor, combined with an adaptive
+budget-aware decision rule. This design explicitly couples
+(i) dependency-aware decomposition, (ii) parallel schedul-
+ing, and (iii) online budget-aware routing, which allows
+HybridFlow to reduce end-to-end latency and cloud API
+usage under tight resource constraints.
+In summary, our contributions are:
+• Fine-grained, dependency-aware edge-cloud infer-
+ence. We introduce HybridFlow, a subtask-level edge-
+cloud framework that represents complex reasoning
+as a DAG and executes subtasks in a dependency-
+triggered manner to expose parallelism beyond query-
+level routing.
+• Online budget-aware routing with utility modeling.
+We develop a resource-aware routing mechanism that
+uses a learned benefit-cost utility model and an adap-
+tive decision rule to allocate each subtask to edge or
+cloud under latency and API budgets.
+• Empirical evidence on challenging reasoning bench-
+marks. We evaluate HybridFlow on four challenging
+benchmarks (GPQA, AIME24, LiveBench-Reasoning,
+and MMLU-Pro), showing improved latency-cost
+trade-offs while maintaining competitive accuracy
+against strong structured reasoning baselines.
+2. Related Work
+Decomposed and Dependency-Aware Reasoning.
+A
+growing body of research aims to improve LLM reason-
+ing efficiency by decomposing inference into smaller, more
+manageable units. CoT prompting (Wei et al., 2022) en-
+hances reasoning accuracy but often increases API and la-
+tency costs due to long intermediate chains. More recent
+works have introduced structured decomposition and partial
+parallelism to address these issues. For example, SoT (Ning
+et al., 2024) and PASTA (Jin et al., 2025) elicit intermediate
+sub-questions or steps that can be executed concurrently, op-
+timizing both accuracy and efficiency. In contrast to linear
+decompositions, ToT (Yao et al., 2023) organizes reason-
+ing into a tree structure, allowing deliberate search over
+candidate thoughts, while GoT (Besta et al., 2024) and S-
+DAG (Dong et al., 2026) extend this idea to graph-based
+reasoning, enabling flexible, reusable intermediate nodes
+with complex dependency patterns.
+Budgeted Edge-Cloud Routing and Online Adaptation.
+Edge-cloud collaboration often involves routing mecha-
+nisms where simpler models handle easier tasks and offload
+more complex ones to stronger models, or where tasks are
+decomposed and distributed across multiple models (Wang
+et al., 2025b; Siyan et al., 2025; Ding et al., 2024; Shao et al.,
+2025). However, many systems operate at coarse granularity
+(e.g., query-level or stage-level) and do not explicitly opti-
+2
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Plans
+1
+2
+3
+4
+5
+SoT
+task1
+task2
+task3
+task4
+task5
+PASTA
+task1
+task3
+task2
+task4
+task5
+CoT
+task1
+task2
+task3
+task4
+task5
+DoT
+task1
+task3
+task2
+task4
+task5
+task Dependency
+Message Passing
+task1
+task2
+task3
+task4
+task5
+Single Model
+LLM
+SLM
+HybridFlow
+(Ours)
+Task
+Easy Task
+Hard Task
+task1
+task3
+task2
+task4
+Overwhelmed!
+So slow!
+Fast and Efficient!
+Latency Reduction
+task5
+Figure 2. Overview of comparative LLM inference pipeline. HybridFlow uniquely integrates dependency-aware planning concurrently
+with parallel execution. This achieves an optimal balance between speed and reasoning quality by actively exploiting concurrent
+opportunities within a logically constrained workflow.
+mize for tight, multi-resource constraints such as latency and
+API budgets. Cost-aware routing methods, like LLM cas-
+cades using mixture-of-thought representations (Yue et al.,
+2024) and FrugalGPT (Chen et al., 2024b), address budget-
+quality trade-offs by selectively invoking stronger models
+at various stages. Related work like SplitReason (Akhauri
+et al., 2025) also explores fine-grained offloading, learn-
+ing to delegate specific reasoning steps to stronger models.
+However, many of these learned routers rely on stationary
+assumptions or fixed thresholds, which can hinder perfor-
+mance when the workload, network conditions, or pricing
+fluctuate. In contrast, HybridFlow adapts dynamically to
+these changes, optimizing edge-cloud allocation in real-time
+for more robust and efficient reasoning.
+3. HybridFlow Framework
+HybridFlow enables efficient edge-cloud collaborative infer-
+ence by combining dependency-aware task planning with
+cost-aware routing. As illustrated in Fig. 1, the system has
+two tightly connected components. First, an edge-side plan-
+ner decomposes a complex query into a set of interdependent
+subtasks and constructs a task-level DAG, enabling each sub-
+task to execute as soon as its prerequisites are resolved. This
+exposes fine-grained parallelism and reduces wall-clock la-
+tency compared with strictly sequential reasoning. Second,
+a resource-aware router assigns each subtask to either the
+edge model Medge or the cloud LLM Mcloud based on its
+predicted utility and the system’s real-time budget status.
+By coupling decomposition with budget-constrained rout-
+ing, HybridFlow explicitly balances accuracy and efficiency.
+We summarize the notations in Table 5 and outline the full
+procedure in Algorithm 1.
+3.1. Preliminaries
+We consider an edge-cloud inference setting in which a
+small edge model Medge collaborates with a large cloud
+model Mcloud to solve a query Q. The query is decom-
+posed into n subtasks {t1, . . . , tn}, each executable either
+on Medge or on Mcloud. The routing decision for each sub-
+task must trade off the accuracy benefit of using the cloud
+against its resource cost.
+For each subtask ti, we define:
+• ∆qi: expected accuracy gain of executing ti on the
+cloud instead of the edge;
+• ∆li: additional latency cost (in seconds) incurred by
+cloud execution;
+• ∆ki: additional API usage cost (in price units) incurred
+by cloud execution.
+In practice, ∆qi is obtained via an offline outcome-based
+credit assignment procedure. For each subtask i, we con-
+struct paired executions that differ only in whether subtask
+i is processed on the cloud or on the edge while keeping the
+rest of the pipeline unchanged.
+Definition 3.1 (Normalized Cost). To place latency and
+API usage on a common scale, we define a normalized
+offloading cost. For each subtask ti, the normalized cost of
+3
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Algorithm 1 Dependency-Aware Subtask Scheduling with
+Budget-Adaptive Routing
+Require: User query Q
+Ensure: Final response R
+Stage 1: Task Decomposition and DAG construction
+(T, E) ←Decompose(Q; MP ) {subtasks and depen-
+dencies}
+G ←ValidateAndRepair(T, E) {fallback to chain if
+invalid}
+Initialize deg(·) as in-degree in G
+Initialize frontier queue Q ←{x ∈T : deg(x) = 0}
+Stage 2: Budget-Adaptive Routing and Execution
+Initialize Cused(t) ←0
+while Q not empty do
+Pop a ready subtask x from Q.
+Obtain subtask embedding: z(x) = embedding(x)
+Predict utility score ˆu(x) = σ
+fθ(z(x), Cused(t))
+
+.
+Compute adaptive threshold τt from current resource
+usage.
+if ˆu(x) > τt then
+Rx ←Mcloud(x) {Cloud execution}
+Update Cused(t).
+else
+Rx ←Medge(x) {Edge execution}
+Update Cused(t).
+end if
+Append Rx to global context and push newly un-
+blocked subtasks into Q.
+end while
+Stage 3: Final Aggregation
+Combine all sub-results in topological order to form R.
+return R
+offloading is
+ci = clip
+ ∆li
+lsub
+max
++
+∆ki
+ksub
+max
+
+/2, 0, 1
+
+∈[0, 1], (1)
+where lsub
+max and ksub
+max are per-subtask upper bounds on ad-
+ditional latency and API cost. Typically ∆li ≤lsub
+max and
+∆ki ≤ksub
+max, so ci is bounded and comparable across sub-
+tasks. We use a binary variable ri ∈{0, 1} to indicate
+whether ti is offloaded to the cloud (ri = 1) or executed on
+the edge (ri = 0). Intuitively, subtasks with larger ∆qi and
+smaller ci are more attractive to offload.
+Definition 3.2 (Utility). The utility of offloading subtask ti
+is the normalized benefit-cost ratio
+ui = clip
+ ∆qi
+ci + ε, 0, 1
+
+,
+(2)
+where ε > 0 is a small constant (e.g., 10−4) for numerical
+stability and clip(·, 0, 1) truncates the value to [0, 1]. Con-
+ceptually, ui measures the accuracy improvement per unit
+normalized cost and serves as the ideal offloading score.
+Knapsack Formulation.
+Using these quantities, subtask
+allocation can be written as a resource-constrained optimiza-
+tion problem. Let r = (r1, . . . , rn) denote the allocation
+vector. We seek to maximize the total accuracy gain under a
+normalized resource budget:
+max
+r∈{0,1}n
+n
+X
+i=1
+ri ∆qi
+s.t.
+n
+X
+i=1
+ri ci ≤Cmax,
+(3)
+where Cmax is the total normalized budget per query. This
+is exactly a 0-1 knapsack problem: each subtask is an item
+with value ∆qi and weight ci under capacity Cmax.
+Lagrangian Relaxation and Threshold Structure.
+In-
+troducing a Lagrange multiplier λ ≥0 for the budget con-
+straint, the Lagrangian is
+L(r, λ) =
+n
+X
+i=1
+ri∆qi −λ
+ n
+X
+i=1
+rici −Cmax
+!
+(4)
+= λCmax +
+n
+X
+i=1
+ri(∆qi −λci).
+(5)
+For fixed λ, the relaxed problem decouples across subtasks,
+and the optimal decision follows a threshold rule:
+r⋆
+i (λ) = I
+
+∆qi −λci > 0
+
+= I
+∆qi
+ci
+> λ
+
+.
+(6)
+Thus, an ideal policy offloads subtasks with sufficiently
+large benefit-cost ratio. This structure motivates Hybrid-
+Flow’s learned utility and online thresholding in Sec. 3.3.
+3.2. Task Decomposition and Execution Pipeline
+Effective task decomposition forms the backbone of Hy-
+bridFlow, as it determines both the logical structure and
+the degree of parallelism in the inference pipeline. Given a
+query Q, the planner must identify meaningful subtasks and
+their dependencies so that reasoning remains coherent while
+supporting concurrent execution on edge and cloud workers.
+As illustrated in Fig. 2, existing frameworks typically sit at
+two extremes: approaches such as SoT (Ning et al., 2024)
+and PASTA (Jin et al., 2025) aggressively parallelize steps
+with limited regard for dependencies, while CoT (Wei et al.,
+2022) and DoT (Shao et al., 2025) enforce strictly sequential
+execution, preserving correctness but incurring high latency.
+HybridFlow sidesteps this dilemma by explicitly modeling
+dependencies while still exploiting available parallelism.
+We leverage an edge-deployed planner MP and elicit its
+behavior with an Explain-Analyze-Generate (EAG) meta-
+prompt (Gu et al., 2025). The prompt guides MP through
+three stages: (i) identifying key elements of the query, (ii)
+analyzing and breaking the query into interrelated subtasks,
+and (iii) generating a structured representation of the over-
+all solution plan. To make this process robust, we curate
+4
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+high-quality exemplars by evaluating multiple models on
+100 queries from s1k (Muennighoff et al., 2025) and select-
+ing examples that exhibit strong logical grounding, clear
+dependency structure, and non-trivial parallelism. These
+exemplars are used as few-shot demonstrations for the plan-
+ner.
+Formally, we write the decomposition process as
+(T, E) = Decompose(Q; MP ),
+(7)
+where T = {t1, . . . , tn} is the set of subtasks and E ⊆
+T × T encodes directed prerequisite relations. In practice,
+MP outputs an XML-formatted plan whose parent fields
+are parsed into a task-level DAG G(Q) = (T, E). A sched-
+uler maintains a queue of ready subtasks whose parents
+have completed and dispatches them immediately to either
+Medge or Mcloud according to the routing policy in Sec. 3.3.
+This design preserves explicit dependencies while allowing
+independent subtasks to proceed in parallel, reducing end-
+to-end latency compared with purely sequential execution.
+See prompts in Figure 6.
+3.3. Utility-based Subtask Routing
+The router decides whether to assign a subtask to Mcloud by
+estimating the utility of offloading to the cloud. It serves as
+a lightweight approximation to the knapsack allocation in
+Eq. (3), while adapting its conservativeness online according
+to real-time budget usage.
+Offline
+Utility
+Estimation.
+Each
+subtask
+ti
+is
+encoded into a semantic embedding
+zi
+using the
+qwen3-embedding-0.6b model (Zhang et al., 2025).
+A multilayer perceptron (MLP) computes a normalized
+estimated utility
+ˆui = σ
+fθ(zi, Cused(t))
+
+∈(0, 1),
+(8)
+where σ is the sigmoid function and Cused(t) = P
+j≤t rjcj
+is the cumulative normalized cost used so far. The estimate
+ˆui is trained to approximate the ideal utility ui in Def. 3.2.
+Router Training.
+Supervision is derived by profiling sub-
+tasks on both edge and cloud models. The observed accu-
+racy gain ∆qi and normalized cost ci define the utility target
+ui via Eq. (2). The router is trained with MSE:
+L(θ) = 1
+N
+N
+X
+i=1
+ˆui −ui
+2.
+(9)
+This amortizes offline profiling into a fast online decision
+and provides a strong warm-start.
+Online Dual Thresholding.
+During inference, subtasks
+become available online as dependencies resolve. Motivated
+by the threshold structure in Eq. (6), HybridFlow maintains
+a dual variable λt ≥0 as a shadow price for normalized
+resource consumption and updates it via a projected subgra-
+dient step:
+λt+1 =
+h
+λt + η
+Cused(t) −Cmax
+i
++,
+(10)
+where η > 0 is a step size. When the system overspends, λt
+increases and the routing policy becomes more conservative.
+We map the shadow price to a normalized routing threshold
+τt ∈[0, 1] via a monotone transform:
+τt = clip(τ0 + γλt, 0, 1) ,
+(11)
+where τ0 is a base threshold and γ controls sensitivity. The
+router then offloads ti if its (possibly calibrated) utility ex-
+ceeds τt:
+ri = I[¯ui > τt],
+¯ui =
+(
+˜ui,
+if online calibration,
+ˆui,
+otherwise.
+(12)
+This rule approximates the relaxed Lagrangian policy in
+Eq. (6) while adapting to real-time budget consumption.
+Contextual Bandit Calibration.
+Offline utilities ˆui may
+be miscalibrated under system shifts (e.g., cloud latency
+changes) or task shifts (e.g., different query domains).
+To adapt online with partial feedback, we introduce a
+lightweight calibration head that refines ˆui using runtime
+context. Let si denote a feature vector of online signals,
+such as remaining budget and planner-provided attributes.
+We define a calibrated utility:
+˜ui = clip
+αˆui + β + w⊤si, 0, 1
+
+,
+(13)
+where (α, β, w) are updated online.
+HybridFlow only observes the quality gain ∆qi when ti is
+offloaded (ri = 1), yielding a contextual bandit setting with
+partial feedback. We define a cost-aware reward consistent
+with the Lagrangian form:
+Ri = ∆qi −λtci,
+(14)
+and update (α, β, w) online using a standard contextual
+bandit strategy (e.g., LinUCB) to ensure exploration. This
+calibration is lightweight and can be enabled when robust-
+ness to shifts is desired.
+4. Experiments
+4.1. Experiment Setup
+Datasets and Metrics.
+We evaluate HybridFlow on
+four reasoning benchmarks spanning mathematical, sci-
+entific, and general domains: GPQA (Rein et al., 2024);
+5
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Table 1. Accuracy (%, mean ± std) of HybridFlow and baseline methods across four benchmarks. Bold denotes the highest accuracy
+and underline indicates the second-highest. Direct Prompt results (shaded) are reference single-model baselines and are excluded from
+ranking. HybridFlow achieves competitive accuracy while operating under edge-cloud collaboration constraints.
+Method
+Model
+GPQA
+MMLU-Pro
+AIME24
+LiveBench-Reasoning Avg. (↑)
+Direct Prompt
+L3B
+16.89±1.05 22.83±1.31
+4.44±1.57
+12±2.86
+14.04
+Direct Prompt
+G4.1
+51.79±1.17
+65.5±1.47
+37.78±1.57
+58.25±0.75
+53.33
+CoT (Wei et al., 2022)
+L3B
+25.54±1.57 31.67±0.85
+5.56±1.57
+15.6±1.93
+19.59
+CoT
+G4.1
+57.28±0.73
+72±0.71
+44.42±1.59
+62.25±0.75
+58.99
+SoT (Ning et al., 2024)
+L3B
+30.24±0.34 31.67±2.87
+1.11±1.57
+17.33±1.89
+20.09
+SoT
+G4.1
+56.4±0.99
+71.8±1.03
+28.89±1.57
+54.5±1.08
+52.90
+PASTA (Jin et al., 2025)
+L3B
+28.67±2.83 25.84±2.65
+2.22±1.92
+14.75±1.02
+17.87
+PASTA
+G4.1
+41.28±2.87 75.52±1.77
+32.1±1.57
+33.33±1.62
+45.56
+HybridLLM (Ding et al., 2024) L3B&G4.1 52.9±0.94
+43±0.82
+22.22±1.57
+36.67±0.62
+38.70
+DoT (Shao et al., 2025)
+L3B&G4.1 50.54±3.04
+66±1.63
+21.11±3.14
+48.33±1.89
+46.50
+HybridFlow (Ours)
+L3B&G4.1 53.33±2.03 72.54±0.65 36.67±1.57
+58.83±1.48
+55.34
+AIME24; MMLU-Pro (Wang et al., 2024), and LiveBench-
+Reasoning (White et al., 2025). We select three metrics that
+jointly capture reasoning quality and system efficiency. (i)
+Acc measures the correctness of reasoning by comparing
+model outputs with gold answers across all benchmarks. (ii)
+Ctime denotes the end-to-end inference latency per query,
+including decomposition, routing, and execution. (iii) CAPI
+quantifies the API cost consumed by cloud LLM calls, re-
+flecting both API efficiency and cost.
+Baselines.
+We compare HybridFlow with representative
+task decomposition methods from single-model and edge-
+cloud collaborative paradigms, as well as a direct prompting
+baseline. For single-model methods, we select CoT (Wei
+et al., 2022), SoT (Ning et al., 2024) and PASTA (Jin
+et al., 2025). For collaborative inference, we select Hy-
+bridLLM (Ding et al., 2024), and DoT (Shao et al., 2025).
+Implementation
+Details.
+HybridFlow
+deploys
+Llama3.2-3B on the edge device in two roles:
+(i)
+as the planner MP that decomposes each query into a
+task-level DAG, and (ii) as the edge executor Medge that
+runs subtasks not offloaded.
+Each subtask is encoded
+with qwen3-embedding-0.6b into an embedding zi,
+which is fed to a lightweight router: a two-hidden-layer
+MLP that predicts an offline utility estimate ˆui.
+The
+router is offline warm-started with AdamW (learning rate
+1 × 10−4) by regressing to profiled utility targets. During
+inference, HybridFlow performs online adaptation with
+dual-threshold updates that track budget consumption; an
+online calibration head is updated from partial feedback
+via a contextual-bandit strategy. Routing decisions use the
+current threshold to assign each ready subtask to either
+Medge or the cloud model Mcloud (GPT-4.1, via API).
+All edge-side computation (planning, local execution, and
+embedding) runs on a single NVIDIA RTX 3090 GPU. All
+LLMs use a fixed temperature of 0.6.
+4.2. Results
+Task decomposition enhances multi-step reasoning per-
+formance.
+Across all benchmarks, methods that explicitly
+decompose tasks into structured intermediate steps show
+clear advantages over direct prompting. As shown in Ta-
+ble 1, CoT with GPT-4.1 attains the highest overall accu-
+racy among non-Prompt methods (58.99%), confirming the
+strong benefits of stepwise reasoning. HybridFlow closely
+follows with an average accuracy of 55.34%, outperforming
+SoT and PASTA variants while remaining competitive with
+the strongest single-model reasoning approach. On GPQA
+and MMLU-Pro, HybridFlow achieves 53.33% and 72.54%,
+respectively, narrowing the accuracy gap with all-cloud CoT
+to 4–7% while using less than half the API cost. This demon-
+strates that HybridFlow’s planner produces decomposition
+structures not only logically aligned with the tasks but also
+highly executable by collaborating edge and cloud models.
+Parallel execution substantially reduces end-to-end la-
+tency.
+HybridFlow’s dependency-aware DAG planning
+enables fine-grained concurrency during subtask execution.
+This design significantly reduces wall-clock latency com-
+pared to sequential or coarse-grained hybrid pipelines. As
+reported in Table 2, HybridFlow achieves an average Ctime
+of 17.48 s, outperforming HybridLLM (24.45 s) by 28.5%
+and even improving over the sequentially constrained DoT
+baseline (18.32 s). The latency reduction stems from par-
+allel execution of independent subtasks: on MMLU-Pro,
+where the planner exposes the most parallelism, Hybrid-
+Flow completes inference in 11.85 s compared with DoT’s
+11.00 s and HybridLLM’s 14.90 s, despite using comparable
+or fewer cloud resources. These results confirm that exploit-
+ing parallelism within logically valid execution windows
+can effectively offset the overhead of multi-step reasoning,
+leading to faster and more responsive inference.
+6
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Table 2. Efficiency comparison of HybridFlow and baselines on four reasoning benchmarks. Lower values indicate better efficiency for
+both end-to-end inference time (Ctime, in seconds) and cloud API cost (CAPI). Bold denotes the best and underline marks the second-best
+performance among edge-cloud collaboration baselines. Direct Prompt rows (shaded) serve as reference points and are excluded from
+ranking. HybridFlow consistently improves latency and cloud usage through dependency-aware parallel execution and adaptive routing.
+Method
+Model
+Metric
+GPQA
+MMLU-Pro
+AIME24
+LiveBench-Reasoning Avg. (↓)
+Direct Prompt
+L3B
+Ctime
+6.61±0.50
+7.03±0.64
+9.92±1.51
+13.34±0.40
+9.23
+Direct Prompt
+G4.1
+Ctime 15.26±1.85 11.77±0.18 50.44±1.64
+36.77±1.61
+28.56
+Direct Prompt
+L3B
+CAPI
+–
+–
+–
+–
+–
+Direct Prompt
+G4.1
+CAPI
+0.0094
+0.0060
+0.0256
+0.0181
+0.0148
+CoT (Wei et al., 2022)
+L3B
+Ctime 11.99±0.25 10.87±0.45 22.76±4.78
+14.00±0.17
+14.91
+CoT
+L3B
+CAPI
+–
+–
+–
+–
+–
+CoT
+G4.1
+Ctime 18.26±2.49 19.35±0.22 56.70±2.66
+29.77±0.79
+31.02
+CoT
+G4.1
+CAPI
+0.0185
+0.0115
+0.0445
+0.0330
+0.0269
+SoT (Ning et al., 2024)
+L3B
+Ctime 18.55±0.31 10.95±0.48 15.20±0.85
+14.61±0.78
+14.83
+SoT
+L3B
+CAPI
+–
+–
+–
+–
+–
+SoT
+G4.1
+Ctime 16.27±1.57 11.43±0.03 29.52±0.56
+20.87±0.81
+19.52
+SoT
+G4.1
+CAPI
+0.0154
+0.0095
+0.0328
+0.0206
+0.0196
+PASTA (Jin et al., 2025)
+L3B
+Ctime
+8.77±1.19
+14.15±0.68 12.43±1.24
+15.65±0.58
+12.75
+PASTA
+L3B
+CAPI
+–
+–
+–
+–
+–
+PASTA
+G4.1
+Ctime 12.21±1.72
+8.76±0.76
+21.37±1.65
+19.14±1.29
+15.37
+PASTA
+G4.1
+CAPI
+0.0262
+0.0179
+0.0474
+0.0338
+0.0313
+HybridLLM (Ding et al., 2024) L3B&G4.1 Ctime 15.96±1.74 14.90±0.40 40.11±2.25
+26.82±1.65
+24.45
+HybridLLM
+L3B&G4.1 CAPI
+0.0160
+0.0050
+0.0168
+0.0135
+0.0128
+DoT (Shao et al., 2025)
+L3B&G4.1 Ctime 15.79±0.67 11.00±0.45 29.91±2.50
+16.59±0.80
+18.32
+DoT
+L3B&G4.1 CAPI
+0.0078
+0.0056
+0.0138
+0.0087
+0.009
+HybridFlow (Ours)
+L3B&G4.1 Ctime 15.24±0.30 11.85±0.38 26.40±1.54
+16.41±0.59
+17.48
+HybridFlow (Ours)
+L3B&G4.1 CAPI
+0.0075
+0.0052
+0.0135
+0.0091
+0.0088
+HybridFlow delivers the best accuracy-efficiency trade-
+off.
+While HybridFlow’s accuracy approaches the top-
+performing CoT with GPT-4.1, it does so with dramatically
+lower API consumption and latency. Table 2 shows that Hy-
+bridFlow achieves the lowest average CAPI (0.0088) among
+all collaborative baselines, indicating high API efficiency in
+cloud usage. Relative to DoT, HybridFlow reduces average
+API cost by 2.2% (0.009→0.0088) and latency by 4.6%
+while improving accuracy by 8.8% (46.50%→55.34%);
+relative to HybridLLM, it improves accuracy by 16.6%
+(38.70%→55.34%) while cutting latency by 28.5% and
+API cost by 31.3%. When considering both accuracy and
+efficiency jointly, HybridFlow consistently dominates al-
+ternative hybrid systems: it improves accuracy relative to
+HybridLLM and DoT while simultaneously reducing la-
+tency and API cost. This demonstrates that HybridFlow
+effectively balances the strengths of edge and cloud models
+through adaptive routing and parallelized task execution,
+achieving a superior overall accuracy-efficiency frontier.
+4.3. Ablation Study
+In this section, we conduct a series of ablation studies to
+validate the effectiveness of our adaptive allocation mecha-
+nism. Our goal is to demonstrate that the router is crucial for
+achieving a balance between latency, cost, and performance.
+Router for Subtask Allocation.
+Table 3 compares our
+adaptive router with naive and deterministic allocation strate-
+gies. Executing all subtasks on the edge model (Edge)
+eliminates cloud cost but attains only 25.54% accuracy,
+while full cloud execution (Cloud) achieves the highest
+accuracy (57.28%) at higher latency (18.26 s) and API
+cost (CAPI=0.0185). The Random baseline reduces API
+cost (CAPI=0.0075) but yields lower accuracy (46.00%),
+indicating inefficient use of cloud budget: without utility-
+guided selection, it squanders API calls on low-impact sub-
+tasks while neglecting high-value ones. A fixed-threshold
+policy improves accuracy to 51.62% with modest cost,
+yet remains inferior to our learned routing. HybridFlow-
+Chain further shows that routing alone is insufficient: dis-
+abling dependency-aware parallelism reduces performance
+(50.62% accuracy; utility 0.6095). In contrast, HybridFlow
+achieves 53.33% accuracy at the same low API cost as Ran-
+dom (CAPI=0.0075) and attains the highest utility (0.7940),
+demonstrating a better accuracy-cost trade-off under our
+unified metric.
+Offload Ratio between Edge and Cloud.
+To characterize
+the router’s within-query allocation, we count how many
+7
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Table 3. Ablation of routing strategies on GPQA. We report the subtask offload rate, end-to-end accuracy, latency, cloud API cost CAPI,
+normalized total cost c (lower is better), and the unified utility u (higher is better). HybridFlow-Chain disables DAG parallelism and
+executes subtasks sequentially, isolating the effect of routing from scheduling. Our HybridFlow achieves the best accuracy-cost trade-off,
+yielding the highest utility.
+Method
+Offload Rate (%) Accuracy (%) Latency (s) API Cost ($) Norm. Cost c (↓) Utility u (↑)
+Edge (Llama3.2-3B)
+0
+25.54
+11.99
+0
+–
+–
+Cloud (GPT-4.1)
+100
+57.28
+18.26
+0.0185
+0.7760
+0.4090
+Random (Llama3.2-3B + GPT-4.1)
+42.1
+46.00
+15.15
+0.0075
+0.3455
+0.5922
+Fixed Threshold (τ0 = 0.5)
+41.18
+51.62
+15.88
+0.0088
+0.4145
+0.6292
+HybridFlow-Chain
+40.81
+50.62
+16.12
+0.0082
+0.4115
+0.6095
+HybridFlow-NoCalibration
+40.85
+51.85
+15.21
+0.0079
+0.3585
+0.4558
+HybridFlow (Ours)
+40.48
+53.33
+15.24
+0.0075
+0.3500
+0.7940
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+0
+50
+100
+150
+200
+250
+300
+350
+400
+450
+500
+1
+2
+3
+4
+5
+6
+7
+Adaptive Threshold
+Number of Subtasks
+Subtask Index
+Edge
+Cloud
+Threshold
+Figure 3. Distribution of executed subtasks between the edge
+and cloud models across subtask positions on GPQA. Bars show
+the number of subtasks executed on the edge (purple) and on the
+cloud (blue) at each subtask index, and the line shows the average
+adaptive threshold at that position.
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+0
+20
+40
+60
+80
+100
+0.9 0.8 0.7 0.6 0.5 0.4 0.3 0.2 0.1 0.0
+Normalized Cost/Utility Score (0-1)
+Accuracy/Offload Rate (%)
+Fixed Offload Threshold τ0
+Offload Rate
+Accuracy
+Normalized Cost
+Utility Score
+Figure 4. Performance–cost trends under different fixed offload
+thresholds τ0 on the GPQA benchmark. Increasing τ0 makes the
+router more conservative, leading to lower offload rate and cost
+but gradually reducing accuracy.
+subtasks are executed on the edge vs. the cloud at each sub-
+task position. Figure 3 shows a clear position-dependent
+pattern rather than uniform offloading. At early positions,
+the adaptive threshold is relatively low and the remaining
+budget is large, making cloud execution more likely. As
+reasoning proceeds, the threshold increases and eventually
+saturates; correspondingly, routing shifts toward the edge,
+with few cloud calls at later positions. Meanwhile, the total
+number of subtasks decreases at deeper positions, suggest-
+ing that many queries resolve key reasoning steps early.
+Overall, HybridFlow concentrates cloud usage on early,
+high-impact subtasks and relies on the edge model for down-
+stream subtasks as the routing criterion becomes stricter.
+This temporal allocation pattern naturally emerges from the
+budget-aware design: the router front-loads expensive cloud
+calls to subtasks that most benefit from stronger reasoning,
+then progressively shifts to edge execution as remaining
+budget tightens, ensuring that limited cloud resources are
+spent where they yield the greatest returns.
+Effect of Fixed Offload Thresholds.
+To isolate the role of
+the base threshold, we vary the fixed offload threshold τ0 in
+Eq. 11 without dynamic resource adaptation and measure ac-
+curacy, offload rate, latency, and cost. As shown in Figure 4
+and Table 9, increasing τ0 makes routing more conserva-
+tive: the offload rate decreases monotonically from 100.00%
+(τ0=0) to 0.00% (τ0=1), and the normalized cost decreases
+accordingly from c=0.7760 to c=0.2000 at τ0=0.9 (and is
+undefined when no cloud calls are made). Accuracy de-
+creases overall across the same range, from 57.28% at τ0=0
+to 25.54% at τ0=1. This consistent trade-off confirms that
+the predicted utilities ˆui and the normalized costs ci are well
+calibrated on a common [0, 1] scale, yielding meaningful
+decision boundaries.
+Notably, the utility score peaks at τ0=0.6 with u=0.6329,
+where the router maintains 47.85% accuracy at a moderate
+normalized cost (c=0.3525) and an offload rate of 33.51%.
+Moving to a looser threshold (e.g., τ0=0.5) increases both
+accuracy (51.62%) and cost (c=0.4145) but slightly reduces
+8
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Table 4. GPQA results under a swapped edge/cloud model pair (Qwen2.5-7B on edge; DeepSeek-V3 on cloud).
+Method
+Accuracy
+API Cost (×10−3$)
+Latency (s)
+All-Edge CoT (Qwen2.5-7B)
+34%
+NA
+19.52
+All-Cloud CoT (DeepSeek-V3)
+59%
+6.70
+61.00
+HybridLLM (Ding et al., 2024)
+47%
+3.63
+47.87
+DoT (Shao et al., 2025)
+49%
+1.80
+40.90
+HybridFlow (Ours)
+53%
+1.16
+36.86
+utility (0.6292), while more aggressive offloading further
+raises cost and eventually decreases utility (e.g., u=0.5652
+at τ0=0.4 and u=0.4090 at τ0=0). These results indicate
+that a single global threshold can perform well only within
+narrowly constrained operating conditions: even a 0.1 shift
+in τ0 can alter the offload rate by 8–18% and change utility
+by up to 6%, making fixed thresholds brittle in practice.
+In contrast, HybridFlow achieves a substantially higher util-
+ity (0.7940 in Table 3) by dynamically adapting routing
+decisions to the evolving budget, outperforming any fixed-
+threshold setting while avoiding both excessive offloading
+and premature underutilization.
+Generality across model pairs.
+To test whether Hybrid-
+Flow depends on a particular edge–cloud instantiation, we
+conduct a model-pair swap on GPQA: we replace the
+edge model with Qwen2.5-7B and the cloud model with
+DeepSeek-V3, while keeping the rest of the system un-
+changed (task decomposition, routing, scheduling, and eval-
+uation protocol). All baselines are evaluated under the same
+swapped pair for a fair comparison. As shown in Table 4,
+HybridFlow maintains a strong cost–latency–accuracy trade-
+off: compared to DoT, it improves accuracy by 4 points
+(49%→53%) while reducing API cost by 35.6% and latency
+by 9.9%; compared to HybridLLM, it improves accuracy by
+6 points and reduces cost and latency by 68.0% and 23.0%,
+respectively. This suggests HybridFlow’s subtask-level rout-
+ing and dependency-aware scheduling are not specialized
+to the Llama3.2-3B/GPT-4.1 pair and can transfer to dif-
+ferent model scales with minimal changes. The consistent
+improvement pattern across both model pairs indicates that
+the gains stem from the framework’s structural design—fine-
+grained decomposition and adaptive allocation—rather than
+from idiosyncratic interactions between specific models.
+5. Conclusion
+In this paper, we introduce HybridFlow, a resource-adaptive
+inference framework that formulates fast, token-efficient
+collaborative reasoning as a sequential decision process.
+By decomposing complex queries into a dependency-aware
+DAG, HybridFlow optimizes the reasoning path and facili-
+tates parallel subtask execution. Our resource-aware subtask
+router, which moves beyond rigid, coarse-grained alloca-
+tion, enables HybridFlow to adaptively assign subtasks to
+edge or cloud resources. This process allows the frame-
+work to achieve superior performance while balancing in-
+ference time, token usage, and real-time budget states. On
+comprehensive evaluations including GPQA, MMLU-Pro,
+AIME24, and LiveBench-Reasoning, HybridFlow effec-
+tively outperforms sequential and coarse-grained baselines,
+demonstrating significant reductions in both end-to-end la-
+tency and overall token consumption. These results demon-
+strate the promise of our adaptive, parallel-aware routing
+framework for orchestrating efficient edge-cloud LLM.
+Acknowledgements
+This research was supported by: 1) Project P0061995 un-
+der the Financial Support for Non-PAIR Research Cen-
+tres, funded by the Hong Kong PolyU (UGC); 2) Project
+P0049179 under the Innovation and Technology Fund -
+Guangdong-Hong Kong Technology Cooperation Funding
+Scheme (ITF-TCFS), funded by the Innovation and Technol-
+ogy Commission (Funding Body Ref. No. GHP/386/23SZ).
+Impact Statement
+This paper presents HybridFlow, a framework for efficient
+edge–cloud collaborative inference. We expect several pos-
+itive societal impacts. By reducing reliance on cloud-only
+inference and enabling more computation at the edge, our
+work can lower energy consumption and API costs, making
+LLM-powered applications more accessible to resource-
+constrained users and regions with limited connectivity.
+Keeping sensitive subtasks on-device also offers privacy
+benefits by reducing the volume of data transmitted to
+cloud providers. Moreover, by cutting redundant data trans-
+fers between edge devices and remote data centers, we can
+reduce the energy cost and carbon footprint.
+At the same time, we recognize potential risks. More effi-
+cient inference could accelerate the deployment of LLMs
+in high-stakes domains before adequate safeguards are in
+place, or exacerbate environmental impacts if demand grows
+to offset efficiency gains (the Jevons paradox). We encour-
+age practitioners to evaluate HybridFlow’s behavior on their
+specific tasks before deployment and to maintain human
+oversight for consequential decisions.
+9
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+References
+Akhauri, Y., Fei, A., Chang, C.-C., AbouElhamayed, A. F.,
+Li, Y., and Abdelfattah, M. S. SplitReason: Learning
+to offload reasoning. arXiv preprint arXiv:2504.16379,
+2025.
+Besta, M., Blach, N., Kubicek, A., Gerstenberger, R., Pod-
+stawski, M., Gianinazzi, L., Gajda, J., Lehmann, T.,
+Niewiadomski, H., Nyczyk, P., et al. Graph of Thoughts:
+Solving elaborate problems with large language models.
+In Proceedings of the AAAI Conference on Artificial In-
+telligence, volume 38, pp. 17682–17690, 2024.
+Chen, D., Zhuang, Y., Zhang, S., Liu, J., Dong, S., and Tang,
+S. Data shunt: Collaboration of small and large models
+for lower costs and better performance. In Proceedings
+of the AAAI Conference on Artificial Intelligence, vol-
+ume 38, pp. 11249–11257, 2024a.
+Chen, L., Zaharia, M., and Zou, J. FrugalGPT: How to
+use large language models while reducing cost and im-
+proving performance. Transactions on Machine Learning
+Research, 2024b. ISSN 2835-8856. URL https://
+openreview.net/forum?id=cSimKw5p6R. Fea-
+tured Certification.
+Ding, D., Mallick, A., Wang, C., Sim, R., Mukherjee,
+S., R¨uhle, V., Lakshmanan, L. V. S., and Awadallah,
+A. H. Hybrid LLM: Cost-efficient and quality-aware
+query routing.
+In The Twelfth International Confer-
+ence on Learning Representations, 2024. URL https:
+//openreview.net/forum?id=02f3mUtqnM.
+Dong, J., Lin, Z., Lin, W., and Zhang, M. S-dag: A subject-
+based directed acyclic graph for multi-agent heteroge-
+neous reasoning. In Proceedings of the AAAI Conference
+on Artificial Intelligence, volume 40, pp. 29394–29402,
+2026.
+Gu, W., Han, J., Wang, H., Li, X., and Cheng, B. Explain-
+analyze-generate: A sequential multi-agent collaboration
+method for complex reasoning. In Proceedings of the 31st
+International Conference on Computational Linguistics,
+pp. 7127–7140, 2025.
+Guo, M.-H., Xu, J., Zhang, Y., Song, J., Peng, H., Deng, Y.-
+X., Dong, X., Nakayama, K., Geng, Z., Wang, C., Ni, B.,
+Yang, G.-W., Rao, Y., Peng, H., Hu, H., Wetzstein, G., and
+min Hu, S. RBench: Graduate-level multi-disciplinary
+benchmarks for LLM & MLLM complex reasoning eval-
+uation.
+In Forty-second International Conference on
+Machine Learning, 2025.
+Jiang, Y., Fu, F., Yao, X., Wang, T., Cui, B., Klimovic,
+A., and Yoneki, E. ThunderServe: High-performance
+and cost-efficient LLM serving in cloud environments.
+Proceedings of Machine Learning and Systems, 7, 2025.
+Jin, T., Cheng, E. Y., Ankner, Z., Saunshi, N., Elias, B. M.,
+Yazdanbakhsh, A., Ragan-Kelley, J., Subramanian, S.,
+and Carbin, M.
+Learning to keep a promise: Scal-
+ing language model decoding parallelism with learned
+asynchronous decoding. In Forty-second International
+Conference on Machine Learning, 2025. URL https:
+//openreview.net/forum?id=ZfX43ZZRZR.
+Li, S., Raghuram, V. C., Khattab, O., Hirschberg, J., and Yu,
+Z. PAPILLON: Privacy preservation from internet-based
+and local language model ensembles. In North American
+Chapter of the Association for Computational Linguistics,
+2024.
+URL https://api.semanticscholar.
+org/CorpusID:273507551.
+Lin, H., Wang, X., Yan, R., Huang, B., Ye, H., Zhu, J., Wang,
+Z., Zou, J., Ma, J., and Liang, Y. Generative evaluation
+of complex reasoning in large language models. arXiv
+preprint arXiv:2504.02810, 2025.
+Meta AI. Introducing meta Llama 3: The most capable
+openly available LLM to date. https://ai.meta.
+com/blog/meta-llama-3/, April 2024. Accessed:
+2025-09-24.
+Muennighoff, N., Yang, Z., Shi, W., Li, X. L., Li,
+F.-F., Hajishirzi, H., Zettlemoyer, L. S., Liang, P.,
+Cand`es, E. J., and Hashimoto, T.
+s1:
+Simple
+test-time scaling.
+arXiv preprint arXiv:2501.19393,
+2025.
+URL https://api.semanticscholar.
+org/CorpusID:276079693.
+Ning, X., Lin, Z., Zhou, Z., Wang, Z., Yang, H., and Wang,
+Y. Skeleton-of-thought: Prompting LLMs for efficient
+parallel generation. In The Twelfth International Confer-
+ence on Learning Representations, 2024. URL https:
+//openreview.net/forum?id=mqVgBbNCm9.
+OpenAI. Introducing GPT-5. https://openai.com/
+index/introducing-gpt-5/, August 2025. Ac-
+cessed: 2025-09-24.
+Qu, G., Chen, Q., Wei, W., Lin, Z., Chen, X., and Huang,
+K. Mobile edge intelligence for large language models:
+A contemporary survey. IEEE Communications Surveys
+& Tutorials, 2025.
+Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang, R. Y.,
+Dirani, J., Michael, J., and Bowman, S. R. GPQA: A
+graduate-level google-proof q&a benchmark. In First
+Conference on Language Modeling, 2024.
+Shao, C., Hu, X., Lin, Y., and Xu, F. Division-of-thoughts:
+Harnessing hybrid language model synergy for efficient
+on-device agents. In Proceedings of the ACM on Web
+Conference 2025, pp. 1822–1833, 2025.
+10
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Siyan, L., Raghuram, V. C., Khattab, O., Hirschberg, J., and
+Yu, Z. PAPILLON: Privacy preservation from internet-
+based and local language model ensembles.
+In Pro-
+ceedings of the 2025 Conference of the Nations of the
+Americas Chapter of the Association for Computational
+Linguistics: Human Language Technologies (Volume 1:
+Long Papers), pp. 3371–3390, 2025.
+Tian, C., Qin, X., Tam, K., Li, L., Wang, Z., Zhao, Y.,
+Zhang, M., and Xu, C. CLONE: Customizing LLMs
+for efficient latency-aware inference at the edge. arXiv
+preprint arXiv:2506.02847, 2025.
+Wang, F., Zhang, Z., Zhang, X., Wu, Z., Mo, T., Lu, Q.,
+Wang, W., Li, R., Xu, J., Tang, X., et al. A compre-
+hensive survey of small language models in the era of
+large language models: Techniques, enhancements, ap-
+plications, collaboration with LLMs, and trustworthiness.
+ACM Transactions on Intelligent Systems and Technology,
+16(6):1–87, 2025a.
+Wang, S., Tan, Z., Chen, Z., Zhou, S., Chen, T., and Li, J.
+AnyMAC: Cascading flexible multi-agent collaboration
+via next-agent prediction. In Proceedings of the 2025
+Conference on Empirical Methods in Natural Language
+Processing, pp. 11566–11578, 2025b.
+Wang, Y., Ma, X., Zhang, G., Ni, Y., Chandra, A., Guo, S.,
+Ren, W., Arulraj, A., He, X., Jiang, Z., et al. MMLU-Pro:
+A more robust and challenging multi-task language under-
+standing benchmark. arXiv preprint arXiv:2406.01574,
+2024.
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F.,
+Chi, E., Le, Q. V., Zhou, D., et al. Chain-of-thought
+prompting elicits reasoning in large language models.
+Advances in Neural Information Processing Systems, 35:
+24824–24837, 2022.
+White, C., Dooley, S., Roberts, M., Pal, A., Feuer, B., Jain,
+S., Shwartz-Ziv, R., Jain, N., Saifullah, K., Dey, S., et al.
+Livebench: A challenging, contamination-limited LLM
+benchmark. In International Conference on Learning
+Representations, volume 2025, pp. 91595–91631, 2025.
+Xiong, S., Payani, A., Kompella, R., and Fekri, F. Large
+language models can learn temporal reasoning. In Pro-
+ceedings of the 62nd Annual Meeting of the Association
+for Computational Linguistics (Volume 1: Long Papers),
+pp. 10452–10470, 2024.
+Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T., Cao,
+Y., and Narasimhan, K. Tree of Thoughts: Deliberate
+problem solving with large language models. Advances
+in Neural Information Processing Systems, 36:11809–
+11822, 2023.
+Ye, S., Ouyang, B., Zeng, L., Qian, T., Chu, X., Tang, J.,
+and Chen, X. Jupiter: Fast and resource-efficient collabo-
+rative inference of generative LLMs on edge devices. In
+IEEE INFOCOM 2025-IEEE Conference on Computer
+Communications, pp. 1–10. IEEE, 2025.
+Yu, Y., Zhang, Y., Zhang, D., Liang, X., Zhang, H., Zhang,
+X., Khademi, M., Awadalla, H. H., Wang, J., Yang, Y.,
+et al. Chain-of-reasoning: Towards unified mathematical
+reasoning in large language models via a multi-paradigm
+perspective. In Proceedings of the 63rd Annual Meeting
+of the Association for Computational Linguistics (Volume
+1: Long Papers), pp. 24914–24937, 2025.
+Yuan, Z., Sun, W., Liu, Y., Zhou, H., Zhou, R., Li, Y.,
+Zhang, Z., Song, W., Huang, Y., Jia, H., et al.
+Effi-
+cientLLM: Efficiency in large language models. arXiv
+preprint arXiv:2505.13840, 2025.
+Yue, M., Zhao, J., Zhang, M., Du, L., and Yao, Z. Large
+language model cascades with mixture of thought repre-
+sentations for cost-efficient reasoning. In International
+Conference on Learning Representations, volume 2024,
+pp. 21691–21728, 2024.
+Zhang, Y., Li, M., Long, D., Zhang, X., Lin, H., Yang, B.,
+Xie, P., Yang, A., Liu, D., Lin, J., et al. Qwen3 embed-
+ding: Advancing text embedding and reranking through
+foundation models. arXiv preprint arXiv:2506.05176,
+2025.
+Zhou, C., Liu, P., Xu, P., Iyer, S., Sun, J., Mao, Y., Ma, X.,
+Efrat, A., Yu, P., YU, L., Zhang, S., Ghosh, G., Lewis,
+M., Zettlemoyer, L., and Levy, O. LIMA: Less is more
+for alignment. In Thirty-seventh Conference on Neural
+Information Processing Systems, 2023. URL https:
+//openreview.net/forum?id=KBMOKmX2he.
+11
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+A. Notations
+Table 5. Notations and definitions used in HybridFlow.
+Notation
+Definition
+Q
+User-issued query.
+Medge
+Small edge model used for local inference.
+Mcloud
+Large cloud LLM accessed via API.
+MP
+Edge-deployed planner model (Llama3.2–3B).
+T = {ti}n
+i=1
+Set of subtasks produced from query Q.
+E
+Directed edge set encoding prerequisite relations between subtasks.
+G(Q) = (T, E)
+Task-level decomposition DAG for query Q.
+n
+Number of subtasks in the decomposition.
+∆qi
+Expected accuracy gain of executing ti on Mcloud vs. Medge.
+∆li
+Additional latency cost (seconds) of executing ti on Mcloud.
+∆ki
+Additional API usage cost (tokens or price units) of executing ti on Mcloud.
+lsub
+max
+Per-subtask upper bound on additional latency for normalization.
+ksub
+max
+Per-subtask upper bound on additional API cost for normalization.
+ci
+Normalized cost of offloading ti [Eq. (1)].
+ri
+Routing decision for ti: 1 if offloaded to Mcloud, 0 otherwise.
+r = (r1, . . . , rn)
+Routing vector for all subtasks of a query.
+Cused(t) = P
+j≤t rjcj Cumulative normalized cost at time t.
+Cmax
+Total normalized resource budget for a query [Eq. (3)].
+ui
+Utility (normalized benefit–cost ratio) of offloading ti [Def. 3.2].
+ε
+Small positive constant (e.g., 10−4) for numerical stability in ui.
+τ0
+Base routing threshold.
+τt
+Adaptive routing threshold at time t [Eq. (11)].
+zi
+Semantic embedding of subtask ti.
+fθ
+Router network parameterized by θ.
+ˆui
+Predicted utility of offloading ti.
+σ(·)
+Sigmoid activation function used in the router.
+L(θ)
+Training loss for the router parameters θ.
+N
+Number of profiled subtasks used for router training.
+Q
+Scheduler queue of ready subtasks in the DAG.
+B. Optimization View of HybridFlow
+This section provides a rigorous optimization formulation of the HybridFlow routing problem and establishes the theoretical
+underpinnings of the utility-based router introduced in Sec. 3.3. We formalize the allocation problem as a 0–1 knapsack
+problem, derive its Lagrangian relaxation, and show how the adaptive threshold mechanism used in HybridFlow naturally
+emerges as a primal–dual update for this relaxation.
+B.1. 0–1 Knapsack Formulation
+For a query decomposed into subtasks T = {t1, . . . , tn}, recall that ∆qi is the accuracy gain from offloading ti to the cloud,
+ci ∈[0, 1] is the normalized resource cost, and ri ∈{0, 1} indicates whether ti is offloaded. Let Cmax ∈[0, 1] denote the
+normalized per-query resource budget.
+The routing problem in Sec. 3.3 can be written as:
+max
+r∈{0,1}n
+n
+X
+i=1
+ri ∆qi
+s.t.
+n
+X
+i=1
+ri ci ≤Cmax,
+(15)
+12
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+which is exactly the 0–1 knapsack problem, with each subtask ti corresponding to an item of value ∆qi and weight ci. This
+formulation provides both: (i) a principled objective for allocation, and (ii) an optimal oracle via dynamic programming for
+evaluation.
+B.2. Lagrangian Relaxation
+We obtain a continuous relaxation of the knapsack by dualizing the budget constraint. Introducing a Lagrange multiplier
+λ ≥0, the Lagrangian becomes:
+L(r, λ) =
+n
+X
+i=1
+ri∆qi −λ
+ n
+X
+i=1
+rici −Cmax
+
+.
+(16)
+Expanding the expression yields:
+L(r, λ) = λCmax +
+n
+X
+i=1
+ri
+∆qi −λci
+
+.
+(17)
+For a fixed λ, the optimization decomposes across subtasks:
+r⋆
+i (λ) = arg max
+ri∈{0,1} ri(∆qi −λci) = I[∆qi −λci > 0] ,
+(18)
+where I[·] is the indicator function.
+Thus the relaxed problem prescribes the following thresholding rule:
+Offload ti
+⇐⇒
+∆qi
+ci
+> λ.
+(19)
+Here λ plays the role of a shadow price of resource consumption: subtasks with benefit–cost ratio above λ should be
+offloaded.
+B.3. Primal–Dual Dynamics and Adaptive Thresholding
+HybridFlow performs online allocation as subtasks become ready. A natural approach is to maintain a time-varying estimate
+of the shadow price λt and update it based on cumulative consumption. A standard primal–dual update for the constraint
+P
+i rici ≤Cmax is:
+λt+1 =
+
+λt + η(Cused −Cmax)
+
++,
+(20)
+where η > 0 is a step size and [ · ]+ denotes projection onto [0, ∞).
+HybridFlow’s adaptive threshold in Eq. (11) of the main text,
+τt = clip
+
+τ0 +
+kused
+2Kglobal
+max
++
+lused
+2Lglobal
+max
+, 0, 1
+
+,
+(21)
+is precisely an instance of a primal–dual update:
+• the additive terms track dual pressure from API cost and latency,
+• the clipping corresponds to projected dual ascent,
+• the threshold τt plays the role of the shadow price λt in Eq. (19).
+Thus HybridFlow’s routing rule,
+ˆui > τt
+⇐⇒
+∆qi
+ci
+≳λt,
+(22)
+is an online approximation to the Lagrangian decision rule in Eq. (18).
+13
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+B.4. Learned Approximation to the Optimal Policy
+HybridFlow does not observe ∆qi or ci at inference time. Instead it uses learned utility estimates ˆui ≈ui obtained from a
+lightweight MLP. Under mild smoothness assumptions on the embedding mapping and the true utility function, the resulting
+allocation rule
+ri = I[ˆui > τt]
+(23)
+approximates the relaxed knapsack-optimal policy while ensuring online compliance with global resource budgets. The
+adaptive threshold thereby provides principled control over budget usage without requiring explicit dynamic programming.
+B.5. Implications
+This optimization analysis yields several insights:
+• Interpretability: Each routing decision reduces to comparing a predicted marginal utility with a time-varying shadow
+price.
+• Optimality Structure: The DP oracle defines an upper bound for achievable allocation quality; HybridFlow’s router
+approximates this solution in a computationally lightweight manner.
+• Budget Compliance: The adaptive threshold implements a projected dual ascent rule, increasing conservativeness as
+resource usage grows.
+• Scalability: Because the relaxed problem is decomposable, HybridFlow can make routing decisions independently
+across subtasks while preserving global budget coherence.
+This provides a principled foundation for the design of HybridFlow’s routing mechanism and clarifies its connection to
+classical combinatorial optimization.
+C. Implementation Details
+Subtasks and decomposition DAG.
+Given an input query Q, HybridFlow represents a reasoning plan as a directed acyclic
+graph (DAG) G(Q) = (T, E), where T = {t1, . . . , tn} is the set of subtasks and E ⊆T × T encodes prerequisite relations.
+Definition C.1 (Subtask). A subtask is a tuple
+ti = (di, Pi, τi),
+where (i) di is a natural-language description of the operation to be performed (e.g., “Check whether the in-
+verse property holds”), (ii) Pi ⊆{1, . . . , n} \ {i} is the index set of its prerequisite subtasks, and (iii) τi ∈
+{EXPLAIN, ANALYZE, GENERATE} is a role label that follows the Explain–Analyze–Generate (EAG) metaprompt structure.
+For convenience, we write tj →ti whenever j ∈Pi. The edge set is then E = {(tj, ti) : j ∈Pi, i = 1, . . . , n}.
+Definition C.2 (Valid decomposition). A decomposition of Q is a DAG G(Q) = (T, E) with T = {ti}n
+i=1 that satisfies:
+1. (Acyclicity) G(Q) is acyclic.
+2. (Rooted plan) There exists a unique root node troot with Proot = ∅and τroot = EXPLAIN.
+3. (Reachability) Every subtask is reachable from the root: for all i, there exists a directed path troot ⇝ti.
+4. (Well-formed outputs) At least one node is labeled GENERATE, and every GENERATE node has no outgoing edges (i.e.,
+it is a sink in G(Q)). We require exactly one GENERATE sink node that produces the final answer.
+5. (Size constraint) The number of subtasks is bounded by a constant n ≤nmax (we use nmax = 7 in experiments), which
+controls planner overhead.
+6. (Dependency consistency) For any edge tj →ti, the output of tj is referenced by ti. Concretely, each subtask ti
+declares a set of required symbols Req(ti) and produced symbols Prod(ti) (parsed from the XML plan); we require
+Req(ti) ⊆S
+tj∈Pi Prod(tj).
+14
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+We denote by G(Q) the set of all valid decompositions for query Q.
+The planner MP induces a (stochastic) mapping
+Decompose : Q 7→G(Q) ∈G(Q),
+implemented as a prompt-based generation of an XML-formatted plan followed by a deterministic parsing and validation
+procedure.
+Validation and repair.
+After parsing the XML plan, we validate it using the rules in Definition C.2 (acyclicity, rootedness,
+reachability, well-formed outputs, size constraint) and an additional dependency-consistency check based on Req(·)/Prod(·)
+symbols. If validation fails, we apply a bounded, deterministic repair procedure: (i) remove ill-typed edges (violating
+dependency consistency), (ii) break cycles by removing the lowest-confidence edge1, (iii) enforce rootedness/reachability
+by attaching orphan nodes to the root, (iv) if the plan is still invalid after Rmax iterations, we fall back to a chain plan
+(sequential execution). We use Rmax = 2 in all experiments to bound overhead.
+Table 6. Planner DAG validity and repair statistics across benchmarks. VALID denotes plans passing validation without repair; REPAIRED
+denotes plans fixed within Rmax iterations; FALLBACK denotes sequential chain plans.
+Benchmark
+Valid (%) Repaired (%) Fallback (%) #nodes (avg)
+GPQA
+76
+14
+10
+4.47
+LiveBench-Reasoning
+78
+13
+9
+4.32
+Table 6 reports the planner’s decomposition reliability across benchmarks. We observe that the majority of queries yield
+a valid DAG without any repair (76–78%), indicating that the prompt-based planner typically produces well-formed,
+executable dependency structures under our constraints (Definition C.2). For an additional 13–14% of queries, the initial
+plan violates one or more validity checks (e.g., minor reachability or acyclicity issues) but can be deterministically repaired
+within Rmax iterations; these repaired plans are subsequently executed as DAGs. Only 9–10% of queries trigger the
+fallback-to-chain mechanism after bounded repair attempts, which guarantees robustness while keeping the planner overhead
+controlled. Finally, among the executed DAG plans (VALID+REPAIRED), the average number of subtasks is approximately
+4.3–4.5, suggesting that the planner produces moderately granular decompositions that expose parallelism without excessive
+fragmentation, consistent with our nmax = 7 cap.
+To analyze how fallback cases affect the overall accuracy and latency numbers, we conduct additional test on full GPQA in
+Table 7. We find comparable accuracy in fallback cases, but a modest latency gap due to their chain execution structure.
+Importantly, fallback cases account for only a small fraction of the total samples, so their impact on the overall DAG-based
+evaluation is limited.
+Table 7. Fallback case analysis on GPQA benchmark.
+GPQA Number Accuracy(%) Latency(s) API cost($)
+valid
+341
+53.5
+15.27
+0.00745
+repaired
+63
+52.4
+15.33
+0.00767
+fallback
+44
+52.8
+16.73
+0.00762
+Quality and Cost Estimation.
+To train the proposed resource-aware router, we construct an offline profiling dataset
+from 2,000 sampled queries drawn from two benchmarks: MMLU-Pro (different from the main test samples) and Math500
+(covering general knowledge reasoning, targeting structured, multi-step reasoning). For each query, we perform the complete
+pipeline of task decomposition, subtask allocation, and execution using both the edge and cloud models. During this process,
+we record the response quality, inference latency, and API cost for each subtask.
+For each subtask i, we construct paired executions that differ only in whether subtask i is processed on the cloud or on
+the edge while keeping the rest of the pipeline unchanged. We then evaluate the two resulting end-to-end answers with
+1We define confidence as the planner’s self-reported score per edge in the XML; when unavailable, we use a fixed priority order.
+15
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+a task-specific verifier (e.g., exact-match / multiple-choice correctness or a rubric-based judge) to compute the marginal
+correctness gain of cloud execution. Concretely, ∆qi is defined as the difference between the final outcome scores of the two
+trajectories (cloud vs. edge for subtask i). This offline profiling is performed once on a held-out set and incurs no additional
+overhead during online inference.
+In practice, each query is decomposed into 4–5 subtasks on average (we constrain the planner to generate fewer than 7
+subtasks). For each query, we execute every subtask once on the edge model and once on the cloud model, and cache the
+resulting subtask outputs. Since the planner is fixed and does not re-plan conditioned on upstream outputs, we can efficiently
+construct mixed edge–cloud executions by recombining these cached outputs. We then sample a set of routing vectors and
+evaluate the final task outcome for each recombined execution. Finally, we estimate the contribution of each subtask by
+averaging its marginal effect over the sampled contexts, i.e., comparing outcomes when toggling that subtask between edge
+and cloud while keeping the remaining routing choices unchanged. Overall, this reuse-and-recombine strategy provides a
+reasonable approximation of subtask-level effects while substantially reducing profiling cost compared to rerunning the full
+pipeline for every counterfactual.
+Let ∆qi denote the expected quality improvement when offloaded to the cloud, and (∆li, ∆ki) represent the additional
+latency and API cost, respectively. We define the normalized cost term as:
+ci = 1
+2 · ∆li
+10 + 1
+2 · ∆ki
+0.02,
+(24)
+where the constants 10 and 0.02 correspond to the normalization scales of latency (seconds) and API cost ($), ensuring
+ci ∈[0, 1] across all profiled subtasks.
+We evaluate the overhead of profiling here. Accordingly, our held-out audit should be interpreted as evidence of a one-time
+offline cost, rather than online runtime overhead. We report the corresponding profiling latency and API cost in Table 8.
+Since the router itself is lightweight, we believe this profiling cost remains affordable in practice.
+Table 8. Profiling latency and API cost on the GPQA benchmark.
+Profile audit
+Value
+queries / subtasks
+2000 / 12400
+decompose total / avg
+3240.2s / 1.62s
+paired execution total / avg 28595.4s / 14.30s
+total offline / avg
+31835.6s / 15.92s
+LLM API cost/ avg
+$1.36 / $6.8e-4
+calls per query
+6.2
+Training Objective.
+Each subtask is annotated with its measured (∆qi, ∆li, ∆ki) values, and the corresponding target
+utility score is computed as:
+ui = clip
+ ∆qi
+ci + ε, 0, 1
+
+,
+(25)
+where ε prevents division by zero and ui reflects the normalized benefit–cost ratio. The router model fθ is trained to regress
+this target utility from the subtask embedding zi via a mean-squared loss:
+L(θ) = 1
+N
+N
+X
+i=1
+ˆui −ui
+2,
+(26)
+This offline training enables the router to approximate the benefit–cost trade-off without requiring online supervision during
+inference.
+Adaptive Threshold Configuration.
+At inference time, the router compares its predicted utility ˆui against an adaptive
+threshold τt to decide whether to offload a subtask. The threshold evolves with real-time resource usage as:
+τt = clip
+
+τ0 + kused
+2Kmax
++ lused
+2Lmax
+, 0, 1
+
+,
+(27)
+16
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Table 9. Performance–cost trends under different fixed offload thresholds τ0 on the GPQA benchmark.
+Threshold Offload Rate (%) Accuracy (%) Latency (s) API Cost ($) Normalized Cost (↓) Utility (↑)
+1
+0.00
+25.54
+11.99
+0
+N/A
+N/A
+0.9
+15.51
+35.51
+13.89
+0.0042
+0.2000
+0.4985
+0.8
+24.67
+42.89
+14.87
+0.0059
+0.2915
+0.5952
+0.7
+28.85
+44.51
+15.02
+0.0064
+0.3115
+0.6090
+0.6
+33.51
+47.85
+15.39
+0.0073
+0.3525
+0.6329
+0.5
+41.18
+51.62
+15.88
+0.0088
+0.4145
+0.6292
+0.4
+60.95
+53.29
+16.56
+0.0105
+0.4910
+0.5652
+0.3
+66.51
+54.13
+17.87
+0.0128
+0.6140
+0.4656
+0.2
+73.70
+55.14
+18.29
+0.0144
+0.6750
+0.4385
+0.1
+82.84
+55.41
+18.35
+0.0167
+0.7355
+0.4061
+0
+100.00
+57.28
+18.26
+0.0185
+0.7760
+0.4090
+where kused and lused are the cumulative API and latency costs consumed so far. We empirically set τ0 = 0.2, Kmax = 0.02,
+and Lmax = 20 based on preliminary tuning across all benchmarks. This configuration ensures that the router starts with a
+balanced offloading policy and becomes progressively more conservative as resources are consumed, maintaining overall
+cost efficiency without degrading reasoning quality.
+Summary.
+Through this profiling-based training and normalization procedure, the router learns a unified utility function
+that generalizes across different task domains and cost settings. It enables HybridFlow to make consistent, cost-aware
+routing decisions that align closely with the optimization objective in Eq. 3.
+Figure 5. Results of our planner evaluation, assessing models on five key dimensions of task decomposition quality. We compare our
+two models (4B and 1.7B) against several leading standalone models, including Qwen3-235B-a22b-thinking-2507, Gemini-2.5-Pro, and
+Llama-3-8B-Instruct.
+D. Supplementary Experiments
+To formally assess the quality of a generated plan, we introduce a dual-faceted evaluation framework that moves beyond
+singular metrics like final task accuracy. A superior Planner’s quality is a function of both the intrinsic soundness of its
+generated plan and the extrinsic success of the Executor models in executing that plan. The absence of such a comprehensive
+metric in prior work makes objective comparison and targeted improvement of planning capabilities difficult. Our framework
+is designed to quantitatively measure these two facets, serving as the foundation for our subsequent data curation and model
+training efforts.
+17
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+First, we assess the Intrinsic Plan Quality, which evaluates the machine-executable plan itself. This is judged across five key
+dimensions:
+• Plan Soundness & Decomposition: This metric assesses whether the plan correctly and logically breaks down the
+problem. A flawed decomposition invalidates the entire solution strategy and is thus a primary point of evaluation.
+• Dependency Structure & Flow: We evaluate the correctness of the task dependency graph. A logical dependency
+flow is crucial for maximizing parallelism and ensuring the correct context is passed between steps.
+• Task Clarity & Executability: This dimension measures if each task is an unambiguous operational instruction
+suitable for an AI executor. Vague or poorly formulated tasks lead to poor downstream results.
+• Attribute Accuracy: We judge the Planner’s estimation of Difficulty and Token attributes. Accurate estimations are
+vital for the efficient dynamic allocation of models by the Router.
+• Plan Relevance & Efficiency: This checks for redundant or irrelevant steps. A high-quality plan must be lean,
+purposeful and free of wasted computations.
+Second, we measure the Extrinsic Execution Performance, which evaluates the efficacy of the execution models when acting
+upon the instructions provided by the Planner. This directly links plan quality to downstream performance and is assessed
+on the following five dimensions:
+• Instruction Following & Adherence: This metric assesses how well the Executor model adheres to the specific
+constraints and instructions of the assigned sub-task.
+• Effective Use of Context: We evaluate whether the model correctly utilizes the provided results from prior, dependent
+steps to inform its own execution.
+• Correctness & Factual Accuracy: This measures the factual and logical accuracy of the model’s response, serving as
+the primary measure of successful task completion.
+• Clarity & Machine Usability: We judge whether the Executor’s output is clear, well-structured, and easily parsable
+for use in subsequent steps.
+• Relevance & Conciseness: This assesses if the model’s response is concise and strictly relevant to the task, avoiding
+conversational filler or extraneous information.
+Together, this dual-evaluation framework provides a comprehensive and structured methodology for analyzing both the
+plan and its real-world impact, enabling a systematic approach to enhancing the planning capabilities essential for effective
+hybrid model collaboration.
+Recent advancements in enhancing Large Language Model (LLM) efficiency have increasingly focused on task decomposi-
+tion. Prominent works such as SoT (Ning et al., 2024), DoT (Shao et al., 2025), and PASTA (Jin et al., 2025) exemplify
+this approach by leveraging parallel processing to improve time efficiency. However, these methods collectively raise two
+critical, unaddressed questions. First, the field lacks a formal, quantitative methodology for measuring the intrinsic
+“quality” of the resulting plan itself, making the comparison and optimization of planning capabilities difficult. Second,
+it remains unknown whether this complex planning capability can be distilled from elite large models into a small
+model.
+We argue that addressing the second question is crucial for achieving efficient and scalable collaborative reasoning. If
+planning capabilities can be successfully distilled, a small model could undertake the core role of task decomposition. This
+would not only dramatically reduce latency and minimize API costs, yielding a cost-efficient, low-latency solution for
+complex reasoning, but it would also unlock new possibilities for edge deployment and even privacy-preserving scenarios (Li
+et al., 2024) where planning occurs locally. Therefore, the motivation for our work is twofold: first, through our Planner,
+we aim to establish a framework that can systematically evaluate plan quality; and second, we seek to demonstrate the
+feasibility of distilling this advanced capability from large to small models.
+18
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Distillation of Planning Capabilities
+Recent studies have demonstrated that substantial performance gains can be
+achieved by fine-tuning models on small, high-quality datasets (Zhou et al., 2023; Muennighoff et al., 2025). This paradigm
+raises a critical research question for our work: Can the sophisticated planning capabilities inherent in elite large models
+be effectively distilled into a small model using a similarly curated, high-quality dataset?
+This question is motivated by a significant performance gap observed in our own benchmark results (Table 1). We found
+that the intrinsic planning ability of small models, such as Llama-3-8B (Meta AI, 2024), is substantially inferior to that of
+state-of-the-art large models like GPT-5 (OpenAI, 2025). Bridging this gap is crucial for creating efficient and scalable
+collaborative systems.
+To create this dataset, we developed a meticulous, benchmark-driven curation process. First, we used our Planner Evaluation
+Metric to identify top-performing LLMs. We then curated a set of ”good” and ”flawed” plan exemplars from their outputs to
+serve as didactic examples in a sophisticated meta-prompt. This prompt was used to guide a top-tier generative model to
+produce high-quality plans for the problems in the s1k dataset (Muennighoff et al., 2025).
+We first evaluate the effectiveness of the Planner. This includes two aspects: the improvement in planning quality brought
+by Supervised Fine-Tuning (SFT), and the parallelization advantages introduced by task decomposition.
+Table 10. Planner Performance Comparison
+Worker: Llama3.2-3B, Dataset:GPQA
+Planner
+Avg. Steps Rcomp Ctime
+Acc
+Llama3.2-3B base
+5.84
+10.71 10.81 20.00
+Llama3.2-3B SFT
+6.12
+34.3
+11.59 22.00
+Effectiveness of SFT: As shown in Table 10, our SFT Planner achieves an accuracy of 22.00% on GPQA, outperforming
+the planner based on the Llama3.2-3B base model (20.00% accuracy). This demonstrates the effectiveness of our distillation
+and fine-tuning process in generating high-quality, logically sound plans.
+Parallelization Advantage: At the same time, Table 10 shows the SFT Planner achieves a 34.3% compression ratio. The
+compression ratio Rcomp is defined as follows:
+Rcomp = (n −Lcrit)/n,
+(28)
+where n is the total number of steps and Lcrit is the critical path length. This indicates that a significant number of steps
+within the tasks can be parallelized. HybridFlow’s DAG decomposition aims to strike a balance between two extremes: fully
+sequential execution (Rcomp = 0) and fully parallel execution (Rcomp = (n −1)/n). Our method ensures accuracy by
+preserving critical dependencies while leveraging parallelization to significantly reduce end-to-end latency (Ctime), making
+it faster than purely sequential execution.
+D.1. Privacy Discussion: Data Exposure in Edge–Cloud Collaboration
+HybridFlow is designed for efficient inference under resource budgets; it is not a privacy-preserving protocol and does not
+provide formal privacy guarantees. Here we give a concise analysis of data exposure to the cloud, i.e., what information is
+transmitted in API requests.
+Threat model.
+We assume a standard cloud API setting where the cloud provider (or any entity with access to cloud logs)
+can observe the full content of each API request. We do not model a compromised device or side channels. The goal is to
+characterize and compare the amount of transmitted information across paradigms.
+Transmitted content under different paradigms.
+Let Q denote the original user query. HybridFlow decomposes Q into
+subtasks organized as a DAG. For a subtask si, let Dep(i) be its prerequisite subtasks and let aj be the generated answer for
+sj. When HybridFlow offloads si to the cloud, the transmitted payload contains:
+xi ≜
+si, {aj}j∈Dep(i)
+
+,
+(29)
+i.e., the current subtask and the answers of its dependencies, without transmitting the original query Q. In contrast,
+cloud-only inference transmits the full Q (often along with additional prompts/history), while edge-only inference transmits
+nothing to the cloud.
+19
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Exposure proxy.
+To quantify cloud exposure in a model-agnostic way, we define a token-based proxy:
+Ecloud ≜
+X
+i∈C
+tok(xi),
+(30)
+where C is the set of subtasks routed to the cloud and tok(·) counts the number of tokens in the transmitted API payload.2
+We also report a normalized proxy
+¯Ecloud ≜
+Ecloud
+P
+i∈E tok(xi) + P
+i∈C tok(xi),
+(31)
+where E is the set of subtasks executed on the edge. This normalization reflects the fraction of total subtask-level information
+that is transmitted to the cloud.
+Implications and limitations.
+HybridFlow can reduce exposure relative to cloud-only inference because it (i) offloads only
+a subset of subtasks and (ii) transmits only (si, {aj}j∈Dep(i)) rather than the full Q. However, exposure is not eliminated: if
+sensitive information is required to solve an offloaded subtask or is present in dependency answers {aj}, it will be included
+in xi and observed by the cloud. More broadly, HybridFlow should be viewed as reducing the surface area of cloud-visible
+content in favorable cases, rather than guaranteeing privacy.
+2If desired, one can include the cloud-generated output tokens as well by adding P
+i∈C tok(yi), where yi is the cloud response. We
+focus on transmitted inputs since they directly encode user-provided and intermediate information.
+20
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Prompt:
+You are a precise planning agent.
+Decompose the user’s task into a sequence of concrete, easy-to-solve sub problems.
+Use high-level EAG-style roles implicitly (Explain →Analyze →Generate), but keep each sub problem as a
+single sentence question.
+Plan Structure: EAG framework.
+Explain: To assist the following agents, what is your understanding of the question after reviewing it, focusing only on
+essential information and filtering out all irrelevant details.
+Analyze: Break down the problem into the smallest possible, independent sub tasks to solve the problem. These steps
+should rely on the ”Explain” step or other completed analysis steps.
+Generate: After reviewing the original question and the thoughts of previous agents, generate the final answer to the
+question.
+XML Plan Constraints:
+id: A unique integer (must be < 7 steps).
+task: The question for executor AI.
+rely: ID(s) of prerequisite steps (comma-separated if multiple).
+Return ONLY the XML plan as final output. No additional text.
+Examples:
+<Plan>
+<Step ID="1" Task="Explain:
+What is the set (real numbers) and the
+operation (multiplication) in question, and what is the core assertion (that it’s
+not a group) that needs to be verified?" Rely=""/>
+<Step ID="2" Task="Analyze:
+Check the closure property:
+Is multiplication a binary operation on the set of
+all real numbers?" Rely="1"/>
+<Step ID="3" Task="Analyze:
+Check the associative
+property:
+Is multiplication of real numbers associative?" Rely="1"/>
+<Step ID="4"
+Task="Analyze:
+Check the identity property:
+Is there an identity element for
+multiplication in the set of real numbers?" Rely="1"/>
+<Step ID="5" Task="Analyze:
+Check the inverse property:
+Does every element in the set of real numbers have a
+multiplicative inverse?" Rely="1"/>
+<Step ID="6" Task="Generate:
+After reviewing
+the original question and the thoughts of previous agents, what is the final
+answer to the question?" Rely="2,3,4,5"/> </Plan>
+<Plan>
+<Step ID="1" Task="Explain:
+What is the base field, what are the adjoined
+elements (sqrt(2), sqrt(3), sqrt(18)), and what is the required final output
+format?" Rely=""/>
+<Step ID="2" Task="Analyze:
+What is the minimal polynomial
+for sqrt(2) over Q, and what is the degree [Q(sqrt(2)) :
+Q]?" Rely="1"/>
+...
+(truncated for brevity) ... <Step ID="8" Task="Generate:
+Based on the final degree
+calculated in Step 7, what is the correct option letter and its corresponding
+content?" Rely="1,7"/> </Plan>
+<Plan>
+<Step ID="1" Task="Explain:
+What is the set (real numbers), the operation
+(multiplication), and the required output (option letter and content)?" Rely=""/>
+...
+(truncated for brevity) ...
+<Step ID="6" Task="Generate:
+Based on the
+analysis of the group axioms in steps 2-5, which option correctly identifies
+the reason this is not a group, and what is the final option letter and content?"
+Rely="2,3,4,5"/> </Plan>
+Now is your turn:
+Figure 6. Planner prompt for task decomposition.
+21
+
+
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference
+Original Question:
+"Given a reaction starting with 4,5-dimethylcyclohex-4-ene-1,2-dicarbonitrile and forming
+2,3-dimethylbuta-1,3-diene and maleonitrile. Explain why adding maleic anhydride causes the
+reaction to shift more to the right.
+A. Maleic anhydride converts into 4,5-dimethylcyclohex-4-ene-1,2-dicarbonitrile and this causes
+the equilibrium to shift towards reactants.
+B. Maleic anhydride reacts with 4,5-dimethylcyclohex-4-ene-1,2-dicarbonitrile and addition of
+a reactant causes the equilibrium to shift towards products.
+C. Maleic anhydride reacts with 2,3-dimethylbuta-1,3-diene and removal of a product causes
+the equilibrium to shift towards products.
+D. Maleic anhydride converts into maleonitrile and addition of a product causes the
+equilibrium to shift towards products."
+Task Decomposition and Execution:
+"subtasks": [{
+"id": "1",
+"task": "Explain: list the reactants, products, and the effect of adding maleic anhydride on the
+reaction.",
+"rely": [],
+"model_type": "cloud",
+"answer": "Reactants: 4,5-dimethylcyclohex-4-ene-1,2-dicarbonitrile \nProducts: 2,3-dimethylbuta
+-1,3-diene and maleonitrile
+\nEffect of adding maleic anhydride: It reacts with one of the
+products, removing it from the equilibrium and shifting the reaction towards the products side."
+},{
+"id": "2",
+"task": "Analyze: describe the reaction mechanism and equilibrium shift caused by maleic anhydride.",
+"rely": ["1"],
+"model_type": "edge",
+"answer": "Sub-problem 2 answer: \nMaleic anhydride reacts with 2,3-
+dimethylbuta-1,3-diene,
+forming maleonitrile and a dienol. The removal of maleonitrile from the equilibrium causes
+the reaction to shift more towards the product 2,3-dimethylbuta-1,3-diene, resulting
+in an increased yield of the desired product."
+},{
+"id": "3",
+"task": "Analyze: evaluate the effect of maleic anhydride conversion to maleonitrile on the
+reaction equilibrium.",
+"rely": ["1", "2"],
+"model_type": "cloud",
+"answer": "The conversion of maleic anhydride to maleonitrile
+effectively removes maleonitrile, a product of the original reaction, from the equilibrium mixture.
+According to Le Chatelier’s principle, removing a product shifts the equilibrium towards
+the products side to compensate. Therefore, this conversion drives the reaction forward,
+increasing the formation of 2,3-dimethylbuta-1,3-diene and maleonitrile.\n\n
+Final answer: C. Maleic anhydride reacts with 2,3-dimethylbuta-1,3-diene and removal
+of a product causes the equilibrium to shift towards products."
+},{
+"id": "4",
+"task": "Generate: select the correct answer based on the analysis.",
+"rely": ["1", "2", "3"],
+"model_type": "edge",
+"answer": "Based on the analysis, the correct answer is:\n\nC. Maleic
+anhydride reacts with
+2,3-dimethylbuta-1,3-diene and removal of a product causes the equilibrium to shift
+towards products.\n\nThis is because maleic anhydride reacts with 2,3-dimethylbuta-1,3-diene to
+form maleonitrile and a dienol, and the removal of maleonitrile from the equilibrium causes the
+reaction to shift more towards the product 2,3-dimethylbuta-1,3-diene."
+}]
+Final Answer:
+"C. Maleic anhydride reacts with 2,3-dimethylbuta-1,3-diene and removal of a product causes the equilibrium
+to shift towards products."
+Figure 7. HybridFlow case study.
+22

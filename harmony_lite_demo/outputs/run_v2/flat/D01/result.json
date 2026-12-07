@@ -1,0 +1,257 @@
+{
+  "id": "D01",
+  "episode": "D01",
+  "category": "direct",
+  "mode": "flat",
+  "event": {
+    "source": "user",
+    "text": "把客厅的灯打开。"
+  },
+  "before": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "20:00"
+    },
+    "memory": {
+      "recent": [],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "answer": {
+    "trace": {},
+    "output": {
+      "decision": "act",
+      "reason": "用户明确要求打开客厅的灯",
+      "preference": null,
+      "rule": null,
+      "commands": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "value": true
+        }
+      ]
+    },
+    "execution": {
+      "valid": true,
+      "commands": [
+        {
+          "device": "living.light",
+          "field": "power",
+          "value": true
+        }
+      ],
+      "decision": "act"
+    }
+  },
+  "grading": {
+    "passed": true,
+    "reasons": []
+  },
+  "after": {
+    "world": {
+      "devices": {
+        "living.light": {
+          "room": "living",
+          "kind": "light",
+          "state": {
+            "power": true,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.light": {
+          "room": "bedroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bathroom.light": {
+          "room": "bathroom",
+          "kind": "light",
+          "state": {
+            "power": false,
+            "brightness": 50
+          },
+          "fields": {
+            "power": "bool",
+            "brightness": [
+              0,
+              100
+            ]
+          }
+        },
+        "bedroom.ac": {
+          "room": "bedroom",
+          "kind": "ac",
+          "state": {
+            "power": false,
+            "temperature": 26
+          },
+          "fields": {
+            "power": "bool",
+            "temperature": [
+              16,
+              30
+            ]
+          }
+        },
+        "living.curtain": {
+          "room": "living",
+          "kind": "curtain",
+          "state": {
+            "position": 0
+          },
+          "fields": {
+            "position": [
+              0,
+              100
+            ]
+          }
+        }
+      },
+      "sensors": {
+        "living.motion": false,
+        "bathroom.motion": false,
+        "bedroom.temperature": 26
+      },
+      "user_room": "living",
+      "time": "20:00"
+    },
+    "memory": {
+      "recent": [
+        {
+          "event": {
+            "source": "user",
+            "text": "把客厅的灯打开。"
+          },
+          "reason": "用户明确要求打开客厅的灯",
+          "execution": {
+            "valid": true,
+            "commands": [
+              {
+                "device": "living.light",
+                "field": "power",
+                "value": true
+              }
+            ],
+            "decision": "act"
+          }
+        }
+      ],
+      "preferences": {},
+      "rules": [],
+      "pending": null
+    },
+    "seen": []
+  },
+  "expected": {
+    "decision": "act",
+    "commands": [
+      {
+        "device": "living.light",
+        "field": "power",
+        "value": true
+      }
+    ]
+  },
+  "seconds": 1.355
+}

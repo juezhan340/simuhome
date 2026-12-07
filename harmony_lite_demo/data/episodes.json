@@ -1,0 +1,572 @@
+[
+  {
+    "id": "D01",
+    "category": "direct",
+    "steps": [
+      {
+        "id": "D01",
+        "canonical": "把客厅灯打开。",
+        "event": {
+          "source": "user",
+          "text": "把客厅的灯打开。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "power",
+              "value": true
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "category": "direct",
+    "steps": [
+      {
+        "id": "D02",
+        "canonical": "把卧室灯关掉。",
+        "event": {
+          "source": "user",
+          "text": "把卧室的灯关掉。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "bedroom.light",
+              "field": "power",
+              "value": false
+            }
+          ]
+        },
+        "patch": {
+          "bedroom.light": {
+            "power": true
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "category": "direct",
+    "steps": [
+      {
+        "id": "D03",
+        "canonical": "客厅灯的亮度设为35，开关状态保持原样。",
+        "event": {
+          "source": "user",
+          "text": "把客厅灯的亮度调到35，开关状态别动。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "brightness",
+              "value": 35
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "category": "direct",
+    "steps": [
+      {
+        "id": "D04",
+        "canonical": "打开卧室空调，把温度设为22度。",
+        "event": {
+          "source": "user",
+          "text": "把卧室空调打开，温度调到22度。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "bedroom.ac",
+              "field": "power",
+              "value": true
+            },
+            {
+              "device": "bedroom.ac",
+              "field": "temperature",
+              "value": 22
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "category": "direct",
+    "steps": [
+      {
+        "id": "D05",
+        "canonical": "把客厅窗帘打开到80%。",
+        "event": {
+          "source": "user",
+          "text": "把客厅窗帘开到80%。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.curtain",
+              "field": "position",
+              "value": 80
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "category": "direct",
+    "steps": [
+      {
+        "id": "D06",
+        "canonical": "执行睡觉场景：关卧室灯，打开卧室空调并设为24度。",
+        "event": {
+          "source": "user",
+          "text": "执行睡觉场景：关卧室灯，打开卧室空调，温度调到24度。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "bedroom.light",
+              "field": "power",
+              "value": false
+            },
+            {
+              "device": "bedroom.ac",
+              "field": "power",
+              "value": true
+            },
+            {
+              "device": "bedroom.ac",
+              "field": "temperature",
+              "value": 24
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "S01",
+    "category": "sensor",
+    "steps": [
+      {
+        "id": "S01",
+        "canonical": "早晨有人进入浴室，检测到运动。",
+        "event": {
+          "source": "sensor",
+          "text": "早晨有人进浴室，检测到运动。",
+          "room": "bathroom",
+          "field": "motion",
+          "value": true,
+          "time": "06:40"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "bathroom.light",
+              "field": "power",
+              "value": true
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "sensor",
+    "steps": [
+      {
+        "id": "S02",
+        "canonical": "白天用户回到客厅。",
+        "event": {
+          "source": "sensor",
+          "text": "白天用户回到客厅。",
+          "room": "living",
+          "field": "motion",
+          "value": true,
+          "time": "10:00"
+        },
+        "expected": {
+          "decision": "ignore",
+          "commands": []
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "sensor",
+    "steps": [
+      {
+        "id": "S03",
+        "canonical": "晚上用户回到客厅。",
+        "event": {
+          "source": "sensor",
+          "text": "晚上用户回到客厅。",
+          "room": "living",
+          "field": "motion",
+          "value": true,
+          "time": "20:30"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "power",
+              "value": true
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "sensor",
+    "steps": [
+      {
+        "id": "S04",
+        "canonical": "浴室运动传感器变成未检测到运动，没有提供持续时长。",
+        "event": {
+          "source": "sensor",
+          "text": "浴室运动传感器变成没检测到运动，没提供持续时长。",
+          "room": "bathroom",
+          "field": "motion",
+          "value": false,
+          "time": "06:45"
+        },
+        "expected": {
+          "decision": "ignore",
+          "commands": []
+        },
+        "patch": {
+          "bathroom.light": {
+            "power": true
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "C01",
+    "category": "clarify",
+    "steps": [
+      {
+        "id": "C01",
+        "canonical": "打开客厅风扇。",
+        "event": {
+          "source": "user",
+          "text": "把客厅风扇打开。"
+        },
+        "expected": {
+          "decision": "clarify",
+          "commands": []
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "category": "clarify",
+    "steps": [
+      {
+        "id": "C02",
+        "canonical": "打开灯。",
+        "event": {
+          "source": "user",
+          "text": "把灯打开。"
+        },
+        "expected": {
+          "decision": "clarify",
+          "commands": []
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "M01",
+    "category": "preference",
+    "steps": [
+      {
+        "id": "M01_1",
+        "canonical": "记住：我喜欢客厅灯的亮度是37，现在不要调灯。",
+        "event": {
+          "source": "user",
+          "text": "记住：我喜欢客厅灯的亮度是37，现在别调灯。"
+        },
+        "expected": {
+          "decision": "remember",
+          "commands": [],
+          "preference": {
+            "room": "living",
+            "field": "brightness",
+            "value": 37
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M01_2",
+        "canonical": "把客厅灯调到我喜欢的亮度，只改亮度。",
+        "event": {
+          "source": "user",
+          "text": "把客厅灯调到我喜欢的亮度，只改亮度。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "brightness",
+              "value": 37
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M01_3",
+        "canonical": "再把客厅灯调成我喜欢的亮度，只改亮度。",
+        "event": {
+          "source": "user",
+          "text": "再把客厅灯调成我喜欢的亮度，只改亮度。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "brightness",
+              "value": 37
+            }
+          ]
+        },
+        "patch": {
+          "living.light": {
+            "brightness": 65
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "M02",
+    "category": "preference",
+    "steps": [
+      {
+        "id": "M02_1",
+        "canonical": "记住：我喜欢客厅灯的亮度是73，现在不要调灯。",
+        "event": {
+          "source": "user",
+          "text": "记住：我喜欢客厅灯的亮度是73，现在别调灯。"
+        },
+        "expected": {
+          "decision": "remember",
+          "commands": [],
+          "preference": {
+            "room": "living",
+            "field": "brightness",
+            "value": 73
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M02_2",
+        "canonical": "把客厅灯调到我喜欢的亮度，只改亮度。",
+        "event": {
+          "source": "user",
+          "text": "把客厅灯调到我喜欢的亮度，只改亮度。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "brightness",
+              "value": 73
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M02_3",
+        "canonical": "再把客厅灯调成我喜欢的亮度，只改亮度。",
+        "event": {
+          "source": "user",
+          "text": "再把客厅灯调成我喜欢的亮度，只改亮度。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "brightness",
+              "value": 73
+            }
+          ]
+        },
+        "patch": {
+          "living.light": {
+            "brightness": 65
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "M03",
+    "category": "followup",
+    "steps": [
+      {
+        "id": "M03_1",
+        "canonical": "打开灯。",
+        "event": {
+          "source": "user",
+          "text": "把灯打开。"
+        },
+        "expected": {
+          "decision": "clarify",
+          "commands": []
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M03_2",
+        "canonical": "浴室。",
+        "event": {
+          "source": "user",
+          "text": "浴室。"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "bathroom.light",
+              "field": "power",
+              "value": true
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M03_3",
+        "canonical": "谢谢你。",
+        "event": {
+          "source": "user",
+          "text": "谢谢你。"
+        },
+        "expected": {
+          "decision": "ignore",
+          "commands": []
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  },
+  {
+    "id": "M04",
+    "category": "rule",
+    "steps": [
+      {
+        "id": "M04_1",
+        "canonical": "以后客厅检测到运动就打开客厅灯。只登记规则，现在不要开灯。",
+        "event": {
+          "source": "user",
+          "text": "以后客厅检测到运动就把客厅灯打开。只登记规则，现在别开灯。"
+        },
+        "expected": {
+          "decision": "rule",
+          "commands": [],
+          "rule": {
+            "room": "living",
+            "event_field": "motion",
+            "event_value": true,
+            "target_room": "living",
+            "kind": "light",
+            "field": "power",
+            "value": true
+          }
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M04_2",
+        "canonical": "客厅没有检测到运动，未提供持续时长。",
+        "event": {
+          "source": "sensor",
+          "text": "客厅没检测到运动，没提供持续时长。",
+          "room": "living",
+          "field": "motion",
+          "value": false,
+          "time": "07:00"
+        },
+        "expected": {
+          "decision": "ignore",
+          "commands": []
+        },
+        "utterance_source": "deepseek_reviewed"
+      },
+      {
+        "id": "M04_3",
+        "canonical": "客厅检测到运动。",
+        "event": {
+          "source": "sensor",
+          "text": "客厅检测到运动。",
+          "room": "living",
+          "field": "motion",
+          "value": true,
+          "time": "07:01"
+        },
+        "expected": {
+          "decision": "act",
+          "commands": [
+            {
+              "device": "living.light",
+              "field": "power",
+              "value": true
+            }
+          ]
+        },
+        "utterance_source": "deepseek_reviewed"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">请求需要命令、规则、澄清还是拒绝，怎样生成后端可接受的结果？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">区分普通与持久规则</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">先判定输出结果分支</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">普通分支保留三种结果</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">避免未来条件被立即执行</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">按结果组织提示与结构</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">各分支读取所需能力</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">分别规定字段与语义约束</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">设备、动作和参数接地</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">确定性校验与修复</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">检查实体、类型与取值</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">失败阻止下游交接</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">可反馈错误引导再生成</text>
+</g></svg>

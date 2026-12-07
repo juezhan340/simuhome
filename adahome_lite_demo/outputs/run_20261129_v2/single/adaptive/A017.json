@@ -1,0 +1,212 @@
+{
+  "id": "A017",
+  "command": "帮我进入工作状态吧。",
+  "gold_category": "AMBIGUOUS",
+  "strategy": "adaptive",
+  "generation": {
+    "strategy": "adaptive",
+    "category": "INDIRECT",
+    "cod": true,
+    "route_attempts": [
+      {
+        "text": "{\"category\":\"INDIRECT\"}",
+        "meta": {
+          "label": "adaptive_A017_classify1",
+          "seconds": 0.1773,
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 144,
+            "total_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 129
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "category": "INDIRECT"
+      }
+    ],
+    "plan_attempts": [
+      {
+        "text": "Draft: Enter work mode\nAction: {}",
+        "meta": {
+          "label": "adaptive_A017_plan1",
+          "seconds": 0.298,
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 405,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 390
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "error": "Action必须为非空设备状态JSON对象"
+      },
+      {
+        "text": "Draft: Enter work mode\nAction: {\"living_room_light\": {\"status\": \"on\"}, \"bedroom_light\": {\"status\": \"on\"}, \"living_room_television\": {\"status\": \"on\"}, \"bedroom_blinds\": {\"status\": \"on\"}}",
+        "meta": {
+          "label": "adaptive_A017_plan2",
+          "seconds": 1.1688,
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 445,
+            "total_tokens": 500,
+            "prompt_tokens_details": {
+              "cached_tokens": 390
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "parsed": {
+          "draft": "Enter work mode",
+          "draft_words": 3,
+          "action": {
+            "living_room_light": {
+              "status": "on"
+            },
+            "bedroom_light": {
+              "status": "on"
+            },
+            "living_room_television": {
+              "status": "on"
+            },
+            "bedroom_blinds": {
+              "status": "on"
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "draft": "Enter work mode",
+      "draft_words": 3,
+      "action": {
+        "living_room_light": {
+          "status": "on"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        }
+      }
+    },
+    "error": null,
+    "seconds": 1.6441,
+    "calls": 3,
+    "usage": {
+      "prompt_tokens": 994,
+      "completion_tokens": 72,
+      "total_tokens": 1066
+    }
+  },
+  "confirmation": {
+    "required": false
+  },
+  "evaluation": {
+    "passed": false,
+    "targets_met": false,
+    "unrelated_changes": {},
+    "execution": {
+      "before": {
+        "living_room_light": {
+          "status": "off"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "after": {
+        "living_room_light": {
+          "status": "on"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_heater": {
+          "status": "off"
+        },
+        "bedroom_heater": {
+          "status": "off"
+        },
+        "living_room_ac": {
+          "status": "off"
+        },
+        "bedroom_ac": {
+          "status": "off"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "coffee_maker": {
+          "status": "off"
+        },
+        "air_purifier": {
+          "status": "off"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        },
+        "robot_vacuum": {
+          "status": "off"
+        },
+        "front_door_lock": {
+          "status": "off"
+        }
+      },
+      "actions": {
+        "living_room_light": {
+          "status": "on"
+        },
+        "bedroom_light": {
+          "status": "on"
+        },
+        "living_room_television": {
+          "status": "on"
+        },
+        "bedroom_blinds": {
+          "status": "on"
+        }
+      },
+      "changed": [
+        "living_room_light"
+      ]
+    }
+  }
+}

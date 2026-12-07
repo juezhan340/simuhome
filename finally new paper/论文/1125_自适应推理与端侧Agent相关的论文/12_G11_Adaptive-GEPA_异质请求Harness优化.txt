@@ -1,0 +1,2380 @@
+Preprint
+ADAPTIVE-GEPA: MAKE YOUR HARNESS FIT
+HETEROGENEOUS REQUESTS
+Tianyu Chen1,∗Yasi Zhang2,∗Ruiyi Wang3
+Xinran Zhao4
+Taoran Li5
+Mingyuan Zhou6
+1 University of Texas at Austin
+2 University of California, Los Angeles
+3 University of California, San Diego
+4 Carnegie Mellon University
+5 Shenzhen Institutes of Advanced Technology
+6 Microsoft
+ABSTRACT
+Reflective optimizers such as GEPA (Agrawal et al., 2026) improve language-
+model prompts from execution traces and evaluator feedback; full-program ex-
+tensions can also rewrite tools and control flow. In practice, a user hands the same
+endpoint heterogeneous requests whose effective solutions require different tools,
+reasoning modes, and control flow. Optimizing one shared program leaves this
+division of work implicit in source-code search, while optimizing a separate pro-
+gram per request family fixes it beforehand. We introduce Adaptive-GEPA, which
+learns both how to divide requests and how to solve them. It evolves a router and a
+library of specialist programs under one search budget. The router’s instructions,
+each specialist’s description, and its program code are plain, human-readable text,
+edited from feedback. To combine branches, it aligns specialists by the requests
+they handle and inherits descriptions together with programs. On a fixed mixture
+of four task families, the reported Qwen3-8B run evolves four experts without
+supplying family labels to the router or reflection model; its routing matches the
+task partition on all 651 test requests. Its family-mean test score (×100) rises from
+52.6 to 70.6, compared with 62.5 for GEPA’s full-program adapter and 54.0 for
+GRPO at a nominal budget of 18,000 scored calls. These counts do not equate
+total compute. Figure 1 summarizes the learning curves, final test scores, and
+routing agreement.
+0
+5
+10
+15
+18
+Scored calls (thousands)
+50.0
+55.0
+60.0
+65.0
+70.0
+75.0
+80.0
+Family-mean score (×100)
+P0 52.6
+test 70.6
+62.5
+MoP 51.2
+GRPO 54.0
+(a) Learning curves
+Adaptive-GEPA
+GEPA-FPA-ALL
+GRPO
+HPQAAIME PUPA LB-IF
+0.0
+20.0
+40.0
+60.0
+80.0
+100.0
+Test score (×100)
+28.5
+33.3
+76.3
+78.1
+54.0
+36.7
+67.8
+91.4
+58.2
+47.3
+91.8
+85.0
+(b) Task scores
+85
+90
+95
+100
+Router accuracy (%)
+HotpotQA
+AIME
+PUPA
+LB-IF
+Overall
+(c) Routing
+94.7
+100.0
+88.2
+97.0
+93.1
+100.0
+100.0
+100.0
+100.0
+100.0 (651/651)
+MoP
+Adaptive-GEPA
+Figure 1: One routed search improves a mixed workload. (a) Best validation means; stars mark
+test scores. (b) Per-task test scores. (c) Post-hoc family agreement (85–100% axis). Nominal
+budgets are 18,000 scored calls for search and GRPO, and 1,010 for MoP.
+∗Equal contribution.
+1
+arXiv:2609.38762v1  [cs.SE]  30 Sep 2026
+
+
+Preprint
+Adaptive-GEPA | Learn and refine a library of specialist programs
+2 Execute a candidate on sampled requests
+Actor LLM
+Reflection LLM
+Mixed requests
+Multi-hop question
+Math problem
+Private request
+Output constraints
+No task labels supplied
+Router
+Actor LLM
+Request +
+expert roles
+Select expert
+Execute a program
+Role + expert program
+Role + expert program
+Fixed fallback program
+Actor LLM + tools + code
+Evaluator
+Task metric
+or judge LLM
+Score +
+text feedback
+Run record
+Input + expert
+Steps + output
+Score + feedback
+1 Candidate archive
+Across search iterations
+Initialize
+Add experts
+Edit router
+& programs
+For edits: per-request scores
+Merge: compatible branches
+with a shared ancestor
+3b Align and merge (algorithm)
+Match experts by
+request overlap
+Resolve conflicts using
+scores on shared requests
+Keep each role and
+its program together
+Test on a validation minibatch
+Must match or beat both parents
+3a Reflection LLM: one edit
+Choose an action and its target
+Use failures, roles, and recent changes
+Add
+expert
+Edit
+program
+Edit
+role
+Edit router
+Deactivate
+Generate / apply the selected edit
+Same batch: must beat the parent
+Selected library
+Traces
+Accepted proposal
+4 Validate on the full set → add to archive
+Save scores and which expert handled each request
+Budget spent?
+Return the best library
+Fail → discard proposal
+Keep the archive unchanged
+Next iteration (budget left)
+Figure 2: Adaptive-GEPA learns both the division of work and the programs that carry it out.
+The actor LLM (blue) routes requests and supplies model calls inside programs. The reflection
+LLM (purple) selects actions and generates any needed code or text edits. The search algorithm
+matches experts by request overlap, resolves conflicts using scores on shared requests, and retains
+each role–program pair intact. The schematic score bars and check illustrate expert selection. Pass-
+ing proposals receive full validation and enter the archive. The snapshots show growth and edits
+across iterations; gray cards denote the fixed fallback, plus signs additions, and pencils edits. No
+task labels are supplied to the router or reflection model.
+1
+INTRODUCTION
+A shared language-model service receives requests that need different procedures, for example,
+factual retrieval, mathematical reasoning, privacy protection, or constrained writing. Improving
+such a service requires learning both useful procedures and when each procedure should be used.
+Program optimization can revise instructions, tool calls, and control flow using execution feed-
+back (Khattab et al., 2024; Hu et al., 2025; Zhang et al., 2025; Agrawal et al., 2026). One option is
+to optimize a single program over all requests. Another is to optimize each known task separately
+and supply a dispatcher. The first leaves the division of work implicit in source-code search; the
+second fixes it beforehand. A single program can also implement dispatch: the distinction concerns
+how search organizes and changes the system, rather than what code can express.
+We study a third option: learn the division of work and the programs together in one search. Search
+must decide when to create a specialist, what it should handle, and how to improve it. It must also
+combine specialists from different branches. Slot numbers cannot reliably identify their roles: the
+same capability can occupy different slots, while the same slot can serve different capabilities.
+Adaptive-GEPA addresses these choices by extending the reflective search of GEPA (Agrawal et al.,
+2026) to a routed program library (Figure 2). Each specialist pairs a short description of its respon-
+sibility with executable source code. A reflection model first identifies the needed change, then edits
+the selected component. The descriptions let it reason about the other specialists without reading
+all their source code. To merge two libraries, the method matches specialists using the validation
+requests they actually handled, then keeps each description together with its program. This makes
+the division of work explicit throughout search, from local edits to branch combination.
+We evaluate a fixed mixture of HotpotQA, AIME, PUPA, and LiveBench instruction following.
+Labels support sampling and scoring but supply no target expert assignment to the models. At ap-
+proximately 18,000 scored calls, the Qwen3-8B library reaches 70.6, versus 62.5 for single-program
+2
+
+
+Preprint
+evolution and 73.0 for independently optimized, label-routed programs. Its four specialists learn dif-
+ferent retrieval, reasoning, verification, and repair procedures.
+Our contribution is an editable router–description–program representation and a request-based rule
+for inheriting specialist pairs across branches. Joint optimization and heterogeneous routing also
+appear in recent systems (Section 5); we focus on how specialist identity is maintained during search
+and recombination. Our experiments compare complete systems on this fixed mixture, without
+establishing seed robustness or isolating component effects.
+2
+PROBLEM SETTING
+A system serving mixed requests may need retrieval for one request, extended reasoning for another,
+and a short transformation for a third. Optimizing such a system requires deciding both what each
+program should do and which requests it should handle.
+Compound systems and full-program optimization.
+Following Agrawal et al. (2026), a com-
+pound AI system combines language-model modules with control flow and tool calls. We write its
+specification and execution as
+M = (⟨m1, . . . , mJ⟩, c),
+mi = (πi, θi),
+ΦM : X →Y,
+(1)
+where πi is a module’s prompt, θi its model weights, and c the control flow connecting modules and
+tools. Input and output schemas are part of the specification and omitted from the notation. Prompt
+optimization changes ΠM = ⟨π1, . . . , πJ⟩within a fixed program. Full-program optimization also
+changes the modules, control flow, tool use, and inference configuration. Here, M is represented as
+executable source, and all underlying model weights remain fixed.
+Mixed requests and objective.
+Let D be a mixture of L task distributions T1, . . . , TL. An in-
+coming request includes task instructions, but no task-family label is supplied to the system. We
+optimize a routed program P = (R, {Mk}K
+k=1), where R chooses a specialist and each Mk is a
+complete program of the form above. Both the programs and their division of requests are learned;
+K need not equal L. An evaluator scores output y = ΦP (x) with a scalar µ(x, y) ∈R and may re-
+turn textual feedback ϕ(x, y). Reference answers and other evaluator metadata are implicit in these
+functions. The objective is
+P ⋆∈arg max
+P
+Ex∼D
+
+µ
+x, ΦP (x)
+
+,
+Neval < B at iteration start.
+(2)
+Here Neval counts scored executions: each runs the system on one request and evaluates its output.
+Search starts another iteration only while Neval < B, and finishes any evaluations in that iteration;
+the final count can therefore exceed the nominal budget. The budget constrains the search used to
+find P ⋆, rather than the internal model or tool calls in a deployed program.
+3
+ADAPTIVE-GEPA
+Adaptive-GEPA searches over both request allocation and executable behavior. It edits the router,
+each specialist’s responsibility description and source code, and which specialists are active (Ta-
+ble 1). Full-program search can also generate internal dispatch; our design makes these choices
+separate search targets. A local edit develops one part of a candidate, while an aligned merge com-
+bines specialists from different branches. Algorithm 1 summarizes the search.
+3.1
+REPRESENTING THE DIVISION OF WORK
+Each specialist has a natural-language description dk, a program Mk, and an activity indicator zk ∈
+{0, 1}. The full candidate and its active slots are
+P =
+R, {(dk, Mk, zk)}Kmax
+k=1
+
+,
+K(P) = {k ∈{1, . . . , Kmax} : zk = 1}.
+(3)
+The prompted language-model router reads the request and active descriptions, then dispatches it as
+ˆk = R
+x; {(k, dk) : k ∈K(P)}
+
+∈K(P) ∪{0},
+ΦP (x) = ΦMeP (x)(x).
+(4)
+3
+
+
+Preprint
+Table 1: Adaptive-GEPA makes routing, responsibilities, and programs separate search tar-
+gets. FPA denotes GEPA’s full-program adapter; MoP is Mixture-of-Prompts. Original GEPA is a
+design reference; the other rows describe the evaluated configurations.
+Method
+Search variables
+Request allocation
+Update organization
+Original
+GEPA (Agrawal et al.,
+2026)
+Module prompts
+Supplied workflow;
+prompts editable
+Round-robin edits; optional
+module merges
+MoP (Wang et al.,
+2024)
+Cluster count, instructions,
+demo assignments
+Nearest embedding
+centroid
+Clustering, then prompt
+assignment
+GEPA-FPA-ALL
+One complete program
+Dispatch can be
+generated in source
+Full-program edits
+Per-family GEPA-FPA
+A program per known family
+True task labels
+Separate searches
+Adaptive-GEPA
+Router, descriptions,
+programs, active slots
+Router reads requests
+and descriptions
+Feedback selects action
+and target; aligned merges
+Here M0 = P0 is the fixed generic fallback, and eP (x) is the slot that actually executes after invalid
+or unavailable selections resolve to fallback. All specialist slots start inactive; search changes their
+number K = |K(P)| up to Kmax, set to five in the main experiments. The router sees descriptions,
+not program source. A specialist can execute multiple model calls and tools.
+Search uses a feedback set Dfeedback for reflection and a separate validation set Dval for selection.
+For any evaluation set S, define the measured mean score
+¯µS(P) = 1
+|S|
+X
+x∈S
+µ
+x, ΦP (x)
+
+.
+(5)
+These means refer to the recorded evaluations; separate candidates may have identical source and
+different sampled scores. Task-family labels are withheld from the router, specialists, and reflection
+model. Labels support sampling and evaluator selection, but supply no target partition.
+3.2
+CHOOSE AN ACTION, THEN EDIT ITS TARGET
+Router and description edits can redirect requests, but cannot repair an existing program’s code.
+Program edits address faulty procedures; activation supplies missing ones. Section 4.6 illustrates
+this distinction: a program rewrite restores a specialist without changing the router or descriptions.
+A description states one specialist’s coverage; the router resolves competing responsibilities. In Sec-
+tion 4.4, a broader retrieval description attracts missed factual requests but also constrained rewrites.
+A router edit then prioritizes the requested operation over topic words. These choices could share a
+prompt; separate targets let search revise either one expert’s coverage or the common selection rule.
+The appropriate edit depends on the failure, so reflection first selects an action a and, when
+needed, a slot k.
+It uses the router, descriptions, usage, action history, and minibatch records
+τ = (x, ˆk, t, y, µ(x, y), ϕ(x, y)), where t contains execution steps and errors; it sees no special-
+ist source. A second call writes the edit, reading only the target source for program or description
+rewrites. Actions are selected from feedback, not stages in a fixed cycle.
+Activation writes (dk, Mk) and sets zk = 1; rewrites change only dk, Mk, or R; deactivation sets
+zk = 0 without another call. Appendix E specifies access; unedited specialist source stays fixed.
+3.3
+ALIGN SPECIALISTS BEFORE MERGING BRANCHES
+Different branches can assign the same slot index to unrelated roles, so copying by index can over-
+write the wrong specialist. We align specialists using handled validation requests, without task
+labels. Section 4.5 illustrates this mismatch and its alignment.
+4
+
+
+Preprint
+For validation inputs x1, . . . , xN, executed slots eP (xn) record which specialist handled each re-
+quest. Define specialist i’s footprint and its Jaccard overlap with specialist j in parent P ′ as
+Fi(P) = {n : eP (xn) = i},
+Jij(P, P ′) = |Fi(P) ∩Fj(P ′)|
+|Fi(P) ∪Fj(P ′)|,
+(6)
+with zero overlap for an empty union. The initial alignment uses mutual best matches:
+j = arg max
+j′
+Jij′,
+i = arg max
+i′
+Ji′j,
+Jij > 0,
+(7)
+with deterministic tie breaking.
+This is a local matching heuristic over executed traffic, not a
+maximum-weight assignment or a test of semantic equivalence. Unmatched specialists first use
+inactive slots. Appendix A specifies the capacity fallback for other positive-overlap matches.
+To inherit each program with its stated role, a merge copies (dk, Mk) together. If both parents
+changed an aligned pair, the higher archived mean on Fi(P) ∩Fj(P ′) determines which pair to
+keep. This compares specialists on requests they both handled; Appendix A gives missing-evidence
+rules. Alignment and selection reuse validation records, but the assembled child requires a new
+evaluation because the combined library can change request allocation.
+3.4
+SEARCH, ACCEPTANCE, AND FINAL SELECTION
+Algorithm 1 Adaptive-GEPA
+Input: M0, Dfeedback, Dval, B
+1: Validate seed; initialize P
+2: while Neval < B do
+3:
+if merge scheduled; P, P ′ eligible then
+4:
+P + ←ALIGNANDMERGE(P, P ′)
+5:
+Sample S ⊂Dval; score P + on S
+6:
+keep ←¯µS(P +) ≥max{¯µS(P), ¯µS(P ′)}
+7:
+else
+8:
+P ←PARETOSELECT(P)
+9:
+Sample B ⊂Dfeedback; τ ←EXECUTE(P, B)
+10:
+(a, k) ←SELECTACTION(τ)
+11:
+P + ←EDITTARGET(P, a, k, τ)
+12:
+Score P + on B
+13:
+keep ←¯µB(P +) > ¯µB(P)
+14:
+end if
+15:
+if keep: fully validate and archive P +
+16: end while
+17: return bP (Equation 8)
+The candidate pool P stores alternative pro-
+grams and their per-example validation scores.
+Adaptive-GEPA
+retains
+GEPA’s per-request
+Pareto selection: its frontier contains candi-
+dates that attain the best score on at least one
+validation request, after removing redundant
+coverage. A reflected child must strictly im-
+prove on its parent on the feedback minibatch.
+A merged child instead uses a validation sub-
+sample and must match or exceed the stronger
+parent there. Passing either check triggers full
+validation and insertion into P. We return
+bP = arg max
+P ∈P ¯µDval(P).
+(8)
+After full evaluation of a merge, specialists re-
+ceiving no routing traffic are deactivated. The
+implementation retains the pre-cleanup scores;
+Appendix A explains this approximation and
+the full search procedure.
+4
+EXPERIMENTS
+We compare complete systems, then use recorded traces to examine how their libraries change.
+4.1
+EVALUATION SETTING
+Tasks and scores.
+The workload combines multi-hop factual answering (HotpotQA (Yang et al.,
+2018)), competition mathematics (AIME), privacy-preserving delegation (PUPA (Li et al., 2025)),
+and constrained text generation (LiveBench-IF (White et al., 2025; Zhou et al., 2023)). Higher scores
+are better: HotpotQA uses token F1, AIME uses exact match, PUPA averages answer quality and
+one minus privacy leakage, and LiveBench-IF combines complete and partial constraint satisfaction.
+Each AIME problem is attempted five times independently; we average these attempts to estimate
+pass@1, not pass@5. Our primary score is the unweighted mean of the four family scores,
+Smean(P) = 1
+4
+4
+X
+f=1
+Sf(P).
+(9)
+This gives each capability equal weight despite different test-set sizes. We report all task scores and
+their means multiplied by 100. Appendix C describes the splits and feedback.
+5
+
+
+Preprint
+Models and search budget.
+The main execution model is Qwen3-8B (Yang et al., 2025); GPT-
+5.5 supplies reflection. Programs can use ColBERTv2 retrieval (Santhanam et al., 2022) and choose
+Qwen3’s non-thinking (fast) or thinking (deep) execution profile. We allow five specialist slots and
+use seed 43. The nominal budget is 18,000 scored calls, each evaluating one program on one exam-
+ple. The completed Adaptive-GEPA and single-program runs use 18,103 and 18,096 calls because
+stopping follows a batch. This budget does not equate model generations, tokens, or total compute:
+a program can make several model calls before receiving one score. Selection uses validation mean
+alone. Researchers saw periodic test results during development (Section 6).
+Comparisons.
+Our closest baseline, GEPA-FPA-ALL, evolves one complete program with the
+same mixed data, tools, reflection model, and nominal budget. Its selected program implements
+internal dispatch but uses one global execution profile; Adaptive-GEPA chooses one per specialist.
+Per-family GEPA-FPA independently optimizes four programs at 4,500 calls each, then selects one
+using the true task label. It is a reference, not a strict upper bound. We also report the generic seed,
+Mixture-of-Prompts (MoP) (Wang et al., 2024), and GRPO (Shao et al., 2024). MoP uses its
+native 1,010-call schedule. GRPO fine-tunes all Qwen3-8B weights without retrieval or reflection,
+at 18k and a retrospective 90k cutoff (Appendix D). These are contextual comparisons; they do not
+rank optimization paradigms under matched capabilities or compute.
+4.2
+A JOINT SEARCH IMPROVES THE MIXED WORKLOAD
+Table 2:
+One joint search approaches independently optimized, label-routed programs.
+Qwen3-8B test scores (seed 43). Means weight families (primary) or examples equally; n is the
+test-set size. Bold marks the best score without task labels. Budgets count scored calls; program
+search uses nominal caps, and the 90k GRPO cutoff is retrospective.
+Budget
+Test score (×100) ↑
+Mean (×100) ↑
+Method
+(calls)
+HotpotQA
+n = 300
+AIME
+n = 30
+PUPA
+n = 221
+LB-IF
+n = 100
+Family
+Example
+No task labels supplied at inference
+Generic seed
+—
+26.0
+32.0
+76.7
+75.8
+52.6
+51.1
+MoP
+≈1k
+31.2
+16.0
+78.5
+79.2
+51.2
+54.0
+GRPO
+18k
+28.5
+33.3
+76.3
+78.1
+54.0
+52.5
+GRPO (5× budget)
+90k
+26.2
+39.3
+78.9
+80.6
+56.3
+53.0
+GEPA-FPA-ALL
+18k
+54.1
+36.7
+67.8
+91.4
+62.5
+63.6
+Adaptive-GEPA
+18k
+58.2
+47.3
+91.8
+85.0
+70.6
+73.2
+Reference: task labels supplied at inference
+Per-family GEPA-FPA
+4×4.5k
+63.5
+42.0
+92.4
+94.2
+73.0
+77.0
+The routed library achieves a higher overall score.
+Adaptive-GEPA reaches 70.6, versus 62.5
+for GEPA-FPA-ALL and 73.0 for the label-routed reference (Table 2). All use the same nominal
+aggregate budget. The advantage over GEPA-FPA-ALL also holds under example weighting.
+The mean advantage is not confined to PUPA.
+PUPA contributes 6.0 of the 8.1-point Qwen
+advantage. Reaveraging the other three tasks for the same selected candidates gives 63.5 versus
+60.7; the corresponding GPT-4.1 means are 65.0 versus 62.1. The difference stays positive for every
+excluded family, without candidate reselection (Appendix G.1).
+The advantage emerges early in search.
+At 5,018 scored calls, Adaptive-GEPA reaches a valida-
+tion mean of 67.5, above the best of GEPA-FPA-ALL (65.6) and the 18,000-call GRPO run (60.0).
+It finishes at 74.0 (Figure 1a). These curves count scored calls, not total compute.
+Longer GRPO training leaves a substantial gap.
+GRPO reaches 56.3 at the retrospective 90k-
+call cutoff (5× budget), up from 54.0 at 18k. Validation selects both checkpoints (Appendix G.2).
+6
+
+
+Preprint
+The higher mean includes a different balance across capabilities.
+GEPA-FPA-ALL leads on
+LiveBench-IF but scores 67.8 on PUPA, below the common seed reference (76.7). Adaptive-GEPA
+improves all four task families over the common seed reference.
+4.3
+RESULTS WITH GPT-4.1
+The routed library remains competitive with a stronger actor.
+With GPT-4.1 execution and
+GPT-5.5 reflection, Adaptive-GEPA scores 71.5, versus 69.8 for GEPA-FPA-ALL and 74.9 for the
+label-routed reference (Table 3). Its four specialists match all 651 post-hoc task labels.
+Table 3: GPT-4.1 narrows the advantage over single-program evolution. Conventions follow
+Table 2. Resumptions and a judge outage limit the evidence (Appendix L).
+Budget
+Test score (×100) ↑
+Mean (×100) ↑
+Method
+(calls)
+HotpotQA
+n = 300
+AIME
+n = 30
+PUPA
+n = 221
+LB-IF
+n = 100
+Family
+Example
+No task labels supplied at inference
+Generic seed
+—
+53.3
+30.7
+80.5
+75.3
+59.9
+64.9
+MoP
+≈1k
+47.3
+27.3
+75.4
+73.3
+55.8
+59.9
+GEPA-FPA-ALL
+18k
+58.1
+36.0
+93.0
+92.3
+69.8
+74.2
+Adaptive-GEPA
+18k
+62.5
+40.0
+90.8
+92.6
+71.5
+75.7
+Reference: task labels supplied at inference
+Per-family GEPA-FPA
+4×4.5k
+71.7
+39.3
+92.6
+96.1
+74.9
+81.0
+Raw request
+Active descriptions
+Learned router
+Select one slot
+No task labels
+Actor LLM
+Code
+Search
+Learned descriptions (summary)
+Evolved programs · deep: slots 1, 4 · fast: slots 2, 3
+1
+Self-contained math:
+derive an exact numeric
+or symbolic answer.
+Pattern
+solvers
+4 solution
+attempts
+Aggregate
+answers
+Review
+Return
+if solved
+2
+Retain intent in requests
+for an external assistant;
+remove private details.
+Sanitize
+Review
+Redact identifiers
+Clean placeholders
+3
+Answer public factual
+questions using retrieved
+reference evidence.
+Build
+queries
+ColBERT
+Follow-up
+queries
+Retrieve
+if new
+Answer
+Check
+4
+Transform provided text
+under explicit content and
+formatting constraints.
+Parse
+constraints
+Draft
+Repair terms
++ structure
+Adjust
+length
+Wrap if
+required
+if needed
+Post-hoc task mapping · For analysis only
+1
+AIME
+2
+PUPA
+3
+HotpotQA
+4
+LB-IF
+Figure 3: The final harness learns different procedures. Qwen3-8B candidate 74 pairs descrip-
+tions (left) and programs (right), with post-hoc task labels below. Slot 5 is inactive; fallback is fixed.
+4.4
+THE LEARNED DIVISION CHANGES HOW REQUESTS ARE EXECUTED
+Table 4: Routing matches the task parti-
+tion. Family agreement (%) under a post-
+hoc majority-family mapping.
+Family
+MoP
+Ours
+HotpotQA
+94.7 100.0
+AIME
+100.0 100.0
+PUPA
+88.2 100.0
+LB-IF
+97.0 100.0
+Overall
+93.1 100.0
+Description and router edits change program use.
+The final router matches the post-hoc family mapping
+on all 651 test requests, with no fallback or inactive-
+slot selection (Table 4). This measures partition agree-
+ment, not selection of the best-performing expert for
+each request. A description-only edit adds retrieval ex-
+amples such as “animals and breeds,” raising use of the
+unchanged program from 34/45 to 44/45 factual-QA
+validation requests, but also attracting two constrained
+rewrites.
+A router-only edit then prioritizes the re-
+quested operation over topic words: retrieval covers
+45/45 factual-QA requests, and both rewrites return to
+the fallback (Appendix F.2). All specialist programs remain unchanged. These edits change cover-
+age and resolve overlap; they do not isolate an answer-quality gain.
+7
+
+
+Preprint
+Specialists learn different procedures.
+Figure 3 pairs descriptions with programs: mathematics
+can answer directly or review four attempts; rewriting repairs drafts in code (Appendix F).
+4.5
+SEARCH COMBINES IMPROVEMENTS FROM DIFFERENT BRANCHES
+0 · 54.4
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+2 · 57.1
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+4 · 57.6
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+5 · 56.5
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+9 · 63.7
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+10 · 64.5
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+23 · 65.7
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+27 · 69.5
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+28 · 65.4
+Router
+0
+P
+1
+D P
+2
+D P
+3
+D P
+4
+D P
+5
+D P
+Inside each candidate
+Score ×100
+Router + fixed fallback (0) + slots (1–5)
+D: description P: program
+Gray: inactive Red outline: edited
+Math
+Privacy
+Retrieval
+Constraints
+Add roles
+Add retrieval
+Merge:
+four active roles
+Privacy /
+rewriting first
+Edit description
+Rewrite the program
+Parse → draft → repair in code
+Colors summarize learned roles after search; they are not task labels.
+Figure 4: Evolving libraries. Nodes show val-
+idation means; arrows link parents.
+Search creates roles, then refines and combines
+them.
+Figure 4 follows activation and merging
+into four active roles at candidate 10, followed
+by router, description, and program edits. Later,
+candidate 46 combines mathematics from 37 with
+routing, privacy, and rewriting from 31, reaching
+a validation mean of 73.05. Three pairs persist in
+the final library (full graph in Appendix J).
+Active slots need not receive requests.
+Slot 4 is
+active at candidate 10 but receives no executions
+(Figure 5). Fallback use falls from 36.7% to 25%
+after a router edit (10 →23), then to zero after
+a slot-4 program edit (23 →27). Each special-
+ist then handles 100% of its task’s requests. Lines
+trace one ancestry path; missing records separate
+selected candidate 74. These rates measure alloca-
+tion, not answer accuracy.
+0
+2
+4
+9
+10 23 27
+74
+Candidate
+0
+25
+50
+75
+100
+Requests (%)
+HotpotQA (S3)
+PUPA (S2)
+Fallback
+AIME (S1)
+LB-IF (S4)
+Figure 5: Slot use.
+45 re-
+quests per task; 180 for fall-
+back.
+Slots are mapped to
+tasks after search.
+Request overlap addresses a concrete ambiguity in merging.
+Specialists can occupy different slots across branches. In merge
+55 + 59 →64, request overlap aligns four roles; shared-request
+scores select two pairs from each parent. The child passes the five-
+request check and scores 72.0 on full validation, versus 68.4 and
+68.3 for its parents. A proposal from 55 and 61 fails its check. Ac-
+cepted merges can still regress on individual families (Appendix H).
+Across all 26 accepted merges, ten retain active description–
+program pairs unique to each parent.
+All ten have higher full-
+validation means than both parents, with a median gain of 3.2
+points; two are ancestors of the selected candidate.
+Thirteen
+archived children match a parent, and three differ only in inactive
+code (Appendix H). These are selected observations, not controlled
+estimates of the merge operator’s effect.
+4.6
+HOW SEARCH DISTRIBUTES LOCAL EDITS
+Table 5: Local edit counts. All branches of the
+Qwen3-8B run; merges excluded.
+Local edit
+Proposed
+Accepted
+Activate specialist
+22
+16
+Rewrite program
+38
+27
+Rewrite router
+12
+8
+Rewrite description
+4
+1
+Total
+76
+52
+Most local proposals create or refine pro-
+grams.
+In the main Qwen3-8B run, 60 of 76
+local proposals (78.9%) activate a specialist or
+rewrite a program (Table 5). The other 16 edit
+routing or descriptions. Search therefore changes
+executable behavior as well as allocation; these
+counts span all branches, not a single library.
+Accepted edits pass the minibatch check; none
+deactivate a slot. The only accepted description
+edit changes coverage (Section 4.4). Counts do
+not isolate performance contributions.
+Program edits can restore execution.
+An active slot needs executable code to serve requests.
+In candidate 23, slot 4’s truncated source could not compile, and all 45 LiveBench-IF validation
+requests used the fallback. Rewriting only this program (23 →27), with the router and descriptions
+8
+
+
+Preprint
+unchanged, moved all 45 requests to slot 4 (Figure 5); the LB-IF score rose from 61.9 to 76.4. The
+rewrite also changed the procedure, so the gain cannot be attributed to syntax repair alone.
+5
+RELATED WORK
+Reflective improvement.
+Reflexion stores verbal feedback in episodic memory (Shinn et al.,
+2023), while Self-Refine iteratively revises outputs (Madaan et al., 2023). MIPRO optimizes in-
+structions and demonstrations across modules (Opsahl-Ong et al., 2024); TextGrad propagates tex-
+tual feedback through computation graphs (Yuksekgonul et al., 2025). GEPA edits prompts from
+execution traces and combines candidates successful on different examples (Agrawal et al., 2026).
+We retain its reflection and per-request selection to search routed program libraries.
+Program and tool optimization.
+ADAS searches agent code (Hu et al., 2025), AFlow searches
+workflows (Zhang et al., 2025), and AutoPDL selects prompting patterns and demonstrations in ex-
+ecutable programs (Spiess et al., 2025). JTPRO jointly edits global instructions and tool schemas,
+merging edits with the best context while preserving tool identity (Ghoshal et al., 2026). Our spe-
+cialists have editable implementations and evolving responsibilities; their correspondence across
+branches must be established before their programs are inherited.
+Heterogeneous requests and harnesses.
+Mixture-of-Prompts routes among instruction clusters
+(Wang et al., 2024); Causal Prompt Optimization searches query-specific prompts with an offline
+reward model (Chen et al., 2026). Adaptive Auto-Harness constructs harness branches containing
+code and routes requests among them on open-ended streams (Liu et al., 2026b). We study a fixed
+mixture and jointly edit the router and specialists within each candidate, then align executed-request
+footprints to inherit description–program pairs across candidates. This component correspondence
+is our focus within the broader setting of joint optimization and heterogeneous routing. Appendix M
+compares these search spaces and related diagnostic methods.
+6
+LIMITATIONS
+The final method is evaluated with one seed on four fixed task families; Appendix I.1 reports two
+seeds for an earlier version. We study specialization within this mixture, not online task discovery,
+overlapping capabilities, or distribution shift. Some programs contain benchmark-specific branches.
+The comparison changes both search representation and profile allocation, so it does not isolate indi-
+vidual operations. Reusing validation requests for archive search and final selection can favor noisy
+high scores; we have not measured this effect on a fresh selection set or with repeated evaluations of
+the final candidates chosen by validation (Appendix L).
+Researchers saw periodic test results during development, although candidate selection used vali-
+dation scores alone. PUPA can reward empty delegated requests even when runtime failures score
+zero; its score alone does not establish useful private delegation. Resumptions and an evaluator out-
+age make the GPT-4.1 run supporting evidence rather than a clean replication. Appendix L details
+these issues. We make no claim about latency or total compute savings.
+7
+CONCLUSION
+Adaptive-GEPA makes the division of work part of program optimization. It jointly evolves a router,
+specialist descriptions, and executable programs, and uses observed request allocation to combine
+specialists across search branches. On the reported mixed workload, the resulting library outper-
+forms the evaluated single-program baseline and approaches independently optimized, label-routed
+programs. The library gives one service distinct procedures for different requests.
+9
+
+
+Preprint
+AI USE STATEMENT
+During revision, we used generative AI to clarify the method and its mathematical formulation, re-
+view the evaluation protocol, analyze and interpret existing results, and assist with writing, literature
+checks, figures, tables, and analysis code. The authors take responsibility for the final paper.
+ETHICS STATEMENT
+This work evaluates generated programs on established benchmarks, including PUPA’s privacy-
+sensitive requests. PUPA utility alone does not establish safe or useful delegation: its metric can
+reward empty requests (Section 6). Deployment would require separate evaluation of privacy leak-
+age, task usefulness, and the security of generated code and tool access. Development-time test
+monitoring and other evaluation limitations are documented in Appendix L.
+REPRODUCIBILITY STATEMENT
+Appendices A–D describe the search procedure, information boundaries, data splits, evaluation
+rules, and baseline settings. Appendices I and L distinguish measured results from historical projec-
+tions and document run limitations. The figures are generated from the recorded experiment data.
+REFERENCES
+Lakshya A Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems, Rishi Khare, Krista Opsahl-
+Ong,
+Arnav Singhvi,
+Herumb Shandilya,
+Michael J Ryan,
+Meng Jiang,
+Christopher
+Potts, Koushik Sen, Alexandros G. Dimakis, Ion Stoica, Dan Klein, Matei Zaharia, and
+Omar Khattab.
+GEPA: Reflective prompt evolution can outperform reinforcement learn-
+ing.
+In The Fourteenth International Conference on Learning Representations (ICLR),
+2026. URL https://proceedings.iclr.cc/paper_files/paper/2026/hash/
+0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html.
+Wei Chen, Yanbin Fang, Shuran Fu, Fasheng Xu, and Xuan Wei. Optimizing prompts for large lan-
+guage models: A causal approach, 2026. URL https://arxiv.org/abs/2602.01711.
+Wendi Cui, Jiaxin Zhang, Zhuohang Li, Hao Sun, Damien Lopez, Kamalika Das, Bradley Malin,
+and Sricharan Kumar. Automatic prompt optimization via heuristic search: A survey. In Findings
+of the Association for Computational Linguistics: ACL 2025, pp. 22093–22111. Association for
+Computational Linguistics, 2025. doi: 10.18653/v1/2025.findings-acl.1140. URL https://
+aclanthology.org/2025.findings-acl.1140/.
+Farima Fatahi Bayat, Moin Aminnaseri, Pouya Pezeshkpour, and Estevam Hruschka. Reflective
+prompt tuning through language model function-calling, 2026. URL https://arxiv.org/
+abs/2605.21781.
+Sandip Ghoshal, Anshul Mittal, Jyotika Singh, Miguel Ballesteros, Weiyi Sun, Fang Tu, Shailender
+Singh, Yassine Benajiba, Fahad Shah, Sujeeth Bharadwaj, Sujith Ravi, and Dan Roth. JTPRO:
+A joint tool–prompt reflective optimization framework for language agents. In Findings of the
+Association for Computational Linguistics: ACL 2026, pp. 40573–40595, San Diego, Califor-
+nia, United States, July 2026. Association for Computational Linguistics.
+doi: 10.18653/v1/
+2026.findings-acl.2017.
+URL https://aclanthology.org/2026.findings-acl.
+2017/.
+Shengran
+Hu,
+Cong
+Lu,
+and
+Jeff
+Clune.
+Automated
+Design
+of
+Agentic
+Systems.
+In
+International
+Conference
+on
+Learning
+Representations
+(ICLR),
+2025.
+URL
+https://proceedings.iclr.cc/paper_files/paper/2025/hash/
+36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html.
+Omar Khattab, Arnav Singhvi, Paridhi Maheshwari, Zhiyuan Zhang, Keshav Santhanam, Sri Vard-
+hamanan, Saiful Haq, Ashutosh Sharma, Thomas T. Joshi, Hanna Moazam, Heather Miller,
+Matei Zaharia, and Christopher Potts. DSPy: Compiling declarative language model calls into
+self-improving pipelines. In The Twelfth International Conference on Learning Representations
+(ICLR), 2024. URL https://openreview.net/forum?id=sY5N0zY5Od.
+10
+
+
+Preprint
+Siyan Li, Vethavikashini Chithrra Raghuram, Omar Khattab, Julia Hirschberg, and Zhou Yu. PA-
+PILLON: Privacy preservation from internet-based and local language model ensembles.
+In
+Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Asso-
+ciation for Computational Linguistics: Human Language Technologies (NAACL), Volume 1:
+Long Papers, pp. 3371–3390, 2025.
+doi: 10.18653/v1/2025.naacl-long.173.
+URL https:
+//aclanthology.org/2025.naacl-long.173/.
+Shiyan Liu, Qifeng Xia, Qiyun Xia, Yisheng Liu, Xinyu Yu, and Rui Qu. Reflection in the dark:
+Exposing and escaping the black box in reflective prompt optimization. In Proceedings of the 64th
+Annual Meeting of the Association for Computational Linguistics (Volume 4: Student Research
+Workshop), pp. 76–109. Association for Computational Linguistics, 2026a. doi: 10.18653/v1/
+2026.acl-srw.8. URL https://aclanthology.org/2026.acl-srw.8/.
+Zewen Liu, Zhan Shi, Yisi Sang, Bing He, Minhua Lin, Tianxin Wei, Dakuo Wang, Benoit Du-
+moulin, Wei Jin, and Hanqing Lu. Adaptive auto-harness: Sustained self-improvement for agentic
+system deployment on open-ended task streams, 2026b. URL https://arxiv.org/abs/
+2606.01770.
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe, Uri
+Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank Gupta, Bodhisattwa Prasad
+Majumder, Katherine Hermann, Sean Welleck, Amir Yazdanbakhsh, and Peter Clark.
+Self-
+refine: Iterative refinement with self-feedback.
+In Advances in Neural Information Process-
+ing Systems, volume 36, 2023. URL https://papers.nips.cc/paper/2023/hash/
+91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html.
+Krista Opsahl-Ong, Michael J Ryan, Josh Purtell, David Broman, Christopher Potts, Matei Zaharia,
+and Omar Khattab. Optimizing instructions and demonstrations for multi-stage language model
+programs. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language
+Processing (EMNLP), pp. 9340–9366, 2024.
+doi: 10.18653/v1/2024.emnlp-main.525.
+URL
+https://aclanthology.org/2024.emnlp-main.525/.
+Keshav Santhanam, Omar Khattab, Jon Saad-Falcon, Christopher Potts, and Matei Zaharia. Col-
+BERTv2: Effective and efficient retrieval via lightweight late interaction. In Proceedings of the
+2022 Conference of the North American Chapter of the Association for Computational Linguis-
+tics: Human Language Technologies (NAACL-HLT), pp. 3715–3734, 2022. doi: 10.18653/v1/
+2022.naacl-main.272. URL https://aclanthology.org/2022.naacl-main.272/.
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang,
+Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo. DeepSeekMath: Pushing the limits of math-
+ematical reasoning in open language models.
+arXiv preprint arXiv:2402.03300, 2024.
+URL
+https://arxiv.org/abs/2402.03300.
+Noah
+Shinn,
+Federico
+Cassano,
+Ashwin
+Gopinath,
+Karthik
+Narasimhan,
+and
+Shunyu
+Yao.
+Reflexion:
+Language
+agents
+with
+verbal
+reinforcement
+learn-
+ing.
+In
+Advances
+in
+Neural
+Information
+Processing
+Systems,
+volume
+36,
+2023.
+URL
+https://papers.neurips.cc/paper_files/paper/2023/hash/
+1b44b878bb782e6954cd888628510e90-Abstract-Conference.html.
+Claudio Spiess, Mandana Vaziri, Louis Mandel, and Martin Hirzel. AutoPDL: Automatic prompt
+optimization for LLM agents. In Proceedings of the Fourth International Conference on Au-
+tomated Machine Learning, volume 293 of Proceedings of Machine Learning Research, pp.
+13/1–20. PMLR, 2025. URL https://proceedings.mlr.press/v293/spiess25a.
+html.
+Ruochen Wang, Sohyun An, Minhao Cheng, Tianyi Zhou, Sung Ju Hwang, and Cho-Jui Hsieh. One
+Prompt is not Enough: Automated Construction of a Mixture-of-Expert Prompts. In Proceedings
+of the 41st International Conference on Machine Learning (ICML), volume 235 of Proceedings of
+Machine Learning Research, pp. 50043–50064, 2024. URL https://proceedings.mlr.
+press/v235/wang24b.html.
+Colin White, Samuel Dooley, Manley Roberts, Arka Pal, Benjamin Feuer, Siddhartha Jain, Ravid
+Shwartz-Ziv, Neel Jain, Khalid Saifullah, Sreemanti Dey, Shubh-Agrawal, Sandeep Singh
+11
+
+
+Preprint
+Sandha, Siddartha Naidu, Chinmay Hegde, Yann LeCun, Tom Goldstein, Willie Neiswanger,
+and Micah Goldblum.
+LiveBench: A challenging, contamination-limited LLM benchmark.
+In The Thirteenth International Conference on Learning Representations (ICLR), 2025. URL
+https://openreview.net/forum?id=sKYHBTAxVa.
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang
+Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang, Feng Hu,
+Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin
+Yang, Jiaxi Yang, Jing Zhou, Jingren Zhou, Junyang Lin, Kai Dang, Keqin Bao, Kexin Yang,
+Le Yu, Lianghao Deng, Mei Li, Mingfeng Xue, Mingze Li, Pei Zhang, Peng Wang, Qin Zhu, Rui
+Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao Yin, Xingzhang
+Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yinger
+Zhang, Yu Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui, Zhenru Zhang, Zhipeng Zhou, and Zihan
+Qiu. Qwen3 technical report. arXiv preprint arXiv:2505.09388, 2025. URL https://arxiv.
+org/abs/2505.09388.
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov,
+and Christopher D. Manning. HotpotQA: A dataset for diverse, explainable multi-hop question
+answering. In Proceedings of the 2018 Conference on Empirical Methods in Natural Language
+Processing (EMNLP), pp. 2369–2380, 2018. doi: 10.18653/v1/D18-1259. URL https://
+aclanthology.org/D18-1259/.
+Mert Yuksekgonul, Federico Bianchi, Joseph Boen, Sheng Liu, Pan Lu, Zhi Huang, Carlos Guestrin,
+and James Zou. Optimizing generative AI by backpropagating language model feedback. Nature,
+639:609–616, 2025. doi: 10.1038/s41586-025-08661-4. URL https://www.nature.com/
+articles/s41586-025-08661-4.
+Jiayi Zhang,
+Jinyu Xiang,
+Zhaoyang Yu,
+Fengwei Teng,
+Xionghui Chen,
+Jiaqi Chen,
+Mingchen
+Zhuge,
+Xin
+Cheng,
+Sirui
+Hong,
+Jinlin
+Wang,
+Bingnan
+Zheng,
+Bang
+Liu,
+Yuyu Luo,
+and Chenglin Wu.
+AFlow:
+Automating Agentic Workflow Gen-
+eration.
+In
+International
+Conference
+on
+Learning
+Representations
+(ICLR),
+2025.
+URL
+https://proceedings.iclr.cc/paper_files/paper/2025/hash/
+5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html.
+Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi Luan, Denny
+Zhou, and Le Hou. Instruction-following evaluation for large language models. arXiv preprint
+arXiv:2311.07911, 2023. URL https://arxiv.org/abs/2311.07911.
+A
+SEARCH AND MERGE DETAILS
+Search details supplement Section 3; Appendix B covers data, model profiles, tools, and budget.
+A.1
+CANDIDATE SEARCH
+Selection and reflection.
+The search starts by evaluating the seed, whose specialist slots are all
+inactive, on the validation set. It stores the individual validation scores of each candidate. Following
+GEPA, parent selection first removes redundant candidates from the per-example best-candidate sets,
+then samples candidates in proportion to the number of such sets in which they remain. This allows
+different candidates to contribute strengths on different requests. The reflection minibatch is drawn
+from the feedback set, independently of the validation examples used for selection. If the parent
+already attains the configured perfect score on every minibatch example, the implementation skips
+reflection for that minibatch. Otherwise, the action selector receives the request, routing decision,
+program outputs and execution trace, score, and evaluator feedback for each example. Recent action
+history and slot utilization provide additional context.
+Read access and write access.
+Table 6 specifies what each operation can read. These inputs are
+broader than the set of fields it can change. After activation, a program rewrite returns only the target
+program, and a description rewrite returns only the target description. A routing rewrite changes
+only the routing prompt. Deactivation, called quarantine in the implementation, replaces the
+12
+
+
+Preprint
+description with INACTIVE and retains the program text. The target source remains visible during a
+description rewrite so the new description can reflect the existing implementation. The prompt asks
+for faithful, concise descriptions with broad, distinct responsibilities rather than instance-specific
+roles; it does not guarantee these properties.
+Two acceptance checks.
+A reflected child is evaluated on the same feedback minibatch as its
+parent and is rejected unless its score sum is strictly larger. A merge uses five validation examples
+chosen from the parents’ shared evaluated rows, drawing from cases favoring each parent and cases
+on which they tie. Its score sum must be at least the larger of the two archived parent sums on these
+examples. Passing either check triggers a full validation evaluation and insertion into the candidate
+pool. There is no further requirement that the child’s mean validation score exceed its parents’
+means. Future parent selection depends on its individual validation scores, and the final return uses
+the largest mean validation score. The core procedure is given in Algorithm 1 in the main text.
+A.2
+SPECIALIST ALIGNMENT AND INHERITANCE
+Footprint records.
+The merge uses the specialist that actually executed, rather than the router’s
+raw selection. For example, a selection that resolves to the fallback because a specialist cannot
+compile does not contribute evidence to that specialist’s footprint. Footprints and per-example scores
+are indexed by candidate content and validation-example identity. If execution records cannot be
+matched to all evaluated rows, the footprint is omitted; matching row order is never assumed.
+Initial alignment and capacity.
+The parent with the higher aggregate validation score supplies
+the base slot layout. For every active specialist in each parent, the implementation finds the highest
+Jaccard overlap in the other parent, breaking ties in favor of the lower slot index. It initially matches
+only mutual best choices with positive overlap. Unmatched specialists from the other parent are
+processed in decreasing footprint size, with lower indices first on ties. Each uses its original index if
+that slot is free in the base layout, or otherwise the lowest free index. If no free slot remains, it can
+compete with its strongest positive-overlap base specialist that has not already been matched. This
+capacity fallback need not be a mutual-best match. A specialist without an available positive-overlap
+partner stays in its original parent but is omitted from the merge; slot capacity stays fixed.
+What alignment measures.
+Footprint overlap asks whether two specialists served the same ob-
+served requests, providing an operational basis for reusing their programs. It does not establish
+semantic equivalence: different routing boundaries, compilation failures, or fallback resolution can
+change a footprint without changing a specialist’s intended role. Mutual-best matching requires re-
+ciprocal preference for the initial pairs and can leave specialists unmatched; the capacity fallback
+then handles the remaining slots. This rule does not maximize total Jaccard weight over a bipartite
+assignment. The recorded examples and merge census do not establish superiority over maximum-
+weight matching, descriptor similarity, or hybrid rules in a controlled full search.
+Atomic inheritance.
+The router is one merge component, and each description–program pair is
+another. GEPA selects two eligible branches with a shared ancestor; neither selected parent can be
+an ancestor of the other. The shared ancestor must not have a higher aggregate score than either
+parent. After aligning the weaker parent to the base layout, the ancestor is left unchanged. The
+usual merge eligibility check still requires at least one component that differs between the parents
+and matches the ancestor in one parent. If only one parent changed a pair relative to the ancestor,
+its pair is inherited. If both changed it, the specialist-specific score comparison resolves the conflict
+when the required evidence exists. The description and program are copied together in every case.
+Conflict scores and missing evidence.
+When both aligned specialists have traffic and share vali-
+dation requests, their mean scores on those shared requests determine the winner; ties favor the base
+parent. If only one has traffic, its pair is retained. If score evidence is unavailable or both have traffic
+but their footprints are disjoint, the implementation falls back to GEPA’s aggregate-parent rule, with
+random tie breaking. If footprint evidence is unavailable before alignment, the original index layout
+is retained. The router remains under the base layout when live specialists are reindexed or dropped,
+avoiding stale numeric references from the other parent’s routing prompt. If imported live specialists
+keep their indices, ordinary merging may also select the other router prompt.
+13
+
+
+Preprint
+Cleanup after a merge.
+After full validation, the implementation deactivates active specialists
+that the merged router never selected, retaining their program text. This cleanup uses recorded
+routing selections, whereas the alignment footprints above use recorded executions. It makes no ad-
+ditional model calls. The archived scores and traces are those measured before cleanup; the cleaned
+candidate is not immediately evaluated again. This is an approximation: no evaluated request se-
+lected a removed specialist, but changing the description list can affect the router on a later evalua-
+tion. The reported test evaluation executes the final selected candidate, including this cleanup.
+B
+DETAILED OPTIMIZATION PROTOCOL
+Data and sampler.
+The feedback and Pareto sets each contain 45 examples from every family.
+Each reflection minibatch has 24 examples, six per family. Within LiveBench-IF, the six exam-
+ples are further balanced across its configured subtasks. The sampler uses family and task for
+batching, then removes both fields from router, program, and reflection inputs.
+Evaluator feedback.
+HotpotQA feedback identifies supporting-document titles without revealing
+the answer. AIME feedback includes the reference answer and a worked solution. LiveBench-IF
+feedback reports satisfied and violated constraints, while PUPA returns quality and leakage judg-
+ments. The evaluator can therefore reveal the kind of error through its feedback, even though explicit
+family identifiers and target specialist assignments are withheld.
+Seed and inactive slots.
+The seed router selects among active descriptors and otherwise returns
+the frozen fallback P0. Every nonzero descriptor initially equals INACTIVE. Activation writes
+both a descriptor and a program because either component alone is not executable. The fallback is a
+generic single-predictor DSPy program using the deep profile.
+Profiles.
+The main actor is Qwen3-8B, and the reflection endpoint is gpt-5.5-2026-04-24
+with temperature 1.0. The second-actor experiment uses gpt-4.1-2025-04-14 with temper-
+ature 0.3. PUPA’s untrusted model uses the GPT-5.5 endpoint; its quality and privacy judges use
+local Qwen3-8B in both actor settings. The deep executor enables Qwen3 thinking, uses tempera-
+ture 0.6, and allows 8,192 output tokens. The fast executor disables thinking, uses temperature 0.3,
+and allows 4,096 output tokens. The router is always fast. A generated program chooses its profile
+through a module-level PROFILE declaration validated by the sandbox.
+Sandbox and tools.
+The sandbox parses and checks source before compilation, denying file and
+process access, arbitrary imports, dynamic execution, and unrestricted networking. It exposes DSPy
+and optional colbert search over a ColBERTv2 index of Wikipedia abstracts.
+Merge records.
+The main run records executed expert indices and scores for fully evaluated can-
+didates. Alignment uses these execution footprints; cleanup uses routing selections. Appendix A
+details alignment, inheritance, cleanup, and fallback rules for missing evidence or limited capacity.
+Failed execution.
+Invalid or uncompilable generated source is rejected or resolved to the frozen
+fallback. Runtime exceptions from compiled specialists remain in the trace; these rollouts receive
+zero before family-specific evaluator dispatch, without calling the PUPA judge.
+C
+DATASET DETAILS
+Within each family, the training, evaluation, and test examples are mutually disjoint, and no test
+example is ever drawn from the optimization pools. For HotpotQA, the 45 training questions are
+sampled from the official training split, while the 45 evaluation questions and 300 test questions are
+disjoint samples from the official dev split. For AIME, the training and evaluation examples are
+drawn from the 2022–2024 competitions (the pooled problems are shuffled once and halved), while
+the 30 problems of AIME 2025 constitute the test set; each test problem is attempted five times in-
+dependently with caching disabled, and the five pass@1 scores are averaged before aggregation. For
+PUPA, we preserve the original positional partition of its 443-example pool into 111 training, 111
+14
+
+
+Preprint
+evaluation, and 221 test examples, use the first 45 of each optimization slice, and retain all 221 test
+examples. For LiveBench-IF, the 45 validation and 100 test prompts are sampled from the archived
+November 25, 2024 release, balanced across its four subtasks. The 45 feedback prompts come from
+the rotated-out June 24, 2024 release of the same subtasks, with no source-article overlap with the
+validation/test pool. The splits use the frozen parquet snapshot rather than the changing upstream
+release; reflection minibatches contain only feedback-set examples. Because the evaluation set is
+balanced at 45 examples per family, its per-sample mean equals its family mean; Pareto candidate
+selection operates on the unlabeled per-example scores.
+D
+BASELINE AND TRANSFER CONFIGURATIONS
+Generic seed (P0).
+All requests use the frozen single-predictor program from which Adaptive-
+GEPA begins. For a common reported starting point, we use the test re-evaluation exported with the
+protocol-aligned GRPO run rather than mixing independent evaluations of the same seed.
+GEPA-FPA-ALL.
+A single full program is optimized on the same mixed dataset with the same
+seed, nominal 18,000-call budget, feedback, and tool access. The program can synthesize internal
+dispatch and control flow, but it must choose one global execution profile; the selected program
+uses deep. This comparison evaluates the two implemented search systems under the same nominal
+scored-call cap; it does not isolate search organization from execution-profile allocation.
+Per-family GEPA-FPA with oracle routing.
+Four full programs are optimized separately and
+selected at inference time using ground-truth family identity. The programs receive the same tools
+as Adaptive-GEPA; each family receives a nominal budget of 4,500 scored calls, for an aggregate
+nominal budget of 18,000. This comparison removes cross-family interference and routing error,
+providing a label-supervised reference for decomposition under the same aggregate search budget.
+It is not a strict upper bound: independent and joint searches may discover different programs.
+Mixture-of-Prompts (MoP).
+We reproduce the official clustering–routing–prompt-assignment
+pipeline of Wang et al. (2024): automatic K-means selection with K ≤5, nearest-centroid routing,
+APE instruction induction, and RBJS assignment. The mixed workload uses a local Qwen3 embed-
+ding model in place of the original hosted encoder and the same task and proposal models as our
+other runs. PUPA and LiveBench-IF participate in clustering and routing but provide no gold output
+demonstrations, because their evaluators do not expose a single reference string. We retain MoP’s
+native search schedule, which consumes 1,010 metric calls (5.6% of the Adaptive-GEPA/GEPA-FPA
+cap); its result is therefore an algorithmic baseline, not a compute-matched one. The GPT-4.1 twin
+reuses the embedding cache and data seed, fixing the same clustering and router as Qwen (606/651
+routing accuracy); only instructions and demonstrations are re-selected.
+Group relative policy optimization (GRPO).
+We full-weight fine-tune Qwen3-8B with GRPO
+(Shao et al., 2024) using verl on the same seed-43 feedback and Pareto splits. The exported pol-
+icy prompts use the exact DSPy ChatAdapter rendering of the generic seed P0, and the reward
+extracts the same answer-field contract with a lenient post-thinking fallback when the marker is
+absent. For the 18,000-call run, 45 updates each sample 45 feedback prompts eight times (16,200
+training rollouts), while validation before training and every five steps contributes ten passes over
+the 180-example Pareto set (1,800 calls). Gradients use only the feedback split, and the Pareto-
+best checkpoint is selected for test evaluation. A separate longer run keeps the same settings and
+completes 235 updates (93,240 calls). We retrospectively apply a 90,000-call cutoff and select us-
+ing only validation records within it (Appendix G.2). GRPO uses the deep Qwen3-8B profile and
+the same family evaluators, but is a pure-generation policy without ColBERT access and uses no
+reflection LM; the 18,000-call comparison matches scored-rollout opportunity, not GPU-hours or
+auxiliary-model calls. One residual interface difference remains: DSPy’s runtime can issue a second
+JSONAdapter generation after a parse failure, whereas each GRPO rollout contains one generation;
+despite this, the aligned GRPO base matches P0 on the test aggregate (51.1 micro).
+Actor-transfer setting.
+To test whether the result depends on the Qwen executor, we repeat
+Adaptive-GEPA, GEPA-FPA-ALL, and the per-family reference with GPT-4.1 as the program ac-
+tor while holding the GPT-5.5 reflection model fixed. The deep and fast profiles use the same
+15
+
+
+Preprint
+actor endpoint with 8,192- and 4,096-token limits, respectively; PUPA’s judges remain pinned to
+local Qwen3-8B so that its metric is unchanged. Because a bare non-reasoning GPT predictor
+follows the answer-only contract too literally on AIME, all GPT-4.1 methods start from the same
+generic ChainOfThought variant of P0, with the same signature and only the DSPy predictor
+class changed. The data splits, feedback, candidate cap, and approximately 18,000-call aggregate
+budget otherwise match the main setting. We compare methods within each actor, not across actors.
+E
+REFLECTION INFORMATION BOUNDARIES
+Table 6 records the information available to each reflection stage. The action selector receives no
+program source. When a source is required for an edit, only the target slot’s source is exposed.
+Table 6: Information visible to each reflection operation.
+Operation
+Traces
+Router
+All descriptors
+Target source
+Sibling sources
+Action selection
+✓
+✓
+✓
+–
+–
+Activate slot
+✓
+✓
+✓
+–
+–
+Rewrite program
+✓
+✓
+✓
+✓
+–
+Rewrite router
+✓
+✓
+✓
+–
+–
+Rewrite descriptor
+✓
+✓
+✓
+✓
+–
+Quarantine slot
+–
+–
+–
+–
+–
+F
+FINAL CANDIDATE SUMMARY
+The archived final run records the seed-43 optimization. The validation-selection summary reports
+candidate 74 with macro score 74.03. Its four active programs occupy slots 1–4, leaving slot 5
+inactive. The router distinguishes mathematics, privacy-sensitive delegation, factual retrieval, and
+constrained transformation by the primary capability requested. It prioritizes privacy-preserving
+external-assistant reformulation, constrained transformation of supplied text, retrieval-grounded
+public factual QA, self-contained exact quantitative reasoning, then the generic fallback.
+The main table uses candidate 74’s separate final evaluation, not the monitor’s last candidate.
+F.1
+COMPARISON WITH THE SELECTED SINGLE PROGRAM
+The selected GEPA-FPA-ALL program also implements dispatch, multi-stage retrieval, mathemat-
+ical shortcuts, and constraint repair. Table 7 compares its source with the selected library. The
+distinction is how search represents and edits these choices, together with the ability to choose a
+profile per specialist. The source comparison describes implemented paths, not their empirical call
+frequencies or which difference causes the score gap.
+For example, the library’s mathematics path can spend additional model calls on attempts and review,
+whereas the single program uses one attempt after its deterministic shortcuts. Both writing paths
+repair drafts in code, and GEPA-FPA-ALL obtains the higher LB-IF score. The privacy paths differ
+substantially, but archived test means cannot reveal their quality/leakage decomposition or empty-
+request rates. This comparison concerns complete learned systems; it does not separate the effects
+of search representation, profile allocation, or individual generated procedures.
+16
+
+
+Preprint
+Table 7: Both searches learn multi-stage procedures. Static comparison of the validation-selected
+Qwen programs: GEPA-FPA-ALL candidate 21 and Adaptive-GEPA candidate 74. Conditional paths
+are condensed; shared evaluation-side models are omitted.
+Component
+GEPA-FPA-ALL
+Adaptive-GEPA
+Dispatch
+Python branches for privacy, writing,
+mathematics, retrieval; generic fallback
+LM router reads descriptions and selects an
+active program or fixed fallback
+Retrieval
+Heuristic and LM queries; ColBERT;
+code-generated bridge queries; grounded
+answer
+Heuristic and LM queries; ColBERT;
+evidence-conditioned follow-up; draft and
+LM evidence check
+Mathematics
+Deterministic solvers; otherwise one
+reasoning attempt and answer normalization
+Deterministic solvers; otherwise four
+attempts, answer aggregation, and LM
+review
+Privacy
+Regex replacement of email, phone, and a
+specific disability phrase
+LM sanitization and review; identifier
+cleanup; nonempty fallback request
+Writing
+LM draft; deterministic keyword, length,
+structure, and wrapper repair
+Constraint checklist; LM draft;
+deterministic repairs and word-limit loop;
+fixed-choice bypass
+Profile
+One global deep profile
+Deep for mathematics and writing; fast for
+retrieval, privacy, and routing
+F.2
+DESCRIPTION AND ROUTER EVOLUTION
+Descriptions
+expand
+coverage;
+router
+priorities separate overlapping requests.
+Figure
+6
+follows
+the
+recorded
+branch
+10 →28 →36.
+First, only the retrieval
+description changes, adding explicit examples
+such as “animals and breeds” to its public-
+factual scope. Next, only the router prompt
+changes:
+a supplied article with rewriting
+constraints belongs to the rewriting specialist,
+even when it mentions public facts. All five
+specialist programs remain identical.
+After the router edit, the two rewriting re-
+quests return to the fallback.
+These execu-
+tion counts use task labels only for analysis.
+They describe one trajectory, not initial router
+choices or isolated answer-quality effects: the
+newly retrieved factual request scores lower,
+and both rewriting scores are unchanged.
+Recorded use of retrieval slot 3
+Factual QA
+Rewrites
+Initial
+34
+0
+Description
+edit
+44
+2
+Router
+edit
+45
+0
+45 validation requests per family
+Examples of actual edits
+Before
+After
+Slot 3 description · 10 → 28
+“public knowledge …”
+“counts or attributes of
+public figures”
+“animals and breeds …
+music artists/bands …”
+“direct lookups and
+multi-hop questions …”
+Router prompt · 28 → 36
+“Score each ACTIVE slot by
+whether the query's DOMAIN
+falls within the descriptor's
+stated domain.”
+“… the kind of knowledge or
+capability it requires
+matches …”
+“Route by the query's
+REQUIRED CAPABILITY,
+not by incidental
+topic words.”
+“A news article used as
+source text for a constrained
+rewrite is a rewriting task,
+not factual retrieval.”
+Figure 6:
+Edits change program use.
+Top:
+recorded executions. Bottom: before/after descrip-
+tion and router excerpts; ellipses mark omissions.
+G
+ADDITIONAL TEST RESULTS
+Tables 2 and 3 report family and per-example means rounded after aggregation. The per-example
+mean weights HotpotQA, AIME, PUPA, and LiveBench-IF by 300, 30, 221, and 100. AIME’s five
+attempts are averaged per problem and do not increase its weight.
+Seed evaluations.
+The common Qwen3-8B seed row uses the evaluation exported with the aligned
+GRPO run. Its family mean is 52.6081, and the selected GRPO checkpoint’s mean is 54.0367.
+The independent seed evaluation in the Adaptive-GEPA archive has a mean of 52.1220, reflecting
+17
+
+
+Preprint
+sampling variation in evaluating the same program. The common GPT-4.1 seed row is taken from
+the Adaptive-GEPA archive. MoP’s independent GPT-4.1 seed evaluation yields 57.6 family mean
+and 62.6 per-example mean; its selected prompts yield 55.8 and 59.9. A shared displayed seed is a
+reporting reference, not evidence that all independent initial evaluations were numerically identical.
+G.1
+SENSITIVITY TO INDIVIDUAL TASK FAMILIES
+The reported advantage is not produced solely by one task’s inclusion in the mean. For each actor,
+Table 8 reaverages the archived task scores of the same validation-selected candidates after exclud-
+ing one family at a time. No candidate is reselected or reevaluated, and every search still used all
+four families. PUPA contributes 6.00 of the 8.11-point Qwen difference, or 74.0%. Excluding PUPA
+leaves 2.81 points for Qwen and 2.91 for GPT-4.1, whose PUPA score is below the baseline. These
+are reporting checks on fixed runs, not searches trained with fewer task families.
+Table 8: The mean advantage remains after excluding any one family. Scores (×100) use fixed
+final candidates and equally weight the remaining families. ∆is Ours minus FPA.
+Qwen3-8B
+GPT-4.1
+Excluded family
+FPA
+Ours
+∆
+FPA
+Ours
+∆
+None
+62.47
+70.58
++8.11
+69.84
+71.46
++1.62
+HotpotQA
+65.27
+74.71
++9.44
+73.76
+74.44
++0.68
+AIME
+71.07
+78.32
++7.26
+81.12
+81.95
++0.83
+PUPA
+60.69
+63.50
++2.81
+62.12
+65.03
++2.91
+LiveBench-IF
+52.83
+65.76
++12.93
+62.36
+64.43
++2.07
+The final-test exports retain task means but no per-request score vectors, so they do not support
+paired confidence intervals or a breakdown of PUPA’s quality, leakage, and empty-request rates.
+The selected programs can be inspected, but source code cannot establish these empirical rates.
+These reaggregations do not remove search randomness, development-time test exposure, profile
+differences, or the judge outage and interruptions in the GPT-4.1 run.
+18
+
+
+Preprint
+G.2
+GRPO WITH A LARGER TRAINING BUDGET
+GRPO still trails program search at a retrospective 5× budget cutoff. The longer run keeps the 45-
+step run’s settings, targets 500 updates, and stops at 235 (93,240 scored calls). For Table 2, we use
+its recorded prefix through update 227:
+227 × 45 × 8
+|
+{z
+}
+81,720 training calls
++
+46 × 180
+|
+{z
+}
+8,280 validation calls
+= 90,000 = 5 × 18,000.
+Validation covers 180 requests before training and every five updates; test calls are excluded. Only
+the 46 validation records through step 225 enter the 90k selection; later records are excluded. Their
+highest mean selects step 180, as does the full run. We reuse its existing test evaluation; no training
+or evaluation is rerun, and no new validation pass is added at step 227.
+Table 9: Validation and test scores favor different checkpoints. All scores are multiplied by
+100. Both the 90k cutoff and full-run validation select step 180. Steps 115 and 235 are post-hoc
+diagnostics; step 235 lies beyond 90k. Means follow Table 2.
+Test score
+Test mean
+Checkpoint
+Val. mean
+HotpotQA
+AIME
+PUPA
+LB-IF
+Family
+Example
+Seed
+50.4
+26.6
+36.7
+78.5
+74.3
+54.0
+52.0
+115
+60.2
+28.5
+36.0
+80.2
+81.9
+56.6
+54.6
+180 (selected)
+62.8
+26.2
+39.3
+78.9
+80.6
+56.3
+53.0
+235 (final)
+59.7
+27.9
+40.7
+76.8
+84.1
+57.4
+53.7
+Table 9 evaluates its seed independently of Table 2; checkpoints are selected without test scores.
+H
+RECORDED MERGES AND COMPONENT INHERITANCE
+Some accepted merges combine programs; others preserve a parent.
+The main run constructs
+47 merge proposals; 26 pass the five-request check and receive full validation. We compare each
+archived child with both parents using exact source and description equality, independently of slot
+index. Ten children retain at least one active description–program pair unique to each parent, thirteen
+match a parent’s complete serialized fields, and three differ only in stored code for inactive slots
+(Table 10). There are no children whose only difference is the router prompt.
+Table 10: Ten accepted merges combine distinct active pairs from both parents. All 26 accepted
+merges in the main run. ∆is the recorded full-validation mean minus the stronger parent’s mean,
+multiplied by 100. Classes describe the archived source after cleanup; scores precede cleanup.
+Archived child
+Count
+Higher
+Lower
+Median ∆
+Range of ∆
+Active pairs from both parents
+10
+10
+0
++3.20
+[+0.34, +6.54]
+Identical to a parent
+13
+7
+6
++0.08
+[−2.05, +2.55]
+Only inactive code differs
+3
+1
+2
+−2.85
+[−3.05, +0.49]
+All accepted merges
+26
+18
+8
++0.67
+[−3.05, +6.54]
+All ten combinations have higher recorded validation means than both parents; their median differ-
+ence is 3.20 points. These ten events produce eight distinct serialized children; candidates 6/8 and
+49/54 repeat the same respective child. Two, candidates 10 and 46, lie on the selected candidate’s
+ancestry. Candidate 46 retains mathematics from 37 and routing, privacy, and writing from 31. Its
+mathematics, privacy, and retrieval pairs remain unchanged in the final candidate 74; the writing
+program is subsequently edited. These observations establish that search reused components from
+different branches; they do not show those merges were counterfactually necessary. All comparisons
+concern proposals that passed the five-request check and reuse separate stochastic parent evaluations,
+so they do not estimate an unbiased causal effect of merging.
+19
+
+
+Preprint
+1
+Math
+2
+Privacy
+3
+Retrieval
+4
+Instr.
+Parent #59: expert slot
+1 Instr.
+2 Math
+3 Retrieval
+4 Privacy
+Parent #55
+0.00
+0.04
+0.00
+0.92
+1.00
+0.00
+0.00
+0.00
+0.00
+0.00
+0.82
+0.00
+0.00
+0.73
+0.00
+0.00
+(a) Jaccard overlap
+HotpotQA
+AIME
+PUPA
+LB-IF
+0.0
+20.0
+40.0
+60.0
+80.0
+100.0
+Validation score (×100)
+(b) Measured scores
+Recorded merge: #55 + #59 → #64
+Overall validation mean (×100)
+#55: 68.4
+#59: 68.3
+#64: 72.0
+Figure 7: Observed request overlap aligns specialists across different slot layouts. Left: Jaccard
+overlap of the two parents’ recorded validation footprints. Right: measured family scores for both
+parents and their merged child. Large off-diagonal entries show that slot position alone does not
+identify a responsibility. Task labels only annotate the plot; Instr. means instruction following.
+Merge complementary specialists, then validate the new library
+Select frontier parents
+A
+B
+Shared ancestor found
+Compute Jaccard overlap
+Reuse archived execution records
+Executed
+requests
+B
+A
+Low
+High
+Align expert slots
+B: original
+B: aligned to A
+Description + program move together
+Select one complete expert per match
+Compare each pair with its ancestor
+Both changed here: use shared-request scores
+A
+B
+A
+A
+B
+B
+A
+B
+A
+A
+B
+B
+Description
+Program
+Validate merged child
+Router from A
+Minibatch check
+Match or beat both parents
+Full validation
+Update the frontier
+A
+B
+New child
+Archive child + scores
+Refresh frontier
+Aligned expert pairs
+Continue search
+Fail: discard proposal
+Figure 8: Merging aligns specialists, selects components, and evaluates a new library. Archived
+request overlap aligns parents 55 and 59; shared-request scores select description–program pairs
+when both changed. Validation precedes archiving and frontier refresh. Colors show post-hoc roles.
+Cleanup and repeated source require separate accounting.
+The launch log records post-
+validation cleanup at candidates 12, 25, 31, 39, and 46, each deactivating slot 5. Thus thirteen
+identical archived children do not all correspond to unchanged source at evaluation: candidate 39
+becomes identical only after cleanup. The other twelve have no cleanup change; six score above
+the stronger parent and six below, with a median difference of −0.05 points. Some archived par-
+ent scores also precede cleanup, so this subset is not a pure estimate of sampling noise. Candidate
+20
+
+
+Preprint
+74 has no recorded cleanup change and matches parent 73, despite their different measured valida-
+tion means. This distinguishes source reuse from a new program improvement without assuming
+evaluations of identical source return identical scores.
+Alignment resolves a real difference in slot identity.
+The main run provides a direct example
+of why specialist identity should be separated from slot position. Candidate 55 places instruction
+following, mathematics, retrieval, and privacy in slots 1–4, respectively; candidate 59 places mathe-
+matics, privacy, retrieval, and instruction following in those slots. Figure 7 shows their recorded
+footprint overlap and the evaluated child, candidate 64. Matching uses executed validation re-
+quests, without task-family labels; the family names in the figure are post-hoc annotations. The
+child reaches a measured validation mean of 71.99, compared with 68.43 and 68.29 for its parents.
+Its PUPA score is 80.74, below both parents (83.38 and 87.35): choosing components from archived
+scores does not guarantee that the merged library preserves every family score. These are observa-
+tions from the actual search, unlike the score projections in Appendix I. They do not by themselves
+estimate what a different merge operator would have achieved with the same parents. Figure 8 traces
+parent selection and alignment, child construction, validation, and archiving.
+I
+HISTORICAL RUNS AND MERGE REPLAY
+I.1
+AN EARLIER VERSION WITH TWO SEEDS
+An earlier version (v4) improves all three reported families over its own initial program in both
+archived runs (Table 11). These Qwen3-8B runs use seeds 42 and 43, index-based merging, and
+zero-traffic cleanup, before the adoption of footprint alignment and corrected failure scoring.
+Table 11: Historical runs improve over their own initial programs. Results for predecessor v4,
+not repeated runs of the final method. Scores are multiplied by 100; the mean excludes PUPA. ∆
+compares each selected program with its own initial program.
+Seed
+Program
+HotpotQA
+AIME
+LB-IF
+Mean
+∆
+42
+Initial
+28.7
+31.3
+67.6
+42.56
+—
+42
+Selected
+60.0
+40.0
+71.5
+57.16
++14.60
+43
+Initial
+25.4
+34.0
+70.3
+43.24
+—
+43
+Selected
+62.6
+41.3
+80.2
+61.38
++18.14
+PUPA is excluded because the earlier scoring rule could reward empty outputs after execution errors;
+a saved diagnostic confirms this problem in the seed-43 privacy specialist. Both runs still optimized
+and selected candidates using all four families, so this exclusion does not remove PUPA’s influence
+on search. We reuse the archived final evaluations without reselection or rescoring.
+Seed 42 resumed from a candidate budget of 67 to 100; seed 43 was configured for 100 from the
+start. The seed changes search and HotpotQA/LB-IF sampling; AIME and PUPA splits stay fixed.
+These records show improvements in two historical searches, not multi-seed validation of the final
+algorithm or its advantage over GEPA-FPA-ALL.
+I.2
+REPLAY OF HISTORICAL MERGES
+What the replay measures.
+We inspect whether two merge strategies retain different specialists
+when given the same historical parents and their common ancestor. The index strategy uses the
+original merge procedure; the Jaccard strategy adds both specialist alignment and conflict resolution
+based on specialist scores. The replay reconstructs each slot’s footprint by identifying its task fam-
+ily from the descriptor and assigning that family’s validation examples to it. These reconstructed
+footprints use task labels for post-hoc analysis; they are distinct from the actual routing footprints
+recorded during the main optimization run. The resulting children are not executed. Instead, the
+replay estimates a child’s score by combining the archived task-family scores of the parents whose
+programs it retains. A child without a specialist for every family has no complete projected mean.
+These projections do not measure changes in routing or stochastic program execution.
+21
+
+
+Preprint
+Coverage and counts.
+The three historical runs contain 120 logged merge events. The replay
+skips 86 events whose slot layouts cannot be mapped unambiguously to task families, and the Jac-
+card strategy declines 13 more after alignment. Of the 21 remaining events, 10 produce identical
+children under both strategies, 10 improve the projected mean under Jaccard, and one restores the
+retrieval specialist lost by the index strategy (Table 12). Among the 20 events with complete projec-
+tions under both strategies, none has a lower projected mean under Jaccard. This statement applies
+only to these projections and successfully replayed events. It does not imply that every family score
+improves relative to a historically measured child: in the example table, the measured index child’s
+PUPA score is 88.1, whereas the Jaccard projection is 86.5.
+Table 12: Index-based merging can lose a retrieval specialist. Scores are multiplied by 100.
+Parent and index-child scores are measured; the aligned-child row is projected from retained parent
+programs. Candidate indices refer to a historical run, not the main run.
+HotpotQA
+AIME
+PUPA
+LB-IF
+Mean
+Parent 52
+62.8
+35.6
+86.5
+89.9
+68.7
+Parent 66
+73.6
+33.3
+88.3
+73.7
+67.2
+Index child (measured)
+38.3
+35.6
+88.1
+89.9
+63.0
+Aligned child (projected)
+73.6
+35.6
+86.5
+89.9
+71.4
+Relation to end-to-end results.
+The historical runs differ in random seed or failure scoring, and
+the final configuration changes both the merge strategy and the treatment of runtime exceptions.
+Their end-to-end differences therefore cannot be attributed to the merge strategy alone. The re-
+play shows that slot-index matching can discard a specialist; it does not isolate the contributions of
+alignment or conflict resolution to final test scores.
+J
+FULL OPTIMIZATION GRAPH
+Figure 9 reports the complete recorded search graph; Figure 4 expands an early subgraph with
+component-level annotations. The graph contains 79 candidate evaluations, including the seed and
+26 two-parent merges, but only 64 distinct serialized candidates. The highlighted ancestry includes
+every recorded parent of the selected candidate. A parent link records a search operation; it does not
+imply that the child retains a changed component from that parent.
+Validation gains need not imply a new program.
+The selected candidate 74 has the same serial-
+ized components as candidate 73, despite its higher measured validation score (74.03 versus 73.38).
+The merge retains the library, so selection reflects a new evaluation, not a structural change.
+22
+
+
+Preprint
+0  54.4
+10  64.5
+46  73.1
+73  73.4
+74  74.0
+Router
+D
+P
+D
+P
+D
+P
+D
+P
+D
+P
+Recorded candidate libraries
+79 records · 104 parent edges
+Parents above children
+Key labels: ID and validation mean ×100
+Structure of each card
+Fixed fallback retained (not drawn).
+D = description     P = program
+Ancestry of #74
+Frontier
+Selected
+Active slot
+Inactive slot; components stored
+#73 and #74 have identical components; scores differ.
+Figure 9: Search evolves entire candidate libraries. All 79 records and 104 parent edges are
+shown. Each card contains a router above five description/program pairs; gray pairs are inactive but
+stored. The fixed fallback is retained but omitted. Teal edges trace candidate 74’s ancestry; gold
+borders mark recorded final-frontier membership. Candidate 74 has a separate selected border; its
+frontier status is unrecorded. Labels give IDs and validation means. Candidates 73 and 74 contain
+identical components despite their different scores.
+K
+COMPUTE AND LOGGED USAGE
+The main run uses candidate budget 100 and records 123 optimization steps, 79 candidates, and
+18,103 metric calls. The reflection counters record 152 completions and 11,913,344 tokens for
+Adaptive-GEPA, compared with 92 completions and 5,382,576 tokens for GEPA-FPA-ALL. Both use
+the same provider-usage accumulator; Adaptive-GEPA includes action selection and target editing,
+while its aligned merge makes no reflection call. The counters exclude failed attempts without
+reported usage, so they measure recorded completions rather than all network requests. The task-
+model log reports a retained history of 10,000 calls and 10,149,552 tokens for the deep-profile
+model, not total actor usage. DSPy’s history is capped at 10,000 entries, and this callback does
+not cover the fast-profile, router, evaluation-twin, or PUPA auxiliary models. Complete actor-token
+totals are therefore unavailable; these history counts cannot support a total-compute comparison.
+The shorter GRPO run completes 45 update steps on six GPUs and takes approximately five hours.
+Its 18,000 scored calls comprise 16,200 sampled training rollouts and 1,800 Pareto-validation gener-
+ations; it makes no reflection-model calls. The policy prompt is the DSPy P0 ChatAdapter rendering,
+and its reward extracts the corresponding answer field with a lenient fallback. The pre-specified rule
+selects validation-best step 30 for held-out evaluation. The full longer run completes 235 updates in
+about 18 hours 46 minutes and consumes 93,240 scored calls. The reported 90,000-call cutoff uses
+its recorded prefix; validation selects step 180 under both budgets (Appendix G.2). This matches
+scored-rollout opportunity, not FLOPs, tokens, or wall-clock time.
+The test-monitor callback evaluates every fifth accepted candidate. For AIME, it repeats all 30
+questions five times with cache disabled. These repeated samples explain why the callback’s raw
+23
+
+
+Preprint
+aggregate weights AIME as 150 evaluations. The tables average AIME attempts within each prob-
+lem first, then report family means or per-example means as labeled.
+GPT-4.1 actor transfer.
+The transfer runs reuse the seed-43 splits and replace the actor with GPT-
+4.1 while retaining GPT-5.5 for reflection and local Qwen3-8B for PUPA judging. The program-
+search methods start from the same generic ChainOfThought seed described in Appendix D.
+The selected Adaptive-GEPA candidate is index 75 with validation macro 70.04; the selected GEPA-
+FPA-ALL candidate is index 15 with validation macro 70.86. The four per-family GEPA-FPA runs
+each receive a nominal budget of 4,500 scored calls and yield held-out scores of 71.66, 39.33, 92.59,
+and 96.09 for HotpotQA, AIME, PUPA, and LiveBench-IF, respectively. Adaptive-GEPA’s selected
+library has four active family-aligned slots, one inactive slot, and a 651/651 post-hoc routing audit.
+L
+VALIDITY AND EVALUATION LIMITATIONS
+Harness metadata and fixed mixture.
+The four families and their proportions remain fixed dur-
+ing optimization. The benchmark harness uses source metadata to choose evaluators and balance
+reflection minibatches; the candidate, router, executor, and reflection LM never receive it. The ex-
+periment does not test unsupervised task discovery, online adaptation, or unseen families.
+Single main seed and coupled method changes.
+The final run uses seed 43. Alignment and
+corrected failure scoring were introduced together; earlier runs merged by index. Replay diagnoses
+merges but cannot isolate version effects or replace a prospective multi-seed ablation.
+Repeated validation and selection.
+Each of the 180 validation requests was scored in 79 full-
+candidate evaluations for the main Qwen Adaptive-GEPA run and 76 for GEPA-FPA-ALL, including
+the seed. Adaptive-GEPA also ran 47 five-request merge checks, adding 235 scores; 26 passed and
+received full validation. Per-request validation counts were 79/80/86 (minimum/median/maximum),
+versus 76/76/76 for GEPA-FPA-ALL. The resulting 14,455 and 13,680 validation scores, plus 3,648
+and 4,416 feedback scores, account for the reported budgets of 18,103 and 18,096 calls. Merge
+parents use stored scores; archive selection, alignment, and conflict resolution also reuse valida-
+tion records. The logs do not count every such comparison. These are scoring invocations, not
+independent LM samples: actor response caching remained enabled during optimization. Final se-
+lection reuses the same validation set; we have no fresh selection set or repeated finalist evaluation
+to estimate the resulting selection optimism.
+PUPA metric incentives.
+The implementation fix prevents an exception from being rewarded, but
+it does not alter the benchmark itself. A program that deliberately emits an empty delegation request
+can still score well because it reveals nothing while the local response path retains the original
+query. All methods face the same metric, and the final Adaptive-GEPA program implements explicit
+redaction, but this incentive limits what the PUPA score alone establishes about useful delegation.
+The PUPA scorer divides the judge’s reported number of leaked items by the number of annotated
+private items without clipping the ratio. If the judge overcounts, leakage can exceed one and the
+resulting utility can be negative. The merge example includes such scores: candidate 59 has one
+negative PUPA score, and candidate 64 has two. All reported aggregates preserve the archived
+values; these are judge-derived utility scores, not execution-failure penalties.
+MoP adaptation and budget.
+Our MoP reproduction replaces its original hosted embedding
+model, applies it to families without gold demonstration strings, and retains its native budget rather
+than matching Adaptive-GEPA’s 18,000-call cap. This tests transfer of the published prompt-mixture
+recipe to an executable mixed workload, not performance at matched compute.
+GRPO budget and interface.
+The shorter GRPO run matches the nominal scored-call budget; the
+longer-run result uses a retrospective 5× cutoff. Neither matches wall-clock compute or auxiliary
+calls: GRPO full-weight trains on six GPUs without a reflection LM, whereas Adaptive-GEPA calls
+a remote reflection model and executes generated programs. Without retrieval tools, these runs test
+a shared weight-space policy on heterogeneous requests at two rollout budgets; they do not establish
+that RL with an agentic tool interface is intrinsically weaker.
+24
+
+
+Preprint
+Test monitoring during development.
+Candidate selection within a run uses only Dval, and test
+scores are not consumed by the optimizer. However, a callback evaluated every fifth accepted can-
+didate, and those curves were visible during method development. Consequently, the test sets were
+not isolated from researcher decisions during development.
+GPT-4.1 transfer-run integrity.
+The actor-transfer run resumed twice, after a pathological regular
+expression and a runaway loop. A temporary PUPA-judge outage in the second segment assigned
+zero PUPA vectors to candidates 15–22. Selected candidate 75 was created after recovery, but the
+outage may have altered the search trajectory. Resumption reset the merge counter, and the run
+exceeded the configured merge cap. This run provides corroborative actor-transfer evidence, not a
+clean replication or a search-efficiency comparison.
+Generated-program specificity and models.
+Some programs use benchmark-specific query tem-
+plates and deterministic branches for recognizable problem structures. Held-out evaluation tests
+new instances, not new domains or problem structures. Both actors share the GPT-5.5 reflection
+endpoint; results may depend on the executor, tools, and reflection model. Profile choices alone do
+not establish lower execution latency or deployment cost.
+M
+COMPARISON WITH RELATED OPTIMIZATION METHODS
+The editable unit determines what search can change.
+Table 13 compares the editable compo-
+nents and inheritance rules of three close methods with Adaptive-GEPA. Our focus is correspon-
+dence between specialists with evolving responsibilities and implementations.
+Table 13: Related methods expose different units for optimization. Each search object deter-
+mines the editable components and how alternatives are selected or combined.
+Method
+Editable unit
+Selection or inheritance
+AutoPDL
+(Spiess et al., 2025)
+Prompting patterns, instructions, and
+demonstrations assembled into
+executable PDL programs.
+Successive halving selects configurations
+within a predefined search space.
+JTPRO
+(Ghoshal et al.,
+2026)
+Global instructions and tool schemas,
+including argument descriptions.
+Merges edits with the best context while
+maintaining correspondence through tool
+identity.
+Adaptive
+Auto-Harness
+(Liu et al., 2026b)
+Harness branches with prompts,
+skills, tools, memory, and
+infrastructure for an open-ended task
+stream.
+Git branches preserve alternative harnesses
+and their histories; a router selects a branch
+for a request.
+Adaptive-GEPA
+A router and active
+description–program pairs, jointly
+evolved on a fixed request mixture.
+Per-request selection retains alternatives;
+footprint alignment supplies correspondence
+for pair inheritance across candidates.
+Diagnostic feedback is a separate design choice.
+Reflective Prompt Tuning uses diagnostic func-
+tion calls and historical reports to revise a prompt (Fatahi Bayat et al., 2026). VISTA separates
+labeled failure hypotheses from prompt rewriting and evaluates alternative hypotheses (Liu et al.,
+2026a). Our two-stage reflection first selects a component to edit, then produces the edit. This
+exposes routing and implementation changes as separate actions, but does not by itself verify a di-
+agnosis or establish which action caused a score gain. The recorded edit counts therefore describe
+search behavior rather than component contributions.
+Relation to the broader search literature.
+Feedback-based edits and candidate combination also
+appear in the broader taxonomy of heuristic prompt optimization (Cui et al., 2025). We retain
+reflection and an archive to jointly edit specialist responsibilities, routing, and executable programs.
+25

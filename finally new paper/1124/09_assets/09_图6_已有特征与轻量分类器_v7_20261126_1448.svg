@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="175" viewBox="0 0 900 175">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#566d87"/></marker></defs>
+<rect width="900" height="175" fill="#fff"/>
+<rect x="10" y="5" width="320" height="165" rx="9" fill="#fff4dc" stroke="#d6b677" stroke-width="1.4"/>
+<text x="22" y="31" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#20324b">① 准备训练样本 x → y</text>
+<text x="22" y="59" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">关卧室灯：(1,0,0) → FAST</text>
+<text x="22" y="82" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">关客厅和卧室灯：(2,0,0) → FAST</text>
+<text x="22" y="105" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">若太冷，按刚才设置调空调</text>
+<text x="22" y="128" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">(1,1,1) → DEEP（演示标签）</text>
+<rect x="365" y="5" width="230" height="165" rx="9" fill="#eaf3ff" stroke="#8eafe0" stroke-width="1.4"/>
+<text x="377" y="31" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#20324b">② 训练小分类器</text>
+<text x="377" y="59" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">用x预测，与标签y比较</text>
+<text x="377" y="82" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">计算损失，更新参数</text>
+<text x="377" y="105" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">重复训练，得到W、b</text>
+<rect x="630" y="5" width="260" height="165" rx="9" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.4"/>
+<text x="642" y="31" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#20324b">③ 判断新请求</text>
+<text x="642" y="59" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">“关书房灯和客厅灯”</text>
+<text x="642" y="82" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">提取x＝(2,0,0)</text>
+<text x="642" y="105" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">固定W、b计算分类</text>
+<text x="642" y="128" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#20324b">期望FAST，尚未实测</text>
+<path d="M330 88H365" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M595 88H630" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+</svg>

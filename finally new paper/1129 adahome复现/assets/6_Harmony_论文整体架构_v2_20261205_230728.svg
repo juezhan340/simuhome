@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1300" viewBox="0 0 1280 1300">
+<title>Harmony整体架构：理解事件，规划动作，转换为设备命令</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1300" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">Harmony整体架构：理解事件，规划动作，转换为设备命令</text>
+<text x="35" y="91" class="note">①②③为论文三个角色；④交给家庭平台执行，⑤独立评分在本次实例后单列。</text>
+<rect x="35" y="120" width="1210" height="155" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">输入：用户消息或传感器事件，以及家庭当前上下文</text>
+<text x="57" y="216" class="body">需求可以明确，也可以要结合近期交互、设备状态和偏好才能理解。</text>
+<text x="57" y="258" class="body">原论文使用本地Llama3-8B，主要依靠结构化提示、记忆与规则后处理。</text>
+<path d="M410 275V315" class="flow"/>
+<rect x="35" y="330" width="740" height="200" rx="16" fill="#eeeefa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="377" class="head">① Message Handler：解释发生了什么</text>
+<text x="57" y="426" class="body">结合共享短期记忆判断紧急度和潜在需求。</text>
+<text x="57" y="468" class="body">把对现实活动的解释交给②，不在这里执行动作。</text>
+<rect x="825" y="330" width="420" height="200" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="847" y="377" class="head">共享记忆与家庭资料</text>
+<text x="847" y="426" class="body">近期交互、长期记忆、</text>
+<text x="847" y="468" class="body">设备信息和持久规则。</text>
+<text x="847" y="510" class="body">供①②处理后续消息。</text>
+<path d="M825 415H792" class="flow"/>
+<path d="M410 530V575" class="flow"/>
+<rect x="35" y="590" width="1210" height="190" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="637" class="head">② Agent：结合上下文与记忆决定怎样处理</text>
+<text x="57" y="686" class="body">检查可行性，生成设备计划；信息不足可澄清，也可保存偏好或持久规则。</text>
+<text x="57" y="728" class="body">需要动作时交③转换；记忆资料继续服务后续交互。</text>
+<path d="M410 780V825" class="flow"/>
+<rect x="35" y="840" width="740" height="180" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="887" class="head">③ Controller：模型与规则共同转换</text>
+<text x="57" y="936" class="body">将Agent计划绑定为具体房间与设备的JSON命令。</text>
+<text x="57" y="978" class="body">转换应忠实保留计划的目标和参数。</text>
+<rect x="825" y="840" width="420" height="180" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="847" y="887" class="head">保存与更新记忆</text>
+<text x="847" y="936" class="body">偏好、规则、交互摘要。</text>
+<text x="847" y="978" class="body">后续消息再读取使用。</text>
+<path d="M1035 780V825" class="flow"/>
+<path d="M410 1020V1065" class="flow"/>
+<rect x="35" y="1080" width="1210" height="155" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="1127" class="head">④ 交给家庭平台执行，返回结果并供后续交互使用</text>
+<text x="57" y="1176" class="body">原论文连接家庭平台；本次简版以可重置的内存家庭执行器替代。</text>
+<text x="57" y="1218" class="body">下面实例中由宿主固定顺序调用同一个Qwen1.7B，未训练新模型。</text>
+<text x="35" y="1280" class="note">本图是论文职责与本次执行边界；具体JSON约束、记忆结构和修正均在实例中说明。</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="250" viewBox="0 0 1040 250">
+<rect width="1040" height="250" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="16" y="10" width="1008" height="58" rx="9" fill="#eaf1fb" stroke="#94acd0"/>
+<text x="520" y="45" font-size="20" text-anchor="middle" fill="#17365c">用户怎样创建、修改并理解相互影响的自动化，同时保持控制感？</text>
+<path d="M520 68V88M180 88H860M180 88V110M520 88V110M860 88V110" fill="none" stroke="#7d91a9" stroke-width="1.7"/>
+<rect x="20" y="110" width="320" height="124" rx="9" fill="#edf5fe" stroke="#8fb5df"/>
+<text x="180" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">对话逐步澄清与生成</text>
+<text x="180" y="168" text-anchor="middle" font-size="18" fill="#354c60">对话管理器整理用户意图</text>
+<text x="180" y="193" text-anchor="middle" font-size="18" fill="#354c60">独立生成器产出正式规则</text>
+<text x="180" y="218" text-anchor="middle" font-size="18" fill="#354c60">按当前HA实体校验</text>
+<rect x="360" y="110" width="320" height="124" rx="9" fill="#eff8f4" stroke="#96bdac"/>
+<text x="520" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">问题检测与迭代修改</text>
+<text x="520" y="168" text-anchor="middle" font-size="18" fill="#354c60">检查冲突及意外触发链</text>
+<text x="520" y="193" text-anchor="middle" font-size="18" fill="#354c60">解释问题并建议调整</text>
+<text x="520" y="218" text-anchor="middle" font-size="18" fill="#354c60">生成—校验—修改循环</text>
+<rect x="700" y="110" width="320" height="124" rx="9" fill="#fff6e9" stroke="#d9b578"/>
+<text x="860" y="139" text-anchor="middle" font-size="20" font-weight="bold" fill="#203f5c">可视化与对话协同</text>
+<text x="860" y="168" text-anchor="middle" font-size="18" fill="#354c60">规则与环境状态共同展示</text>
+<text x="860" y="193" text-anchor="middle" font-size="18" fill="#354c60">两种界面同步反馈修改</text>
+<text x="860" y="218" text-anchor="middle" font-size="18" fill="#354c60">通过用户研究考察使用</text>
+</g></svg>

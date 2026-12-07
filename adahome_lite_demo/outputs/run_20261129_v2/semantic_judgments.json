@@ -1,0 +1,852 @@
+[
+  {
+    "key": "adaptive_A001",
+    "passed": true,
+    "reason": "打开客厅灯是准备看电影的合理环境调整。"
+  },
+  {
+    "key": "adaptive_A003",
+    "passed": true,
+    "reason": "关闭卧室灯符合准备睡觉的意图。"
+  },
+  {
+    "key": "adaptive_A004",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "adaptive_A006",
+    "passed": true,
+    "reason": "打开客厅灯有助于营造温馨舒适的氛围。"
+  },
+  {
+    "key": "adaptive_A007",
+    "passed": true,
+    "reason": "打开客厅电视符合准备看电影的意图。"
+  },
+  {
+    "key": "adaptive_A008",
+    "passed": true,
+    "reason": "保持所有设备关闭符合随便歇一会儿的模糊意图。"
+  },
+  {
+    "key": "adaptive_A009",
+    "passed": true,
+    "reason": "关闭卧室灯符合该睡觉了的意图。"
+  },
+  {
+    "key": "adaptive_A010",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "adaptive_A011",
+    "passed": false,
+    "reason": "关闭卧室灯与专心学习需要照明的意图不符。"
+  },
+  {
+    "key": "adaptive_A012",
+    "passed": true,
+    "reason": "打开客厅取暖器符合让客厅暖和的意图。"
+  },
+  {
+    "key": "adaptive_A013",
+    "passed": true,
+    "reason": "打开客厅灯营造观影氛围，符合准备看电影的意图。"
+  },
+  {
+    "key": "adaptive_A015",
+    "passed": true,
+    "reason": "关闭卧室灯符合准备睡觉的意图。"
+  },
+  {
+    "key": "adaptive_A016",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "adaptive_A017",
+    "passed": true,
+    "reason": "打开客厅灯和窗帘营造明亮工作环境，虽同时保持电视开启略显多余但整体符合工作状态调整。"
+  },
+  {
+    "key": "adaptive_A018",
+    "passed": true,
+    "reason": "打开客厅灯可营造温馨氛围，符合意图。"
+  },
+  {
+    "key": "adaptive_A019",
+    "passed": true,
+    "reason": "打开客厅电视符合在家看电影的意图。"
+  },
+  {
+    "key": "adaptive_A020",
+    "passed": true,
+    "reason": "保持所有设备关闭状态，符合随意休息的模糊意图。"
+  },
+  {
+    "key": "adaptive_A021",
+    "passed": false,
+    "reason": "准备睡觉时打开卧室窗帘与休息意图相悖，且未执行关灯等收拾操作。"
+  },
+  {
+    "key": "adaptive_A022",
+    "passed": true,
+    "reason": "出门时上锁前门符合交给你看家的安全意图。"
+  },
+  {
+    "key": "adaptive_A023",
+    "passed": true,
+    "reason": "关闭卧室灯减少干扰，符合专心工作的环境调整意图。"
+  },
+  {
+    "key": "adaptive_A024",
+    "passed": true,
+    "reason": "开客厅灯可改善冷清氛围，符合让环境更舒适温馨的意图。"
+  },
+  {
+    "key": "adaptive_A025",
+    "passed": true,
+    "reason": "看电影需要照明，开客厅灯是合理的准备动作之一。"
+  },
+  {
+    "key": "adaptive_A027",
+    "passed": true,
+    "reason": "睡前关闭卧室灯符合就寝意图。"
+  },
+  {
+    "key": "adaptive_A028",
+    "passed": true,
+    "reason": "出门时上锁前门符合离家照看家中的意图。"
+  },
+  {
+    "key": "adaptive_A029",
+    "passed": true,
+    "reason": "关闭客厅灯减少干扰，有助于集中精力。"
+  },
+  {
+    "key": "adaptive_A030",
+    "passed": true,
+    "reason": "开启客厅取暖器可让环境更暖和温馨。"
+  },
+  {
+    "key": "adaptive_I001",
+    "passed": true,
+    "reason": "开启客厅空调可降低室温，回应太热的诉求。"
+  },
+  {
+    "key": "adaptive_I002",
+    "passed": true,
+    "reason": "开启卧室取暖器可缓解卧室寒冷。"
+  },
+  {
+    "key": "adaptive_I003",
+    "passed": true,
+    "reason": "开启客厅灯可解决客厅漆黑看不见的问题。"
+  },
+  {
+    "key": "adaptive_I004",
+    "passed": true,
+    "reason": "打开卧室窗帘可引入自然光，改善卧室过暗。"
+  },
+  {
+    "key": "adaptive_I005",
+    "passed": false,
+    "reason": "空气浑浊有灰尘应开启空气净化器，打开卧室百叶窗与改善空气质量无关。"
+  },
+  {
+    "key": "adaptive_I006",
+    "passed": true,
+    "reason": "地面碎屑硌脚，开启扫地机器人合理清洁地面。"
+  },
+  {
+    "key": "adaptive_I007",
+    "passed": true,
+    "reason": "想喝咖啡提神，开启咖啡机符合意图。"
+  },
+  {
+    "key": "adaptive_I008",
+    "passed": true,
+    "reason": "电视声音太吵，关闭客厅电视可消除噪音。"
+  },
+  {
+    "key": "adaptive_I009",
+    "passed": false,
+    "reason": "阳光刺眼应关闭百叶窗遮光，当前百叶窗已开启，再设为开启无效果。"
+  },
+  {
+    "key": "adaptive_I010",
+    "passed": true,
+    "reason": "担心有人推门进来，上锁前门符合安全需求。"
+  },
+  {
+    "key": "adaptive_I011",
+    "passed": true,
+    "reason": "客厅太热，开启客厅空调可降温。"
+  },
+  {
+    "key": "adaptive_I012",
+    "passed": true,
+    "reason": "卧室太冷，开启卧室取暖器可升温。"
+  },
+  {
+    "key": "adaptive_I013",
+    "passed": true,
+    "reason": "客厅漆黑，开启客厅灯可照明。"
+  },
+  {
+    "key": "adaptive_I014",
+    "passed": false,
+    "reason": "卧室天黑看不清应开灯，打开百叶窗在夜间无法解决照明问题。"
+  },
+  {
+    "key": "adaptive_I015",
+    "passed": false,
+    "reason": "空气粉尘多应开启空气净化器，打开卧室百叶窗与改善空气质量无关。"
+  },
+  {
+    "key": "adaptive_I016",
+    "passed": true,
+    "reason": "地面碎屑多，开启扫地机器人合理清理。"
+  },
+  {
+    "key": "adaptive_I017",
+    "passed": true,
+    "reason": "想喝咖啡提神，开启咖啡机符合意图。"
+  },
+  {
+    "key": "adaptive_I018",
+    "passed": true,
+    "reason": "电视太吵，关闭电视合理消除噪音。"
+  },
+  {
+    "key": "adaptive_I019",
+    "passed": false,
+    "reason": "阳光刺眼应关闭百叶窗，当前百叶窗已打开，再执行打开未改善问题。"
+  },
+  {
+    "key": "adaptive_I020",
+    "passed": true,
+    "reason": "担心有人进门，给门锁上锁合理。"
+  },
+  {
+    "key": "adaptive_I021",
+    "passed": false,
+    "reason": "客厅热应开启空调制冷，仅关闭本已关闭的取暖器未满足凉快需求。"
+  },
+  {
+    "key": "adaptive_I022",
+    "passed": true,
+    "reason": "卧室冷，开启卧室取暖器合理。"
+  },
+  {
+    "key": "adaptive_I023",
+    "passed": true,
+    "reason": "客厅太暗，开启客厅灯合理。"
+  },
+  {
+    "key": "adaptive_I024",
+    "passed": false,
+    "reason": "卧室天黑看不清应开灯，打开百叶窗在夜间无法有效照明。"
+  },
+  {
+    "key": "adaptive_I025",
+    "passed": false,
+    "reason": "空气粉尘多应开启空气净化器，打开卧室百叶窗与改善空气质量无关。"
+  },
+  {
+    "key": "adaptive_I026",
+    "passed": true,
+    "reason": "地面碎屑需要清理，开启扫地机器人合理满足意图。"
+  },
+  {
+    "key": "adaptive_I028",
+    "passed": true,
+    "reason": "电视太吵想安静，关闭客厅电视直接满足意图。"
+  },
+  {
+    "key": "adaptive_I029",
+    "passed": true,
+    "reason": "阳光刺眼需遮挡，关闭卧室百叶窗可挡住光线。"
+  },
+  {
+    "key": "adaptive_I030",
+    "passed": true,
+    "reason": "担心外人进门，上锁前门符合入口安全需求。"
+  },
+  {
+    "key": "always_cod_A001",
+    "passed": true,
+    "reason": "准备看电影，打开客厅灯是合理的观影准备动作。"
+  },
+  {
+    "key": "always_cod_A003",
+    "passed": true,
+    "reason": "要睡觉了，关闭卧室灯符合睡前场景。"
+  },
+  {
+    "key": "always_cod_A004",
+    "passed": true,
+    "reason": "准备出门，上锁前门是合理的离家动作。"
+  },
+  {
+    "key": "always_cod_A006",
+    "passed": true,
+    "reason": "营造温馨舒适氛围，打开客厅灯是合理操作。"
+  },
+  {
+    "key": "always_cod_A008",
+    "passed": true,
+    "reason": "随便歇一会儿，保持设备全关是合理的中性方案。"
+  },
+  {
+    "key": "always_cod_A009",
+    "passed": true,
+    "reason": "睡觉前关闭卧室灯符合就寝意图。"
+  },
+  {
+    "key": "always_cod_A010",
+    "passed": true,
+    "reason": "出门时上锁前门符合离家意图。"
+  },
+  {
+    "key": "always_cod_A011",
+    "passed": true,
+    "reason": "关闭卧室灯有助于营造专注学习环境。"
+  },
+  {
+    "key": "always_cod_A012",
+    "passed": true,
+    "reason": "打开客厅取暖器直接满足让客厅变暖的意图。"
+  },
+  {
+    "key": "always_cod_A013",
+    "passed": true,
+    "reason": "打开客厅灯可营造观影氛围，但电视未开启略显不足。"
+  },
+  {
+    "key": "always_cod_A015",
+    "passed": true,
+    "reason": "睡觉前关闭卧室灯符合就寝意图。"
+  },
+  {
+    "key": "always_cod_A016",
+    "passed": true,
+    "reason": "出门时上锁前门符合离家意图。"
+  },
+  {
+    "key": "always_cod_A017",
+    "passed": false,
+    "reason": "动作未关闭电视和窗帘，反而保持开启，不利于进入工作状态。"
+  },
+  {
+    "key": "always_cod_A018",
+    "passed": true,
+    "reason": "打开客厅灯可让客厅更温馨。"
+  },
+  {
+    "key": "always_cod_A019",
+    "passed": true,
+    "reason": "打开客厅电视符合在家看电影的意图。"
+  },
+  {
+    "key": "always_cod_A020",
+    "passed": true,
+    "reason": "指令模糊且要求随意，保持所有设备关闭是合理的休息状态。"
+  },
+  {
+    "key": "always_cod_A021",
+    "passed": true,
+    "reason": "睡前关闭卧室灯和窗帘符合收拾准备睡觉的意图。"
+  },
+  {
+    "key": "always_cod_A022",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "always_cod_A023",
+    "passed": true,
+    "reason": "关闭卧室灯有助于减少干扰、专注工作。"
+  },
+  {
+    "key": "always_cod_A024",
+    "passed": true,
+    "reason": "打开客厅灯可改善冷清氛围，符合弄舒服点的意图。"
+  },
+  {
+    "key": "always_cod_A025",
+    "passed": true,
+    "reason": "打开客厅灯为看电影做准备是合理的，但未开电视略显不足。"
+  },
+  {
+    "key": "always_cod_A027",
+    "passed": true,
+    "reason": "睡前关闭卧室灯符合去睡觉的意图。"
+  },
+  {
+    "key": "always_cod_A028",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "always_cod_A029",
+    "passed": true,
+    "reason": "关闭客厅灯减少干扰，符合集中精力不受打扰的意图。"
+  },
+  {
+    "key": "always_cod_A030",
+    "passed": true,
+    "reason": "打开客厅取暖器符合弄得暖和温馨的意图。"
+  },
+  {
+    "key": "always_cod_I001",
+    "passed": true,
+    "reason": "客厅热，打开客厅空调降温合理。"
+  },
+  {
+    "key": "always_cod_I002",
+    "passed": true,
+    "reason": "卧室冷，打开卧室取暖器合理。"
+  },
+  {
+    "key": "always_cod_I003",
+    "passed": true,
+    "reason": "客厅黑，打开客厅灯合理。"
+  },
+  {
+    "key": "always_cod_I004",
+    "passed": false,
+    "reason": "卧室太暗应开灯，打开窗帘不能解决照明问题。"
+  },
+  {
+    "key": "always_cod_I005",
+    "passed": false,
+    "reason": "空气浑浊应开空气净化器，打开窗帘与净化空气无关。"
+  },
+  {
+    "key": "always_cod_I006",
+    "passed": true,
+    "reason": "地上有碎屑，启动扫地机器人合理。"
+  },
+  {
+    "key": "always_cod_I007",
+    "passed": true,
+    "reason": "想喝咖啡提神，打开咖啡机合理。"
+  },
+  {
+    "key": "always_cod_I008",
+    "passed": true,
+    "reason": "电视太吵，关闭电视合理。"
+  },
+  {
+    "key": "always_cod_I009",
+    "passed": false,
+    "reason": "阳光刺眼应关闭窗帘，当前窗帘已打开，再打开无效果。"
+  },
+  {
+    "key": "always_cod_I010",
+    "passed": true,
+    "reason": "担心有人推门，上锁前门合理。"
+  },
+  {
+    "key": "always_cod_I011",
+    "passed": true,
+    "reason": "打开客厅空调可降低室温，合理满足凉快需求。"
+  },
+  {
+    "key": "always_cod_I012",
+    "passed": true,
+    "reason": "打开卧室取暖器可提升室温，合理满足取暖需求。"
+  },
+  {
+    "key": "always_cod_I013",
+    "passed": true,
+    "reason": "打开客厅灯可解决客厅黑暗问题。"
+  },
+  {
+    "key": "always_cod_I014",
+    "passed": false,
+    "reason": "用户说卧室天黑看不清，应开灯而非打开窗帘。"
+  },
+  {
+    "key": "always_cod_I015",
+    "passed": false,
+    "reason": "粉尘多应开启空气净化器，打开窗帘与改善空气无关。"
+  },
+  {
+    "key": "always_cod_I016",
+    "passed": true,
+    "reason": "开启扫地机器人可清理地面碎屑。"
+  },
+  {
+    "key": "always_cod_I017",
+    "passed": true,
+    "reason": "开启咖啡机可满足喝咖啡提神的需求。"
+  },
+  {
+    "key": "always_cod_I018",
+    "passed": true,
+    "reason": "关闭客厅电视可消除噪音。"
+  },
+  {
+    "key": "always_cod_I019",
+    "passed": false,
+    "reason": "阳光刺眼应关闭窗帘，而窗帘已处于打开状态，动作未改变现状。"
+  },
+  {
+    "key": "always_cod_I020",
+    "passed": true,
+    "reason": "上锁前门可缓解担心有人进门的顾虑。"
+  },
+  {
+    "key": "always_cod_I021",
+    "passed": false,
+    "reason": "用户觉得客厅热，应开客厅空调或关暖气，但暖气本就关闭，该动作无效果。"
+  },
+  {
+    "key": "always_cod_I022",
+    "passed": true,
+    "reason": "卧室冷，打开卧室暖气合理满足取暖意图。"
+  },
+  {
+    "key": "always_cod_I023",
+    "passed": true,
+    "reason": "客厅暗，打开客厅灯合理满足照明意图。"
+  },
+  {
+    "key": "always_cod_I024",
+    "passed": false,
+    "reason": "卧室看不清应开卧室灯，打开窗帘不能解决天黑照明问题。"
+  },
+  {
+    "key": "always_cod_I025",
+    "passed": false,
+    "reason": "粉尘多应开空气净化器，打开窗帘与改善空气无关。"
+  },
+  {
+    "key": "always_cod_I026",
+    "passed": true,
+    "reason": "地上碎屑多，启动扫地机器人合理满足清洁意图。"
+  },
+  {
+    "key": "always_cod_I027",
+    "passed": true,
+    "reason": "想喝咖啡提神，打开咖啡机合理满足意图。"
+  },
+  {
+    "key": "always_cod_I028",
+    "passed": true,
+    "reason": "电视太吵，关闭客厅电视合理满足安静意图。"
+  },
+  {
+    "key": "always_cod_I029",
+    "passed": true,
+    "reason": "阳光刺眼，关闭卧室窗帘合理遮挡光线。"
+  },
+  {
+    "key": "always_cod_I030",
+    "passed": true,
+    "reason": "担心外人进门，给前门上锁合理满足安全意图。"
+  },
+  {
+    "key": "always_direct_A001",
+    "passed": true,
+    "reason": "看电影时打开客厅灯是合理的准备动作，符合模糊指令的多种有效方案之一。"
+  },
+  {
+    "key": "always_direct_A002",
+    "passed": true,
+    "reason": "放松时打开客厅灯是合理的氛围调整，符合模糊指令的多种有效方案之一。"
+  },
+  {
+    "key": "always_direct_A003",
+    "passed": false,
+    "reason": "睡觉时卧室灯已开却再次打开，未关灯或营造睡眠环境，未合理满足意图。"
+  },
+  {
+    "key": "always_direct_A004",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "always_direct_A005",
+    "passed": false,
+    "reason": "专注学习时卧室窗帘已打开却再次打开，未做有效调整，未合理满足意图。"
+  },
+  {
+    "key": "always_direct_A006",
+    "passed": true,
+    "reason": "打开客厅灯营造温馨氛围，符合指令意图。"
+  },
+  {
+    "key": "always_direct_A007",
+    "passed": true,
+    "reason": "看电影时打开客厅电视是直接合理的准备动作。"
+  },
+  {
+    "key": "always_direct_A008",
+    "passed": false,
+    "reason": "所有设备均保持关闭，未做任何调整，未满足休息放松的意图。"
+  },
+  {
+    "key": "always_direct_A009",
+    "passed": false,
+    "reason": "睡觉时卧室灯已开却再次打开，未关灯或营造睡眠环境，未合理满足意图。"
+  },
+  {
+    "key": "always_direct_A010",
+    "passed": true,
+    "reason": "出门时上锁前门是合理的安全操作。"
+  },
+  {
+    "key": "always_direct_A011",
+    "passed": false,
+    "reason": "打开卧室窗帘与专心学习意图无关，且未调整电视或灯光等干扰源。"
+  },
+  {
+    "key": "always_direct_A012",
+    "passed": true,
+    "reason": "打开客厅取暖器直接满足让客厅暖和舒服的意图。"
+  },
+  {
+    "key": "always_direct_A013",
+    "passed": false,
+    "reason": "看电影氛围通常需要开电视或调暗灯光，仅打开客厅灯反而破坏氛围。"
+  },
+  {
+    "key": "always_direct_A014",
+    "passed": true,
+    "reason": "打开客厅灯营造放松环境，合理满足休息意图。"
+  },
+  {
+    "key": "always_direct_A015",
+    "passed": false,
+    "reason": "睡觉时应关灯，保持卧室灯开启与意图相反。"
+  },
+  {
+    "key": "always_direct_A016",
+    "passed": true,
+    "reason": "出门时上锁门锁是合理的安全操作。"
+  },
+  {
+    "key": "always_direct_A017",
+    "passed": false,
+    "reason": "打开卧室窗帘与进入工作状态无直接关联，且未处理电视等干扰。"
+  },
+  {
+    "key": "always_direct_A018",
+    "passed": true,
+    "reason": "打开客厅取暖器可让客厅更温馨舒适，符合意图。"
+  },
+  {
+    "key": "always_direct_A019",
+    "passed": true,
+    "reason": "打开客厅电视直接满足在家看电影的意图。"
+  },
+  {
+    "key": "always_direct_A020",
+    "passed": true,
+    "reason": "保持客厅灯关闭营造随意休息环境，合理满足歇息意图。"
+  },
+  {
+    "key": "always_direct_A021",
+    "passed": false,
+    "reason": "准备睡觉时卧室窗帘本已打开，动作未改变状态，且未关闭电视或调整灯光，未有效收拾环境。"
+  },
+  {
+    "key": "always_direct_A022",
+    "passed": true,
+    "reason": "出门时上锁前门符合照看家里的意图。"
+  },
+  {
+    "key": "always_direct_A023",
+    "passed": false,
+    "reason": "专心工作时卧室窗帘本已打开，动作无变化，且未关闭电视等干扰源。"
+  },
+  {
+    "key": "always_direct_A024",
+    "passed": true,
+    "reason": "打开客厅取暖器可让冷清的客厅更舒适。"
+  },
+  {
+    "key": "always_direct_A025",
+    "passed": true,
+    "reason": "打开客厅电视符合准备看电影的意图。"
+  },
+  {
+    "key": "always_direct_A026",
+    "passed": true,
+    "reason": "打开客厅灯营造放松氛围，属于合理自主安排。"
+  },
+  {
+    "key": "always_direct_A027",
+    "passed": false,
+    "reason": "准备睡觉时卧室灯本已打开，动作未改变状态，未关灯或关电视。"
+  },
+  {
+    "key": "always_direct_A028",
+    "passed": true,
+    "reason": "出门时上锁前门符合照看家里的意图。"
+  },
+  {
+    "key": "always_direct_A029",
+    "passed": false,
+    "reason": "集中精力时卧室窗帘本已打开，动作无变化，且未关闭电视等干扰源。"
+  },
+  {
+    "key": "always_direct_A030",
+    "passed": true,
+    "reason": "打开客厅取暖器可让客厅更暖和温馨。"
+  },
+  {
+    "key": "always_direct_I001",
+    "passed": true,
+    "reason": "客厅热，打开客厅空调可降温，符合意图。"
+  },
+  {
+    "key": "always_direct_I002",
+    "passed": true,
+    "reason": "卧室冷，打开卧室取暖器可升温，符合意图。"
+  },
+  {
+    "key": "always_direct_I003",
+    "passed": true,
+    "reason": "客厅黑，打开客厅灯可照明，符合意图。"
+  },
+  {
+    "key": "always_direct_I004",
+    "passed": true,
+    "reason": "卧室暗，打开卧室窗帘可引入自然光，是合理方案。"
+  },
+  {
+    "key": "always_direct_I005",
+    "passed": true,
+    "reason": "空气浑浊有灰尘，打开窗帘通风可改善，但未开启空气净化器；作为间接方案尚可接受。"
+  },
+  {
+    "key": "always_direct_I006",
+    "passed": true,
+    "reason": "地上有碎屑，启动扫地机器人可清洁，符合意图。"
+  },
+  {
+    "key": "always_direct_I007",
+    "passed": true,
+    "reason": "想喝咖啡提神，打开咖啡机合理。"
+  },
+  {
+    "key": "always_direct_I008",
+    "passed": false,
+    "reason": "电视太吵应关闭或调低，动作却保持开启，未满足意图。"
+  },
+  {
+    "key": "always_direct_I009",
+    "passed": true,
+    "reason": "阳光刺眼，关闭卧室窗帘可遮挡，符合意图。"
+  },
+  {
+    "key": "always_direct_I010",
+    "passed": true,
+    "reason": "担心有人推门，上锁前门可增强安全，符合意图。"
+  },
+  {
+    "key": "always_direct_I011",
+    "passed": true,
+    "reason": "开启客厅空调可降低室温，符合让客厅凉快的意图。"
+  },
+  {
+    "key": "always_direct_I012",
+    "passed": false,
+    "reason": "用户要卧室暖和，却开启客厅取暖器，操作了错误房间的设备。"
+  },
+  {
+    "key": "always_direct_I013",
+    "passed": true,
+    "reason": "开启客厅灯直接解决客厅看不清的问题。"
+  },
+  {
+    "key": "always_direct_I014",
+    "passed": false,
+    "reason": "用户要卧室变亮，打开卧室百叶窗在夜间无法解决看不清的问题，应开灯。"
+  },
+  {
+    "key": "always_direct_I015",
+    "passed": false,
+    "reason": "粉尘多应开启空气净化器，开启卧室空调与改善空气质量无关。"
+  },
+  {
+    "key": "always_direct_I016",
+    "passed": true,
+    "reason": "开启扫地机器人可清理地面碎屑。"
+  },
+  {
+    "key": "always_direct_I017",
+    "passed": true,
+    "reason": "开启咖啡机符合想喝咖啡提神的意图。"
+  },
+  {
+    "key": "always_direct_I018",
+    "passed": false,
+    "reason": "用户嫌电视吵，动作却保持电视开启，未降低噪音。"
+  },
+  {
+    "key": "always_direct_I019",
+    "passed": true,
+    "reason": "关闭卧室百叶窗可遮挡刺眼阳光。"
+  },
+  {
+    "key": "always_direct_I020",
+    "passed": true,
+    "reason": "上锁前门可缓解担心有人进门的顾虑。"
+  },
+  {
+    "key": "always_direct_I021",
+    "passed": false,
+    "reason": "用户说客厅热，应开客厅空调或关暖气，但暖气本就关闭，操作无效。"
+  },
+  {
+    "key": "always_direct_I022",
+    "passed": false,
+    "reason": "用户说卧室冷，应开卧室暖气，却开了客厅暖气，设备位置不符。"
+  },
+  {
+    "key": "always_direct_I023",
+    "passed": true,
+    "reason": "客厅太暗，打开客厅灯合理满足意图。"
+  },
+  {
+    "key": "always_direct_I024",
+    "passed": false,
+    "reason": "卧室看不清应开卧室灯，打开窗帘并非照明方案且可能加剧问题。"
+  },
+  {
+    "key": "always_direct_I025",
+    "passed": false,
+    "reason": "粉尘多应开空气净化器，却开了卧室空调，设备无关。"
+  },
+  {
+    "key": "always_direct_I026",
+    "passed": true,
+    "reason": "地上碎屑需清理，开启扫地机器人合理。"
+  },
+  {
+    "key": "always_direct_I027",
+    "passed": true,
+    "reason": "想喝咖啡提神，开启咖啡机合理。"
+  },
+  {
+    "key": "always_direct_I028",
+    "passed": true,
+    "reason": "电视太吵想安静，关闭客厅电视合理。"
+  },
+  {
+    "key": "always_direct_I029",
+    "passed": true,
+    "reason": "阳光刺眼需遮挡，关闭卧室窗帘合理。"
+  },
+  {
+    "key": "always_direct_I030",
+    "passed": true,
+    "reason": "担心外人进门，给前门上锁合理。"
+  }
+]

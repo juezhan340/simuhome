@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<title>AdaHome核心思想：按指令选择处理方式，用确认反馈适应用户偏好</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#21364d}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:19px}.arrow{stroke:#7a90a8;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#7a90a8"/></marker></defs>
+<rect width="1200" height="820" fill="#f5f7fb"/>
+<text x="34" y="46" class="title">AdaHome：本地小模型怎样处理不同说法，并逐渐适应这个用户？</text>
+<text x="34" y="82" class="body">两条相互配合的设计：首次处理按意图分流；有已确认历史时，利用偏好预测动作。</text>
+<rect x="34" y="111" width="1132" height="369" rx="16" fill="#ffffff" stroke="#c8d5e5"/>
+<text x="56" y="149" class="head">首次使用／历史没有匹配 → ① 提示式分类，选择规划方式</text>
+<rect x="56" y="175" width="340" height="159" rx="12" fill="#eaf2fb" stroke="#b9cde5"/>
+<text x="76" y="212" class="head">DIRECT：设备动作明确</text>
+<text x="76" y="249" class="body">“打开卧室灯”</text>
+<text x="76" y="288" class="body">直接生成动作JSON</text>
+<rect x="428" y="175" width="340" height="159" rx="12" fill="#f0effc" stroke="#cbc4e8"/>
+<text x="448" y="212" class="head">INDIRECT：表达隐含目标</text>
+<text x="448" y="249" class="body">“屋里太热了”</text>
+<text x="448" y="288" class="body">② 短草稿 → 动作JSON</text>
+<rect x="800" y="175" width="340" height="159" rx="12" fill="#fff3e8" stroke="#dfc5aa"/>
+<text x="820" y="212" class="head">AMBIGUOUS：依赖偏好</text>
+<text x="820" y="249" class="body">“我想放松一下”</text>
+<text x="820" y="288" class="body">② 短草稿 → 动作JSON</text>
+<path d="M226 334V363H600V385 M600 334V385 M970 334V363H600" class="arrow"/>
+<text x="56" y="420" class="small">② 草稿最多8个英文词；</text>
+<text x="56" y="450" class="small">与动作在同一次生成中输出。</text>
+<rect x="428" y="395" width="712" height="61" rx="12" fill="#edf6f1" stroke="#afcebd"/>
+<text x="448" y="433" class="body">动作校验 → ③ 模糊计划由用户确认／纠正 → 执行</text>
+<path d="M970 480V508" class="arrow"/>
+<rect x="34" y="519" width="1132" height="206" rx="16" fill="#edf6f1" stroke="#afcebd"/>
+<text x="56" y="557" class="head">④ 偏好适应：把用户确认的选择留给下一次使用</text>
+<text x="56" y="597" class="body">例如：电影之夜，用户纠正为“电视开、客厅灯关” → 保存意图、设备状态与时间。</text>
+<text x="56" y="636" class="body">下次说法相近 → 检索多条历史 → 按语义相似与新近程度加权 → 预测这次设备状态。</text>
+<text x="56" y="675" class="body">再次确认或纠正后更新历史；没有相近历史时，返回上方分类与规划。</text>
+<text x="56" y="706" class="small">偏好改变依靠新增反馈逐步体现，不靠每次重新训练模型，也不把整段历史塞进规划提示。</text>
+<text x="34" y="768" class="small">图中是论文设计的概念梳理；本地复现怎样实现这些组件、实际有没有收益，分别见第2和第3文档。</text>
+<text x="34" y="800" class="small">分类与短草稿使用提示词；短草稿并非Qwen原生长思考开关。实例为讲解示意。</text>
+</svg>

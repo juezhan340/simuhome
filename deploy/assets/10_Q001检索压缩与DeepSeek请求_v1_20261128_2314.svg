@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="790" viewBox="0 0 1260 790" role="img" aria-labelledby="title description">
+<title id="title">Q001：宿主检索、压缩后，怎样把提示发给DeepSeek</title><desc id="description">宿主从50条规则库检索R001与R018，执行AST压缩，读取29实体家庭快照，再组装system和user消息。模型没有tools字段；生成规则后由宿主检查，在隐藏测试输入中执行并与预期设备状态及动作比较。</desc>
+<!-- 中文：同一宿主流程分别连接云端DeepSeek与本地Qwen；模型生成上下文与隐藏测试输入分开。 -->
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7e96"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','SimHei',sans-serif;font-size:16px;fill:#25334b}.title{font-size:23px;font-weight:700}.head{font-size:18px;font-weight:700}.small{font-size:14px;fill:#506079}.flow{fill:none;stroke:#6b7e96;stroke-width:1.7;marker-end:url(#arr)}.feedback{fill:none;stroke:#a07d53;stroke-width:1.6;stroke-dasharray:6 5;marker-end:url(#arr)}</style>
+<rect width="1260" height="790" fill="white"/>
+<text x="24" y="36" class="title">Q001：宿主检索、压缩后，怎样把提示发给DeepSeek</text>
+<text x="24" y="65" class="small">任务要求阈值75；R001参考阈值60；R018在脚本内比较80。隐藏测试输入只用于后续执行评测。</text>
+<text x="24" y="97" class="head">宿主程序：在模型请求之前完成以下处理</text>
+<rect x="24" y="117" width="350" height="120" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+<rect x="454" y="117" width="350" height="120" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+<rect x="884" y="117" width="352" height="120" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+<text x="40" y="147" class="head">规则检索器 Retriever.search</text>
+<text x="40" y="174" class="">Q001 → R001（60）＋R018（脚本80）</text>
+<text x="40" y="200" class="">50条库，五簇索引，取回两条参考</text>
+<text x="40" y="224" class="small">检索由宿主执行，模型没有发起检索调用</text>
+<text x="470" y="147" class="head">压缩增强器 compress_code</text>
+<text x="470" y="174" class="">保留description、trigger、script</text>
+<text x="470" y="200" class="">脚本去注释，经AST重新输出</text>
+<text x="470" y="224" class="small">最后用紧凑JSON封装两条参考</text>
+<text x="900" y="147" class="head">家庭上下文 worlds[test1]</text>
+<text x="900" y="174" class="">完整29实体；PM10=25、净化器off</text>
+<text x="900" y="200" class="">生成阶段可见的家庭快照</text>
+<text x="900" y="224" class="small">这里没有初始73、t=1变为76的隐藏测试</text>
+<path d="M374,177 H454" class="flow"/>
+<path d="M630,237 V262 H300 V300" class="flow"/>
+<path d="M1060,237 V280 H540 V300" class="flow"/>
+<rect x="24" y="300" width="550" height="144" rx="9" fill="#f6f8fb" stroke="#bdc7d3"/>
+<text x="40" y="331" class="head">提示组装：system＋user</text>
+<text x="40" y="359" class="">system：JSON格式、可用脚本API、适配要求</text>
+<text x="40" y="387" class="">user：Q001原文＋29实体家庭＋两条压缩参考</text>
+<text x="40" y="413" class="small">需求要求75，参考仍保留60与80，提示模型按当前需求适配</text>
+<text x="40" y="435" class="small">宿主组装消息后，才调用ModelProvider.generate()</text>
+<path d="M574,372 H684" class="flow"/>
+<text x="597" y="359" class="small">messages</text>
+<rect x="684" y="300" width="552" height="144" rx="9" fill="#eff5ff" stroke="#b5c9e8"/>
+<text x="700" y="331" class="head">生成模型：deepseek-flash</text>
+<text x="700" y="359" class="">ModelProvider发送messages，不注册tools</text>
+<text x="700" y="387" class="">temperature=0；thinking关闭；JSON对象输出</text>
+<text x="700" y="414" class="">Q001原返回：trigger above=75</text>
+<text x="700" y="435" class="small">模型返回规则JSON，宿主接着检查和执行</text>
+<path d="M960,444 V520" class="flow"/>
+<text x="974" y="488" class="small">解析模型返回的规则JSON</text>
+<rect x="684" y="520" width="552" height="130" rx="9" fill="#f6f8fb" stroke="#bdc7d3"/>
+<text x="700" y="551" class="head">格式与接口检查（宿主）</text>
+<text x="700" y="579" class="">检查输出字段、实体、服务与允许的语法</text>
+<text x="700" y="606" class="">Q001首轮通过，没有触发纠错请求</text>
+<text x="700" y="632" class="small">本步检查合法性；阈值是否符合题意由后续执行评测检查</text>
+<rect x="24" y="520" width="550" height="130" rx="9" fill="#eef8f3" stroke="#a7d2bc"/>
+<text x="40" y="551" class="head">模拟后端执行＋评测对比</text>
+<text x="40" y="579" class="">隐藏测试输入：初始73，t=1变为76</text>
+<text x="40" y="606" class="">预期t=1净化器on，调用一次turn_on</text>
+<text x="40" y="632" class="small">DeepSeek记录on、调用1次；原Q001全部6个场景通过</text>
+<path d="M684,585 H574" class="flow"/>
+<text x="602" y="572" class="small">通过后</text>
+<path d="M1236,585 H1248 V372 H1236" class="feedback"/>
+<text x="24" y="685" class="small">宿主固定完成检索、压缩和提示组装；两种模型请求均没有tools字段，也没有自主工具调用循环。</text>
+<text x="24" y="712" class="small">hass、devices、memory、event在system中作为脚本API说明；模型生成规则后，才由模拟后端解释执行。</text>
+<text x="24" y="739" class="small">虚线回路：格式或接口检查失败时，追加上一版规则与错误，再请求模型，最多三轮；评测对比失败不回送预期。</text>
+<text x="24" y="766" class="small">本图说明带检索参考求解的过程；出题阶段另行构建任务与预期，单道测试题不需要唯一标准脚本。</text>
+</svg>

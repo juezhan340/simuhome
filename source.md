@@ -1,6 +1,8 @@
+最后修改：2026-12-07 20:17（Asia/Shanghai）
+
 # source.md
 
-本文件由 `_tools/update_source.py` 自动生成，最后更新：2026-11-13 00:57。
+基础清单由 `_tools/update_source.py` 生成于2026-11-13；第1～3节体积保留该次快照。2026-12-07手工补充的轻量复现目录与排除项见第5节。
 
 仓库只跟踪下面第一张表里的目录；第二、三张表里的内容不入库，只登记来源与体积。
 
@@ -89,3 +91,18 @@
 ```powershell
 C:\ProgramData\anaconda3\python.exe _tools\update_source.py
 ```
+
+## 5. 2026-12-07新增：轻量复现代码、数据与证据
+
+本轮将以下独立实现纳入仓库，代码与冻结数据、结果JSON及中文说明共同保存。已有第1～3节的体积为历史快照；下表只登记本轮新增目录的用途及本地大文件边界。
+
+| 目录 | 用途与入库范围 | 继续留本机的内容 |
+|---|---|---|
+| `homegenii_lite_demo` | HomeGenii原生HA验收、隔离运行时、旧50题及新100题、多模型开关思考评测 | .env与运行日志 |
+| `adahome_lite_demo` | AdaHome编排、90题及72轮偏好、原始模型调用与计时 | .env、运行日志 |
+| `micu_token_demo` | 特殊规格token的数据构建、训练脚本、128题六组结果、计时及8E5旧吞吐摘录 | 模型权重、mapping／qa／task_train训练检查点及日志 |
+| `cider_lite_demo` | CIDER知识图谱、偏好与候选计划流程、本地4B三组结果 | .env、运行日志 |
+| `harmony_lite_demo` | 5页Harmony的本地1.7B编排、记忆和24轮三组结果 | .env、PDF与运行日志 |
+| `sageproject/deepseek_demo` | DeepSeek接口、存储适配、14题与CLIP探针证据 | 下载模型cache、日志；同级SAGE-main官方源码仍是外部依赖 |
+
+PDF继续按原规则只在本机保存；论文可检索文本和阅读说明入库。模型路径与哈希见各demo的冻结配置及完成证据；克隆仓库后需自行准备基座模型、依赖与凭据，MiCU检查点可按训练入口重建。没有将外部SAGE官方项目整体纳入Git。

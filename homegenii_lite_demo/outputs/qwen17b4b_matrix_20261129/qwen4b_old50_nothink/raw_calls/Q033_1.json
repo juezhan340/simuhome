@@ -1,0 +1,101 @@
+{
+  "task": "Q033",
+  "attempt": 1,
+  "request": {
+    "model": "qwen3-4b-q4_k_m-local",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是增强TAP规则生成器，只返回JSON对象，不加Markdown。\n不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\n字段严格为name(短名称)、trigger(对象)、script(Python脚本字符串)、intent(一句话)、plan(字符串列表)。\n触发器kind只可选time/state/numeric_state/interval。\ntime包含at=HH:MM；state包含entity_id(字符串或列表)、to，可选from与for_seconds；\nnumeric_state包含entity_id、above或below，可选for_seconds；interval包含seconds。\nscript不定义函数，不import、不while、不用列表推导、lambda、异常或动态执行；使用赋值、if/elif/else、for遍历devices即可。\n可用API：hass.states.get(entity_id).state是字符串；hass.services.call(domain,service,dict)。\n已开放switch/light的turn_on/turn_off，参数只能有entity_id；notify.demo的参数只能有字符串message。\ndevices是全部设备的字典列表，字段entity_id/domain/tags/state/name；不要凭空假设标签。\nhome.weather()返回本地演示天气{rain:bool,source:demo_fixture}。\nmemory是每条规则持久化的字典，读可用memory.get(key,default)，写用memory[key]=value。\nevent包含entity_id、time(虚拟秒)，状态事件还含old_state/new_state。\n可调用float/int/str/len/sum/min/max/abs/round；可用列表、字典、运算和比较。\n使用环境里真实存在的实体和服务；只执行用户要求的操作，保留无关设备。\n查询/例子经压缩仅供参考，用户原需求为准；不要把专家例子直接照抄。\n\n只根据用户需求执行。参考来自另一个家庭，参考实体ID、阈值和时间不能直接照搬；请适配当前家庭。禁止使用+=或-=。notify.demo的message可自由撰写非空中文，评测不要求固定措辞。"
+      },
+      {
+        "role": "user",
+        "content": "用户需求：当运动传感器 motion 从 off 变为 on 后，如果到家存在传感器 arrival presence 在严格晚于该变化且不超过 75 秒内也从 off 变为 on，则发送一次提醒；如果两者顺序颠倒、超过 75 秒或没有前序运动传感器变化，则不提醒；一次匹配后消费前序，不能重复使用。\n当前测试家庭：{\"entities\": {\"sensor.test3_pm10\": {\"name\": \"客厅PM10空气质量 air quality\", \"state\": \"25\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.test3_purifier\": {\"name\": \"客厅净化器 purifier\", \"state\": \"off\", \"tags\": [\"air\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test3_fan\": {\"name\": \"卧室风扇 fan\", \"state\": \"off\", \"tags\": [\"comfort\"], \"attributes\": {}, \"domain\": \"switch\"}, \"sensor.test3_bedroom_temperature\": {\"name\": \"卧室温度 temperature\", \"state\": \"30\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test3_study_temperature\": {\"name\": \"书房温度 temperature\", \"state\": \"29\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"switch.test3_tv\": {\"name\": \"电视 television\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test3_coffee\": {\"name\": \"咖啡机 coffee maker\", \"state\": \"on\", \"tags\": [\"nonessential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"light.test3_night\": {\"name\": \"夜灯 night light\", \"state\": \"off\", \"tags\": [\"essential\"], \"attributes\": {}, \"domain\": \"light\"}, \"switch.test3_camera\": {\"name\": \"安防摄像头 security camera\", \"state\": \"off\", \"tags\": [\"essential\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test3_irrigation\": {\"name\": \"花园浇水 irrigation\", \"state\": \"on\", \"tags\": [\"irrigation\"], \"attributes\": {}, \"domain\": \"switch\"}, \"binary_sensor.test3_door\": {\"name\": \"门传感器 door\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test3_motion\": {\"name\": \"运动传感器 motion\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"input_select.test3_home_mode\": {\"name\": \"家庭模式 home away\", \"state\": \"home\", \"tags\": [], \"attributes\": {}, \"domain\": \"input_select\"}, \"light.test3_hall\": {\"name\": \"玄关灯 hall welcome guest\", \"state\": \"off\", \"tags\": [\"welcome\", \"guest\"], \"attributes\": {}, \"domain\": \"light\"}, \"switch.test3_heater\": {\"name\": \"电暖器 heater\", \"state\": \"on\", \"tags\": [\"vacation_off\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test3_dehumidifier\": {\"name\": \"除湿机 dehumidifier\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"switch\"}, \"sensor.test3_humidity\": {\"name\": \"卧室湿度 humidity\", \"state\": \"50\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test3_outdoor_temperature\": {\"name\": \"室外温度 outdoor temperature\", \"state\": \"20\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"binary_sensor.test3_motion_2\": {\"name\": \"第二运动传感器 motion vote\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test3_motion_3\": {\"name\": \"第三运动传感器 motion vote\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test3_presence\": {\"name\": \"到家存在传感器 arrival presence\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"sensor.test3_tv_power\": {\"name\": \"电视功率 power watt\", \"state\": \"150\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test3_coffee_power\": {\"name\": \"咖啡机功率 power watt\", \"state\": \"1200\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"binary_sensor.test3_smoke\": {\"name\": \"烟雾传感器 smoke\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"binary_sensor.test3_leak\": {\"name\": \"漏水传感器 water leak\", \"state\": \"off\", \"tags\": [], \"attributes\": {}, \"domain\": \"binary_sensor\"}, \"switch.test3_main_valve\": {\"name\": \"总进水阀 main water valve\", \"state\": \"on\", \"tags\": [\"water_valve\"], \"attributes\": {}, \"domain\": \"switch\"}, \"switch.test3_garden_valve\": {\"name\": \"花园水阀 garden water valve\", \"state\": \"on\", \"tags\": [\"water_valve\"], \"attributes\": {}, \"domain\": \"switch\"}, \"sensor.test3_heater_power\": {\"name\": \"电暖器功率\", \"state\": \"600\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}, \"sensor.test3_fan_power\": {\"name\": \"风扇功率\", \"state\": \"80\", \"tags\": [], \"attributes\": {}, \"domain\": \"sensor\"}}, \"weather\": {\"rain\": true, \"source\": \"demo_fixture\"}, \"memory\": {}}\n检索的参考（来自另一个家庭，请适配实体）：[{\"description\":\"运动传感器变为 off 并持续 60 秒后发送一次提醒，中途离开则取消计时。\",\"trigger\":{\"kind\":\"state\",\"entity_id\":\"binary_sensor.ref_motion\",\"to\":\"off\",\"for_seconds\":60},\"script\":\"hass.services.call('notify', 'demo', {'message': '运动传感器已持续关闭60秒'})\\nmemory['notified'] = True\"},{\"description\":\"到家存在传感器触发后40秒内出现运动传感器触发时发送一次提醒，并消费前序事件。\",\"trigger\":{\"kind\":\"state\",\"entity_id\":[\"binary_sensor.ref_presence\",\"binary_sensor.ref_motion\"],\"to\":\"on\"},\"script\":\"if event['entity_id'] == 'binary_sensor.ref_presence':\\n    memory['presence_time'] = event['time']\\nelif event['entity_id'] == 'binary_sensor.ref_motion':\\n    first_time = memory.get('presence_time', -1)\\n    if first_time >= 0 and event['time'] > first_time and (event['time'] - first_time <= 40):\\n        hass.services.call('notify', 'demo', {'message': '检测到到家后运动，已发送提醒'})\\n        memory['presence_time'] = -1\"}]"
+      }
+    ],
+    "max_tokens": 5500,
+    "temperature": 0.6,
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "seed": 42
+  },
+  "thinking": false,
+  "prompt_template_tokens": 1960,
+  "concurrency_at_start": 3,
+  "http_status": 200,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"name\": \"运动传感器与到家存在传感器匹配提醒\",\n  \"trigger\": {\n    \"kind\": \"state\",\n    \"entity_id\": \"binary_sensor.test3_motion\",\n    \"to\": \"on\"\n  },\n  \"script\": \"if event['entity_id'] == 'binary_sensor.test3_motion':\\n    motion_time = event['time']\\n    if 'presence_time' in memory:\\n        presence_time = memory['presence_time']\\n        if presence_time < motion_time <= presence_time + 75:\\n            hass.services.call('notify', 'demo', {'message': '检测到到家后运动，已发送提醒'})\\n            memory['presence_time'] = -1\\n    else:\\n        memory['presence_time'] = motion_time\",\n  \"intent\": \"当运动传感器从 off 变为 on 后，如果到家存在传感器在严格晚于该变化且不超过 75 秒内也从 off 变为 on，则发送一次提醒\",\n  \"plan\": [\n    \"监听运动传感器从 off 到 on 的状态变化\",\n    \"记录运动传感器变化的时间戳\",\n    \"检查到家存在传感器是否在严格晚于运动传感器变化且不超过 75 秒内从 off 到 on\",\n    \"如果满足条件，发送提醒并清除到家存在传感器的记录\",\n    \"确保一次匹配后消费前序，不能重复使用\"\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1795893083,
+    "model": "qwen3-4b-q4_k_m-local",
+    "system_fingerprint": "b10991-930e2fa59",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 1960,
+      "total_tokens": 2268,
+      "prompt_tokens_details": {
+        "cached_tokens": 438
+      }
+    },
+    "id": "chatcmpl-sL9YYCLiP2skWYPIwXolP7O1HzMNeJbC",
+    "timings": {
+      "cache_n": 438,
+      "prompt_n": 1522,
+      "prompt_ms": 587.287,
+      "prompt_per_token_ms": 0.385865308804205,
+      "prompt_per_second": 2591.5778827047084,
+      "predicted_n": 308,
+      "predicted_ms": 9038.493,
+      "predicted_per_token_ms": 29.441345276872966,
+      "predicted_per_second": 33.965839216780935
+    }
+  },
+  "metadata": {
+    "provider": "local",
+    "model": "qwen3-4b-q4_k_m-local",
+    "thinking_enabled": false,
+    "reasoning_chars": 0,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 1960,
+      "total_tokens": 2268,
+      "prompt_tokens_details": {
+        "cached_tokens": 438
+      }
+    },
+    "seconds": 9.9454,
+    "raw_call": "raw_calls/Q033_1.json",
+    "timings": {
+      "cache_n": 438,
+      "prompt_n": 1522,
+      "prompt_ms": 587.287,
+      "prompt_per_token_ms": 0.385865308804205,
+      "prompt_per_second": 2591.5778827047084,
+      "predicted_n": 308,
+      "predicted_ms": 9038.493,
+      "predicted_per_token_ms": 29.441345276872966,
+      "predicted_per_second": 33.965839216780935
+    },
+    "max_tokens_requested": 5500
+  },
+  "seconds": 9.9456
+}

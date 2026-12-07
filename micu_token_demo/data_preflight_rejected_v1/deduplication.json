@@ -1,0 +1,32 @@
+[
+  {
+    "family": "light",
+    "split": "train",
+    "phrase": "把{room}阅读灯关掉"
+  },
+  {
+    "family": "climate",
+    "split": "train",
+    "phrase": "将{room}空调温度设为上下限中间值"
+  },
+  {
+    "family": "climate",
+    "split": "train",
+    "phrase": "把{room}空调关掉"
+  },
+  {
+    "family": "climate",
+    "split": "train",
+    "phrase": "将{room}的空调关闭"
+  },
+  {
+    "family": "humidifier",
+    "split": "train",
+    "phrase": "{room}加湿器目标湿度调至上下限中间值"
+  },
+  {
+    "family": "humidifier",
+    "split": "train",
+    "phrase": "将{room}加湿器电源关闭"
+  }
+]

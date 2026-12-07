@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1225" viewBox="0 0 1120 1225">
+<title>⑥正式测试题：设备、规格与评分记录</title>
+<desc>dev为具体设备ID，light为内部规格编号，特殊token替代完整静态规格。评分材料不随请求发送。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#687e99"/></marker></defs>
+<g font-family="Microsoft YaHei, sans-serif">
+<rect width="1120" height="1225" fill="#f4f7fb"/>
+<text x="32" y="52" font-size="40" font-weight="700" fill="#20334a">⑥正式测试题：设备、规格与评分记录</text>
+<text x="32" y="98" font-size="30" font-weight="400" fill="#20334a">题号 test_light_max_00_1｜类别 light｜模型权重已固定</text>
+<rect x="32" y="128" width="1056" height="84" rx="14" fill="#e8f0ff" stroke="#c4d0df" stroke-width="2"/>
+<text x="52" y="181" font-size="34" font-weight="700" fill="#20334a">用户指令：客厅的阅读灯，亮度调到最高</text>
+<rect x="32" y="235" width="516" height="420" rx="14" fill="#ffffff" stroke="#c4d0df" stroke-width="2"/>
+<text x="52" y="280" font-size="34" font-weight="700" fill="#20334a">设备记录：书房阅读灯</text>
+<text x="52" y="326" font-size="30" font-weight="400" fill="#20334a">设备ID：dev_624</text>
+<text x="52" y="370" font-size="30" font-weight="400" fill="#20334a">power=true，brightness=1</text>
+<text x="52" y="414" font-size="30" font-weight="400" fill="#20334a">spec_id：light_0</text>
+<path d="M52 434H528" stroke="#d5dce6" stroke-width="2"/>
+<text x="52" y="478" font-size="32" font-weight="700" fill="#20334a">查规格：light_0</text>
+<text x="52" y="522" font-size="30" font-weight="400" fill="#20334a">brightness：整数1～100</text>
+<text x="52" y="566" font-size="30" font-weight="400" fill="#20334a">power：布尔开关</text>
+<text x="52" y="616" font-size="32" font-weight="700" fill="#136d64">压缩为 &lt;spec_token_1&gt;</text>
+<rect x="572" y="235" width="516" height="420" rx="14" fill="#ffffff" stroke="#c4d0df" stroke-width="2"/>
+<text x="592" y="280" font-size="34" font-weight="700" fill="#20334a">设备记录：客厅阅读灯</text>
+<text x="592" y="326" font-size="30" font-weight="400" fill="#20334a">设备ID：dev_905</text>
+<text x="592" y="370" font-size="30" font-weight="400" fill="#20334a">power=false，brightness=6</text>
+<text x="592" y="414" font-size="30" font-weight="400" fill="#20334a">spec_id：light_1</text>
+<path d="M592 434H1068" stroke="#d5dce6" stroke-width="2"/>
+<text x="592" y="478" font-size="32" font-weight="700" fill="#20334a">查规格：light_1</text>
+<text x="592" y="522" font-size="30" font-weight="400" fill="#20334a">brightness：整数1～10</text>
+<text x="592" y="566" font-size="30" font-weight="400" fill="#20334a">power：布尔开关</text>
+<text x="592" y="616" font-size="32" font-weight="700" fill="#136d64">压缩为 &lt;spec_token_7&gt;</text>
+<path d="M290 655V680H560M830 655V680H560V704" fill="none" stroke="#687e99" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="710" width="1056" height="160" rx="14" fill="#e6f4ed" stroke="#9cc9af" stroke-width="2"/>
+<text x="52" y="755" font-size="32" font-weight="700" fill="#20334a">发给模型：用户指令＋设备ID、房间、名称、当前状态</text>
+<text x="52" y="801" font-size="32" font-weight="400" fill="#20334a">spec字段：填完整规格说明，或对应的特殊token。</text>
+<text x="52" y="846" font-size="30" font-weight="400" fill="#20334a">设备ID保留；spec_id内部编号不直接发送。</text>
+<rect x="32" y="895" width="1056" height="224" rx="14" fill="#fff3df" stroke="#e1c28f" stroke-width="2"/>
+<text x="52" y="939" font-size="34" font-weight="700" fill="#20334a">评分侧保留：出题标签与独立预期（不发给模型）</text>
+<text x="52" y="982" font-size="30" font-weight="400" fill="#20334a">intent=max；target_room=客厅</text>
+<text x="52" y="1025" font-size="30" font-weight="400" fill="#20334a">句式 phrase_template：{room}的阅读灯，亮度调到最高</text>
+<text x="52" y="1068" font-size="30" font-weight="400" fill="#20334a">expected：{&quot;device&quot;:&quot;dev_905&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}</text>
+<text x="52" y="1103" font-size="30" font-weight="400" fill="#20334a">预先确定：客厅设备dev_905＋light_1上限10＋最大值意图。</text>
+<text x="32" y="1162" font-size="30" font-weight="400" fill="#20334a">共同约束：关机也可设置目标亮度，且不自动改变power。</text>
+<text x="32" y="1203" font-size="30" font-weight="400" fill="#20334a">超出范围不生效；规格token不含设备身份、房间或当前状态。</text>
+</g>
+</svg>

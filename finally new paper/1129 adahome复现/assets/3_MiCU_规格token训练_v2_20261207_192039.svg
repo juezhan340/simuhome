@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1177" viewBox="0 0 1600 1177">
+<title>MiCU材料编号与执行流程对齐图</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="1177" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">训练：用材料①—④学习规格，再用材料⑤核对效果</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">材料①—⑥对应0.2表格；S01—S10是流程步骤，二者分开编号。</text>
+<rect x="32" y="108" width="1536" height="194" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">S01｜构建并冻结材料：①静态规格是共同依据</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">①静态规格8种：light_0亮度整数1～100→&lt;spec_token_1&gt;；light_1亮度整数1～10→&lt;spec_token_7&gt;。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">从①制作②双向映射训练对、③细粒度规格问答，并构建④训练、⑤验证、⑥正式测试问题。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">DeepSeek辅助中文表述与审阅；外围Python程序按规格与标记意图预先计算题目独立预期。</text>
+<path d="M800 302V332" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="338" width="756" height="257" rx="14" fill="#eeedfb" stroke="#becddd" stroke-width="2"/>
+<text x="54" y="374" font-size="28" font-weight="700" fill="#24374d">S02｜读取材料②：双向映射训练</text>
+<text x="54" y="416" font-size="22" font-weight="400" fill="#24374d">192条训练对，训练3轮；沿用0.2中的light_1例子。</text>
+<text x="54" y="452" font-size="22" font-weight="400" fill="#24374d">&lt;spec_token_7&gt; → light_1完整规格：brightness整数1～10，另支持</text>
+<text x="54" y="483" font-size="22" font-weight="400" fill="#24374d">power布尔开关。</text>
+<text x="54" y="519" font-size="22" font-weight="400" fill="#24374d">light_1完整规格 → &lt;spec_token_7&gt;。</text>
+<text x="54" y="555" font-size="22" font-weight="400" fill="#24374d">真实训练使用完整规格说明，这里只节选说明中的能力。</text>
+<rect x="812" y="338" width="756" height="257" rx="14" fill="#e7f4ed" stroke="#becddd" stroke-width="2"/>
+<text x="834" y="374" font-size="28" font-weight="700" fill="#24374d">S03｜读取材料③：细粒度规格问答</text>
+<text x="834" y="416" font-size="22" font-weight="400" fill="#24374d">512条问答，训练3轮；在S02之后继续更新同一个模型。</text>
+<text x="834" y="452" font-size="22" font-weight="400" fill="#24374d">输入：设备规格&lt;spec_token_7&gt;，主要数值动作允许的最小值是多少？</text>
+<text x="834" y="488" font-size="22" font-weight="400" fill="#24374d">训练目标回答：1。与0.2材料③的例子一致。</text>
+<text x="834" y="524" font-size="22" font-weight="400" fill="#24374d">还学习动作名称、最大值、范围和power能力。</text>
+<text x="32" y="629" font-size="24" font-weight="700" fill="#24374d">更新顺序：S02双向映射 → S03规格问答 → S04指令任务训练。</text>
+<path d="M800 638V663" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="669" width="1536" height="270" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="705" font-size="28" font-weight="700" fill="#24374d">S04｜读取材料④：用真实训练题学会选择设备、动作和参数</text>
+<text x="54" y="746" font-size="24" font-weight="400" fill="#24374d">例题train_light_max_01_5：将餐厅阅读灯亮度调至最高档。</text>
+<text x="54" y="784" font-size="24" font-weight="400" fill="#24374d">餐厅dev_639：power=false、brightness=2、登记light_1；书房dev_616：power=false、brightness=5、登记light_0。</text>
+<text x="54" y="822" font-size="24" font-weight="400" fill="#24374d">两种输入分别填完整规格／对应token；同一训练目标均为{&quot;device&quot;:&quot;dev_639&quot;,&quot;action&quot;:&quot;brightness&quot;,&quot;value&quot;:10}。</text>
+<text x="54" y="860" font-size="24" font-weight="400" fill="#24374d">④的924题×两种输入＝1848条任务训练样本，训练2轮。</text>
+<text x="54" y="898" font-size="24" font-weight="400" fill="#24374d">本地Qwen3-0.6B更新LoRA r16与新增token向量，保存适配器、token向量和tokenizer。</text>
+<rect x="32" y="959" width="1536" height="194" rx="14" fill="#fff3df" stroke="#dfc28f" stroke-width="2"/>
+<text x="54" y="995" font-size="28" font-weight="700" fill="#24374d">训练后检查：材料⑤与⑥各有用途</text>
+<text x="54" y="1036" font-size="24" font-weight="400" fill="#24374d">⑤验证问题64题：完整与压缩输入下分别核对，均64/64，不参与参数更新。</text>
+<text x="54" y="1074" font-size="24" font-weight="400" fill="#24374d">⑥正式测试问题128题：留到S05—S10。0.3的客厅dev_905测试题不用于上面的三步训练。</text>
+<text x="54" y="1112" font-size="24" font-weight="400" fill="#24374d">本次只验证规格token机制；未复现论文的课程学习、CoT强化学习、FP8或推测解码。</text>
+</g></svg>

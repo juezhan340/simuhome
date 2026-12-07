@@ -1,0 +1,10 @@
+{
+  "data_contract_tests": 6,
+  "passed": 6,
+  "grading_type_and_field_checks": [
+    true,
+    true,
+    true
+  ],
+  "checkpoint_reload_embeddings_identical": true
+}

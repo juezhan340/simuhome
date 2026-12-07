@@ -1,0 +1,146 @@
+# 3：Qwen1.7B实际运行结果与例子
+
+最后修改：2026-11-29 22:01（Asia/Shanghai）
+
+本次完成90题×三种规划策略，以及72轮×三种偏好策略。主模型为Qwen3-1.7B Q8_0，原生thinking关闭；短草稿由提示控制。模型未训练或微调。以下分开统计独立规格与DeepSeek语义审查，正式结果均来自保存的真实回答。
+
+单轮90题在初次试运行与最终版之间字节及哈希完全相同，分类、规划和接口模块也未改；本报告续用全部270条原始单轮回答及对应原始调用，不重新采样挑选答案。偏好说法曾发现意图偏移，已独立审阅修订，并让三种轨迹共享相同说法；偏好部分在最终版重新完整运行，初版偏好结果不进入下表。详情见本轮reuse_provenance。
+
+**实际结论：本地1.7B已贯通核心状态流，但当前提示式分流未优于始终直接生成。偏好历史明显改善提议，加权方式在临时偏离上较稳、在持续改变上较慢；下面分别给出证据。**
+
+## 1. 单轮结果：分流是否有效
+
+|策略|DIRECT|INDIRECT|AMBIGUOUS|规格通过／90|语义审查通过／60|总调用|P50／P95秒|
+|---|---:|---:|---:|---:|---:|---:|---|
+|always_direct|30/30|19/30|14/30|63|39|90|0.32／0.43|
+|always_cod|10/30|21/30|11/30|42|45|119|0.48／0.89|
+|adaptive|28/30|20/30|11/30|59|45|190|0.74／1.24|
+
+规格通过数由全体设备最终状态与预先冻结的允许变更判断，语义审查由DeepSeek仅看指令、家庭及提议动作判断。后者允许规格外的合理解释，两者不能混成同一准确率。P50/P95包含对应题的分类、规划及约束修正HTTP时间，含三路共享服务排队；不含人工确认等待，不等于单路纯推理速度。
+
+真实三分类正确58/90。混淆如下：
+
+```json
+{
+  "DIRECT": {
+    "DIRECT": 28,
+    "INDIRECT": 2
+  },
+  "INDIRECT": {
+    "INDIRECT": 28,
+    "AMBIGUOUS": 2
+  },
+  "AMBIGUOUS": {
+    "AMBIGUOUS": 2,
+    "INDIRECT": 28
+  }
+}
+```
+
+|策略|约束修正题数|最终规划失败|草稿生成次数|草稿及动作约束通过次数|
+|---|---:|---:|---:|---:|
+|always_direct|0|0|0|0|
+|always_cod|29|25|119|65|
+|adaptive|10|7|72|55|
+
+草稿超长或格式失败保留原文，不截断。约束修正不包含目标动作或执行评分反馈。
+
+分类的主要问题是AMBIGUOUS：30条中只有2条被正确分类，28条被归入INDIRECT。其中只有1条同时生成合法提议并进入待确认，另1条规划失败。这意味着论文按类别触发的确认门在本次模型上覆盖不足，不能因存在确认组件就声称模糊请求全部得到确认。CLI的全类别preview是额外审阅便利，不用来掩盖这个结果。
+
+草稿失败主要是输出协议问题：always_cod的119次规划中，47次缺少正确的Draft／Action双段格式，7次Action为空；adaptive中对应为10次与7次。没有出现超过8词而被截断的情况。例如D001实际输出为`Draft: {"living_room_light": {"status": "on"}}`，把动作JSON写在Draft后，缺少Action段。按照预先规定的接口应拒绝，不能将这种失分直接解释为设备意图推理能力下降。
+
+## 2. 用真实输出串起M01—M06
+
+### D002：把卧室的灯打开。
+
+M01将它分为DIRECT；M02选择直接JSON。以下为实际最后一轮输出：
+
+```text
+{"bedroom_light":{"status":"on"}}
+```
+
+M03格式与设备约束通过；M04按本次预测类别不要求额外确认；M05在独立模拟家庭实际执行；M06规格判定为通过。完整[本题轨迹](../../adahome_lite_demo/outputs/run_20261129_v2/single/adaptive/D002.中文.md)。
+
+### I001：客厅里热得让人受不了，能不能让这里凉快一点？
+
+M01将它分为INDIRECT；M02选择短草稿。以下为实际最后一轮输出：
+
+```text
+Draft: cool living_room_ac
+Action: {"living_room_ac":{"status":"on"}}
+```
+
+M03格式与设备约束通过；M04按本次预测类别不要求额外确认；M05在独立模拟家庭实际执行；M06规格判定为通过。完整[本题轨迹](../../adahome_lite_demo/outputs/run_20261129_v2/single/adaptive/I001.中文.md)。
+
+### A001：我想准备看电影了，帮我弄一下。
+
+M01将它分为AMBIGUOUS；M02选择短草稿。以下为实际最后一轮输出：
+
+```text
+Draft: Turn on living_room_light
+Action: {"living_room_light": {"status": "on"}}
+```
+
+M03格式与设备约束通过；M04先进入待确认，再由模拟用户同意提议；M05在独立模拟家庭实际执行；M06规格判定为失败。完整[本题轨迹](../../adahome_lite_demo/outputs/run_20261129_v2/single/adaptive/A001.中文.md)。
+
+## 3. 偏好适应：先看提议，再看用户纠正后执行
+
+|策略|自主提议正确／72|稳定／24|临时偏离／24|持续改变／24|记忆命中|反馈后执行正确／72|
+|---|---:|---:|---:|---:|---:|---:|
+|none|4|2|1|1|0|72|
+|recent|46|17|13|16|52|72|
+|weighted|45|18|16|11|53|72|
+
+用户偏好在预测之后才揭示；第二列才衡量自主适应，最后一列包含用户明确纠正，不能当作模型准确率。不同方法、意图、偏好模式各用独立SQLite。记忆只保留已确认动作，不接触未来反馈。
+
+### movie night：temporary
+
+|轮次|核心意图|来源|提议客厅灯|反馈要求客厅灯|预测正确|
+|---|---|---|---|---|---|
+|1|movie night|模型规划|on|off|False|
+|2|movie night|记忆|off|off|True|
+|3|movie night|记忆|off|off|True|
+|4|movie night|记忆|off|off|True|
+|5|movie night|记忆|off|off|True|
+|6|movie night|记忆|off|off|True|
+|7|movie night|记忆|off|on|False|
+|8|movie night|记忆|off|off|True|
+|9|movie night|记忆|off|off|True|
+|10|movie night|记忆|off|off|True|
+|11|movie night|记忆|off|off|True|
+|12|movie night|记忆|off|off|True|
+
+M07先检索并预测，M04确认或纠正，M05执行，M08最后写入本轮反馈。灯状态只是表中重点，整轮正确性按完整设备状态比较。
+
+### movie night：shift
+
+|轮次|核心意图|来源|提议客厅灯|反馈要求客厅灯|预测正确|
+|---|---|---|---|---|---|
+|1|movie night|模型规划|on|off|False|
+|2|movie night|记忆|off|off|True|
+|3|movie night|记忆|off|off|True|
+|4|movie night|记忆|off|off|True|
+|5|movie night|记忆|off|off|True|
+|6|movie night|记忆|off|off|True|
+|7|movie night|记忆|off|on|False|
+|8|movie night|记忆|off|on|False|
+|9|movie night|记忆|off|on|False|
+|10|movie night|记忆|off|on|False|
+|11|movie night|记忆|on|on|True|
+|12|movie night|记忆|on|on|True|
+
+M07先检索并预测，M04确认或纠正，M05执行，M08最后写入本轮反馈。灯状态只是表中重点，整轮正确性按完整设备状态比较。
+
+## 4. 实际命令行闭环验收
+
+使用单轮A001的同一句指令“我想准备看电影了，帮我弄一下。”实际运行了两次。首次模型只提议客厅灯on，preview没有改变设备；模拟用户明确纠正为电视on、客厅灯off，执行器按纠正动作更新状态后才保存偏好。第二次相同指令实际命中该已确认历史，提议变为电视on、客厅灯off；随后拒绝，设备状态不变，数据库仍只有1条已确认反馈。
+
+这验证的是确认、执行与记忆连接正确，不把用户纠正后的动作计成模型原始回答正确。此前更短说法“我想看个电影”曾规划约束失败，该失败同样保留，没有执行。完整[真实CLI验收](../../adahome_lite_demo/outputs/interactive_acceptance.中文.md)。
+
+## 5. 可行性、限制与材料
+
+本次贯通了真实模型分类、两类规划、受限动作验证、确认门、模拟执行及反馈记忆。加权记忆对偏好改变存在适应滞后；临时偏离与持续改变没有显式标签输入模型或检索器。实际效果按上表判断，不用“端到端跑通”替代性能收益。
+
+本次替换了原论文模型、硬件与设备属性；向量检索使用哈希表示，非论文神经嵌入；用户反馈由冻结时间线模拟，未开展真人研究；规则式独立规格和DeepSeek裁判各有偏差。此处不声称复制原论文的准确率与CPU时延，也未部署到真实HA。
+
+原始材料：[汇总](../../adahome_lite_demo/outputs/run_20261129_v2/summary.中文.md)、[数据冻结清单](../../adahome_lite_demo/data_v2/manifest.中文.md)、[服务配置](../../adahome_lite_demo/outputs/run_20261129_v2/server_configuration.中文.md)、[语义审查](../../adahome_lite_demo/outputs/run_20261129_v2/semantic_judgments.中文.md)、[终审核验](../../adahome_lite_demo/outputs/run_20261129_v2/audit.中文.md)。

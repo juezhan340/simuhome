@@ -1,0 +1,7 @@
+最后修改：2026-12-04 15:36（Asia/Shanghai）
+
+# check_trigger.py：独立验证条件服务
+
+输入为smoke_persistence_v1保存的实际模型条件代码及模拟状态。脚本启动同一条件服务，注册条件，将函数实际读取的cooler门由closed改为open，检测15秒内是否收到通知；不调用模型。输出trigger_contract_v1/result.json和服务日志。工作进程保持原10秒轮询，退出时仅回收本脚本启动的进程树。
+
+重要边界：原版frige_door_light测试改变的是main门，初次模型函数却优先读取cooler门。这个独立检查选择改变cooler来证明后台条件链可以运行，不能当成原题通过，也不能归因说初次失败只是进程启动慢。正式轮独立使用原测试事件与断言评分。

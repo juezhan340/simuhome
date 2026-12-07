@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#566d87"/></marker></defs>
+<rect width="900" height="460" fill="#f7f9fc"/>
+<text x="20" y="32" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="24" font-weight="700" fill="#1e3049">4.3｜复用主模型：从文本到分类标签的网络模块</text>
+<text x="20" y="62" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#536983">使用现有因果语言主干与词表输出层；只画文本路径，无需另加文本Encoder。</text>
+<rect x="20" y="95" width="135" height="100" rx="10" fill="#fff" stroke="#b8c8da" stroke-width="1.5"/>
+<text x="32" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">分类提示／请求</text>
+<text x="32" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">类别说明＋示例</text>
+<text x="32" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">本次请求</text>
+<rect x="178" y="95" width="140" height="100" rx="10" fill="#fff" stroke="#b8c8da" stroke-width="1.5"/>
+<text x="190" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">输入表示</text>
+<text x="190" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">Tokenizer分词</text>
+<text x="190" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">Embedding向量</text>
+<rect x="341" y="95" width="235" height="100" rx="10" fill="#eaf3ff" stroke="#88abe0" stroke-width="1.5"/>
+<text x="353" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">因果语言主干</text>
+<text x="353" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">Qwen3.5-0.8B：混合24层</text>
+<text x="353" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">逐步形成隐藏表示h</text>
+<rect x="599" y="95" width="140" height="100" rx="10" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.5"/>
+<text x="611" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">词表输出层</text>
+<text x="611" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">最终Norm</text>
+<text x="611" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">原有LM head</text>
+<rect x="762" y="95" width="118" height="100" rx="10" fill="#f0eafa" stroke="#ae99d4" stroke-width="1.5"/>
+<text x="774" y="122" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="700" fill="#1e3049">标签解码</text>
+<text x="774" y="149" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">FAST／DEEP</text>
+<text x="774" y="173" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">可含多个token</text>
+<path d="M155 145H178" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M318 145H341" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M576 145H599" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M739 145H762" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="225" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="600" fill="#1e3049">官方配置：(3个线性注意力块＋1个全注意力块) × 6；下面只展开一个全注意力块。</text>
+<rect x="20" y="245" width="860" height="155" rx="10" fill="#eef2f8" stroke="#b8c8da" stroke-dasharray="6 4"/>
+<text x="35" y="272" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="17" font-weight="700" fill="#1e3049">全注意力块展开（简图：省略RoPE、门控和部分残差细节）</text>
+<rect x="35" y="288" width="225" height="96" rx="10" fill="#fff" stroke="#b8c8da" stroke-width="1.5"/>
+<text x="47" y="315" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">Norm后Q/K/V投影</text>
+<text x="47" y="342" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">Q = XWq；K = XWk</text>
+<text x="47" y="366" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">V = XWv</text>
+<rect x="292" y="288" width="308" height="96" rx="10" fill="#eaf3ff" stroke="#88abe0" stroke-width="1.5"/>
+<text x="304" y="315" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">因果Self-Attention</text>
+<text x="304" y="342" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">softmax(QK^T / sqrt(d) + mask)V</text>
+<text x="304" y="366" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">mask只允许关注当前与历史token</text>
+<rect x="632" y="288" width="233" height="96" rx="10" fill="#e7f4ec" stroke="#8fbaa0" stroke-width="1.5"/>
+<text x="644" y="315" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="18" font-weight="700" fill="#1e3049">输出投影与前馈层</text>
+<text x="644" y="342" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">输出投影＋残差</text>
+<text x="644" y="366" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="16" font-weight="400" fill="#1e3049">Norm → FFN/MLP＋残差</text>
+<path d="M260 337H292" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<path d="M600 337H632" fill="none" stroke="#566d87" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="431" font-family="Microsoft YaHei,SimHei,Arial,sans-serif" font-size="15" font-weight="400" fill="#1e3049">Q/K/V负责上下文计算；最终由LM head生成分类标签。线性注意力块不能直接套用上面的Softmax公式。</text>
+</svg>

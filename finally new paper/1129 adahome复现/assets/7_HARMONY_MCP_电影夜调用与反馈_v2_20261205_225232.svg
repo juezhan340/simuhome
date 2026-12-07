@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1190" viewBox="0 0 1280 1190">
+<title>调用与反馈：从角色任务到设备状态，再回到用户</title>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#20364c}.title{font-size:38px;font-weight:700}.head{font-size:31px;font-weight:700}.body{font-size:29px}.note{font-size:27px;fill:#526982}.flow{stroke:#8297ad;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#8297ad"/></marker></defs>
+<rect width="1280" height="1190" fill="#f5f7fb"/>
+<text x="35" y="48" class="title">调用与反馈：从角色任务到设备状态，再回到用户</text>
+<text x="35" y="91" class="note">本图继续⑤—⑥；所有状态与回执均为讲解设定，不是模型运行日志。</text>
+<rect x="35" y="120" width="1210" height="160" rx="16" fill="#eaf1fb" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="167" class="head">④ 传来的待办：灯光30%、启动Netflix、查询前门与运动</text>
+<text x="57" y="219" class="body">CAA、EWA、SSA各自作为MCP客户端发起工具请求。</text>
+<text x="57" y="262" class="body">以下写人类可读的操作名；论文没有公开这些完整工具schema。</text>
+<path d="M640 280V310H225V340" class="flow"/>
+<path d="M640 280V310H640V340" class="flow"/>
+<path d="M640 280V310H1055V340" class="flow"/>
+<rect x="35" y="355" width="380" height="230" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="402" class="head">⑤ CAA调用灯光工具</text>
+<text x="57" y="454" class="body">操作：设置客厅灯亮度。</text>
+<text x="57" y="497" class="body">参数：用户确认的30%。</text>
+<text x="57" y="540" class="body">返回：执行状态与亮度。</text>
+<rect x="450" y="355" width="380" height="230" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="472" y="402" class="head">⑤ EWA调用媒体工具</text>
+<text x="472" y="454" class="body">操作：开机、启动应用。</text>
+<text x="472" y="497" class="body">参数：目标电视、Netflix。</text>
+<text x="472" y="540" class="body">返回：电视与应用状态。</text>
+<rect x="865" y="355" width="380" height="230" rx="16" fill="#fff3e7" stroke="#bdcfe0" stroke-width="2"/>
+<text x="887" y="402" class="head">⑤ SSA调用查询工具</text>
+<text x="887" y="454" class="body">操作：读门状态与运动。</text>
+<text x="887" y="497" class="body">参数：前门、查询时段。</text>
+<text x="887" y="540" class="body">返回：当前值和记录时间。</text>
+<path d="M225 585V620H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M640 585V620H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M1055 585V620H640" stroke="#8297ad" stroke-width="3" fill="none"/>
+<path d="M640 620V655" class="flow"/>
+<rect x="35" y="670" width="1210" height="205" rx="16" fill="#edf6f1" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="717" class="head">⑥ 模拟设备处理请求，返回可确认的实际结果</text>
+<text x="57" y="769" class="body">本例假定：灯亮度变为30%；电视已开，Netflix已启动。</text>
+<text x="57" y="812" class="body">查询返回：前门仍开着，所查时段没有运动记录；查询不改变门状态。</text>
+<text x="57" y="855" class="body">若只返回“请求已接收”，就保留待办，继续确认实际执行结果。</text>
+<path d="M640 875V920" class="flow"/>
+<rect x="35" y="935" width="1210" height="165" rx="16" fill="#eaf5fa" stroke="#bdcfe0" stroke-width="2"/>
+<text x="57" y="982" class="head">返回②汇总答复，由③继续处理未完成事项</text>
+<text x="57" y="1034" class="body">告诉用户灯光与Netflix的执行结果，并报告“前门未关、所查时段无运动”。</text>
+<text x="57" y="1077" class="body">不把计划当完成，不把“没有运动记录”扩大为“门外绝对没人”。</text>
+<text x="35" y="1155" class="note">这是论文执行流程的讲解；后面的TCR、CA等研究评测另行说明。</text>
+</svg>
