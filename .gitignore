@@ -4,25 +4,28 @@
 !/.gitignore
 !/README.md
 !/source.md
-!/finally new paper/
-!/ha_mcp_server/
-!/ha_mcp_universal/
-!/simuhome_mqtt_publisher/
-!/old_simuhome_bridge_project/
-!/_tools/
-!/context/
-!/deploy/
-!/ha_integration_sources/
+!/AGENTS.md
+# 目录不要写尾斜杠：Kimi Code 文件面板用 ignore 包判断，
+# "/*" 命中目录名后，只有不带斜杠的放行才能让目录本身可见。
+!/finally new paper
+!/ha_mcp_server
+!/ha_mcp_universal
+!/simuhome_mqtt_publisher
+!/old_simuhome_bridge_project
+!/_tools
+!/context
+!/deploy
+!/ha_integration_sources
 # 独立实现的HomeGenii轻量Demo及其复现记录。
-!/homegenii_lite_demo/
+!/homegenii_lite_demo
 # 轻量论文复现：代码、冻结数据和评测证据入库，模型与缓存留在本机。
-!/adahome_lite_demo/
-!/micu_token_demo/
-!/cider_lite_demo/
-!/harmony_lite_demo/
-!/sageproject/
+!/adahome_lite_demo
+!/micu_token_demo
+!/cider_lite_demo
+!/harmony_lite_demo
+!/sageproject
 /sageproject/*
-!/sageproject/deepseek_demo/
+!/sageproject/deepseek_demo
 
 # 通用排除
 __pycache__/
