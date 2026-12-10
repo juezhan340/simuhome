@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1030" viewBox="0 0 1800 1030">
+<title>CIDER中文科研架构：离线知识构建与在线端侧推理</title>
+<desc>依据原文图2、第四节和算法1，展示家庭资料、本体构建、知识图谱与在线解析、检索、计划生成、选择及执行。编号与复现文档一致。</desc>
+<defs>
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7a8b9e"/></marker>
+<marker id="knowledge" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#347f76"/></marker>
+<marker id="revision" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ad7533"/></marker>
+</defs>
+<rect width="1800" height="1030" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="48" font-size="36" font-weight="700" text-anchor="start" fill="#203047">CIDER：本体知识增强的端侧意图推理</text>
+<text x="34" y="79" font-size="21" font-weight="400" text-anchor="start" fill="#607187">离线构建家庭知识，在线按指令类型检索、规划与选择</text>
+<rect x="1285" y="24" width="115" height="34" rx="5" fill="#edf7f2" stroke="#347f76" stroke-width="1.5"/>
+<text x="1342.5" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#347f76">知识图谱</text>
+<rect x="1420" y="24" width="145" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="1492.5" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">端侧小模型</text>
+<rect x="1585" y="24" width="180" height="34" rx="5" fill="#fcf3e5" stroke="#ad7533" stroke-width="1.5"/>
+<text x="1675.0" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#ad7533">离线云模型</text>
+<rect x="28" y="100" width="1744" height="322" rx="9" fill="#fbfcfd" stroke="#bcc9d7" stroke-width="1.5"/>
+<text x="50" y="140" font-size="28" font-weight="700" text-anchor="start" fill="#203047">A  离线知识构建</text>
+<text x="360" y="139" font-size="21" font-weight="400" text-anchor="start" fill="#607187">家庭事实 + 用户经验 + 常识关联</text>
+<rect x="28" y="480" width="1744" height="510" rx="9" fill="#fcfcfe" stroke="#bcc9d7" stroke-width="1.5"/>
+<text x="50" y="521" font-size="28" font-weight="700" text-anchor="start" fill="#203047">B  在线端侧推理</text>
+<rect x="380" y="494" width="315" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="537.5" y="518" font-size="20" font-weight="700" text-anchor="middle" fill="#7760a6">端侧模型：Gemma-3-12B</text>
+<path d="M325 286H380" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1190 286H1245" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1410 398V552H406" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M406 552V576" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#knowledge)"/>
+<path d="M704 552V576" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#knowledge)"/>
+<path d="M1357 552V576" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#knowledge)"/>
+<text x="910" y="540" font-size="20" font-weight="400" text-anchor="start" fill="#347f76">图谱知识支持：意图消解 / 子图检索 / 计划校验</text>
+<path d="M232 720H262" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M546 720H578" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M826 720H866" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1182 720H1218" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1492 720H1526" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1357 873V923H1026V875" fill="none" stroke="#ad7533" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#revision)"/>
+<text x="1080" y="913" font-size="20" font-weight="400" text-anchor="start" fill="#ad7533">必要时修订计划</text>
+<path d="M1637 873V951H1755V449H1604V399" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#knowledge)"/>
+<text x="1536" y="979" font-size="18" font-weight="400" text-anchor="middle" fill="#347f76">状态变更 → 图谱增量维护</text>
+<rect x="55" y="167" width="270" height="231" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="76" y="204" font-size="27" font-weight="700" text-anchor="start" fill="#203047">① 家庭资料</text>
+<circle cx="80" cy="231" r="4" fill="#90a6b8"/>
+<text x="94" y="237" font-size="22" font-weight="700" text-anchor="start" fill="#203047">房间与设备</text>
+<text x="94" y="261" font-size="18" font-weight="400" text-anchor="start" fill="#607187">布局 / 能力 / 当前状态</text>
+<circle cx="80" cy="285" r="4" fill="#90a6b8"/>
+<text x="94" y="291" font-size="22" font-weight="700" text-anchor="start" fill="#203047">用户经验</text>
+<text x="94" y="315" font-size="18" font-weight="400" text-anchor="start" fill="#607187">偏好 / 习惯 / 交互记录</text>
+<circle cx="80" cy="339" r="4" fill="#90a6b8"/>
+<text x="94" y="345" font-size="22" font-weight="700" text-anchor="start" fill="#203047">已有自动化</text>
+<text x="94" y="369" font-size="18" font-weight="400" text-anchor="start" fill="#607187">触发条件 / 动作配置</text>
+<rect x="385" y="167" width="805" height="231" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="405" y="204" font-size="27" font-weight="700" text-anchor="start" fill="#203047">② 本体与规则构建</text>
+<rect x="405" y="236" width="225" height="135" rx="5" fill="#f5f8fb" stroke="#c3cfdb" stroke-width="1.5"/>
+<text x="517.5" y="269" font-size="24" font-weight="700" text-anchor="middle" fill="#203047">基础本体</text>
+<text x="517.5" y="307" font-size="21" font-weight="400" text-anchor="middle" fill="#607187">环境信息解析</text>
+<text x="517.5" y="337" font-size="21" font-weight="400" text-anchor="middle" fill="#607187">本体实体与关系</text>
+<rect x="665" y="236" width="225" height="135" rx="5" fill="#f5f8fb" stroke="#c3cfdb" stroke-width="1.5"/>
+<text x="777.5" y="269" font-size="24" font-weight="700" text-anchor="middle" fill="#203047">个性化知识</text>
+<text x="777.5" y="307" font-size="21" font-weight="400" text-anchor="middle" fill="#607187">经验与偏好分析</text>
+<text x="777.5" y="337" font-size="21" font-weight="400" text-anchor="middle" fill="#607187">用户规则集成</text>
+<rect x="925" y="236" width="245" height="135" rx="5" fill="#fffaf1" stroke="#dfc69e" stroke-width="1.5"/>
+<rect x="939" y="249" width="217" height="34" rx="5" fill="#fcf3e5" stroke="#ad7533" stroke-width="1.5"/>
+<text x="1047.5" y="273" font-size="19" font-weight="700" text-anchor="middle" fill="#ad7533">Gemini 2.5 Flash</text>
+<text x="1047" y="315" font-size="21" font-weight="400" text-anchor="middle" fill="#203047">发现设备常识关联</text>
+<text x="1047" y="346" font-size="20" font-weight="400" text-anchor="middle" fill="#607187">格式化协同 / 冲突规则</text>
+<path d="M630 304H660" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M890 304H920" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="1250" y="167" width="494" height="231" rx="7" fill="#f6fbf8" stroke="#a7c5b9" stroke-width="1.5"/>
+<text x="1272" y="204" font-size="27" font-weight="700" text-anchor="start" fill="#347f76">③ 本体知识图谱</text>
+<path d="M1353 263L1353 328" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1353 263L1498 258" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1353 263L1498 330" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1353 328L1498 330" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1498 258L1643 328" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1498 330L1643 263" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1498 330L1643 328" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M1643 263L1643 328" stroke="#a7c7bf" stroke-width="2"/>
+<rect x="1316" y="243" width="74" height="40" rx="5" fill="#f1f8f5" stroke="#a0c4b8" stroke-width="1.5"/>
+<text x="1353" y="270" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">设备</text>
+<rect x="1316" y="308" width="74" height="40" rx="5" fill="#f1f8f5" stroke="#a0c4b8" stroke-width="1.5"/>
+<text x="1353" y="335" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">房间</text>
+<rect x="1461" y="238" width="74" height="40" rx="5" fill="#f1f8f5" stroke="#a0c4b8" stroke-width="1.5"/>
+<text x="1498" y="265" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">状态</text>
+<rect x="1461" y="310" width="74" height="40" rx="5" fill="#f1f8f5" stroke="#a0c4b8" stroke-width="1.5"/>
+<text x="1498" y="337" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">用户</text>
+<rect x="1606" y="243" width="74" height="40" rx="5" fill="#f1f8f5" stroke="#a0c4b8" stroke-width="1.5"/>
+<text x="1643" y="270" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">偏好</text>
+<rect x="1606" y="308" width="74" height="40" rx="5" fill="#f1f8f5" stroke="#a0c4b8" stroke-width="1.5"/>
+<text x="1643" y="335" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">规则</text>
+<text x="1498" y="377" font-size="21" font-weight="400" text-anchor="middle" fill="#347f76">家庭事实 + 个性化知识 + 关联规则</text>
+<rect x="52" y="669" width="180" height="102" rx="6" fill="#f2f5fa" stroke="#bac7d7" stroke-width="1.5"/>
+<text x="142" y="710" font-size="25" font-weight="700" text-anchor="middle" fill="#203047">用户需求</text>
+<text x="142" y="745" font-size="20" font-weight="400" text-anchor="middle" fill="#607187">+ 现场上下文</text>
+<rect x="266" y="578" width="280" height="295" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="286" y="617" font-size="27" font-weight="700" text-anchor="start" fill="#203047">④ 意图解析</text>
+<rect x="285" y="639" width="242" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="406.0" y="663" font-size="21" font-weight="700" text-anchor="middle" fill="#7760a6">sLLM：语义模板填充</text>
+<text x="406" y="710" font-size="21" font-weight="700" text-anchor="middle" fill="#203047">程序映射五类指令</text>
+<text x="406" y="747" font-size="18" font-weight="400" text-anchor="middle" fill="#607187">a 目标明确   b 动作明确</text>
+<text x="406" y="778" font-size="18" font-weight="400" text-anchor="middle" fill="#607187">c 目标驱动   d 上下文依赖</text>
+<text x="406" y="809" font-size="18" font-weight="400" text-anchor="middle" fill="#607187">e 状态查询</text>
+<text x="406" y="851" font-size="19" font-weight="400" text-anchor="middle" fill="#203047">结合上下文消解目标与意图</text>
+<rect x="582" y="578" width="244" height="295" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="602" y="617" font-size="25" font-weight="700" text-anchor="start" fill="#203047">⑤ 相关子图检索</text>
+<path d="M664 681L707 658" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M707 658L750 688" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M664 681L692 724" stroke="#a7c7bf" stroke-width="2"/>
+<path d="M692 724L750 688" stroke="#a7c7bf" stroke-width="2"/>
+<circle cx="664" cy="681" r="10" fill="#c0ddd0" stroke="white" stroke-width="2"/>
+<circle cx="707" cy="658" r="13" fill="#347f76" stroke="white" stroke-width="2"/>
+<circle cx="750" cy="688" r="10" fill="#c0ddd0" stroke="white" stroke-width="2"/>
+<circle cx="692" cy="724" r="10" fill="#c0ddd0" stroke="white" stroke-width="2"/>
+<text x="704" y="771" font-size="20" font-weight="400" text-anchor="middle" fill="#203047">意图选种子 → k跳遍历</text>
+<text x="704" y="815" font-size="21" font-weight="400" text-anchor="middle" fill="#347f76">设备 / 状态 / 偏好</text>
+<text x="704" y="846" font-size="21" font-weight="400" text-anchor="middle" fill="#347f76">协同与冲突规则</text>
+<rect x="870" y="578" width="312" height="295" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="891" y="617" font-size="27" font-weight="700" text-anchor="start" fill="#203047">⑥ 计划生成</text>
+<rect x="1083" y="591" width="78" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="1122.0" y="615" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">sLLM</text>
+<text x="1026" y="654" font-size="21" font-weight="400" text-anchor="middle" fill="#607187">按指令类别组织计划集合</text>
+<rect x="892" y="679" width="268" height="76" rx="5" fill="#f0f8f3" stroke="#347f76" stroke-width="1.5"/>
+<rect x="913" y="697" width="29" height="35" rx="2" fill="white" stroke="#347f76" stroke-width="1.5"/>
+<rect x="908" y="702" width="29" height="35" rx="2" fill="white" stroke="#347f76" stroke-width="1.5"/>
+<path d="M914 713H930" stroke="#347f76" stroke-width="1.6"/>
+<path d="M914 720H930" stroke="#347f76" stroke-width="1.6"/>
+<path d="M914 727H930" stroke="#347f76" stroke-width="1.6"/>
+<text x="954" y="710" font-size="20" font-weight="700" text-anchor="start" fill="#347f76">a / e  必需计划集</text>
+<text x="954" y="737" font-size="17" font-weight="400" text-anchor="start" fill="#607187">明确目标 / 状态查询</text>
+<rect x="892" y="776" width="268" height="76" rx="5" fill="#f4f0fa" stroke="#7760a6" stroke-width="1.5"/>
+<rect x="913" y="794" width="29" height="35" rx="2" fill="white" stroke="#7760a6" stroke-width="1.5"/>
+<rect x="908" y="799" width="29" height="35" rx="2" fill="white" stroke="#7760a6" stroke-width="1.5"/>
+<path d="M914 810H930" stroke="#7760a6" stroke-width="1.6"/>
+<path d="M914 817H930" stroke="#7760a6" stroke-width="1.6"/>
+<path d="M914 824H930" stroke="#7760a6" stroke-width="1.6"/>
+<text x="954" y="807" font-size="20" font-weight="700" text-anchor="start" fill="#7760a6">b / c / d  候选计划集</text>
+<text x="954" y="834" font-size="17" font-weight="400" text-anchor="start" fill="#607187">动作 / 目标 / 上下文驱动</text>
+<rect x="1222" y="578" width="270" height="295" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="1242" y="617" font-size="27" font-weight="700" text-anchor="start" fill="#203047">⑦ 计划选择</text>
+<rect x="1240" y="640" width="234" height="72" rx="5" fill="#f3f6fa" stroke="#bccada" stroke-width="1.5"/>
+<text x="1357" y="670" font-size="23" font-weight="700" text-anchor="middle" fill="#203047">冲突检查</text>
+<text x="1357" y="699" font-size="19" font-weight="400" text-anchor="middle" fill="#607187">过滤非法 / 冲突计划</text>
+<path d="M1357 712V735" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="1240" y="740" width="234" height="102" rx="5" fill="#f3eef9" stroke="#b8a9cf" stroke-width="1.5"/>
+<text x="1357" y="777" font-size="22" font-weight="700" text-anchor="middle" fill="#7760a6">sLLM评分与选优</text>
+<text x="1357" y="813" font-size="21" font-weight="400" text-anchor="middle" fill="#203047">输出可执行计划</text>
+<rect x="1530" y="578" width="214" height="295" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="1637" y="617" font-size="25" font-weight="700" text-anchor="middle" fill="#203047">⑧ 执行与响应</text>
+<text x="1637" y="684" font-size="22" font-weight="400" text-anchor="middle" fill="#203047">设备API调用</text>
+<text x="1637" y="757" font-size="22" font-weight="400" text-anchor="middle" fill="#203047">设备状态回读</text>
+<text x="1637" y="830" font-size="22" font-weight="400" text-anchor="middle" fill="#203047">返回用户结果</text>
+<path d="M1637 698V725" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1637 771V798" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="34" y="1020" font-size="19" font-weight="400" text-anchor="start" fill="#607187">实线：处理与状态流；绿色虚线：知识支持；橙色虚线：计划修订。云模型只参与离线构建，在线不逐次请求云端。</text>
+</g></svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="655" viewBox="0 0 1600 655">
+<title>三个领域的MCP工具调用汇入设备状态，再回到需求理解与总控形成反馈。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="655" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">电影夜：MCP调用、设备回执与用户反馈</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">对应④的待办、⑤工具调用与⑥模拟设备；全部状态为讲解设定，不是复现实验日志。</text>
+<text x="32" y="119" font-size="23" font-weight="700" fill="#203047">④ 待办：灯光30%、启动Netflix、查询前门与近期运动</text>
+<rect x="32" y="159" width="488" height="170" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="49" y="192" font-size="23" font-weight="700" fill="#203047">⑤ CAA调用灯光工具</text>
+<text x="49" y="229" font-size="19" font-weight="400" fill="#203047">设置客厅灯亮度，参数30%</text>
+<text x="49" y="260" font-size="19" font-weight="400" fill="#203047">返回执行状态与实际亮度</text>
+<rect x="560" y="159" width="488" height="170" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="577" y="192" font-size="23" font-weight="700" fill="#203047">⑤ EWA调用媒体工具</text>
+<text x="577" y="229" font-size="19" font-weight="400" fill="#203047">电视开机、启动Netflix</text>
+<text x="577" y="260" font-size="19" font-weight="400" fill="#203047">返回电视与应用运行状态</text>
+<rect x="1080" y="159" width="488" height="170" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="1097" y="192" font-size="23" font-weight="700" fill="#203047">⑤ SSA调用查询工具</text>
+<text x="1097" y="229" font-size="19" font-weight="400" fill="#203047">读取前门状态与指定时段运动</text>
+<text x="1097" y="260" font-size="19" font-weight="400" fill="#203047">返回当前值和记录时间；不改变门状态</text>
+<path d="M276 329V371H536" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M804 329V371H536" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M1324 329V371H536" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M536 371V410" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="415" width="1008" height="155" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="49" y="448" font-size="24" font-weight="700" fill="#203047">⑥ 模拟设备执行，返回可确认的状态</text>
+<text x="49" y="485" font-size="20" font-weight="400" fill="#203047">讲解结果：灯30%，电视已开，Netflix已启动</text>
+<text x="49" y="516" font-size="20" font-weight="400" fill="#203047">查询结果：前门仍开着，所查时段没有运动记录</text>
+<text x="49" y="547" font-size="20" font-weight="400" fill="#203047">只返回“请求已接收”时继续保留待办，确认实际结果</text>
+<rect x="1090" y="415" width="478" height="155" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="1107" y="448" font-size="23" font-weight="700" fill="#203047">结果回到②③</text>
+<text x="1107" y="485" font-size="19" font-weight="400" fill="#203047">②汇总用户反馈，③协调剩余待办</text>
+<text x="1107" y="516" font-size="19" font-weight="400" fill="#203047">不把计划当完成</text>
+<text x="1107" y="547" font-size="19" font-weight="400" fill="#203047">不把无运动记录解释为门外绝对没人</text>
+<path d="M1040 492H1085" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="32" y="625" font-size="19" font-weight="400" fill="#64748a">工具采用人类可读操作名：论文未公开完整工具schema；TCR、CA等论文评测与本讲解分开。</text>
+</g></svg>

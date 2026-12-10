@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1290" viewBox="0 0 1800 1290">
+<title>CIDER本地工作流编排与三次模型请求的system/user组成</title>
+<desc>①至⑧与科研架构图同名。④和⑥调用Qwen，⑤纯程序检索，⑦先校验后按需调用Qwen，⑧纯程序提交。三次请求均由外围程序重新组装。</desc>
+<defs>
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7a8b9e"/></marker>
+<marker id="knowledge" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#347f76"/></marker>
+</defs>
+<rect width="1800" height="1290" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="35" y="49" font-size="35" font-weight="700" text-anchor="start" fill="#203047">CIDER本地简版：工作流编排与提示组装</text>
+<text x="37" y="82" font-size="21" font-weight="400" text-anchor="start" fill="#607187">按C017真实请求展开；①—⑧与首图同名。system / user为本次实现，不冒充论文原始提示词。</text>
+<rect x="40" y="110" width="280" height="132" rx="7" fill="#f7f9fc" stroke="#c2ccd8" stroke-width="1.5"/>
+<rect x="360" y="110" width="420" height="132" rx="7" fill="#f7f9fc" stroke="#c2ccd8" stroke-width="1.5"/>
+<rect x="820" y="110" width="310" height="132" rx="7" fill="#f7f9fc" stroke="#c2ccd8" stroke-width="1.5"/>
+<text x="57" y="148" font-size="26" font-weight="700" text-anchor="start" fill="#203047">① 家庭资料</text>
+<text x="57" y="186" font-size="21" font-weight="400" text-anchor="start" fill="#203047">程序读取固定家庭档案</text>
+<text x="57" y="220" font-size="21" font-weight="700" text-anchor="start" fill="#347f76">不调用Qwen</text>
+<text x="378" y="148" font-size="26" font-weight="700" text-anchor="start" fill="#203047">② 本体与规则构建</text>
+<text x="378" y="186" font-size="21" font-weight="400" text-anchor="start" fill="#203047">离线DeepSeek生成／复核规则</text>
+<text x="378" y="220" font-size="21" font-weight="400" text-anchor="start" fill="#347f76">程序校验、建图；不调用Qwen</text>
+<text x="838" y="148" font-size="26" font-weight="700" text-anchor="start" fill="#203047">③ 本体知识图谱</text>
+<text x="838" y="186" font-size="21" font-weight="400" text-anchor="start" fill="#203047">RDFLib保存家庭知识</text>
+<text x="838" y="220" font-size="19" font-weight="400" text-anchor="start" fill="#347f76">本轮每题重建，不调用Qwen</text>
+<path d="M320 176H355" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M780 176H815" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="1170" y="110" width="590" height="132" rx="7" fill="#f2eef9" stroke="#bdafd3" stroke-width="1.5"/>
+<text x="1190" y="147" font-size="27" font-weight="700" text-anchor="start" fill="#203047">编排者：外围Python程序</text>
+<text x="1190" y="185" font-size="23" font-weight="400" text-anchor="start" fill="#203047">决定顺序、检索、分支与每一步上下文</text>
+<text x="1190" y="220" font-size="22" font-weight="400" text-anchor="start" fill="#7760a6">同一Qwen3-4B，关闭原生thinking</text>
+<path d="M180 242V284H255V361" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#knowledge)"/>
+<text x="46" y="274" font-size="19" font-weight="400" text-anchor="start" fill="#347f76">家庭目录与现场信息</text>
+<path d="M975 242V282H625V535" fill="none" stroke="#347f76" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#knowledge)"/>
+<text x="660" y="274" font-size="19" font-weight="400" text-anchor="start" fill="#347f76">图谱由程序查询</text>
+<text x="40" y="331" font-size="25" font-weight="700" text-anchor="start" fill="#203047">C017实际：三次Qwen请求，发生在④、⑥、⑦</text>
+<text x="780" y="331" font-size="23" font-weight="400" text-anchor="start" fill="#7760a6">每份system = 公共输出约束 + 本阶段指令</text>
+<rect x="40" y="365" width="430" height="670" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="60" y="405" font-size="27" font-weight="700" text-anchor="start" fill="#203047">④ 意图解析</text>
+<rect x="327" y="379" width="125" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="389.5" y="403" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">调用Qwen</text>
+<rect x="58" y="435" width="394" height="137" rx="5" fill="#f4f0fa" stroke="#c8badd" stroke-width="1.5"/>
+<text x="74" y="466" font-size="21" font-weight="700" text-anchor="start" fill="#7760a6">SYSTEM：解析要求</text>
+<text x="74" y="502" font-size="21" font-weight="400" text-anchor="start" fill="#203047">语义模板、字段含义与判断规则</text>
+<text x="74" y="535" font-size="21" font-weight="400" text-anchor="start" fill="#203047">只填JSON，不直接输出分类字母</text>
+<rect x="58" y="598" width="394" height="190" rx="5" fill="#f2f8f5" stroke="#b5d2c3" stroke-width="1.5"/>
+<text x="74" y="629" font-size="21" font-weight="700" text-anchor="start" fill="#347f76">USER：当前请求资料</text>
+<text x="74" y="665" font-size="19" font-weight="400" text-anchor="start" fill="#203047">utterance：用户原句</text>
+<text x="74" y="698" font-size="19" font-weight="400" text-anchor="start" fill="#203047">user_context：用户ID、位置、注意对象</text>
+<text x="74" y="731" font-size="19" font-weight="400" text-anchor="start" fill="#203047">devices：ID / 类型 / 房间（15台）</text>
+<rect x="58" y="816" width="394" height="92" rx="5" fill="#f8f6fc" stroke="#c8badd" stroke-width="1.5"/>
+<text x="74" y="849" font-size="23" font-weight="700" text-anchor="start" fill="#7760a6">返回意图模板 intent</text>
+<text x="74" y="885" font-size="21" font-weight="400" text-anchor="start" fill="#203047">room=living；目标类型light</text>
+<text x="62" y="950" font-size="22" font-weight="700" text-anchor="start" fill="#203047">程序 category(intent) → 类别c</text>
+<text x="62" y="984" font-size="21" font-weight="400" text-anchor="start" fill="#ad7533">本题分类错误；保留真实输出</text>
+<text x="62" y="1020" font-size="21" font-weight="400" text-anchor="start" fill="#607187">intent进入⑤与⑥的组装过程</text>
+<rect x="510" y="540" width="230" height="362" rx="7" fill="#f5faf7" stroke="#b0cbbc" stroke-width="1.5"/>
+<text x="625" y="580" font-size="24" font-weight="700" text-anchor="middle" fill="#203047">⑤ 相关子图检索</text>
+<rect x="527" y="603" width="196" height="34" rx="5" fill="#edf7f2" stroke="#347f76" stroke-width="1.5"/>
+<text x="625.0" y="627" font-size="19" font-weight="700" text-anchor="middle" fill="#347f76">纯程序 · 不调Qwen</text>
+<text x="625" y="678" font-size="20" font-weight="400" text-anchor="middle" fill="#203047">读取④的房间与类型</text>
+<text x="625" y="714" font-size="18" font-weight="400" text-anchor="middle" fill="#203047">③中3跳检索、房间过滤</text>
+<text x="625" y="763" font-size="20" font-weight="400" text-anchor="middle" fill="#203047">组装 evidence</text>
+<text x="625" y="811" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">devices / context</text>
+<text x="625" y="846" font-size="20" font-weight="400" text-anchor="middle" fill="#347f76">rules / retrieval</text>
+<path d="M470 720H506" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M740 720H776" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="625" y="952" font-size="22" font-weight="700" text-anchor="middle" fill="#347f76">不调用模型</text>
+<text x="625" y="987" font-size="20" font-weight="400" text-anchor="middle" fill="#607187">没有system / user</text>
+<rect x="780" y="365" width="450" height="670" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="800" y="405" font-size="27" font-weight="700" text-anchor="start" fill="#203047">⑥ 计划生成</text>
+<rect x="1087" y="379" width="125" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="1149.5" y="403" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">调用Qwen</text>
+<rect x="798" y="435" width="414" height="137" rx="5" fill="#f4f0fa" stroke="#c8badd" stroke-width="1.5"/>
+<text x="814" y="466" font-size="21" font-weight="700" text-anchor="start" fill="#7760a6">SYSTEM：规划要求</text>
+<text x="814" y="502" font-size="20" font-weight="400" text-anchor="start" fill="#203047">合法set / get动作与JSON结构</text>
+<text x="814" y="535" font-size="20" font-weight="400" text-anchor="start" fill="#203047">遵守能力、偏好、冲突与动作顺序</text>
+<text x="814" y="568" font-size="20" font-weight="400" text-anchor="start" fill="#203047">按候选数生成；不自行打分</text>
+<rect x="798" y="598" width="414" height="220" rx="5" fill="#f2f8f5" stroke="#b5d2c3" stroke-width="1.5"/>
+<text x="814" y="629" font-size="21" font-weight="700" text-anchor="start" fill="#347f76">USER：原句＋前序结果</text>
+<text x="814" y="665" font-size="20" font-weight="400" text-anchor="start" fill="#203047">utterance：用户原句</text>
+<text x="814" y="698" font-size="20" font-weight="400" text-anchor="start" fill="#203047">intent：④返回的语义模板</text>
+<text x="814" y="731" font-size="20" font-weight="400" text-anchor="start" fill="#203047">evidence：⑤检索到的材料</text>
+<text x="814" y="764" font-size="20" font-weight="400" text-anchor="start" fill="#203047">candidate_count：本例为2</text>
+<text x="801" y="848" font-size="20" font-weight="400" text-anchor="start" fill="#347f76">其中context含偏好：平时亮度37</text>
+<rect x="798" y="873" width="414" height="128" rx="5" fill="#f8f6fc" stroke="#c8badd" stroke-width="1.5"/>
+<text x="814" y="906" font-size="23" font-weight="700" text-anchor="start" fill="#7760a6">返回 plans：两份候选</text>
+<text x="814" y="944" font-size="22" font-weight="400" text-anchor="start" fill="#203047">0：把亮度设为37</text>
+<text x="814" y="977" font-size="22" font-weight="400" text-anchor="start" fill="#203047">1：只把电源打开</text>
+<text x="801" y="1024" font-size="21" font-weight="400" text-anchor="start" fill="#607187">两份候选交给⑦程序检查</text>
+<path d="M1230 720H1266" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="1270" y="365" width="490" height="670" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="1290" y="405" font-size="27" font-weight="700" text-anchor="start" fill="#203047">⑦ 计划选择</text>
+<rect x="1574" y="379" width="168" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="1658.0" y="403" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">有条件调用Qwen</text>
+<rect x="1288" y="435" width="454" height="99" rx="5" fill="#f3f6fa" stroke="#c0ccd8" stroke-width="1.5"/>
+<text x="1304" y="470" font-size="21" font-weight="700" text-anchor="start" fill="#203047">程序先在副本中检查字段、范围与冲突</text>
+<text x="1304" y="507" font-size="19" font-weight="400" text-anchor="start" fill="#203047">0份：失败；1份：直接采用；≥2份：调Qwen</text>
+<text x="1291" y="558" font-size="21" font-weight="400" text-anchor="start" fill="#607187">本例两份均合法 → 组装以下选优请求</text>
+<rect x="1288" y="581" width="454" height="133" rx="5" fill="#f4f0fa" stroke="#c8badd" stroke-width="1.5"/>
+<text x="1304" y="612" font-size="21" font-weight="700" text-anchor="start" fill="#7760a6">SYSTEM：选优要求</text>
+<text x="1304" y="648" font-size="21" font-weight="400" text-anchor="start" fill="#203047">只能选择合法候选编号，不修改动作</text>
+<text x="1304" y="681" font-size="21" font-weight="400" text-anchor="start" fill="#203047">按需求、偏好、环境与节能选优</text>
+<rect x="1288" y="741" width="454" height="172" rx="5" fill="#f2f8f5" stroke="#b5d2c3" stroke-width="1.5"/>
+<text x="1304" y="772" font-size="21" font-weight="700" text-anchor="start" fill="#347f76">USER：只给选优需要的资料</text>
+<text x="1304" y="808" font-size="21" font-weight="400" text-anchor="start" fill="#203047">utterance：用户原句</text>
+<text x="1304" y="841" font-size="21" font-weight="400" text-anchor="start" fill="#203047">context：⑤中的用户 / 环境 / 偏好</text>
+<text x="1304" y="874" font-size="21" font-weight="400" text-anchor="start" fill="#203047">valid_plans：合法候选编号＋动作</text>
+<rect x="1288" y="938" width="454" height="77" rx="5" fill="#f8f6fc" stroke="#c8badd" stroke-width="1.5"/>
+<text x="1304" y="970" font-size="22" font-weight="700" text-anchor="start" fill="#7760a6">返回 selected_index=0 ＋ reason</text>
+<text x="1304" y="999" font-size="20" font-weight="400" text-anchor="start" fill="#203047">选中第0份计划，不重新生成动作</text>
+<rect x="40" y="1090" width="700" height="129" rx="7" fill="#f4f6fa" stroke="#bdc9d6" stroke-width="1.5"/>
+<text x="60" y="1128" font-size="26" font-weight="700" text-anchor="start" fill="#203047">上下文由程序接力，不自动共享整段聊天</text>
+<text x="60" y="1167" font-size="23" font-weight="400" text-anchor="start" fill="#203047">每次仅发送：system＋当前user JSON。</text>
+<text x="60" y="1203" font-size="23" font-weight="400" text-anchor="start" fill="#203047">前次结构化结果按需装入下一次user。</text>
+<path d="M1515 1035V1086" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="780" y="1090" width="980" height="129" rx="7" fill="#f5faf7" stroke="#adc9ba" stroke-width="1.5"/>
+<text x="802" y="1129" font-size="27" font-weight="700" text-anchor="start" fill="#203047">⑧ 执行与响应</text>
+<rect x="1600" y="1102" width="140" height="34" rx="5" fill="#edf7f2" stroke="#347f76" stroke-width="1.5"/>
+<text x="1670.0" y="1126" font-size="19" font-weight="700" text-anchor="middle" fill="#347f76">不调用Qwen</text>
+<text x="802" y="1167" font-size="24" font-weight="400" text-anchor="start" fill="#203047">程序唯一提交第0份计划 → 实际亮度30→37；power仍为false</text>
+<text x="802" y="1203" font-size="21" font-weight="400" text-anchor="start" fill="#607187">本地内存模拟器返回状态与结果；本轮未接HA、未回写长期图谱。</text>
+<text x="40" y="1265" font-size="20" font-weight="400" text-anchor="start" fill="#607187">公共输出约束：仅输出JSON、不重复结论、不写汇报。JSON Schema通过response_format单独约束结构，不包含隐藏答案。</text>
+</g></svg>

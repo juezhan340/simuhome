@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="635" viewBox="0 0 1600 635">
+<title>独立预期、模拟状态、记忆干预及正式24轮结果的紧凑对照。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="635" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">⑤ 独立验收与记忆干预：目标37，实际到达了吗</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">评分不参与①②③的推理，不把正确参数反馈给模型重试。</text>
+<rect x="32" y="130" width="470" height="177" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="49" y="163" font-size="24" font-weight="700" fill="#203047">题目独立预期</text>
+<text x="49" y="200" font-size="20" font-weight="400" fill="#203047">只设置living.light.brightness=37</text>
+<text x="49" y="231" font-size="20" font-weight="400" fill="#203047">其他设备字段不变</text>
+<text x="49" y="262" font-size="20" font-weight="400" fill="#203047">同时满足决定与记忆写入约束</text>
+<rect x="550" y="130" width="500" height="177" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="567" y="163" font-size="24" font-weight="700" fill="#203047">⑤ 独立验收</text>
+<text x="567" y="200" font-size="20" font-weight="400" fill="#203047">精确动作、类型、全部状态及记忆效果</text>
+<text x="567" y="231" font-size="20" font-weight="400" fill="#203047">格式、接口、语义分别判断</text>
+<text x="567" y="262" font-size="20" font-weight="400" fill="#203047">原始输出与外围修正分开记录</text>
+<rect x="1098" y="130" width="470" height="177" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="1115" y="163" font-size="24" font-weight="700" fill="#203047">④ 模拟执行后实际状态</text>
+<text x="1115" y="200" font-size="20" font-weight="400" fill="#203047">客厅brightness=37，power=false</text>
+<text x="1115" y="231" font-size="20" font-weight="400" fill="#203047">其余设备字段保持；评分通过</text>
+<text x="1115" y="262" font-size="20" font-weight="400" fill="#203047">成功包含规则绑定修正的作用</text>
+<path d="M502 220H545" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1098 220H1055" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="373" width="740" height="145" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="49" y="406" font-size="24" font-weight="700" fill="#203047">保留记忆：M01第二轮</text>
+<text x="49" y="443" font-size="20" font-weight="400" fill="#203047">输入有偏好37与近期记录 → Agent计划37 → 执行后37</text>
+<text x="49" y="474" font-size="20" font-weight="400" fill="#203047">独立验收通过</text>
+<rect x="820" y="373" width="748" height="145" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="837" y="406" font-size="24" font-weight="700" fill="#203047">屏蔽记忆：同一轮</text>
+<text x="837" y="443" font-size="20" font-weight="400" fill="#203047">不提供偏好与近期对话 → Agent计划50 → 执行后50</text>
+<text x="837" y="474" font-size="20" font-weight="400" fill="#203047">独立验收失败</text>
+<text x="32" y="571" font-size="20" font-weight="400" fill="#64748a">三组同题验证：Harmony三模块17/24，直接提示15/24，屏蔽记忆15/24。</text>
+<text x="32" y="606" font-size="19" font-weight="400" fill="#64748a">这是调试后的同题验证，包含结构约束与外围修正，不是原论文性能复现。</text>
+</g></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1054" viewBox="0 0 1600 1054">
+<title>MiniLM最小FAQ语义匹配：本机实测三条候选</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="1054" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">MiniLM最小用法：输入文字 → 编码成向量 → 找相近文字</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">本机真实运行：一个现成模型、三条FAQ、一个新问题；整个演示用Python完成。</text>
+<rect x="32" y="108" width="1536" height="232" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">① 程序准备三条候选问题，以及一个新问题</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">FAQ 1：How can I reset my password?（怎样重置密码？）</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">FAQ 2：How do I change the delivery address?（怎样修改收货地址？）</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">FAQ 3：What will the weather be tomorrow?（明天天气怎样？）</text>
+<text x="54" y="299" font-size="24" font-weight="400" fill="#24374d">新问题：I forgot my password. How can I get back into my account?（忘记密码，怎样重新进入账户？）</text>
+<path d="M800 340V370" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="376" width="1536" height="194" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="412" font-size="28" font-weight="700" fill="#24374d">② 加载现成MiniLM，用同一个模型分别编码</text>
+<text x="54" y="453" font-size="24" font-weight="400" fill="#24374d">model.encode(三条FAQ) → 三个384维向量，形状(3, 384)。</text>
+<text x="54" y="491" font-size="24" font-weight="400" fill="#24374d">model.encode(新问题) → 一个384维向量，形状(384,)。</text>
+<text x="54" y="529" font-size="24" font-weight="400" fill="#24374d">模型负责把文字转换成数字表示；本步骤不写答案、不选工具、不训练模型。</text>
+<path d="M800 570V600" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="606" width="1536" height="194" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="642" font-size="28" font-weight="700" fill="#24374d">③ Python比较查询向量与三个候选向量，按相似度排序</text>
+<text x="54" y="683" font-size="24" font-weight="400" fill="#24374d">向量已归一化，scores = vectors @ query_vector，即三个余弦相似度。</text>
+<text x="54" y="721" font-size="24" font-weight="400" fill="#24374d">本机实测：重置密码0.820915；修改地址0.125428；天气0.029463。</text>
+<text x="54" y="759" font-size="24" font-weight="400" fill="#24374d">比较与排序由普通数值运算完成；相似度不是正确概率，也不是MiniLM生成的自然语言回答。</text>
+<path d="M800 800V830" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="836" width="1536" height="194" rx="14" fill="#fff3df" stroke="#dfc28f" stroke-width="2"/>
+<text x="54" y="872" font-size="28" font-weight="700" fill="#24374d">④ 返回最相近的原文：“How can I reset my password?”</text>
+<text x="54" y="913" font-size="24" font-weight="400" fill="#24374d">客服系统：据此找到这条FAQ已有的答案，再返回给用户；本演示只返回匹配问题。</text>
+<text x="54" y="951" font-size="24" font-weight="400" fill="#24374d">文本去重：把新文本与已有文本比较，再按验证过的阈值判断；知识库检索：返回相近段落。</text>
+<text x="54" y="989" font-size="24" font-weight="400" fill="#24374d">完整演示到这里已经成立；后面是否接LLM、数据库或Agent，由上层工程决定。</text>
+</g></svg>

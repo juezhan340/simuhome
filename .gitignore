@@ -23,6 +23,7 @@
 !/micu_token_demo
 !/cider_lite_demo
 !/harmony_lite_demo
+!/ondevice_llm_lite_demo
 !/sageproject
 /sageproject/*
 !/sageproject/deepseek_demo

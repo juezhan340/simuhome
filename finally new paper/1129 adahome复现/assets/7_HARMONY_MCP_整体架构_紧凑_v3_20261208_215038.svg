@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="690" viewBox="0 0 1600 690">
+<title>MCP版HARMONY整体角色、领域分支、工具汇合和模拟设备反馈。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="690" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">HARMONY（MCP版）：多模态理解、领域分工与设备工具</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">①输入 → ②理解 → ③协调 → ④领域Agent → ⑤MCP工具 → ⑥模拟设备与回执</text>
+<rect x="32" y="130" width="270" height="151" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="49" y="163" font-size="23" font-weight="700" fill="#203047">① 输入与上下文</text>
+<text x="49" y="200" font-size="19" font-weight="400" fill="#203047">文字、语音、图像</text>
+<text x="49" y="231" font-size="19" font-weight="400" fill="#203047">设备状态、偏好与历史</text>
+<rect x="350" y="130" width="390" height="151" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="367" y="163" font-size="23" font-weight="700" fill="#203047">② MLLM-C需求理解</text>
+<text x="367" y="200" font-size="19" font-weight="400" fill="#203047">识别意图、融合上下文、拆分任务</text>
+<text x="367" y="231" font-size="19" font-weight="400" fill="#203047">保留缺失信息，需要时询问用户</text>
+<rect x="800" y="130" width="400" height="151" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="817" y="163" font-size="23" font-weight="700" fill="#203047">③ OA总控协调</text>
+<text x="817" y="200" font-size="19" font-weight="400" fill="#203047">分派子任务，维护待办与依赖</text>
+<text x="817" y="231" font-size="19" font-weight="400" fill="#203047">②③为职责区分，不表示两份模型</text>
+<path d="M302 205H345" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M740 205H795" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1200 205H1235" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1240" y="130" width="328" height="425" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="1257" y="163" font-size="24" font-weight="700" fill="#203047">④ 领域Agent</text>
+<rect x="1257" y="190" width="294" height="85" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1274" y="223" font-size="21" font-weight="700" fill="#203047">CAA 环境</text>
+<text x="1274" y="260" font-size="17" font-weight="400" fill="#203047">灯光、温度、窗帘</text>
+<rect x="1257" y="279" width="294" height="85" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1274" y="312" font-size="21" font-weight="700" fill="#203047">SSA 安全</text>
+<text x="1274" y="349" font-size="17" font-weight="400" fill="#203047">门状态、监控与安全</text>
+<rect x="1257" y="368" width="294" height="85" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1274" y="401" font-size="21" font-weight="700" fill="#203047">KCA 厨房</text>
+<text x="1274" y="438" font-size="17" font-weight="400" fill="#203047">库存、菜谱与烹饪</text>
+<rect x="1257" y="457" width="294" height="85" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1274" y="490" font-size="21" font-weight="700" fill="#203047">EWA 娱乐</text>
+<text x="1274" y="527" font-size="17" font-weight="400" fill="#203047">电视、媒体与身心需求</text>
+<rect x="520" y="400" width="680" height="155" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="537" y="433" font-size="24" font-weight="700" fill="#203047">⑤ MCP工具层</text>
+<text x="537" y="470" font-size="20" font-weight="400" fill="#203047">工具发现、状态查询、动作调用、事件订阅</text>
+<text x="537" y="501" font-size="20" font-weight="400" fill="#203047">通过服务端适配SmartThings设备API；规划仍由②③④负责</text>
+<path d="M1240 228H1220V477H1205" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M1240 317H1220V477H1205" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M1240 406H1220V477H1205" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M1240 495H1220V477H1205" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M1220 477H1205" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="400" width="440" height="155" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="49" y="433" font-size="23" font-weight="700" fill="#203047">⑥ 模拟设备与回执</text>
+<text x="49" y="470" font-size="19" font-weight="400" fill="#203047">设备服务器维护状态、执行并返回结果</text>
+<text x="49" y="501" font-size="19" font-weight="400" fill="#203047">论文评测采用5个Python设备服务器</text>
+<path d="M520 477H477" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M32 477H16V350H545V286" fill="none" stroke="#3b8277" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#k)"/>
+<text x="650" y="350" font-size="20" font-weight="400" fill="#3b8277">回执回到②汇总；③继续协调未完成事项</text>
+<text x="32" y="620" font-size="20" font-weight="400" fill="#64748a">④的四类领域角色与③OA构成五Agent架构；角色数量不等于固定模型数量或调用次数。</text>
+<text x="32" y="656" font-size="20" font-weight="400" fill="#64748a">这是论文架构梳理，没有运行MCP版复现；不同领域动作按依赖协调，不要求统一串行。</text>
+</g></svg>

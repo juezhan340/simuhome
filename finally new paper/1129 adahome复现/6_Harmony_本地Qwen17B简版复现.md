@@ -1,6 +1,20 @@
-最后修改：2026-12-05 23:07（Asia/Shanghai）
+最后修改：2026-12-08 21:52（Asia/Shanghai）
 
 # 6 Harmony：论文架构与本地Qwen1.7B端到端简版复现
+
+```text
+Harmony（5页版）：挑战 → 对应方案（按原文内容归纳）
+  云端依赖影响隐私与离线可用性 → 使用本地部署的Llama3-8B
+  小模型易幻觉、忘指令或写错格式 → 限定各阶段职责与输出，结合结构化提示及规则处理
+  只有明确命令才行动，难理解隐含需求 → Handler结合事件与记忆解释需求，Agent规划
+  自然语言计划还不能直接控制设备 → Controller结合模型与规则，将计划转成JSON命令
+
+原文未单列编号贡献清单；这里归纳3个工作重点：
+  ①本地模块化家居助手  ②改善小模型可靠性的提示与系统设计
+  ③虚拟环境实验与用户研究验证
+```
+
+依据本地5页Harmony原文§1、§3—5。作者明确提出2个研究问题；上面的3个工作重点为本文归纳，不是作者编号。
 
 本文对应5页的UbiComp Companion 2025论文Harmony。另有19页IEEE Access 2026的MCP版HARMONY，见[第7份架构与实例梳理](./7_HARMONY_MCP_论文说明.md)；两篇为不同作者的独立工作，本篇实验没有复现MCP版。
 
@@ -8,12 +22,12 @@
 
 ## 0. 先看论文整体架构：理解事件、结合记忆规划、转换设备命令
 
-Harmony的核心是**用不同职责、提示和上下文组织本地小模型，将交互解释转成设备计划，再转为可执行命令，并保留记忆供后续使用。** 依据[原文§3.2及图2](./6_Harmony_arXiv-2410.14252v2_EN.pdf)梳理如下，编号为本文讲解所设。
+Harmony的核心是**用不同职责、提示和上下文组织本地小模型，将交互解释转成设备计划，再转为可执行命令，并保留记忆供后续使用。** 依据[原文§3.2及图2](论文原文/6_Harmony_arXiv-2410.14252v2_EN.pdf)梳理如下，编号为本文讲解所设。
 
 <!-- figure:6_arch -->
-![6_arch流程图](assets/6_Harmony_论文整体架构_v2_20261205_230759_preview.png)
+![6_arch紧凑科研图](assets/6_Harmony_论文整体架构_紧凑_v3_20261208_215038_preview.png)
 
-[打开SVG](assets/6_Harmony_论文整体架构_v2_20261205_230759.svg)
+[打开SVG](assets/6_Harmony_论文整体架构_紧凑_v3_20261208_215038.svg)
 <!-- /figure -->
 
 ①Message Handler接收用户消息或传感器事件，结合与Agent共享的短期记忆判断紧急度、推断可能正在进行的现实活动，将解释交给②。例如早晨浴室检测到运动，可能对应晨间洗漱，后续Agent再决定是否需要开灯。
@@ -62,9 +76,9 @@ Harmony的核心是**用不同职责、提示和上下文组织本地小模型�
 这一段对话有连续两轮：第一轮提供偏好37但要求暂不调灯；第二轮省略数值，只说“我喜欢的亮度”。图中先交代外部记忆怎样产生，再沿①②处理第二轮，避免把37误认为模型自己猜出的数字。
 
 <!-- figure:6_plan -->
-![6_plan流程图](assets/6_Harmony_M01记忆与规划_v2_20261205_230759_preview.png)
+![6_plan紧凑科研图](assets/6_Harmony_M01记忆与规划_紧凑_v3_20261208_215038_preview.png)
 
-[打开SVG](assets/6_Harmony_M01记忆与规划_v2_20261205_230759.svg)
+[打开SVG](assets/6_Harmony_M01记忆与规划_紧凑_v3_20261208_215038.svg)
 <!-- /figure -->
 
 ### 2.1 上一轮：只登记37，设备保持50
@@ -121,9 +135,9 @@ Agent接收原事件、Handler解释、当前家庭、记忆和按事件匹配�
 这一段必须分清三份材料：Controller原始输出、宿主绑定后的命令、模拟家庭执行后设备状态。M01第二轮最终通过，但Controller原始回答夹带了多余动作。
 
 <!-- figure:6_execute -->
-![6_execute流程图](assets/6_Harmony_M01命令修正与执行_v2_20261205_230759_preview.png)
+![6_execute紧凑科研图](assets/6_Harmony_M01命令修正与执行_紧凑_v3_20261208_215217_preview.png)
 
-[打开SVG](assets/6_Harmony_M01命令修正与执行_v2_20261205_230759.svg)
+[打开SVG](assets/6_Harmony_M01命令修正与执行_紧凑_v3_20261208_215217.svg)
 <!-- /figure -->
 
 ### 3.1 ③Controller：接到一条计划，却输出五条命令
@@ -177,9 +191,9 @@ Controller真实调用同一个Qwen，将Agent的房间、设备类别和字段�
 出题时已经确定M01第二轮应只设置`living.light.brightness=37`，其余设备字段保持原值。模型调用和④执行结束后，评分器才读取这份题目独立预期，不参与①②③推理。
 
 <!-- figure:6_grade -->
-![6_grade流程图](assets/6_Harmony_M01独立验收与干预_v2_20261205_230759_preview.png)
+![6_grade紧凑科研图](assets/6_Harmony_M01独立验收与干预_紧凑_v3_20261208_215038_preview.png)
 
-[打开SVG](assets/6_Harmony_M01独立验收与干预_v2_20261205_230759.svg)
+[打开SVG](assets/6_Harmony_M01独立验收与干预_紧凑_v3_20261208_215038.svg)
 <!-- /figure -->
 
 ### 4.1 本例与什么对比，怎样判通过
@@ -273,3 +287,23 @@ python harmony_lite_demo/run_demo.py --run run_new
 # 从既有run_v4刷新本篇配图与引用，保留已核验正文和分数
 python harmony_lite_demo/make_report.py
 ```
+
+## 8. 论文来源与本地版本
+
+本地保存的是2025年8月11日修订的arXiv v2，共5页；与第7文档的MCP版HARMONY属于不同作者的独立工作。原独立版本说明已合并到这里，本篇前文记录已完成的简版复现。
+
+| 项目 | 内容 |
+|---|---|
+| 标题 | Harmony: A Human-Aware, Responsive, Modular Assistant with a Locally Deployed Large Language Model |
+| 作者 | Ziqi Yin、Mingxin Zhang、Daisuke Kawahara |
+| arXiv | [2410.14252v2](https://arxiv.org/abs/2410.14252v2) |
+| 首次提交／本地保存版本 | 2024年10月18日／2025年8月11日 |
+| PDF来源 | [arxiv.org/pdf/2410.14252v2](https://arxiv.org/pdf/2410.14252v2) |
+| 首页所列发表信息 | UbiComp Companion 2025，5页；DOI：[10.1145/3714394.3754356](https://doi.org/10.1145/3714394.3754356) |
+| 本地原文 | [6_Harmony_arXiv-2410.14252v2_EN.pdf](论文原文/6_Harmony_arXiv-2410.14252v2_EN.pdf) |
+| 可检索文本 | [6_Harmony_arXiv-2410.14252v2_EN.txt](论文原文/6_Harmony_arXiv-2410.14252v2_EN.txt) |
+| 下载日期 | 2026年12月5日 |
+| 文件大小 | 1,982,138字节 |
+| SHA-256 | `6c33a05ed7018dec447ef0d126de5f9bd14445aadd9d0ddacda24aea0b09d8a4` |
+
+TXT由PDF自动提取，双栏阅读顺序和公式可能不完整，引用和精读以PDF为准。

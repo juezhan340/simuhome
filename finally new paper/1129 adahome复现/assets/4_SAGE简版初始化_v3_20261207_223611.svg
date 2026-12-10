@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160">
+<title>SAGE正式案例：论文式组件架构与独立评分</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627c96"/></marker><marker id="event" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bd7a34"/></marker></defs>
+<rect width="1600" height="1160" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">2.1 组件接入：原版SAGE通过适配层使用本机依赖</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">接口与工具职责保留；外围程序接好依赖并恢复本题状态，后续工具选择交给模型。</text>
+<text x="54" y="128" font-size="28" font-weight="700" fill="#24374d">A 外围Python程序初始化</text>
+<rect x="54" y="154" width="300" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="106.5" y="188.4" font-size="24" font-weight="400" fill="#24374d">run_validation.py</text>
+<text x="132.0" y="220.4" font-size="24" font-weight="400" fill="#24374d">设置本轮路径</text>
+<rect x="432" y="154" width="420" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="530.5" y="188.4" font-size="24" font-weight="400" fill="#24374d">runtime.bootstrap()</text>
+<text x="522.0" y="220.4" font-size="24" font-weight="400" fill="#24374d">安装模型／存储等适配</text>
+<rect x="930" y="154" width="602" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1158.5" y="188.7" font-size="22" font-weight="400" fill="#24374d">原测试 setup()</text>
+<text x="1043.0" y="218.7" font-size="22" font-weight="400" fill="#24374d">独立test_id／写入快照／重置条件服务</text>
+<path d="M354 196H430" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M852 196H928" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="32" y="282" width="466" height="588" rx="14" fill="#fbfcfe" stroke="#c7d2e1" stroke-width="2"/>
+<rect x="564" y="282" width="470" height="588" rx="14" fill="#fbfcfe" stroke="#c7d2e1" stroke-width="2"/>
+<rect x="1100" y="282" width="468" height="588" rx="14" fill="#fbfcfe" stroke="#c7d2e1" stroke-width="2"/>
+<text x="54" y="322" font-size="28" font-weight="700" fill="#24374d">B 原版模块</text>
+<text x="586" y="322" font-size="28" font-weight="700" fill="#24374d">本机适配入口</text>
+<text x="1122" y="322" font-size="28" font-weight="700" fill="#24374d">实际运行依赖</text>
+<path d="M642 238V264H800V282" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="54" y="350" width="420" height="102" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="172.5" y="393.7" font-size="22" font-weight="400" fill="#24374d">①②③④ 语言调用</text>
+<text x="158.0" y="423.7" font-size="22" font-weight="400" fill="#24374d">原Agent／LLMChain</text>
+<rect x="586" y="350" width="426" height="102" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="685.0078125" y="393.7" font-size="22" font-weight="400" fill="#24374d">GPTConfig.instantiate</text>
+<text x="708.0" y="423.7" font-size="22" font-weight="400" fill="#24374d">→ DeepSeekChat</text>
+<rect x="1122" y="350" width="424" height="102" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1255.0078125" y="393.7" font-size="22" font-weight="400" fill="#24374d">deepseek-flash</text>
+<text x="1239.5" y="423.7" font-size="22" font-weight="400" fill="#24374d">现有DeepSeek API</text>
+<path d="M474 401H584" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1012 401H1120" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="54" y="480" width="420" height="102" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="183.5" y="523.7" font-size="22" font-weight="400" fill="#24374d">② 用户偏好工具</text>
+<text x="155.5" y="553.7" font-size="22" font-weight="400" fill="#24374d">user_preference_tool</text>
+<rect x="586" y="480" width="426" height="102" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="662.0" y="523.7" font-size="22" font-weight="400" fill="#24374d">Chroma入口 → LightIndex</text>
+<text x="711.0" y="553.7" font-size="22" font-weight="400" fill="#24374d">保留真实向量检索</text>
+<rect x="1122" y="480" width="424" height="102" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1249.5" y="523.7" font-size="22" font-weight="400" fill="#24374d">MiniLM（CPU）</text>
+<text x="1226.5" y="553.7" font-size="22" font-weight="400" fill="#24374d">384维／精确余弦排序</text>
+<path d="M474 531H584" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1012 531H1120" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="54" y="610" width="420" height="102" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="177.5" y="653.7" font-size="22" font-weight="400" fill="#24374d">③a 设备照片消歧</text>
+<text x="152.0" y="683.7" font-size="22" font-weight="400" fill="#24374d">原VlmDeviceDetector</text>
+<rect x="586" y="610" width="426" height="102" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="706.5" y="653.7" font-size="22" font-weight="400" fill="#24374d">Windows图片路径</text>
+<text x="710.5" y="683.7" font-size="22" font-weight="400" fill="#24374d">本地CLIP权重加载</text>
+<rect x="1122" y="610" width="424" height="102" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1245.5" y="653.7" font-size="22" font-weight="400" fill="#24374d">原版CLIP（CPU）</text>
+<text x="1213.0" y="683.7" font-size="22" font-weight="400" fill="#24374d">原照片／原图文匹配算法</text>
+<path d="M474 661H584" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1012 661H1120" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="54" y="740" width="420" height="102" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="143.0" y="783.7" font-size="22" font-weight="400" fill="#24374d">设备接口、⑤⑥条件服务</text>
+<text x="176.0" y="813.7" font-size="22" font-weight="400" fill="#24374d">共享本题设备状态</text>
+<rect x="586" y="740" width="426" height="102" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="705.0" y="783.7" font-size="22" font-weight="400" fill="#24374d">Mongo客户端入口</text>
+<text x="692.5" y="813.7" font-size="22" font-weight="400" fill="#24374d">→ sqlite_store.Client</text>
+<path d="M1122 756V826C1122 849 1546 849 1546 826V756Z" fill="#e7f4ed" stroke="#9bbda8" stroke-width="2"/>
+<ellipse cx="1334.0" cy="756" rx="212.0" ry="16" fill="#f3faf6" stroke="#9bbda8" stroke-width="2"/>
+<text x="1228.5" y="794" font-size="22" font-weight="400" fill="#24374d">SQLite：states.sqlite</text>
+<text x="1224.0" y="820" font-size="22" font-weight="400" fill="#24374d">工具与后台跨进程共享</text>
+<path d="M474 791H584" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1012 791H1120" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="54" y="914" font-size="28" font-weight="700" fill="#24374d">C 本例：冰箱打开后开灯；恢复状态后由①动态选工具</text>
+<path d="M54 958V1038C54 1061 644 1061 644 1038V958Z" fill="#e7f4ed" stroke="#9bbda8" stroke-width="2"/>
+<ellipse cx="349.0" cy="958" rx="295.0" ry="16" fill="#f3faf6" stroke="#9bbda8" stroke-width="2"/>
+<text x="225.0" y="996" font-size="22" font-weight="400" fill="#24374d">独立test_id／共10台设备</text>
+<text x="169.5" y="1022" font-size="22" font-weight="400" fill="#24374d">冰箱main门closed；灯off、level=0</text>
+<rect x="774" y="942" width="290" height="112" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="825.5" y="990.4" font-size="24" font-weight="400" fill="#24374d">① SAGE主Agent</text>
+<text x="835.0" y="1022.4" font-size="24" font-weight="400" fill="#24374d">决定工具与参数</text>
+<rect x="1272" y="942" width="260" height="112" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1330.0" y="990.4" font-size="24" font-weight="400" fill="#24374d">已注册的工具</text>
+<text x="1318.0" y="1022.4" font-size="24" font-weight="400" fill="#24374d">执行并返回结果</text>
+<path d="M1064 988H1270" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1272 1028H1066" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1135" y="976" font-size="22" font-weight="400" fill="#24374d">调用</text>
+<text x="1135" y="1062" font-size="22" font-weight="400" fill="#24374d">观察</text>
+<path d="M644 998H772" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="54" y="1092" font-size="22" font-weight="400" fill="#24374d">冰箱设备ID：51f02f33-4b43-11bf-2a6d-e7b5cf5be0ee</text>
+<text x="54" y="1128" font-size="22" font-weight="400" fill="#24374d">餐厅灯设备ID：c4b4a179-6f75-48ed-a6b3-95080be6afc6</text>
+</g></svg>

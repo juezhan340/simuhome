@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1111" viewBox="0 0 1600 1111">
+<title>SAGE模型接入：LangChain提示、DeepSeek回答、工具执行与观察回填</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="1111" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">2.2 原LangChain循环接入DeepSeek：提示、工具调用与观察回填</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">call_00133是request_001内部的一次LLM调用；原版使用LangChain，本轮保留其工具执行循环。</text>
+<rect x="32" y="108" width="1536" height="232" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">A｜LangChain组装提示：实际封装为1条role=user消息</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">工具说明：user_preference_tool、smartthings_tool、tv_schedule_search、condition_checker_tool、notify_on_condition_tool。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">输出约定：继续工作用Thought / Action / Action Input；任务完成用Final Answer。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">用户问题：Question: abhisek : turn on the light in the dining room when the I open the fridge</text>
+<text x="54" y="299" font-size="24" font-weight="400" fill="#24374d">当前历史：首次为空；以后把真实工具输出作为Observation追加，继续组织下一次提示。</text>
+<path d="M398 340V379" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="382" width="732" height="293" rx="14" fill="#fff3e7" stroke="#dfc8b1" stroke-width="2"/>
+<rect x="836" y="382" width="732" height="293" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="418" font-size="28" font-weight="700" fill="#24374d">B｜DeepSeekChat适配原模型接口</text>
+<text x="54" y="459" font-size="24" font-weight="400" fill="#24374d">LangChain消息 → 聊天API请求；模型deepseek-flash。</text>
+<text x="54" y="497" font-size="24" font-weight="400" fill="#24374d">temperature=0；max_tokens=1800；原生thinking关闭。</text>
+<text x="54" y="535" font-size="24" font-weight="400" fill="#24374d">保留Observation停止边界。工具用法通过提示文字提供，本轮</text>
+<text x="54" y="568" font-size="24" font-weight="400" fill="#24374d">未发送原生tools字段。</text>
+<text x="858" y="418" font-size="28" font-weight="700" fill="#24374d">C｜本例实际回答节选</text>
+<text x="858" y="459" font-size="24" font-weight="400" fill="#24374d">Action: user_preference_tool</text>
+<text x="858" y="497" font-size="24" font-weight="400" fill="#24374d">Action Input: {&quot;query&quot;:&quot;Does the user have any preferences </text>
+<text x="858" y="530" font-size="24" font-weight="400" fill="#24374d">for dining room lighting or fridge-related automations?&quot;,&quot;</text>
+<text x="858" y="563" font-size="24" font-weight="400" fill="#24374d">user_name&quot;:&quot;abhisek&quot;}</text>
+<text x="858" y="601" font-size="24" font-weight="400" fill="#24374d">模型选择查偏好；框架随后执行工具，模型没有在这里直接操作</text>
+<text x="858" y="634" font-size="24" font-weight="400" fill="#24374d">设备。</text>
+<path d="M764 528.5H833" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="778" y="514.5" font-size="22" font-weight="400" fill="#24374d">回答</text>
+<path d="M1202 675V714" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="717" width="1536" height="194" rx="14" fill="#eaf5fa" stroke="#afc8dd" stroke-width="2"/>
+<text x="54" y="753" font-size="28" font-weight="700" fill="#24374d">D｜LangChain解析Action并执行工具，真实Observation再交回模型</text>
+<text x="54" y="794" font-size="24" font-weight="400" fill="#24374d">解析工具名与参数 → 调用已注册的Python工具 → 工具结果写入历史 → 回到A，组织下一次模型请求。</text>
+<text x="54" y="832" font-size="24" font-weight="400" fill="#24374d">模型继续选择下一步；完成时输出Final Answer，由框架结束本次顶层request。</text>
+<text x="54" y="870" font-size="24" font-weight="400" fill="#24374d">本轮统一澄清Action与Final Answer的终止约定，避免完成后重复调用；没有为这道题写死工具序列。</text>
+<rect x="32" y="931" width="1536" height="156" rx="14" fill="#f1edfa" stroke="#c7bbdf" stroke-width="2"/>
+<text x="54" y="967" font-size="28" font-weight="700" fill="#24374d">E｜保存的是LLM调用记录：raw_calls/call_00133.json</text>
+<text x="54" y="1008" font-size="24" font-weight="400" fill="#24374d">逐次保留实际请求、回答、token用量和耗时；time记录到分钟，seconds为本次调用的耗时秒数。</text>
+<text x="54" y="1046" font-size="24" font-weight="400" fill="#24374d">这些记录与SQLite中的设备接口test_logs分开保存；API认证密钥不写入模型调用记录。</text>
+</g></svg>

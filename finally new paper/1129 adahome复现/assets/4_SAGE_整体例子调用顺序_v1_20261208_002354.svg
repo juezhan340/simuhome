@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060">
+<title>SAGE本例整体调用：3个Agent角色、8种非Agent工具及后台条件通知</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#627c96"/></marker><marker id="event" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bc7936"/></marker></defs>
+<rect width="1600" height="1060" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">本例整体调用：“冰箱打开后，打开餐厅灯”</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">3个Agent角色（①③④）｜8种被调用的非Agent工具｜⑥后台监控程序另计</text>
+<text x="32" y="122" font-size="24" font-weight="400" fill="#24374d">语言生成统一用deepseek-flash；历史检索用MiniLM；照片定位用CLIP。</text>
+<rect x="32" y="150" width="1536" height="632" rx="14" fill="#fbfcff" stroke="#c7d2e1" stroke-width="2"/>
+<text x="54" y="190" font-size="28" font-weight="700" fill="#24374d">A 第一次请求：用户发起，①按a → b → c → d调用</text>
+<rect x="64" y="370" width="260" height="170" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="126.0" y="430.1" font-size="26" font-weight="400" fill="#24374d">① 主Agent</text>
+<text x="116.0" y="464.1" font-size="26" font-weight="400" fill="#24374d">安排调用顺序</text>
+<text x="131.0" y="498.1" font-size="26" font-weight="400" fill="#24374d">DeepSeek</text>
+<path d="M324 455H352" fill="none" stroke="#627c96" stroke-width="2.5"/>
+<path d="M352 270V684" fill="none" stroke="#627c96" stroke-width="2.5"/>
+<path d="M352 270H428" fill="none" stroke="#627c96" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M352 408H428" fill="none" stroke="#627c96" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M352 546H428" fill="none" stroke="#627c96" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M352 684H428" fill="none" stroke="#627c96" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect x="430" y="228" width="380" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="522.5" y="262.4" font-size="24" font-weight="400" fill="#24374d">a ② 用户偏好工具</text>
+<text x="560.0" y="294.4" font-size="24" font-weight="400" fill="#24374d">查相关偏好</text>
+<rect x="930" y="228" width="600" height="84" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1014.5" y="278.4" font-size="24" font-weight="400" fill="#24374d">MiniLM检索历史 → DeepSeek解释偏好</text>
+<path d="M810 270H928" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="430" y="366" width="380" height="84" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="534.5" y="400.4" font-size="24" font-weight="400" fill="#24374d">b ③ 设备Agent</text>
+<text x="524.0" y="432.4" font-size="24" font-weight="400" fill="#24374d">确认冰箱与餐厅灯</text>
+<path d="M810 408H928" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="930" y="366" width="128" height="84" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="961.0" y="400.7" font-size="22" font-weight="400" fill="#24374d">规划器</text>
+<text x="942.0" y="430.7" font-size="22" font-weight="400" fill="#24374d">DeepSeek</text>
+<rect x="1080" y="366" width="128" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1116.0" y="400.7" font-size="22" font-weight="400" fill="#24374d">查API</text>
+<text x="1122.0" y="430.7" font-size="22" font-weight="400" fill="#24374d">文档</text>
+<rect x="1230" y="366" width="128" height="84" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1250.0" y="400.7" font-size="22" font-weight="400" fill="#24374d">照片定位</text>
+<text x="1271.5" y="430.7" font-size="22" font-weight="400" fill="#24374d">CLIP</text>
+<rect x="1380" y="366" width="128" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1411.0" y="400.7" font-size="22" font-weight="400" fill="#24374d">读设备</text>
+<text x="1422.0" y="430.7" font-size="22" font-weight="400" fill="#24374d">状态</text>
+<path d="M1058 408H1078" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1208 408H1228" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1358 408H1378" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="430" y="504" width="380" height="84" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="536.0" y="538.4" font-size="24" font-weight="400" fill="#24374d">c ④ 条件Agent</text>
+<text x="512.0" y="570.4" font-size="24" font-weight="400" fill="#24374d">生成并试跑开门判断</text>
+<path d="M810 546H928" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="930" y="504" width="180" height="84" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="987.0" y="538.7" font-size="22" font-weight="400" fill="#24374d">规划器</text>
+<text x="968.0" y="568.7" font-size="22" font-weight="400" fill="#24374d">DeepSeek</text>
+<rect x="1140" y="504" width="180" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1180.0" y="538.7" font-size="22" font-weight="400" fill="#24374d">查API文档</text>
+<text x="1186.0" y="568.7" font-size="22" font-weight="400" fill="#24374d">普通程序</text>
+<rect x="1350" y="504" width="180" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1380.5" y="538.7" font-size="22" font-weight="400" fill="#24374d">Python试跑</text>
+<text x="1396.0" y="568.7" font-size="22" font-weight="400" fill="#24374d">普通程序</text>
+<path d="M1110 546H1138" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1320 546H1348" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="430" y="642" width="380" height="84" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="521.5" y="676.4" font-size="24" font-weight="400" fill="#24374d">d ⑤ 条件注册工具</text>
+<text x="512.0" y="708.4" font-size="24" font-weight="400" fill="#24374d">登记条件与后续任务</text>
+<rect x="930" y="642" width="600" height="84" rx="14" fill="#fff1de" stroke="#d9b98f" stroke-width="2"/>
+<text x="1094.5" y="676.4" font-size="24" font-weight="400" fill="#24374d">⑥ 后台监控（普通程序）</text>
+<text x="1062.0" y="708.4" font-size="24" font-weight="400" fill="#24374d">反复检查条件，等待冰箱门打开</text>
+<path d="M810 684H928" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="54" y="758" font-size="22" font-weight="400" fill="#24374d">工具结果交回调用它的Agent，再决定下一步。</text>
+<text x="700" y="758" font-size="22" font-weight="400" fill="#24374d">登记完成后先回复“已设置”，此时灯仍关。</text>
+<rect x="32" y="816" width="1536" height="220" rx="14" fill="#fbfdfc" stroke="#b5cfbf" stroke-width="2"/>
+<text x="54" y="856" font-size="28" font-weight="700" fill="#24374d">B 第二次请求：⑥检测到开门，经外围程序再次唤起①</text>
+<path d="M1530 684H1554V798H44V944H62" fill="none" stroke="#bc7936" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#event)"/>
+<rect x="64" y="896" width="340" height="96" rx="14" fill="#fff1de" stroke="#d9b98f" stroke-width="2"/>
+<text x="124.0" y="936.7" font-size="22" font-weight="400" fill="#24374d">外围程序收到条件通知</text>
+<text x="146.0" y="966.7" font-size="22" font-weight="400" fill="#24374d">再次发起开灯请求</text>
+<rect x="460" y="896" width="240" height="96" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="493.5" y="936.4" font-size="24" font-weight="400" fill="#24374d">① 同一主Agent</text>
+<text x="508.0" y="968.4" font-size="24" font-weight="400" fill="#24374d">选择设备工具</text>
+<rect x="756" y="896" width="260" height="96" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="811.5" y="936.4" font-size="24" font-weight="400" fill="#24374d">③ 设备Agent</text>
+<text x="814.0" y="968.4" font-size="24" font-weight="400" fill="#24374d">安排开灯操作</text>
+<rect x="1072" y="896" width="460" height="96" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1140.0" y="936.7" font-size="22" font-weight="400" fill="#24374d">规划器（DeepSeek）→执行命令</text>
+<text x="1247.0" y="966.7" font-size="22" font-weight="400" fill="#24374d">餐厅灯打开</text>
+<path d="M404 944H458" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M700 944H754" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1016 944H1070" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g></svg>

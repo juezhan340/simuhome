@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1190" viewBox="0 0 1600 1190">
+<title>SAGE正式案例：论文式组件架构与独立评分</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627c96"/></marker><marker id="event" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bd7a34"/></marker></defs>
+<rect width="1600" height="1190" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">4 检查结果：冰箱打开后，餐厅灯到底开了没有？</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">另一个程序读取模拟设备的状态来检查，不靠Agent一句“已经开灯”判断。</text>
+<rect x="32" y="112" width="1536" height="282" rx="14" fill="#fbfcff" stroke="#c7d2e1" stroke-width="2"/>
+<text x="54" y="152" font-size="28" font-weight="700" fill="#24374d">A 先看这道题的执行过程</text>
+<rect x="54" y="194" width="334" height="164" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="185.0" y="236.4" font-size="24" font-weight="400" fill="#24374d">开始时</text>
+<text x="149.0" y="268.4" font-size="24" font-weight="400" fill="#24374d">任务还没执行</text>
+<text x="173.0" y="300.4" font-size="24" font-weight="400" fill="#24374d">冰箱门关</text>
+<text x="173.0" y="332.4" font-size="24" font-weight="400" fill="#24374d">餐厅灯关</text>
+<rect x="440" y="194" width="334" height="164" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="547.0" y="236.4" font-size="24" font-weight="400" fill="#24374d">规则设置好</text>
+<text x="523.0" y="268.4" font-size="24" font-weight="400" fill="#24374d">第一次请求结束</text>
+<text x="559.0" y="300.4" font-size="24" font-weight="400" fill="#24374d">冰箱门关</text>
+<text x="559.0" y="332.4" font-size="24" font-weight="400" fill="#24374d">餐厅灯关</text>
+<rect x="826" y="194" width="334" height="164" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="921.0" y="236.4" font-size="24" font-weight="400" fill="#24374d">测试模拟开门</text>
+<text x="921.0" y="268.4" font-size="24" font-weight="400" fill="#24374d">准备执行开灯</text>
+<text x="945.0" y="300.4" font-size="24" font-weight="400" fill="#24374d">冰箱门开</text>
+<text x="933.0" y="332.4" font-size="24" font-weight="400" fill="#24374d">餐厅灯仍关</text>
+<rect x="1212" y="194" width="334" height="164" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1307.0" y="236.4" font-size="24" font-weight="400" fill="#24374d">开灯操作结束</text>
+<text x="1295.0" y="268.4" font-size="24" font-weight="400" fill="#24374d">第二次请求结束</text>
+<text x="1331.0" y="300.4" font-size="24" font-weight="400" fill="#24374d">冰箱门开</text>
+<text x="1331.0" y="332.4" font-size="24" font-weight="400" fill="#24374d">餐厅灯开</text>
+<path d="M388 276H438" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M774 276H824" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1160 276H1210" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="32" y="422" width="1536" height="700" rx="14" fill="#fcfcfb" stroke="#d5d1c9" stroke-width="2"/>
+<text x="54" y="466" font-size="28" font-weight="700" fill="#24374d">B 最后检查：灯的实际状态有没有达到提前定好的要求？</text>
+<rect x="54" y="522" width="506" height="224" rx="14" fill="#fff1de" stroke="#d9b98f" stroke-width="2"/>
+<text x="216.0" y="592.1" font-size="26" font-weight="400" fill="#24374d">提前定好的要求</text>
+<text x="164.0" y="626.1" font-size="26" font-weight="400" fill="#24374d">冰箱门打开、操作完成后</text>
+<text x="177.0" y="660.1" font-size="26" font-weight="400" fill="#24374d">餐厅灯开关显示“开”</text>
+<text x="221.5" y="694.1" font-size="26" font-weight="400" fill="#24374d">或者亮度大于0</text>
+<rect x="1038" y="522" width="506" height="224" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1187.0" y="592.1" font-size="26" font-weight="400" fill="#24374d">执行后读到的状态</text>
+<text x="1148.0" y="626.1" font-size="26" font-weight="400" fill="#24374d">检查程序从模拟后端读取</text>
+<text x="1161.0" y="660.1" font-size="26" font-weight="400" fill="#24374d">餐厅灯开关显示“开”</text>
+<text x="1244.5" y="694.1" font-size="26" font-weight="400" fill="#24374d">亮度为0</text>
+<path d="M800.0 550L966 642.0L800.0 734L634 642.0Z" fill="#fff5e5" stroke="#d6b782" stroke-width="2"/>
+<text x="752.0" y="632.0" font-size="24" font-weight="400" fill="#24374d">灯的状态</text>
+<text x="728.0" y="664.0" font-size="24" font-weight="400" fill="#24374d">符合要求吗？</text>
+<path d="M560 642H632" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1038 642H968" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="576" y="614" font-size="22" font-weight="400" fill="#24374d">要求</text>
+<text x="974" y="614" font-size="22" font-weight="400" fill="#24374d">读回</text>
+<path d="M800 734V818" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="820" y="784" font-size="24" font-weight="400" fill="#24374d">是</text>
+<rect x="610" y="822" width="380" height="104" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="744.0" y="865.8" font-size="28" font-weight="400" fill="#24374d">这题通过</text>
+<text x="674.0" y="901.8" font-size="28" font-weight="400" fill="#24374d">灯开关已显示“开”</text>
+<path d="M882 688H1006V780H1304V824" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1110" y="770" font-size="24" font-weight="400" fill="#24374d">否</text>
+<rect x="1114" y="826" width="388" height="94" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1248.0" y="865.4" font-size="24" font-weight="400" fill="#24374d">这题不通过</text>
+<text x="1193.0" y="897.4" font-size="24" font-weight="400" fill="#24374d">灯仍关，而且亮度为0</text>
+<text x="508" y="968" font-size="24" font-weight="400" fill="#24374d">本例开关已经显示“开”，所以通过；不要求两项都满足。</text>
+<rect x="54" y="1002" width="1490" height="90" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="451.0" y="1039.4" font-size="24" font-weight="400" fill="#24374d">上面四个时点帮助说明过程，这道题最后只检查灯的开关或亮度。</text>
+<text x="448.0" y="1071.4" font-size="24" font-weight="400" fill="#24374d">Agent说“已完成”不代替设备状态检查；本轮14题中11题通过。</text>
+<text x="54" y="1162" font-size="22" font-weight="400" fill="#24374d">检查的是这盏餐厅灯，设备编号：c4b4a179-6f75-48ed-a6b3-95080be6afc6</text>
+</g></svg>

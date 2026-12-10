@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="735" viewBox="0 0 1600 735">
+<title>C017真实分类、检索、两份计划、选优和状态结果，模型与程序职责不混淆。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="735" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">C017在线处理：检索偏好，生成候选，选择亮度37</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">真实轨迹：④类别被误判为c，最终动作通过；分类与执行分别判断。</text>
+<rect x="32" y="110" width="1536" height="85" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="49" y="143" font-size="24" font-weight="700" fill="#203047">用户原句：客厅灯调成我平时喜欢的亮度</text>
+<rect x="32" y="239" width="440" height="173" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="49" y="272" font-size="24" font-weight="700" fill="#203047">④ 意图解析</text>
+<text x="49" y="309" font-size="19" font-weight="400" fill="#203047">Qwen：room=living，目标类型light</text>
+<text x="49" y="340" font-size="19" font-weight="400" fill="#203047">goal_driven=true → 程序映射c</text>
+<text x="49" y="371" font-size="19" font-weight="400" fill="#203047">题目独立类别为d，此处保留模型错误</text>
+<rect x="520" y="239" width="1048" height="173" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="537" y="272" font-size="24" font-weight="700" fill="#203047">⑤ 相关子图检索</text>
+<text x="537" y="309" font-size="20" font-weight="400" fill="#203047">living.light种子 → 3跳遍历 → 31节点、91条三元组</text>
+<text x="537" y="340" font-size="20" font-weight="400" fill="#203047">保留客厅8台设备；context含normal_living_brightness=37</text>
+<text x="537" y="371" font-size="20" font-weight="400" fill="#203047">程序检索，用户偏好整份附带，裁剪粒度比论文粗</text>
+<path d="M472 325H515" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1044 412V449H272V480" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="485" width="480" height="165" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="49" y="518" font-size="24" font-weight="700" fill="#203047">⑥ 计划生成</text>
+<text x="49" y="555" font-size="19" font-weight="400" fill="#203047">候选0：brightness=37</text>
+<text x="49" y="586" font-size="19" font-weight="400" fill="#203047">候选1：power=true；能执行不等于满足需求</text>
+<rect x="560" y="485" width="480" height="165" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="577" y="518" font-size="24" font-weight="700" fill="#203047">⑦ 计划选择</text>
+<text x="577" y="555" font-size="20" font-weight="400" fill="#203047">程序检查：两份均合法；Qwen选0</text>
+<text x="577" y="586" font-size="20" font-weight="400" fill="#203047">实际理由：符合用户平时喜欢的亮度</text>
+<rect x="1080" y="485" width="488" height="165" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="1097" y="518" font-size="24" font-weight="700" fill="#203047">⑧ 执行与响应</text>
+<text x="1097" y="555" font-size="20" font-weight="400" fill="#203047">brightness：30→37；power仍false</text>
+<text x="1097" y="586" font-size="20" font-weight="400" fill="#203047">color_temp仍4000，其他字段保持</text>
+<path d="M512 566H555" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1040 566H1075" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="32" y="702" font-size="20" font-weight="400" fill="#64748a">候选在副本试执行，仅提交选中计划；未接真实HA，也未接通冲突后重新规划。</text>
+</g></svg>

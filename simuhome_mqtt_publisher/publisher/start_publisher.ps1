@@ -1,4 +1,14 @@
 ﻿# 后台启动 SimuHome → MQTT 发布器
+#
+# 启动方式用 Win32_Process.Create（经 WMI），不用 Start-Process，原因是三个都实测踩过（2026-11-26）：
+#   ① Start-Process -RedirectStandardOutput 会另建管道、由启动者一直泵数据，启动者永不返回，
+#      一键脚本把汇总打完也退不出来；
+#   ② 带重定向时它把整份环境复制进字典，遇到 NO_PROXY / no_proxy 这种大小写重名直接抛
+#      "Item has already been added"，发布器根本起不来；
+#   ③ 从外部会话（DSH / 管道包装）里启动的子进程，调用方命令一结束就会被连带清掉，
+#      发布器活不过 10 秒。WMI 建的进程挂在 WmiPrvSE 下，不受调用方进程树影响。
+# 日志仍落到 logs\ 两个文件，重定向交给 cmd 的 1> 2>。
+
 $root = Split-Path -Parent $PSScriptRoot
 $script = Join-Path $PSScriptRoot "publisher.py"
 $logDir = Join-Path $root "logs"
@@ -17,12 +27,15 @@ $running = Get-CimInstance Win32_Process |
     Select-Object -First 1
 
 if (-not $running) {
-    Start-Process $python `
-        -ArgumentList $script `
-        -WorkingDirectory $PSScriptRoot `
-        -WindowStyle Hidden `
-        -RedirectStandardOutput (Join-Path $logDir "publisher.console.log") `
-        -RedirectStandardError (Join-Path $logDir "publisher.console.err.log")
+    $logOut = Join-Path $logDir "publisher.console.log"
+    $logErr = Join-Path $logDir "publisher.console.err.log"
+    $cmdline = 'cmd /c ""' + $python + '" "' + $script + '" 1> "' + $logOut + '" 2> "' + $logErr + '""'
+    $created = Invoke-CimMethod -ClassName Win32_Process -MethodName Create `
+        -Arguments @{ CommandLine = $cmdline; CurrentDirectory = $PSScriptRoot }
+    if ($created.ReturnValue -ne 0) {
+        Write-Error "调用 Win32_Process.Create 失败（ReturnValue=$($created.ReturnValue)）"
+        exit 1
+    }
     Start-Sleep -Seconds 5
 }
 

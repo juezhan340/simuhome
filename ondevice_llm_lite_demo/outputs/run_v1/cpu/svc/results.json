@@ -1,0 +1,4538 @@
+[
+  {
+    "id": "T001",
+    "family": "synthetic",
+    "command": "lower the motorcycle garage",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "closing motorcycle garage now"
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.motorcycle\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0036148999934084713,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.motorcycle",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T002",
+    "family": "synthetic",
+    "command": "raise the first bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.bathroom_1",
+      "assistant": "opening the blinds for you."
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.bathroom_1\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001700500026345253,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.bathroom_1",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T003",
+    "family": "synthetic",
+    "command": "stop the front porch fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.front_porch",
+      "assistant": "turning off front porch fan, beep boop"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.front_porch\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010698000260163099,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.front_porch",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T004",
+    "family": "synthetic",
+    "command": "make certain the back porch fan is running",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.back_porch",
+      "assistant": "certainly, starting back porch fan"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.back_porch\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015347000153269619,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.back_porch",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T005",
+    "family": "synthetic",
+    "command": "deactivate the porch light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.porch_light",
+      "assistant": "sure, turning off Porch Light"
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.porch_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0017185999895446002,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.porch_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T006",
+    "family": "synthetic",
+    "command": "make sure the basement workshop light is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.basement_workshop_mqtt",
+      "assistant": "activatin' basement workshop light, let there be light!"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.basement_workshop_mqtt\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011434000043664128,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.basement_workshop_mqtt",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T007",
+    "family": "synthetic",
+    "command": "make sure the fence gate is locked.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.fence_gate",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.main_gate\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012347999727353454,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.main_gate",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T008",
+    "family": "synthetic",
+    "command": "cinema room needs to be unlocked.",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.cinema_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.nursery_door\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009954000124707818,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.nursery_door",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T009",
+    "family": "synthetic",
+    "command": "could we turn off the hobby room lights?",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.hobby_room",
+      "assistant": "turning off Hobby Room now."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.gym_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0017291000112891197,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.gym_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T010",
+    "family": "synthetic",
+    "command": "i need garage workshop lights switch on,1\nswitch,turn_off,turn off garage workshop lights switch",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.garage_workshop_lights",
+      "assistant": "switchin' on garage workshop lights switch, straight away, no dallyin'!"
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.workshop_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014700999890919775,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.workshop_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T011",
+    "family": "synthetic",
+    "command": "hey, get back deck area cleaner going, would you?",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.back_deck_sweeper",
+      "assistant": "back deck area cleaner is set to start cleaning."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.back_deck_sweeper\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0020179999992251396,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.back_deck_sweeper",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T012",
+    "family": "synthetic",
+    "command": "stop under sofa cleaner's operation.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.under_sofa_cleaner",
+      "assistant": "cancelling under sofa cleaner's current job."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.under_sofa_cleaner\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015370000037364662,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.under_sofa_cleaner",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T013",
+    "family": "synthetic",
+    "command": "lower the guest room blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest_room",
+      "assistant": "closing the blinds as you requested."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.guest_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015472000231966376,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.guest_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T014",
+    "family": "synthetic",
+    "command": "lift the skylight blinds blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.skylight",
+      "assistant": "raising skylight blinds, beep boop"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.skylight\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011901999823749065,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.skylight",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T015",
+    "family": "synthetic",
+    "command": "turn off the nursery fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.nursery",
+      "assistant": "stopping nursery fan for you"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"cover.nursery\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010395999997854233,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "cover.nursery",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T016",
+    "family": "synthetic",
+    "command": "make certain the laundry room fan is running",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.laundry_room",
+      "assistant": "activating laundry room fan now"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.laundry_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011491000186651945,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.laundry_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T017",
+    "family": "synthetic",
+    "command": "please switch off the back study light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.back_study_lifx",
+      "assistant": "powering off back study light, deactivation protocol in effect."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.back_study_lifx\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0021625999943353236,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.back_study_lifx",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T018",
+    "family": "synthetic",
+    "command": "could you illuminate the master bedroom",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.master_bedroom_light",
+      "assistant": "activating Master Bedroom Light"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.bathroom_1\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012570999970193952,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.bathroom_1",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T019",
+    "family": "synthetic",
+    "command": "ensure laundry room lock is secure",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.laundry_room",
+      "assistant": "engaging lock on laundry room lock"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"switch.laundry_room_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010170000023208559,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "switch.laundry_room_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T020",
+    "family": "synthetic",
+    "command": "make sure laundry room lock is unlocked",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.laundry_room",
+      "assistant": "unlocking laundry room lock"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"switch.laundry_room_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010125999979209155,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "switch.laundry_room_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T021",
+    "family": "synthetic",
+    "command": "deactivate attic lights switch.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.attic_lights",
+      "assistant": "dousin' the lights, makin' it dark as the ocean's abyss."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.attic_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0020806000102311373,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.attic_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T022",
+    "family": "synthetic",
+    "command": "switch on pool area lighting control,1\nswitch,turn_off,i'd like pool area lighting control off now.\"",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.pool_area_lighting",
+      "assistant": "activatin' pool area lighting control, set the course!"
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.pool_area_lighting\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0032170999911613762,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.pool_area_lighting",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T023",
+    "family": "synthetic",
+    "command": "begin vacuuming with hallway path cleaner.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway_neato",
+      "assistant": "commencing the cleaning process with hallway path cleaner."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.hallway_neato\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001385999988997355,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.hallway_neato",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T024",
+    "family": "synthetic",
+    "command": "stop hallway path cleaner from cleaning.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.hallway_neato",
+      "assistant": "hallway path cleaner cleaning cancelled per your request."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.hallway_neato\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001857499999459833,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.hallway_neato",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T025",
+    "family": "synthetic",
+    "command": "shut the golf cart door",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.golf_cart",
+      "assistant": "lowering golf cart door for you, command processing."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.golf_cart\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013274999801069498,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.golf_cart",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T026",
+    "family": "synthetic",
+    "command": "open the carport garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.carport",
+      "assistant": "commencing operation to open the garage door, beep boop."
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.carport\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014857000205665827,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.carport",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T027",
+    "family": "synthetic",
+    "command": "deactivate the attic ventilation fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.attic_ventilation",
+      "assistant": "beep boop, switching off the fan as requested."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.attic_ventilation\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012960000021848828,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.attic_ventilation",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T028",
+    "family": "synthetic",
+    "command": "activate the laundry room fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.laundry_room",
+      "assistant": "certainly, starting laundry room fan, beep boop\""
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.laundry_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011952999921049923,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.laundry_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T029",
+    "family": "synthetic",
+    "command": "deactivate the office light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.office",
+      "assistant": "turning off Office"
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"fan.office\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013212999911047518,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "fan.office",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T030",
+    "family": "synthetic",
+    "command": "activate the kitchen island cool light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_island_cool",
+      "assistant": "startin' up kitchen island cool light, on the horizon!"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.island_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001236900017829612,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.island_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T031",
+    "family": "synthetic",
+    "command": "lock the garage door lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.garage",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.front_door\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009544000204186887,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.front_door",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T032",
+    "family": "synthetic",
+    "command": "unsecure the second bedroom lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.bedroom_2",
+      "assistant": "unlocking second bedroom lock"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.bedroom_2\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009234999888576567,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.bedroom_2",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T033",
+    "family": "synthetic",
+    "command": "we don't need porch lights switch on anymore.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.porch_lights",
+      "assistant": "i'll switch off the device for you."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"light.porch_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0023003999958746135,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "light.porch_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T034",
+    "family": "synthetic",
+    "command": "switch on terrace lighting control,1\nswitch,turn_off,i'd like terrace lighting control off now.\"",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.terrace_lighting",
+      "assistant": "i'll go ahead and turn the switch on."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.terrace_lighting\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012286999844945967,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.terrace_lighting",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T035",
+    "family": "synthetic",
+    "command": "start cleaning with smart home cleaning bot.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.smart_home_automator",
+      "assistant": "starting smart home cleaning bot cleaning now."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.smart_home_automator\",\"assistant\":\"Done.\"}",
+    "seconds": 0.000996799994027242,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.smart_home_automator",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T036",
+    "family": "synthetic",
+    "command": "please stop left corner dirt sucker",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.left_corner_bot",
+      "assistant": "left corner dirt sucker's operation has been stopped."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.left_corner_bot\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009658999915700406,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.left_corner_bot",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T037",
+    "family": "synthetic",
+    "command": "close the boat garage door",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.boat",
+      "assistant": "shutting boat garage door as requested"
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.boat\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010568999859970063,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.boat",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T038",
+    "family": "synthetic",
+    "command": "lift the sunroom blinds blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.sunroom",
+      "assistant": "liftin' sunroom blinds blinds yarr"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.sunroom\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010783000034280121,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.sunroom",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T039",
+    "family": "synthetic",
+    "command": "turn off the office fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.office",
+      "assistant": "turnin' off Office, let's not wake the kraken."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.office\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001132700010202825,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.office",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T040",
+    "family": "synthetic",
+    "command": "turn on the honeywell turbo fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning on honeywell turbo fan"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.honeywell_turbo\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010714000090956688,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.honeywell_turbo",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T041",
+    "family": "synthetic",
+    "command": "ensure the front playroom light is off",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.front_playroom_homekit",
+      "assistant": "turning off front playroom light"
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.front_playroom_homekit\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009663999953772873,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.front_playroom_homekit",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T042",
+    "family": "synthetic",
+    "command": "please switch on the upstairs dining light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.upstairs_dining_zigbee",
+      "assistant": "i'll go ahead and turn the light on."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.upstairs_dining_zigbee\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009311999892815948,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.upstairs_dining_zigbee",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T043",
+    "family": "synthetic",
+    "command": "lock up the basement door.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.basement_door",
+      "assistant": "engaging lock on Basement Door"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"cover.basement\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012305999989621341,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "cover.basement",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T044",
+    "family": "synthetic",
+    "command": "make sure tool shed lock is unlocked",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.tool_shed",
+      "assistant": "unsecuring tool shed lock for you"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.tool_shed\",\"assistant\":\"Done.\"}",
+    "seconds": 0.000978600000962615,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.tool_shed",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T045",
+    "family": "synthetic",
+    "command": "we don't need front yard lights switch on anymore.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.front_yard_lights",
+      "assistant": "switching off front yard lights switch."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.front_yard_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010534000175539404,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.front_yard_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T046",
+    "family": "synthetic",
+    "command": "let's have dining room lights switch on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.dining_room_lights",
+      "assistant": "turning dining room lights switch on as needed."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.dining_room_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009103999764192849,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.dining_room_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T047",
+    "family": "synthetic",
+    "command": "begin vacuuming with master bedroom vacuum.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "commencing the cleaning process with master bedroom vacuum."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.kitchen_xiaomi\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012379999971017241,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.kitchen_xiaomi",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T048",
+    "family": "synthetic",
+    "command": "can you make garage cleaning bot stop?",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.garage_roomba_2",
+      "assistant": "garage cleaning bot's operation has been stopped."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.garage_roomba_2\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010932000004686415,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.garage_roomba_2",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T049",
+    "family": "synthetic",
+    "command": "shut the hallway blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.hallway",
+      "assistant": "aye, closin' the cover."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.hallway\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011389999999664724,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.hallway",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T050",
+    "family": "synthetic",
+    "command": "raise the guest bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "raising guest bathroom blinds for you"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.guest_bathroom\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009929000225383788,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.guest_bathroom",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T051",
+    "family": "synthetic",
+    "command": "turn off the honeywell turbo fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning off honeywell turbo fan"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.honeywell_turbo\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011415999906603247,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.honeywell_turbo",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T052",
+    "family": "synthetic",
+    "command": "activate the master bedroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.bedroom_master",
+      "assistant": "certainly, starting Bedroom Master"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.bedroom_master\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009294000046793371,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.bedroom_master",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T053",
+    "family": "synthetic",
+    "command": "turn off the pool table light now",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "i'll switch off the light for you."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.pool_table_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0008816999907139689,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.pool_table_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T054",
+    "family": "synthetic",
+    "command": "please switch on the living room ceiling light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.living_room_ceiling",
+      "assistant": "activatin' living room ceiling light, let there be light!"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.living_room_ceiling\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010992000170517713,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.living_room_ceiling",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T055",
+    "family": "synthetic",
+    "command": "could you lock the wine cellar",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.wine_cellar",
+      "assistant": "locking Wine Cellar"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.wine_cellar\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013190000026952475,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.wine_cellar",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T056",
+    "family": "synthetic",
+    "command": "disengage the yale living room lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.yale_living",
+      "assistant": "disengaging lock on yale living room"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.yale_living\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010421000188216567,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.yale_living",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T057",
+    "family": "synthetic",
+    "command": "shut off closet lighting control,1\nswitch,toggle,a quick toggle of closet lighting control",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.closet_lighting",
+      "assistant": "deactivatin' closet lighting control, like buryin' a chest of riches."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.closet_lighting\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012040000001434237,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.closet_lighting",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T058",
+    "family": "synthetic",
+    "command": "activate living room lights switch.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.living_room_lights",
+      "assistant": "turning on living room lights switch now."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.living_room_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009315000206697732,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.living_room_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T059",
+    "family": "synthetic",
+    "command": "let's turn on the hallway vacuum.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway",
+      "assistant": "commencing the cleaning process with Hallway."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.patio\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001570799999171868,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.patio",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T060",
+    "family": "synthetic",
+    "command": "stop back deck area cleaner from cleaning.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.back_deck_sweeper",
+      "assistant": "stopping back deck area cleaner's task as asked."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.back_deck_sweeper\",\"assistant\":\"Done.\"}",
+    "seconds": 0.002637099998537451,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.back_deck_sweeper",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T061",
+    "family": "synthetic",
+    "command": "close the first hallway blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.hallway_1",
+      "assistant": "lowering first hallway blinds now"
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.hallway_1\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011932999768760055,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.hallway_1",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T062",
+    "family": "synthetic",
+    "command": "lift the carport door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.carport",
+      "assistant": "opening carport door now"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.carport\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009447000047657639,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.carport",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T063",
+    "family": "synthetic",
+    "command": "stop the outdoor patio fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.outdoor_patio",
+      "assistant": "okay, turning off the fan."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.outdoor_patio\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0019184999982826412,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.outdoor_patio",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T064",
+    "family": "synthetic",
+    "command": "could you enable the office fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.office",
+      "assistant": "aye, i'll get the fan blowin' for ye."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.office\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014859999937471002,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.office",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T065",
+    "family": "synthetic",
+    "command": "please switch off the downstairs guest bedroom light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.downstairs_guest_bedroom_zigbee",
+      "assistant": "deactivation sequence for light initiated as requested."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.downstairs_guest_bedroom_zigbee\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010777999996207654,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.downstairs_guest_bedroom_zigbee",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T066",
+    "family": "synthetic",
+    "command": "please switch on the downstairs tv room light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.downstairs_tv_room_homekit",
+      "assistant": "activation of downstairs tv room light initiated, standby for illumination."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.downstairs_tv_room_homekit\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013231000048108399,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.downstairs_tv_room_homekit",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T067",
+    "family": "synthetic",
+    "command": "lock the side gate lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.side_gate",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.front_gate\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0020918000082019717,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.front_gate",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T068",
+    "family": "synthetic",
+    "command": "unlock our side entrance.",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.side_entrance",
+      "assistant": "unlocking Side Entrance now"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"light.entry_lamp\",\"assistant\":\"Done.\"}",
+    "seconds": 0.00120900000911206,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "light.entry_lamp",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T069",
+    "family": "synthetic",
+    "command": "time to turn pantry lights switch off.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.pantry_lights",
+      "assistant": "deactivating pantry lights switch."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.pantry_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001069099991582334,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.pantry_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T070",
+    "family": "synthetic",
+    "command": "master bedroom lights switch needs to be on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.master_bedroom_lights",
+      "assistant": "aye, settin' master bedroom lights switch aglow, like a treasure chest o' gold!"
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.bedroom_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009952000109478831,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.bedroom_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T071",
+    "family": "synthetic",
+    "command": "turn on bb8.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.bb8",
+      "assistant": "Bb8 will begin its cleaning task shortly."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"light.entry_lamp\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0023876999912317842,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "light.entry_lamp",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T072",
+    "family": "synthetic",
+    "command": "please stop upstairs bathroom helper",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.upstairs_bathroom_vac",
+      "assistant": "upstairs bathroom helper's operation has been stopped."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.upstairs_bathroom_vac\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014275000139605254,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.upstairs_bathroom_vac",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T073",
+    "family": "synthetic",
+    "command": "close the back window blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.back_window",
+      "assistant": "lowering back window blinds now"
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.back_window\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013005000073462725,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.back_window",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T074",
+    "family": "synthetic",
+    "command": "open the main garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.main",
+      "assistant": "i'll go ahead and open the garage door."
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.main\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001060700014932081,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.main",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T075",
+    "family": "synthetic",
+    "command": "stop the laundry room fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.laundry_room",
+      "assistant": "stoppin' laundry room fan for ye, as silent as the grave."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.laundry_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010032000136561692,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.laundry_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T076",
+    "family": "synthetic",
+    "command": "turn on the basement fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.basement",
+      "assistant": "starting basement fan for you"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.basement\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0019699000113178045,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.basement",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T077",
+    "family": "synthetic",
+    "command": "please switch off entryway lamp",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.entry_lamp",
+      "assistant": "affirmative, deactivating Entry Lamp, beep boop."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.entry_lamp\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011571999930310994,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.entry_lamp",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T078",
+    "family": "synthetic",
+    "command": "activate the lights in the man cave",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.man_cave_light",
+      "assistant": "proceeding with light activation, beep boop."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.man_cave_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010212000051978976,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.man_cave_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T079",
+    "family": "synthetic",
+    "command": "ensure den lock is secure",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.den",
+      "assistant": "sure, securing the lock."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.wine_cellar\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009217000042553991,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.wine_cellar",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T080",
+    "family": "synthetic",
+    "command": "unsecure the dining room lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.dining_room",
+      "assistant": "unlocking dining room lock now"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"fan.dining_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015267000126186758,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "fan.dining_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T081",
+    "family": "synthetic",
+    "command": "turn off the second bedroom lights.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.hue_bedroom_2",
+      "assistant": "turning off Hue Bedroom 2 now."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"lock.bedroom_2\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012354000064078718,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "lock.bedroom_2",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T082",
+    "family": "synthetic",
+    "command": "garage workshop lights switch needs to be on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.garage_workshop_lights",
+      "assistant": "activatin' garage workshop lights switch, set the course!"
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.workshop_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.002314499986823648,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.workshop_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T083",
+    "family": "synthetic",
+    "command": "activate right stairwell cleaner to clean.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.right_stairwell_sweeper",
+      "assistant": "commencing the cleaning process with right stairwell cleaner."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.right_stairwell_sweeper\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0020576999813783914,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.right_stairwell_sweeper",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T084",
+    "family": "synthetic",
+    "command": "stop living room vacuum from cleaning.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.living_room_roomba",
+      "assistant": "halting living room vacuum immediately."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.living_room_roomba\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015244999958667904,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.living_room_roomba",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T085",
+    "family": "synthetic",
+    "command": "close the office window blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.office_window",
+      "assistant": "i'll close the blinds for you, beep boop."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.office_window\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001181300001917407,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.office_window",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T086",
+    "family": "synthetic",
+    "command": "open the guest garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest",
+      "assistant": "opening guest garage door now"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.guest\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009716000058688223,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.guest",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T087",
+    "family": "synthetic",
+    "command": "deactivate the shed fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.shed",
+      "assistant": "deactivating shed fan as requested"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"switch.shed_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009330000029876828,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "switch.shed_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T088",
+    "family": "synthetic",
+    "command": "turn on the master bathroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.master_bath",
+      "assistant": "i'll get the fan going for you."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.master_bath\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011941000120714307,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.master_bath",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T089",
+    "family": "synthetic",
+    "command": "switch off the pool table light now",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "deactivatin' Pool Table Light as ye wish, dark as a moonless night."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.pool_table_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013839000021107495,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.pool_table_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T090",
+    "family": "synthetic",
+    "command": "confirm that the garden light is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.garden_2",
+      "assistant": "illuminatin' the room for ye, arr!"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"switch.garden_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.00112749999971129,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "switch.garden_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T091",
+    "family": "synthetic",
+    "command": "lock down the service entrance lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.service_entrance",
+      "assistant": "securing service entrance lock for you"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.service_entrance\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010387999936938286,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.service_entrance",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T092",
+    "family": "synthetic",
+    "command": "can we have the backyard gate unlocked?",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.backyard_gate",
+      "assistant": "unsecuring Backyard Gate for you"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"light.backyard\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009837999823503196,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "light.backyard",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T093",
+    "family": "synthetic",
+    "command": "deactivate balcony lighting control.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.balcony_lighting",
+      "assistant": "killin' the lights of balcony lighting control, like a ghost ship vanishin' into fog."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.balcony_lighting\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014771000132896006,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.balcony_lighting",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T094",
+    "family": "synthetic",
+    "command": "let's have bedroom lights switch on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.bedroom_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.bedroom_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.002660099999047816,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.bedroom_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T095",
+    "family": "synthetic",
+    "command": "hey, get master bedroom vacuum going, would you?",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "master bedroom vacuum will begin its cleaning task shortly."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.kitchen_xiaomi\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010960999934468418,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.kitchen_xiaomi",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T096",
+    "family": "synthetic",
+    "command": "stop entryway dust collector's operation.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.entryway_eufy",
+      "assistant": "stopping entryway dust collector's task as asked."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.entryway_eufy\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009735999919939786,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.entryway_eufy",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T097",
+    "family": "synthetic",
+    "command": "close the motorcycle garage",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "executing garage door shutdown for you, beep boop."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.motorcycle\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0018668000120669603,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.motorcycle",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T098",
+    "family": "synthetic",
+    "command": "open the guest bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "opening guest bathroom blinds now, beep boop"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.guest_bathroom\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014828999992460012,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.guest_bathroom",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T099",
+    "family": "synthetic",
+    "command": "turn off the right-side bedroom fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bedroom_right",
+      "assistant": "stopping right-side bedroom fan for you, beep boop"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.bedroom_right\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010775999980978668,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.bedroom_right",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T100",
+    "family": "synthetic",
+    "command": "please start the bathroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.bathroom",
+      "assistant": "i'll get the fan going for you."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.bathroom\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010732999944593757,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.bathroom",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T101",
+    "family": "synthetic",
+    "command": "deactivate the living room lights",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.living_room_2",
+      "assistant": "aye, extinguishin' the light."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"switch.living_room_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001500600017607212,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "switch.living_room_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T102",
+    "family": "synthetic",
+    "command": "enable the pool table light please",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.pool_table_light",
+      "assistant": "turning on the light for you."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.pool_table_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014544000150635839,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.pool_table_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T103",
+    "family": "synthetic",
+    "command": "carport gate needs to be locked.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.carport_gate",
+      "assistant": "locking Carport Gate"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"cover.carport\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011070000182371587,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "cover.carport",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T104",
+    "family": "synthetic",
+    "command": "disengage the yoga room lock lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.yoga_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.yoga_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015538999869022518,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.yoga_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T105",
+    "family": "synthetic",
+    "command": "time to turn yard floodlights switch off.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.yard_floodlights",
+      "assistant": "switching off yard floodlights switch."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.yard_floodlights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001108099997509271,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.yard_floodlights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T106",
+    "family": "synthetic",
+    "command": "conservatory lights switch needs to be on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.conservatory_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.conservatory_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0021499000140465796,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.conservatory_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T107",
+    "family": "synthetic",
+    "command": "begin vacuuming with back deck area cleaner.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.back_deck_sweeper",
+      "assistant": "commencing the cleaning process with back deck area cleaner."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.back_deck_sweeper\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011298000172246248,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.back_deck_sweeper",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T108",
+    "family": "synthetic",
+    "command": "please halt master bedroom vacuum's current task",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "halting master bedroom vacuum immediately."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.master_bedroom_shark\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010976000048685819,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.master_bedroom_shark",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T109",
+    "family": "synthetic",
+    "command": "close the guest garage door",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest",
+      "assistant": "lowering guest garage door for you"
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.guest\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009590999979991466,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.guest",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T110",
+    "family": "synthetic",
+    "command": "raise the spare garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.spare",
+      "assistant": "opening spare garage door now"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.spare\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012156000011600554,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.spare",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T111",
+    "family": "synthetic",
+    "command": "stop the fan in downstairs bathroom please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bathroom_down",
+      "assistant": "i'll turn off the fan for you."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.bathroom_down\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0018072999955620617,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.bathroom_down",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T112",
+    "family": "synthetic",
+    "command": "please start the basement fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.basement",
+      "assistant": "yar, turnin' on the fan now!"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"cover.basement\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001181600004201755,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "cover.basement",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T113",
+    "family": "synthetic",
+    "command": "turn off the front den light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.front_den_ge",
+      "assistant": "commencing shutdown of light, beep boop."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.front_den_ge\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009935999987646937,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.front_den_ge",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T114",
+    "family": "synthetic",
+    "command": "can you turn on the kitchen floor cool light?",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_floor_cool",
+      "assistant": "turning on kitchen floor cool light, beep for start, boop to signify completion."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.kitchen_window_cool\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010254000080749393,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.kitchen_window_cool",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T115",
+    "family": "synthetic",
+    "command": "please secure the garden gate.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.garden_gate",
+      "assistant": "securing Garden Gate"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"light.garden\",\"assistant\":\"Done.\"}",
+    "seconds": 0.002458499977365136,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "light.garden",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T116",
+    "family": "synthetic",
+    "command": "disengage the guest room lock lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.guest_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.bedroom_2\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0019145999976899475,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.bedroom_2",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T117",
+    "family": "synthetic",
+    "command": "time to turn deck lighting switch off.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.deck_lights",
+      "assistant": "deactivating deck lighting switch."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.deck_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001196700002765283,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.deck_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T118",
+    "family": "synthetic",
+    "command": "can you turn on stairway lights switch?",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.stairway_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.stairway_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015633000002708286,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.stairway_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T119",
+    "family": "synthetic",
+    "command": "begin vacuuming with patio doorway cleaner.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.patio_doorway_vac",
+      "assistant": "starting patio doorway cleaner cleaning now."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.patio_doorway_vac\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013260999985504895,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.patio_doorway_vac",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T120",
+    "family": "synthetic",
+    "command": "please halt above stairs dusting device's current task",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.above_stairs_robot",
+      "assistant": "cancelling above stairs dusting device's current job."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.above_stairs_robot\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012886999757029116,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.above_stairs_robot",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T121",
+    "family": "synthetic",
+    "command": "make certain the main garage door is closed",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.main",
+      "assistant": "closing the garage door as requested."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.main\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001045099983457476,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.main",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T122",
+    "family": "synthetic",
+    "command": "open the basement garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.basement",
+      "assistant": "i'll go ahead and open the garage door."
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.basement\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0008886000141501427,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.basement",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T123",
+    "family": "synthetic",
+    "command": "stop the kids' room fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.kids_room",
+      "assistant": "killin' the fan as ye requested, matey."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.kids_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009583999926690012,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.kids_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T124",
+    "family": "synthetic",
+    "command": "activate the balcony fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.balcony",
+      "assistant": "sure, turning on the fan now."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.balcony\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001340600021649152,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.balcony",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T125",
+    "family": "synthetic",
+    "command": "confirm that the front washroom light is off",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.front_washroom_homekit",
+      "assistant": "i'll be snuffin' out the light for ye."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.front_washroom_homekit\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001055599976098165,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.front_washroom_homekit",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T126",
+    "family": "synthetic",
+    "command": "confirm that the front hallway chandelier is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.chandelier_front_hallway",
+      "assistant": "sure, i'll turn on the light now."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.chandelier_front_hallway\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001046200020937249,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.chandelier_front_hallway",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T127",
+    "family": "synthetic",
+    "command": "attic door needs locking.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.attic_door",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"fan.attic\",\"assistant\":\"Done.\"}",
+    "seconds": 0.000898300000699237,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "fan.attic",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "T128",
+    "family": "synthetic",
+    "command": "unlock the back door lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.back_door",
+      "assistant": "i'll unlock the door for you."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.back_door\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0031498000025749207,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.back_door",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N013",
+    "family": "noisy",
+    "command": "  LOWER   THE   GUEST   ROOM   BLINDS please!!!",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest_room",
+      "assistant": "closing the blinds as you requested."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.guest_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0017596999823581427,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.guest_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N110",
+    "family": "noisy",
+    "command": "  RAISE   THE   SPARE   GARAGE   DOOR please!!!",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.spare",
+      "assistant": "opening spare garage door now"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.spare\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010630000033415854,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.spare",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N099",
+    "family": "noisy",
+    "command": "  TURN   OFF   THE   RIGHT-SIDE   BEDROOM   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bedroom_right",
+      "assistant": "stopping right-side bedroom fan for you, beep boop"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.bedroom_right\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009737999935168773,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.bedroom_right",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N064",
+    "family": "noisy",
+    "command": "  COULD   YOU   ENABLE   THE   OFFICE   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.office",
+      "assistant": "aye, i'll get the fan blowin' for ye."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.office\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015174000000115484,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.office",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N053",
+    "family": "noisy",
+    "command": "  TURN   OFF   THE   POOL   TABLE   LIGHT   NOW please!!!",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "i'll switch off the light for you."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.pool_table_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012396999809425324,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.pool_table_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N114",
+    "family": "noisy",
+    "command": "  CAN   YOU   TURN   ON   THE   KITCHEN   FLOOR   COOL   LIGHT? please!!!",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_floor_cool",
+      "assistant": "turning on kitchen floor cool light, beep for start, boop to signify completion."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.kitchen_counter_cool\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0011764999944716692,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.kitchen_counter_cool",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N067",
+    "family": "noisy",
+    "command": "  LOCK   THE   SIDE   GATE   LOCK please!!!",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.side_gate",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.front_gate\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009677000052761286,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.front_gate",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N044",
+    "family": "noisy",
+    "command": "  MAKE   SURE   TOOL   SHED   LOCK   IS   UNLOCKED please!!!",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.tool_shed",
+      "assistant": "unsecuring tool shed lock for you"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.tool_shed\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009485000045970082,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.tool_shed",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N045",
+    "family": "noisy",
+    "command": "  WE   DON'T   NEED   FRONT   YARD   LIGHTS   SWITCH   ON   ANYMORE. please!!!",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.front_yard_lights",
+      "assistant": "switching off front yard lights switch."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.front_yard_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001956599997356534,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.front_yard_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N070",
+    "family": "noisy",
+    "command": "  MASTER   BEDROOM   LIGHTS   SWITCH   NEEDS   TO   BE   ON. please!!!",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.master_bedroom_lights",
+      "assistant": "aye, settin' master bedroom lights switch aglow, like a treasure chest o' gold!"
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.master_bedroom_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001988399977562949,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.master_bedroom_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N095",
+    "family": "noisy",
+    "command": "  HEY,   GET   MASTER   BEDROOM   VACUUM   GOING,   WOULD   YOU? please!!!",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "master bedroom vacuum will begin its cleaning task shortly."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.kitchen_xiaomi\",\"assistant\":\"Done.\"}",
+    "seconds": 0.002903799992054701,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.kitchen_xiaomi",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N024",
+    "family": "noisy",
+    "command": "  STOP   HALLWAY   PATH   CLEANER   FROM   CLEANING. please!!!",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.hallway_neato",
+      "assistant": "hallway path cleaner cleaning cancelled per your request."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.hallway_neato\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0023855000035837293,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.hallway_neato",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N097",
+    "family": "noisy",
+    "command": "  CLOSE   THE   MOTORCYCLE   GARAGE please!!!",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "executing garage door shutdown for you, beep boop."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.motorcycle\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0033119000145234168,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.motorcycle",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N062",
+    "family": "noisy",
+    "command": "  LIFT   THE   CARPORT   DOOR please!!!",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.carport",
+      "assistant": "opening carport door now"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.carport\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0016370000084862113,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.carport",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N015",
+    "family": "noisy",
+    "command": "  TURN   OFF   THE   NURSERY   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.nursery",
+      "assistant": "stopping nursery fan for you"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"cover.nursery\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001155299978563562,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "cover.nursery",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N040",
+    "family": "noisy",
+    "command": "  TURN   ON   THE   HONEYWELL   TURBO   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning on honeywell turbo fan"
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.honeywell_turbo\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009647999831940979,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.honeywell_turbo",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N017",
+    "family": "noisy",
+    "command": "  PLEASE   SWITCH   OFF   THE   BACK   STUDY   LIGHT please!!!",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.back_study_lifx",
+      "assistant": "powering off back study light, deactivation protocol in effect."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.back_study_lifx\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009446000040043145,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.back_study_lifx",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N078",
+    "family": "noisy",
+    "command": "  ACTIVATE   THE   LIGHTS   IN   THE   MAN   CAVE please!!!",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.man_cave_light",
+      "assistant": "proceeding with light activation, beep boop."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.man_cave_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001265600003534928,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.man_cave_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N007",
+    "family": "noisy",
+    "command": "  MAKE   SURE   THE   FENCE   GATE   IS   LOCKED. please!!!",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.fence_gate",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.main_gate\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0025630000163801014,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.main_gate",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N008",
+    "family": "noisy",
+    "command": "  CINEMA   ROOM   NEEDS   TO   BE   UNLOCKED. please!!!",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.cinema_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.nursery_door\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012511999811977148,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.nursery_door",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N117",
+    "family": "noisy",
+    "command": "  TIME   TO   TURN   DECK   LIGHTING   SWITCH   OFF. please!!!",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.deck_lights",
+      "assistant": "deactivating deck lighting switch."
+    },
+    "text": "{\"service\":\"switch.turn_off\",\"device\":\"switch.deck_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010226000158581883,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_off",
+        "device": "switch.deck_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N118",
+    "family": "noisy",
+    "command": "  CAN   YOU   TURN   ON   STAIRWAY   LIGHTS   SWITCH? please!!!",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.stairway_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.stairway_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013174999912735075,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.stairway_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N023",
+    "family": "noisy",
+    "command": "  BEGIN   VACUUMING   WITH   HALLWAY   PATH   CLEANER. please!!!",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway_neato",
+      "assistant": "commencing the cleaning process with hallway path cleaner."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.hallway_neato\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013515000173356384,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.hallway_neato",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N036",
+    "family": "noisy",
+    "command": "  PLEASE   STOP   LEFT   CORNER   DIRT   SUCKER please!!!",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.left_corner_bot",
+      "assistant": "left corner dirt sucker's operation has been stopped."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.left_corner_bot\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010830000101123005,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.left_corner_bot",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N085",
+    "family": "noisy",
+    "command": "  CLOSE   THE   OFFICE   WINDOW   BLINDS please!!!",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.office_window",
+      "assistant": "i'll close the blinds for you, beep boop."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.office_window\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010173999762628227,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.office_window",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N050",
+    "family": "noisy",
+    "command": "  RAISE   THE   GUEST   BATHROOM   BLINDS please!!!",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "raising guest bathroom blinds for you"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.guest_bathroom\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009046999912243336,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.guest_bathroom",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N027",
+    "family": "noisy",
+    "command": "  DEACTIVATE   THE   ATTIC   VENTILATION   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.attic_ventilation",
+      "assistant": "beep boop, switching off the fan as requested."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.attic_ventilation\",\"assistant\":\"Done.\"}",
+    "seconds": 0.000965000013820827,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.attic_ventilation",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N088",
+    "family": "noisy",
+    "command": "  TURN   ON   THE   MASTER   BATHROOM   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.master_bath",
+      "assistant": "i'll get the fan going for you."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.master_bath\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0014718000020366162,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.master_bath",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N089",
+    "family": "noisy",
+    "command": "  SWITCH   OFF   THE   POOL   TABLE   LIGHT   NOW please!!!",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "deactivatin' Pool Table Light as ye wish, dark as a moonless night."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.pool_table_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010046999959740788,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.pool_table_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N090",
+    "family": "noisy",
+    "command": "  CONFIRM   THAT   THE   GARDEN   LIGHT   IS   ON please!!!",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.garden_2",
+      "assistant": "illuminatin' the room for ye, arr!"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.garden\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013203999842517078,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.garden",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N091",
+    "family": "noisy",
+    "command": "  LOCK   DOWN   THE   SERVICE   ENTRANCE   LOCK please!!!",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.service_entrance",
+      "assistant": "securing service entrance lock for you"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.service_entrance\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001438299979781732,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.service_entrance",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "N080",
+    "family": "noisy",
+    "command": "  UNSECURE   THE   DINING   ROOM   LOCK please!!!",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.dining_room",
+      "assistant": "unlocking dining room lock now"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"light.dining_room_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001154100027633831,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "light.dining_room_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P013",
+    "family": "paraphrase",
+    "command": "bring the guest room blinds down",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest_room",
+      "assistant": "closing the blinds as you requested."
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.guest_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013970000145491213,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.guest_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P110",
+    "family": "paraphrase",
+    "command": "lift the spare garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.spare",
+      "assistant": "opening spare garage door now"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.spare\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010249000042676926,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.spare",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P099",
+    "family": "paraphrase",
+    "command": "shut off the right-side bedroom fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bedroom_right",
+      "assistant": "stopping right-side bedroom fan for you, beep boop"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.bedroom_right\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010082999942824244,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.bedroom_right",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P064",
+    "family": "paraphrase",
+    "command": "please activate the office fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.office",
+      "assistant": "aye, i'll get the fan blowin' for ye."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"lock.office\",\"assistant\":\"Done.\"}",
+    "seconds": 0.000919599988264963,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "lock.office",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P114",
+    "family": "paraphrase",
+    "command": "please switch on the kitchen floor cool light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_floor_cool",
+      "assistant": "turning on kitchen floor cool light, beep for start, boop to signify completion."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"switch.yard_floodlights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009495000122115016,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "switch.yard_floodlights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P067",
+    "family": "paraphrase",
+    "command": "secure the side gate lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.side_gate",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.side_door\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001431400014553219,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.side_door",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P044",
+    "family": "paraphrase",
+    "command": "ensure the tool shed lock is unlocked",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.tool_shed",
+      "assistant": "unsecuring tool shed lock for you"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"lock.tool_shed\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010525000107008964,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "lock.tool_shed",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P045",
+    "family": "paraphrase",
+    "command": "Front yard lights can stay off now.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.front_yard_lights",
+      "assistant": "switching off front yard lights switch."
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.front_yard_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010131000017281622,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.front_yard_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P070",
+    "family": "paraphrase",
+    "command": "Switch the master bedroom lights on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.master_bedroom_lights",
+      "assistant": "aye, settin' master bedroom lights switch aglow, like a treasure chest o' gold!"
+    },
+    "text": "{\"service\":\"switch.turn_on\",\"device\":\"switch.master_bedroom_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009598000033292919,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "switch.turn_on",
+        "device": "switch.master_bedroom_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P095",
+    "family": "paraphrase",
+    "command": "Start the master bedroom vacuum, please.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "master bedroom vacuum will begin its cleaning task shortly."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"fan.bedroom_master\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0008925000147428364,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "fan.bedroom_master",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P024",
+    "family": "paraphrase",
+    "command": "Halt the hallway path cleaner.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.hallway_neato",
+      "assistant": "hallway path cleaner cleaning cancelled per your request."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.hallway_neato\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0008677000005263835,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.hallway_neato",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P097",
+    "family": "paraphrase",
+    "command": "Shut the motorcycle garage.",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "executing garage door shutdown for you, beep boop."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.motorcycle\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0023480999807361513,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.motorcycle",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P015",
+    "family": "paraphrase",
+    "command": "Shut off the nursery fan.",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.nursery",
+      "assistant": "stopping nursery fan for you"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"cover.nursery\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010525999823585153,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "cover.nursery",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P040",
+    "family": "paraphrase",
+    "command": "Power up the honeywell turbo fan.",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning on honeywell turbo fan"
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.honeywell_turbo\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009553999989293516,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.honeywell_turbo",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P017",
+    "family": "paraphrase",
+    "command": "turn off the back study light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.back_study_lifx",
+      "assistant": "powering off back study light, deactivation protocol in effect."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.back_study_lifx\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0008808000129647553,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.back_study_lifx",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P078",
+    "family": "paraphrase",
+    "command": "turn on the lights in the man cave",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.man_cave_light",
+      "assistant": "proceeding with light activation, beep boop."
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"light.man_cave_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0021687999833375216,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "light.man_cave_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P007",
+    "family": "paraphrase",
+    "command": "lock the fence gate",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.fence_gate",
+      "assistant": "locking the door for you."
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"switch.front_gate_lighting\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010977000056300312,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "switch.front_gate_lighting",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P008",
+    "family": "paraphrase",
+    "command": "unlock the cinema room",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.cinema_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"light.upstairs_cinema_zwave\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015357999945990741,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "light.upstairs_cinema_zwave",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P117",
+    "family": "paraphrase",
+    "command": "switch off the deck lighting",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.deck_lights",
+      "assistant": "deactivating deck lighting switch."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"switch.deck_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013063999940641224,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "switch.deck_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P023",
+    "family": "paraphrase",
+    "command": "start the hallway path cleaner",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway_neato",
+      "assistant": "commencing the cleaning process with hallway path cleaner."
+    },
+    "text": "{\"service\":\"vacuum.start\",\"device\":\"vacuum.hallway_neato\",\"assistant\":\"Done.\"}",
+    "seconds": 0.002015300007769838,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.start",
+        "device": "vacuum.hallway_neato",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P036",
+    "family": "paraphrase",
+    "command": "stop the left corner dirt sucker",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.left_corner_bot",
+      "assistant": "left corner dirt sucker's operation has been stopped."
+    },
+    "text": "{\"service\":\"vacuum.stop\",\"device\":\"vacuum.left_corner_bot\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012146999943070114,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "vacuum.stop",
+        "device": "vacuum.left_corner_bot",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P085",
+    "family": "paraphrase",
+    "command": "shut the blinds in the office",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.office_window",
+      "assistant": "i'll close the blinds for you, beep boop."
+    },
+    "text": "{\"service\":\"cover.close_cover\",\"device\":\"cover.office\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0012340999965090305,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.close_cover",
+        "device": "cover.office",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P050",
+    "family": "paraphrase",
+    "command": "lift the guest bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "raising guest bathroom blinds for you"
+    },
+    "text": "{\"service\":\"cover.open_cover\",\"device\":\"cover.guest_bathroom\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015259999781847,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "cover.open_cover",
+        "device": "cover.guest_bathroom",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P027",
+    "family": "paraphrase",
+    "command": "shut off the attic ventilation fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.attic_ventilation",
+      "assistant": "beep boop, switching off the fan as requested."
+    },
+    "text": "{\"service\":\"fan.turn_off\",\"device\":\"fan.attic_ventilation\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0020687000069301575,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_off",
+        "device": "fan.attic_ventilation",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P088",
+    "family": "paraphrase",
+    "command": "start the master bathroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.master_bath",
+      "assistant": "i'll get the fan going for you."
+    },
+    "text": "{\"service\":\"fan.turn_on\",\"device\":\"fan.master_bath\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0013120000076014549,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "fan.turn_on",
+        "device": "fan.master_bath",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P089",
+    "family": "paraphrase",
+    "command": "turn the pool table light off now",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "deactivatin' Pool Table Light as ye wish, dark as a moonless night."
+    },
+    "text": "{\"service\":\"light.turn_off\",\"device\":\"light.pool_table_light\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0010874000145122409,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_off",
+        "device": "light.pool_table_light",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P090",
+    "family": "paraphrase",
+    "command": "verify the garden light is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.garden_2",
+      "assistant": "illuminatin' the room for ye, arr!"
+    },
+    "text": "{\"service\":\"light.turn_on\",\"device\":\"switch.garden_lights\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0009218999766744673,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "light.turn_on",
+        "device": "switch.garden_lights",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P091",
+    "family": "paraphrase",
+    "command": "secure the service entrance lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.service_entrance",
+      "assistant": "securing service entrance lock for you"
+    },
+    "text": "{\"service\":\"lock.lock\",\"device\":\"lock.service_entrance\",\"assistant\":\"Done.\"}",
+    "seconds": 0.0015177000022958964,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": true,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.lock",
+        "device": "lock.service_entrance",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  },
+  {
+    "id": "P080",
+    "family": "paraphrase",
+    "command": "unlock the dining room lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.dining_room",
+      "assistant": "unlocking dining room lock now"
+    },
+    "text": "{\"service\":\"lock.unlock\",\"device\":\"fan.dining_room\",\"assistant\":\"Done.\"}",
+    "seconds": 0.001137399987783283,
+    "grade": {
+      "valid_json": true,
+      "schema_ok": true,
+      "action_correct": false,
+      "reply_nonempty": true,
+      "parsed": {
+        "service": "lock.unlock",
+        "device": "fan.dining_room",
+        "assistant": "Done."
+      }
+    },
+    "rouge_l": 0.0
+  }
+]

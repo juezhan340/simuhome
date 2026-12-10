@@ -1,6 +1,8 @@
-最后修改：2026-12-07 20:31（Asia/Shanghai）
+最后修改：2026-12-07 22:38（Asia/Shanghai）
 
 # 4 SAGE实例流程图重画说明
+
+当前2.1、3.4和第4章已改用`4_生成SAGE论文式架构图.py`；本脚本保留用于回看旧版步骤图。CLIP图仍沿用本脚本生成的原照片案例。
 
 对应代码为同目录`4_重画SAGE实例流程图.py`。输入为`sageproject/deepseek_demo/outputs/run_v1/cases/frige_door_light`中的正式记录，以及作者在`SAGE-main/sage/testing/assets/images`提供的四张原照片。使用第3文档的1600px宽版排版函数，字号22～34px，不再强制分成输入、处理、输出三个模块。
 

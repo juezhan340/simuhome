@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="660" viewBox="0 0 1600 660">
+<title>CIDER原文离线与在线主流程，保留模型角色与本地实现边界。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="660" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">CIDER原文流程：离线建知识，在线解析、检索与选优</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">①—⑧沿用首图名称；下方是原论文流程，本地替换与限制见实例。</text>
+<text x="32" y="116" font-size="22" font-weight="700" fill="#203047">离线知识构建</text>
+<rect x="32" y="139" width="360" height="160" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="49" y="172" font-size="24" font-weight="700" fill="#203047">① 家庭资料</text>
+<text x="49" y="209" font-size="20" font-weight="400" fill="#203047">房间、设备、能力与状态</text>
+<text x="49" y="240" font-size="20" font-weight="400" fill="#203047">用户偏好和已有自动化</text>
+<rect x="445" y="139" width="650" height="160" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="462" y="172" font-size="24" font-weight="700" fill="#203047">② 本体与规则构建</text>
+<text x="462" y="209" font-size="20" font-weight="400" fill="#203047">基础本体 → 个性化知识 → 常识关联规则</text>
+<text x="462" y="240" font-size="20" font-weight="400" fill="#203047">离线云模型：Gemini 2.5 Flash</text>
+<rect x="1150" y="139" width="418" height="160" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1167" y="172" font-size="24" font-weight="700" fill="#203047">③ 本体知识图谱</text>
+<text x="1167" y="209" font-size="20" font-weight="400" fill="#203047">保存家庭事实、偏好与关联规则</text>
+<text x="1167" y="240" font-size="20" font-weight="400" fill="#203047">为在线解析、检索和检查提供知识</text>
+<path d="M392 219H440" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1095 219H1145" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="32" y="352" font-size="22" font-weight="700" fill="#203047">在线端侧推理：Gemma-3-12B与外围程序协作</text>
+<rect x="32" y="380" width="270" height="165" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="49" y="413" font-size="23" font-weight="700" fill="#203047">④ 意图解析</text>
+<text x="49" y="450" font-size="19" font-weight="400" fill="#203047">模型填语义模板</text>
+<text x="49" y="481" font-size="19" font-weight="400" fill="#203047">程序映射五类指令</text>
+<rect x="335" y="380" width="250" height="165" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="352" y="413" font-size="23" font-weight="700" fill="#203047">⑤ 相关子图检索</text>
+<text x="352" y="450" font-size="19" font-weight="400" fill="#203047">程序按意图选择种子</text>
+<text x="352" y="481" font-size="19" font-weight="400" fill="#203047">取得设备、状态、偏好</text>
+<rect x="620" y="380" width="270" height="165" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="637" y="413" font-size="23" font-weight="700" fill="#203047">⑥ 计划生成</text>
+<text x="637" y="450" font-size="19" font-weight="400" fill="#203047">模型生成必需计划集</text>
+<text x="637" y="481" font-size="19" font-weight="400" fill="#203047">或多份候选计划</text>
+<rect x="925" y="380" width="290" height="165" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="942" y="413" font-size="23" font-weight="700" fill="#203047">⑦ 计划选择</text>
+<text x="942" y="450" font-size="19" font-weight="400" fill="#203047">先检查冲突与合法性</text>
+<text x="942" y="481" font-size="19" font-weight="400" fill="#203047">再评价、选出有效计划</text>
+<rect x="1250" y="380" width="318" height="165" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="1267" y="413" font-size="23" font-weight="700" fill="#203047">⑧ 执行与响应</text>
+<text x="1267" y="450" font-size="19" font-weight="400" fill="#203047">调用设备、返回结果</text>
+<text x="1267" y="481" font-size="19" font-weight="400" fill="#203047">状态变更用于图谱维护</text>
+<path d="M302 465H330" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M585 465H615" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M890 465H920" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1215 465H1245" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1359 299V328H460V375" fill="none" stroke="#3b8277" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#k)"/>
+<text x="32" y="598" font-size="20" font-weight="400" fill="#64748a">③同时辅助④、⑤、⑦；⑦→⑥的冲突修订来自原文案例，本地简版未接通。</text>
+<text x="32" y="632" font-size="20" font-weight="400" fill="#64748a">论文的图谱维护与修订能力不能自动算作本地demo已实现；本地在线使用Qwen4B。</text>
+</g></svg>

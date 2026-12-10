@@ -1,6 +1,21 @@
-最后修改：2026-12-05 22:54（Asia/Shanghai）
+最后修改：2026-12-08 21:52（Asia/Shanghai）
 
 # 7 HARMONY（MCP版）：从整体架构到一条电影夜需求
+
+```text
+HARMONY（MCP版）：挑战 → 对应方案（按原文内容归纳）
+  不同品牌设备与接口相互割裂 → MCP统一工具交互，再连接SmartThings设备API
+  交互局限于语音或应用操作   → 多模态模型融合文字、图像等输入来理解需求
+  系统偏被动、难综合家庭情境 → 结合设备状态与上下文，分解目标并协调领域Agent
+
+作者在引言A—C列出3项贡献：
+  ①多模态模型与领域Agent组成的HARMONY框架
+  ②基于MCP的可扩展设备集成  ③不同LLM编排能力与适用性的分析
+
+本文范围：梳理论文架构与例子；没有运行MCP版复现。
+```
+
+依据本地MCP版HARMONY原文§I.A—C；原文随后另述五Agent层级、任务分解及LLM编排能力矩阵三项新颖点。
 
 这篇论文将现成多模态模型、领域Agent和MCP设备接口组织成家庭任务执行框架：模型理解需求，总控分派任务，领域Agent通过工具处理设备，设备结果再返回用户。
 
@@ -8,9 +23,9 @@
 
 ## 1. 先看整体架构：从输入走到设备，再把结果带回来
 
-![整体架构按输入、理解、分派、领域分支、MCP汇合和设备反馈展开](assets/7_HARMONY_MCP_整体架构_v2_20261205_225421_preview.png)
+![整体架构按输入、理解、分派、领域分支、MCP汇合和设备反馈展开](assets/7_HARMONY_MCP_整体架构_紧凑_v3_20261208_215038_preview.png)
 
-[打开整体架构SVG](assets/7_HARMONY_MCP_整体架构_v2_20261205_225421.svg)。依据原文§III及图1—4重绘，①—⑥为本文的阅读编号，不表示六份独立模型。图中的宽框表示汇集材料或汇总结果；中间展开的领域分支表示任务分工，不要求所有设备动作按固定顺序串行执行。
+[打开整体架构SVG](assets/7_HARMONY_MCP_整体架构_紧凑_v3_20261208_215038.svg)。依据原文§III及图1—4重绘，①—⑥为本文的阅读编号，不表示六份独立模型。图中的宽框表示汇集材料或汇总结果；中间展开的领域分支表示任务分工，不要求所有设备动作按固定顺序串行执行。
 
 **①提供用户表达和家庭上下文，②解释需求，③协调处理。** ②的MLLM-C是中央多模态模型核心，识别意图、形成子任务；③的OA（Orchestrator Agent，总控）将子任务交给合适角色，保留待办并协调依赖和任务变化。原文对②③的规划职责有交叉描述，没有给完整调用程序，不能据图推断二者各部署一份模型。
 
@@ -29,9 +44,9 @@
 
 ## 2. ①—④ 理解与分派：先看懂同一句话，再展开三个分支
 
-![电影夜实例前半段：读入原句，理解目标，总控分派，三个领域角色分别处理](assets/7_HARMONY_MCP_电影夜理解与分派_v2_20261205_225421_preview.png)
+![电影夜实例前半段：读入原句，理解目标，总控分派，三个领域角色分别处理](assets/7_HARMONY_MCP_电影夜理解与分派_紧凑_v3_20261208_215217_preview.png)
 
-[打开理解与分派SVG](assets/7_HARMONY_MCP_电影夜理解与分派_v2_20261205_225421.svg)。本图对应①—④，题面取自论文第11页Prompt 2。图中初始状态及用户答复是本文为讲解补充的条件，未冒充作者的运行日志。
+[打开理解与分派SVG](assets/7_HARMONY_MCP_电影夜理解与分派_紧凑_v3_20261208_215217.svg)。本图对应①—④，题面取自论文第11页Prompt 2。图中初始状态及用户答复是本文为讲解补充的条件，未冒充作者的运行日志。
 
 ### 2.1 ① 读入电影夜原句与当前设备资料
 
@@ -72,9 +87,9 @@ EWA检查电视与应用能力，准备开机并启动Netflix。SSA准备读取�
 
 ## 3. ⑤—⑥ 调用与反馈：请求送到设备，结果再回到用户
 
-![电影夜实例后半段：三个MCP请求分支汇入模拟设备与回执，再形成用户反馈](assets/7_HARMONY_MCP_电影夜调用与反馈_v2_20261205_225421_preview.png)
+![电影夜实例后半段：三个MCP请求分支汇入模拟设备与回执，再形成用户反馈](assets/7_HARMONY_MCP_电影夜调用与反馈_紧凑_v3_20261208_215038_preview.png)
 
-[打开调用与反馈SVG](assets/7_HARMONY_MCP_电影夜调用与反馈_v2_20261205_225421.svg)。本图接上一张图的④，继续⑤—⑥。操作名称、参数和回执采用人类可读的讲解表达，没有声称这些就是作者的真实工具schema或JSON-RPC记录。
+[打开调用与反馈SVG](assets/7_HARMONY_MCP_电影夜调用与反馈_紧凑_v3_20261208_215038.svg)。本图接上一张图的④，继续⑤—⑥。操作名称、参数和回执采用人类可读的讲解表达，没有声称这些就是作者的真实工具schema或JSON-RPC记录。
 
 ### 3.1 ⑤ 三个角色通过MCP调用各自设备工具
 
@@ -146,8 +161,8 @@ TCR关注必要子任务是否完成，CA关注工具调用及参数是否正确
 
 | 原文与出处 | 内容 |
 |---|---|
-| 英文PDF | [7_HARMONY_MCP_IEEE-Access-2026_EN.pdf](./7_HARMONY_MCP_IEEE-Access-2026_EN.pdf) |
-| 可检索文本 | [7_HARMONY_MCP_IEEE-Access-2026_EN.txt](./7_HARMONY_MCP_IEEE-Access-2026_EN.txt) |
+| 英文PDF | [7_HARMONY_MCP_IEEE-Access-2026_EN.pdf](论文原文/7_HARMONY_MCP_IEEE-Access-2026_EN.pdf) |
+| 可检索文本 | [7_HARMONY_MCP_IEEE-Access-2026_EN.txt](论文原文/7_HARMONY_MCP_IEEE-Access-2026_EN.txt) |
 | 标题 | HARMONY: A Framework for Multimodal LLM-Powered AI Agents in Smart Homes via the Model Context Protocol |
 | 作者 | Mohanaprasad K、Rohith G、Akash Mondal、Shrestha Singh、Sourabh Tiwari、Jalaj Sharma |
 | 出处与DOI | IEEE Access 14，13669—13687页，2026年1月13日；[10.1109/ACCESS.2026.3653992](https://doi.org/10.1109/ACCESS.2026.3653992) |

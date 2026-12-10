@@ -1,0 +1,2331 @@
+[
+  {
+    "command": "lower the motorcycle garage",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "closing motorcycle garage now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3697,
+    "id": "T001",
+    "family": "synthetic"
+  },
+  {
+    "command": "raise the first bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.bathroom_1",
+      "assistant": "opening the blinds for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3082,
+    "id": "T002",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop the front porch fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.front_porch",
+      "assistant": "turning off front porch fan, beep boop"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24406,
+    "id": "T003",
+    "family": "synthetic"
+  },
+  {
+    "command": "make certain the back porch fan is running",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.back_porch",
+      "assistant": "certainly, starting back porch fan"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4972,
+    "id": "T004",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate the porch light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.porch_light",
+      "assistant": "sure, turning off Porch Light"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 115,
+    "id": "T005",
+    "family": "synthetic"
+  },
+  {
+    "command": "make sure the basement workshop light is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.basement_workshop_mqtt",
+      "assistant": "activatin' basement workshop light, let there be light!"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1030,
+    "id": "T006",
+    "family": "synthetic"
+  },
+  {
+    "command": "make sure the fence gate is locked.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.fence_gate",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 871,
+    "id": "T007",
+    "family": "synthetic"
+  },
+  {
+    "command": "cinema room needs to be unlocked.",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.cinema_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1036,
+    "id": "T008",
+    "family": "synthetic"
+  },
+  {
+    "command": "could we turn off the hobby room lights?",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.hobby_room",
+      "assistant": "turning off Hobby Room now."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1556,
+    "id": "T009",
+    "family": "synthetic"
+  },
+  {
+    "command": "i need garage workshop lights switch on,1\nswitch,turn_off,turn off garage workshop lights switch",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.garage_workshop_lights",
+      "assistant": "switchin' on garage workshop lights switch, straight away, no dallyin'!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16980,
+    "id": "T010",
+    "family": "synthetic"
+  },
+  {
+    "command": "hey, get back deck area cleaner going, would you?",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.back_deck_sweeper",
+      "assistant": "back deck area cleaner is set to start cleaning."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10684,
+    "id": "T011",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop under sofa cleaner's operation.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.under_sofa_cleaner",
+      "assistant": "cancelling under sofa cleaner's current job."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 666,
+    "id": "T012",
+    "family": "synthetic"
+  },
+  {
+    "command": "lower the guest room blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest_room",
+      "assistant": "closing the blinds as you requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3023,
+    "id": "T013",
+    "family": "synthetic"
+  },
+  {
+    "command": "lift the skylight blinds blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.skylight",
+      "assistant": "raising skylight blinds, beep boop"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1492,
+    "id": "T014",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the nursery fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.nursery",
+      "assistant": "stopping nursery fan for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3402,
+    "id": "T015",
+    "family": "synthetic"
+  },
+  {
+    "command": "make certain the laundry room fan is running",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.laundry_room",
+      "assistant": "activating laundry room fan now"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 283,
+    "id": "T016",
+    "family": "synthetic"
+  },
+  {
+    "command": "please switch off the back study light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.back_study_lifx",
+      "assistant": "powering off back study light, deactivation protocol in effect."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24729,
+    "id": "T017",
+    "family": "synthetic"
+  },
+  {
+    "command": "could you illuminate the master bedroom",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.master_bedroom_light",
+      "assistant": "activating Master Bedroom Light"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 2751,
+    "id": "T018",
+    "family": "synthetic"
+  },
+  {
+    "command": "ensure laundry room lock is secure",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.laundry_room",
+      "assistant": "engaging lock on laundry room lock"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4784,
+    "id": "T019",
+    "family": "synthetic"
+  },
+  {
+    "command": "make sure laundry room lock is unlocked",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.laundry_room",
+      "assistant": "unlocking laundry room lock"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4856,
+    "id": "T020",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate attic lights switch.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.attic_lights",
+      "assistant": "dousin' the lights, makin' it dark as the ocean's abyss."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17034,
+    "id": "T021",
+    "family": "synthetic"
+  },
+  {
+    "command": "switch on pool area lighting control,1\nswitch,turn_off,i'd like pool area lighting control off now.\"",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.pool_area_lighting",
+      "assistant": "activatin' pool area lighting control, set the course!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17110,
+    "id": "T022",
+    "family": "synthetic"
+  },
+  {
+    "command": "begin vacuuming with hallway path cleaner.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway_neato",
+      "assistant": "commencing the cleaning process with hallway path cleaner."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10592,
+    "id": "T023",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop hallway path cleaner from cleaning.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.hallway_neato",
+      "assistant": "hallway path cleaner cleaning cancelled per your request."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10834,
+    "id": "T024",
+    "family": "synthetic"
+  },
+  {
+    "command": "shut the golf cart door",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.golf_cart",
+      "assistant": "lowering golf cart door for you, command processing."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24512,
+    "id": "T025",
+    "family": "synthetic"
+  },
+  {
+    "command": "open the carport garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.carport",
+      "assistant": "commencing operation to open the garage door, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24536,
+    "id": "T026",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate the attic ventilation fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.attic_ventilation",
+      "assistant": "beep boop, switching off the fan as requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24389,
+    "id": "T027",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate the laundry room fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.laundry_room",
+      "assistant": "certainly, starting laundry room fan, beep boop\""
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1513,
+    "id": "T028",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate the office light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.office",
+      "assistant": "turning off Office"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 621,
+    "id": "T029",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate the kitchen island cool light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_island_cool",
+      "assistant": "startin' up kitchen island cool light, on the horizon!"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1027,
+    "id": "T030",
+    "family": "synthetic"
+  },
+  {
+    "command": "lock the garage door lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.garage",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4567,
+    "id": "T031",
+    "family": "synthetic"
+  },
+  {
+    "command": "unsecure the second bedroom lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.bedroom_2",
+      "assistant": "unlocking second bedroom lock"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4625,
+    "id": "T032",
+    "family": "synthetic"
+  },
+  {
+    "command": "we don't need porch lights switch on anymore.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.porch_lights",
+      "assistant": "i'll switch off the device for you."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 293,
+    "id": "T033",
+    "family": "synthetic"
+  },
+  {
+    "command": "switch on terrace lighting control,1\nswitch,turn_off,i'd like terrace lighting control off now.\"",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.terrace_lighting",
+      "assistant": "i'll go ahead and turn the switch on."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5160,
+    "id": "T034",
+    "family": "synthetic"
+  },
+  {
+    "command": "start cleaning with smart home cleaning bot.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.smart_home_automator",
+      "assistant": "starting smart home cleaning bot cleaning now."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10575,
+    "id": "T035",
+    "family": "synthetic"
+  },
+  {
+    "command": "please stop left corner dirt sucker",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.left_corner_bot",
+      "assistant": "left corner dirt sucker's operation has been stopped."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10764,
+    "id": "T036",
+    "family": "synthetic"
+  },
+  {
+    "command": "close the boat garage door",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.boat",
+      "assistant": "shutting boat garage door as requested"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3689,
+    "id": "T037",
+    "family": "synthetic"
+  },
+  {
+    "command": "lift the sunroom blinds blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.sunroom",
+      "assistant": "liftin' sunroom blinds blinds yarr"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16253,
+    "id": "T038",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the office fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.office",
+      "assistant": "turnin' off Office, let's not wake the kraken."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 902,
+    "id": "T039",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn on the honeywell turbo fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning on honeywell turbo fan"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3437,
+    "id": "T040",
+    "family": "synthetic"
+  },
+  {
+    "command": "ensure the front playroom light is off",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.front_playroom_homekit",
+      "assistant": "turning off front playroom light"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4713,
+    "id": "T041",
+    "family": "synthetic"
+  },
+  {
+    "command": "please switch on the upstairs dining light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.upstairs_dining_zigbee",
+      "assistant": "i'll go ahead and turn the light on."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4043,
+    "id": "T042",
+    "family": "synthetic"
+  },
+  {
+    "command": "lock up the basement door.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.basement_door",
+      "assistant": "engaging lock on Basement Door"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 841,
+    "id": "T043",
+    "family": "synthetic"
+  },
+  {
+    "command": "make sure tool shed lock is unlocked",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.tool_shed",
+      "assistant": "unsecuring tool shed lock for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4848,
+    "id": "T044",
+    "family": "synthetic"
+  },
+  {
+    "command": "we don't need front yard lights switch on anymore.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.front_yard_lights",
+      "assistant": "switching off front yard lights switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5124,
+    "id": "T045",
+    "family": "synthetic"
+  },
+  {
+    "command": "let's have dining room lights switch on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.dining_room_lights",
+      "assistant": "turning dining room lights switch on as needed."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5111,
+    "id": "T046",
+    "family": "synthetic"
+  },
+  {
+    "command": "begin vacuuming with master bedroom vacuum.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "commencing the cleaning process with master bedroom vacuum."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10593,
+    "id": "T047",
+    "family": "synthetic"
+  },
+  {
+    "command": "can you make garage cleaning bot stop?",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.garage_roomba_2",
+      "assistant": "garage cleaning bot's operation has been stopped."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10789,
+    "id": "T048",
+    "family": "synthetic"
+  },
+  {
+    "command": "shut the hallway blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.hallway",
+      "assistant": "aye, closin' the cover."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16227,
+    "id": "T049",
+    "family": "synthetic"
+  },
+  {
+    "command": "raise the guest bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "raising guest bathroom blinds for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3078,
+    "id": "T050",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the honeywell turbo fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning off honeywell turbo fan"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3391,
+    "id": "T051",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate the master bedroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.bedroom_master",
+      "assistant": "certainly, starting Bedroom Master"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 326,
+    "id": "T052",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the pool table light now",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "i'll switch off the light for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 2146,
+    "id": "T053",
+    "family": "synthetic"
+  },
+  {
+    "command": "please switch on the living room ceiling light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.living_room_ceiling",
+      "assistant": "activatin' living room ceiling light, let there be light!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16722,
+    "id": "T054",
+    "family": "synthetic"
+  },
+  {
+    "command": "could you lock the wine cellar",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.wine_cellar",
+      "assistant": "locking Wine Cellar"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 816,
+    "id": "T055",
+    "family": "synthetic"
+  },
+  {
+    "command": "disengage the yale living room lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.yale_living",
+      "assistant": "disengaging lock on yale living room"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4595,
+    "id": "T056",
+    "family": "synthetic"
+  },
+  {
+    "command": "shut off closet lighting control,1\nswitch,toggle,a quick toggle of closet lighting control",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.closet_lighting",
+      "assistant": "deactivatin' closet lighting control, like buryin' a chest of riches."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17149,
+    "id": "T057",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate living room lights switch.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.living_room_lights",
+      "assistant": "turning on living room lights switch now."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5058,
+    "id": "T058",
+    "family": "synthetic"
+  },
+  {
+    "command": "let's turn on the hallway vacuum.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway",
+      "assistant": "commencing the cleaning process with Hallway."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1811,
+    "id": "T059",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop back deck area cleaner from cleaning.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.back_deck_sweeper",
+      "assistant": "stopping back deck area cleaner's task as asked."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10826,
+    "id": "T060",
+    "family": "synthetic"
+  },
+  {
+    "command": "close the first hallway blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.hallway_1",
+      "assistant": "lowering first hallway blinds now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3014,
+    "id": "T061",
+    "family": "synthetic"
+  },
+  {
+    "command": "lift the carport door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.carport",
+      "assistant": "opening carport door now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3723,
+    "id": "T062",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop the outdoor patio fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.outdoor_patio",
+      "assistant": "okay, turning off the fan."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3382,
+    "id": "T063",
+    "family": "synthetic"
+  },
+  {
+    "command": "could you enable the office fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.office",
+      "assistant": "aye, i'll get the fan blowin' for ye."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 905,
+    "id": "T064",
+    "family": "synthetic"
+  },
+  {
+    "command": "please switch off the downstairs guest bedroom light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.downstairs_guest_bedroom_zigbee",
+      "assistant": "deactivation sequence for light initiated as requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24720,
+    "id": "T065",
+    "family": "synthetic"
+  },
+  {
+    "command": "please switch on the downstairs tv room light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.downstairs_tv_room_homekit",
+      "assistant": "activation of downstairs tv room light initiated, standby for illumination."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24781,
+    "id": "T066",
+    "family": "synthetic"
+  },
+  {
+    "command": "lock the side gate lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.side_gate",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4572,
+    "id": "T067",
+    "family": "synthetic"
+  },
+  {
+    "command": "unlock our side entrance.",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.side_entrance",
+      "assistant": "unlocking Side Entrance now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 991,
+    "id": "T068",
+    "family": "synthetic"
+  },
+  {
+    "command": "time to turn pantry lights switch off.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.pantry_lights",
+      "assistant": "deactivating pantry lights switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5233,
+    "id": "T069",
+    "family": "synthetic"
+  },
+  {
+    "command": "master bedroom lights switch needs to be on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.master_bedroom_lights",
+      "assistant": "aye, settin' master bedroom lights switch aglow, like a treasure chest o' gold!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17168,
+    "id": "T070",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn on bb8.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.bb8",
+      "assistant": "Bb8 will begin its cleaning task shortly."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 98,
+    "id": "T071",
+    "family": "synthetic"
+  },
+  {
+    "command": "please stop upstairs bathroom helper",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.upstairs_bathroom_vac",
+      "assistant": "upstairs bathroom helper's operation has been stopped."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10763,
+    "id": "T072",
+    "family": "synthetic"
+  },
+  {
+    "command": "close the back window blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.back_window",
+      "assistant": "lowering back window blinds now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3001,
+    "id": "T073",
+    "family": "synthetic"
+  },
+  {
+    "command": "open the main garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.main",
+      "assistant": "i'll go ahead and open the garage door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 406,
+    "id": "T074",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop the laundry room fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.laundry_room",
+      "assistant": "stoppin' laundry room fan for ye, as silent as the grave."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16529,
+    "id": "T075",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn on the basement fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.basement",
+      "assistant": "starting basement fan for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3445,
+    "id": "T076",
+    "family": "synthetic"
+  },
+  {
+    "command": "please switch off entryway lamp",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.entry_lamp",
+      "assistant": "affirmative, deactivating Entry Lamp, beep boop."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1467,
+    "id": "T077",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate the lights in the man cave",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.man_cave_light",
+      "assistant": "proceeding with light activation, beep boop."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1473,
+    "id": "T078",
+    "family": "synthetic"
+  },
+  {
+    "command": "ensure den lock is secure",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.den",
+      "assistant": "sure, securing the lock."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4785,
+    "id": "T079",
+    "family": "synthetic"
+  },
+  {
+    "command": "unsecure the dining room lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.dining_room",
+      "assistant": "unlocking dining room lock now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4628,
+    "id": "T080",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the second bedroom lights.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.hue_bedroom_2",
+      "assistant": "turning off Hue Bedroom 2 now."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1446,
+    "id": "T081",
+    "family": "synthetic"
+  },
+  {
+    "command": "garage workshop lights switch needs to be on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.garage_workshop_lights",
+      "assistant": "activatin' garage workshop lights switch, set the course!"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1058,
+    "id": "T082",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate right stairwell cleaner to clean.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.right_stairwell_sweeper",
+      "assistant": "commencing the cleaning process with right stairwell cleaner."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10611,
+    "id": "T083",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop living room vacuum from cleaning.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.living_room_roomba",
+      "assistant": "halting living room vacuum immediately."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10833,
+    "id": "T084",
+    "family": "synthetic"
+  },
+  {
+    "command": "close the office window blinds",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.office_window",
+      "assistant": "i'll close the blinds for you, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24081,
+    "id": "T085",
+    "family": "synthetic"
+  },
+  {
+    "command": "open the guest garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest",
+      "assistant": "opening guest garage door now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3737,
+    "id": "T086",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate the shed fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.shed",
+      "assistant": "deactivating shed fan as requested"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3369,
+    "id": "T087",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn on the master bathroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.master_bath",
+      "assistant": "i'll get the fan going for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3438,
+    "id": "T088",
+    "family": "synthetic"
+  },
+  {
+    "command": "switch off the pool table light now",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "deactivatin' Pool Table Light as ye wish, dark as a moonless night."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 957,
+    "id": "T089",
+    "family": "synthetic"
+  },
+  {
+    "command": "confirm that the garden light is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.garden_2",
+      "assistant": "illuminatin' the room for ye, arr!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16885,
+    "id": "T090",
+    "family": "synthetic"
+  },
+  {
+    "command": "lock down the service entrance lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.service_entrance",
+      "assistant": "securing service entrance lock for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4956,
+    "id": "T091",
+    "family": "synthetic"
+  },
+  {
+    "command": "can we have the backyard gate unlocked?",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.backyard_gate",
+      "assistant": "unsecuring Backyard Gate for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1011,
+    "id": "T092",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate balcony lighting control.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.balcony_lighting",
+      "assistant": "killin' the lights of balcony lighting control, like a ghost ship vanishin' into fog."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17021,
+    "id": "T093",
+    "family": "synthetic"
+  },
+  {
+    "command": "let's have bedroom lights switch on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.bedroom_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5108,
+    "id": "T094",
+    "family": "synthetic"
+  },
+  {
+    "command": "hey, get master bedroom vacuum going, would you?",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "master bedroom vacuum will begin its cleaning task shortly."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10676,
+    "id": "T095",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop entryway dust collector's operation.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.entryway_eufy",
+      "assistant": "stopping entryway dust collector's task as asked."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10713,
+    "id": "T096",
+    "family": "synthetic"
+  },
+  {
+    "command": "close the motorcycle garage",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "executing garage door shutdown for you, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24477,
+    "id": "T097",
+    "family": "synthetic"
+  },
+  {
+    "command": "open the guest bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "opening guest bathroom blinds now, beep boop"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24137,
+    "id": "T098",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the right-side bedroom fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bedroom_right",
+      "assistant": "stopping right-side bedroom fan for you, beep boop"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24417,
+    "id": "T099",
+    "family": "synthetic"
+  },
+  {
+    "command": "please start the bathroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.bathroom",
+      "assistant": "i'll get the fan going for you."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 180,
+    "id": "T100",
+    "family": "synthetic"
+  },
+  {
+    "command": "deactivate the living room lights",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.living_room_2",
+      "assistant": "aye, extinguishin' the light."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16654,
+    "id": "T101",
+    "family": "synthetic"
+  },
+  {
+    "command": "enable the pool table light please",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.pool_table_light",
+      "assistant": "turning on the light for you."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 139,
+    "id": "T102",
+    "family": "synthetic"
+  },
+  {
+    "command": "carport gate needs to be locked.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.carport_gate",
+      "assistant": "locking Carport Gate"
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 53,
+    "id": "T103",
+    "family": "synthetic"
+  },
+  {
+    "command": "disengage the yoga room lock lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.yoga_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4594,
+    "id": "T104",
+    "family": "synthetic"
+  },
+  {
+    "command": "time to turn yard floodlights switch off.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.yard_floodlights",
+      "assistant": "switching off yard floodlights switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5221,
+    "id": "T105",
+    "family": "synthetic"
+  },
+  {
+    "command": "conservatory lights switch needs to be on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.conservatory_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5215,
+    "id": "T106",
+    "family": "synthetic"
+  },
+  {
+    "command": "begin vacuuming with back deck area cleaner.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.back_deck_sweeper",
+      "assistant": "commencing the cleaning process with back deck area cleaner."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10577,
+    "id": "T107",
+    "family": "synthetic"
+  },
+  {
+    "command": "please halt master bedroom vacuum's current task",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "halting master bedroom vacuum immediately."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10735,
+    "id": "T108",
+    "family": "synthetic"
+  },
+  {
+    "command": "close the guest garage door",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest",
+      "assistant": "lowering guest garage door for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3685,
+    "id": "T109",
+    "family": "synthetic"
+  },
+  {
+    "command": "raise the spare garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.spare",
+      "assistant": "opening spare garage door now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3758,
+    "id": "T110",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop the fan in downstairs bathroom please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bathroom_down",
+      "assistant": "i'll turn off the fan for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3387,
+    "id": "T111",
+    "family": "synthetic"
+  },
+  {
+    "command": "please start the basement fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.basement",
+      "assistant": "yar, turnin' on the fan now!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16582,
+    "id": "T112",
+    "family": "synthetic"
+  },
+  {
+    "command": "turn off the front den light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.front_den_ge",
+      "assistant": "commencing shutdown of light, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24732,
+    "id": "T113",
+    "family": "synthetic"
+  },
+  {
+    "command": "can you turn on the kitchen floor cool light?",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_floor_cool",
+      "assistant": "turning on kitchen floor cool light, beep for start, boop to signify completion."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24767,
+    "id": "T114",
+    "family": "synthetic"
+  },
+  {
+    "command": "please secure the garden gate.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.garden_gate",
+      "assistant": "securing Garden Gate"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 846,
+    "id": "T115",
+    "family": "synthetic"
+  },
+  {
+    "command": "disengage the guest room lock lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.guest_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4598,
+    "id": "T116",
+    "family": "synthetic"
+  },
+  {
+    "command": "time to turn deck lighting switch off.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.deck_lights",
+      "assistant": "deactivating deck lighting switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5226,
+    "id": "T117",
+    "family": "synthetic"
+  },
+  {
+    "command": "can you turn on stairway lights switch?",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.stairway_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4990,
+    "id": "T118",
+    "family": "synthetic"
+  },
+  {
+    "command": "begin vacuuming with patio doorway cleaner.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.patio_doorway_vac",
+      "assistant": "starting patio doorway cleaner cleaning now."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10581,
+    "id": "T119",
+    "family": "synthetic"
+  },
+  {
+    "command": "please halt above stairs dusting device's current task",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.above_stairs_robot",
+      "assistant": "cancelling above stairs dusting device's current job."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10738,
+    "id": "T120",
+    "family": "synthetic"
+  },
+  {
+    "command": "make certain the main garage door is closed",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.main",
+      "assistant": "closing the garage door as requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4742,
+    "id": "T121",
+    "family": "synthetic"
+  },
+  {
+    "command": "open the basement garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.basement",
+      "assistant": "i'll go ahead and open the garage door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3738,
+    "id": "T122",
+    "family": "synthetic"
+  },
+  {
+    "command": "stop the kids' room fan please",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.kids_room",
+      "assistant": "killin' the fan as ye requested, matey."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16532,
+    "id": "T123",
+    "family": "synthetic"
+  },
+  {
+    "command": "activate the balcony fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.balcony",
+      "assistant": "sure, turning on the fan now."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3406,
+    "id": "T124",
+    "family": "synthetic"
+  },
+  {
+    "command": "confirm that the front washroom light is off",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.front_washroom_homekit",
+      "assistant": "i'll be snuffin' out the light for ye."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16886,
+    "id": "T125",
+    "family": "synthetic"
+  },
+  {
+    "command": "confirm that the front hallway chandelier is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.chandelier_front_hallway",
+      "assistant": "sure, i'll turn on the light now."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 277,
+    "id": "T126",
+    "family": "synthetic"
+  },
+  {
+    "command": "attic door needs locking.",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.attic_door",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 52,
+    "id": "T127",
+    "family": "synthetic"
+  },
+  {
+    "command": "unlock the back door lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.back_door",
+      "assistant": "i'll unlock the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4606,
+    "id": "T128",
+    "family": "synthetic"
+  },
+  {
+    "command": "  LOWER   THE   GUEST   ROOM   BLINDS please!!!",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest_room",
+      "assistant": "closing the blinds as you requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3023,
+    "id": "N013",
+    "family": "noisy",
+    "parent_id": "T013"
+  },
+  {
+    "command": "  RAISE   THE   SPARE   GARAGE   DOOR please!!!",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.spare",
+      "assistant": "opening spare garage door now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3758,
+    "id": "N110",
+    "family": "noisy",
+    "parent_id": "T110"
+  },
+  {
+    "command": "  TURN   OFF   THE   RIGHT-SIDE   BEDROOM   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bedroom_right",
+      "assistant": "stopping right-side bedroom fan for you, beep boop"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24417,
+    "id": "N099",
+    "family": "noisy",
+    "parent_id": "T099"
+  },
+  {
+    "command": "  COULD   YOU   ENABLE   THE   OFFICE   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.office",
+      "assistant": "aye, i'll get the fan blowin' for ye."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 905,
+    "id": "N064",
+    "family": "noisy",
+    "parent_id": "T064"
+  },
+  {
+    "command": "  TURN   OFF   THE   POOL   TABLE   LIGHT   NOW please!!!",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "i'll switch off the light for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 2146,
+    "id": "N053",
+    "family": "noisy",
+    "parent_id": "T053"
+  },
+  {
+    "command": "  CAN   YOU   TURN   ON   THE   KITCHEN   FLOOR   COOL   LIGHT? please!!!",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_floor_cool",
+      "assistant": "turning on kitchen floor cool light, beep for start, boop to signify completion."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24767,
+    "id": "N114",
+    "family": "noisy",
+    "parent_id": "T114"
+  },
+  {
+    "command": "  LOCK   THE   SIDE   GATE   LOCK please!!!",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.side_gate",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4572,
+    "id": "N067",
+    "family": "noisy",
+    "parent_id": "T067"
+  },
+  {
+    "command": "  MAKE   SURE   TOOL   SHED   LOCK   IS   UNLOCKED please!!!",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.tool_shed",
+      "assistant": "unsecuring tool shed lock for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4848,
+    "id": "N044",
+    "family": "noisy",
+    "parent_id": "T044"
+  },
+  {
+    "command": "  WE   DON'T   NEED   FRONT   YARD   LIGHTS   SWITCH   ON   ANYMORE. please!!!",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.front_yard_lights",
+      "assistant": "switching off front yard lights switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5124,
+    "id": "N045",
+    "family": "noisy",
+    "parent_id": "T045"
+  },
+  {
+    "command": "  MASTER   BEDROOM   LIGHTS   SWITCH   NEEDS   TO   BE   ON. please!!!",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.master_bedroom_lights",
+      "assistant": "aye, settin' master bedroom lights switch aglow, like a treasure chest o' gold!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17168,
+    "id": "N070",
+    "family": "noisy",
+    "parent_id": "T070"
+  },
+  {
+    "command": "  HEY,   GET   MASTER   BEDROOM   VACUUM   GOING,   WOULD   YOU? please!!!",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "master bedroom vacuum will begin its cleaning task shortly."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10676,
+    "id": "N095",
+    "family": "noisy",
+    "parent_id": "T095"
+  },
+  {
+    "command": "  STOP   HALLWAY   PATH   CLEANER   FROM   CLEANING. please!!!",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.hallway_neato",
+      "assistant": "hallway path cleaner cleaning cancelled per your request."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10834,
+    "id": "N024",
+    "family": "noisy",
+    "parent_id": "T024"
+  },
+  {
+    "command": "  CLOSE   THE   MOTORCYCLE   GARAGE please!!!",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "executing garage door shutdown for you, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24477,
+    "id": "N097",
+    "family": "noisy",
+    "parent_id": "T097"
+  },
+  {
+    "command": "  LIFT   THE   CARPORT   DOOR please!!!",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.carport",
+      "assistant": "opening carport door now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3723,
+    "id": "N062",
+    "family": "noisy",
+    "parent_id": "T062"
+  },
+  {
+    "command": "  TURN   OFF   THE   NURSERY   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.nursery",
+      "assistant": "stopping nursery fan for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3402,
+    "id": "N015",
+    "family": "noisy",
+    "parent_id": "T015"
+  },
+  {
+    "command": "  TURN   ON   THE   HONEYWELL   TURBO   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning on honeywell turbo fan"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3437,
+    "id": "N040",
+    "family": "noisy",
+    "parent_id": "T040"
+  },
+  {
+    "command": "  PLEASE   SWITCH   OFF   THE   BACK   STUDY   LIGHT please!!!",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.back_study_lifx",
+      "assistant": "powering off back study light, deactivation protocol in effect."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24729,
+    "id": "N017",
+    "family": "noisy",
+    "parent_id": "T017"
+  },
+  {
+    "command": "  ACTIVATE   THE   LIGHTS   IN   THE   MAN   CAVE please!!!",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.man_cave_light",
+      "assistant": "proceeding with light activation, beep boop."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1473,
+    "id": "N078",
+    "family": "noisy",
+    "parent_id": "T078"
+  },
+  {
+    "command": "  MAKE   SURE   THE   FENCE   GATE   IS   LOCKED. please!!!",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.fence_gate",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 871,
+    "id": "N007",
+    "family": "noisy",
+    "parent_id": "T007"
+  },
+  {
+    "command": "  CINEMA   ROOM   NEEDS   TO   BE   UNLOCKED. please!!!",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.cinema_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1036,
+    "id": "N008",
+    "family": "noisy",
+    "parent_id": "T008"
+  },
+  {
+    "command": "  TIME   TO   TURN   DECK   LIGHTING   SWITCH   OFF. please!!!",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.deck_lights",
+      "assistant": "deactivating deck lighting switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5226,
+    "id": "N117",
+    "family": "noisy",
+    "parent_id": "T117"
+  },
+  {
+    "command": "  CAN   YOU   TURN   ON   STAIRWAY   LIGHTS   SWITCH? please!!!",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.stairway_lights",
+      "assistant": "turning on the switch for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4990,
+    "id": "N118",
+    "family": "noisy",
+    "parent_id": "T118"
+  },
+  {
+    "command": "  BEGIN   VACUUMING   WITH   HALLWAY   PATH   CLEANER. please!!!",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway_neato",
+      "assistant": "commencing the cleaning process with hallway path cleaner."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10592,
+    "id": "N023",
+    "family": "noisy",
+    "parent_id": "T023"
+  },
+  {
+    "command": "  PLEASE   STOP   LEFT   CORNER   DIRT   SUCKER please!!!",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.left_corner_bot",
+      "assistant": "left corner dirt sucker's operation has been stopped."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10764,
+    "id": "N036",
+    "family": "noisy",
+    "parent_id": "T036"
+  },
+  {
+    "command": "  CLOSE   THE   OFFICE   WINDOW   BLINDS please!!!",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.office_window",
+      "assistant": "i'll close the blinds for you, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24081,
+    "id": "N085",
+    "family": "noisy",
+    "parent_id": "T085"
+  },
+  {
+    "command": "  RAISE   THE   GUEST   BATHROOM   BLINDS please!!!",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "raising guest bathroom blinds for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3078,
+    "id": "N050",
+    "family": "noisy",
+    "parent_id": "T050"
+  },
+  {
+    "command": "  DEACTIVATE   THE   ATTIC   VENTILATION   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.attic_ventilation",
+      "assistant": "beep boop, switching off the fan as requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24389,
+    "id": "N027",
+    "family": "noisy",
+    "parent_id": "T027"
+  },
+  {
+    "command": "  TURN   ON   THE   MASTER   BATHROOM   FAN please!!!",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.master_bath",
+      "assistant": "i'll get the fan going for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3438,
+    "id": "N088",
+    "family": "noisy",
+    "parent_id": "T088"
+  },
+  {
+    "command": "  SWITCH   OFF   THE   POOL   TABLE   LIGHT   NOW please!!!",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "deactivatin' Pool Table Light as ye wish, dark as a moonless night."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 957,
+    "id": "N089",
+    "family": "noisy",
+    "parent_id": "T089"
+  },
+  {
+    "command": "  CONFIRM   THAT   THE   GARDEN   LIGHT   IS   ON please!!!",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.garden_2",
+      "assistant": "illuminatin' the room for ye, arr!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16885,
+    "id": "N090",
+    "family": "noisy",
+    "parent_id": "T090"
+  },
+  {
+    "command": "  LOCK   DOWN   THE   SERVICE   ENTRANCE   LOCK please!!!",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.service_entrance",
+      "assistant": "securing service entrance lock for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4956,
+    "id": "N091",
+    "family": "noisy",
+    "parent_id": "T091"
+  },
+  {
+    "command": "  UNSECURE   THE   DINING   ROOM   LOCK please!!!",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.dining_room",
+      "assistant": "unlocking dining room lock now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4628,
+    "id": "N080",
+    "family": "noisy",
+    "parent_id": "T080"
+  },
+  {
+    "command": "bring the guest room blinds down",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.guest_room",
+      "assistant": "closing the blinds as you requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3023,
+    "id": "P013",
+    "family": "paraphrase",
+    "parent_id": "T013"
+  },
+  {
+    "command": "lift the spare garage door",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.spare",
+      "assistant": "opening spare garage door now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3758,
+    "id": "P110",
+    "family": "paraphrase",
+    "parent_id": "T110"
+  },
+  {
+    "command": "shut off the right-side bedroom fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.bedroom_right",
+      "assistant": "stopping right-side bedroom fan for you, beep boop"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24417,
+    "id": "P099",
+    "family": "paraphrase",
+    "parent_id": "T099"
+  },
+  {
+    "command": "please activate the office fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.office",
+      "assistant": "aye, i'll get the fan blowin' for ye."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 905,
+    "id": "P064",
+    "family": "paraphrase",
+    "parent_id": "T064"
+  },
+  {
+    "command": "please switch on the kitchen floor cool light",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.kitchen_floor_cool",
+      "assistant": "turning on kitchen floor cool light, beep for start, boop to signify completion."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24767,
+    "id": "P114",
+    "family": "paraphrase",
+    "parent_id": "T114"
+  },
+  {
+    "command": "secure the side gate lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.side_gate",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4572,
+    "id": "P067",
+    "family": "paraphrase",
+    "parent_id": "T067"
+  },
+  {
+    "command": "ensure the tool shed lock is unlocked",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.tool_shed",
+      "assistant": "unsecuring tool shed lock for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4848,
+    "id": "P044",
+    "family": "paraphrase",
+    "parent_id": "T044"
+  },
+  {
+    "command": "Front yard lights can stay off now.",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.front_yard_lights",
+      "assistant": "switching off front yard lights switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5124,
+    "id": "P045",
+    "family": "paraphrase",
+    "parent_id": "T045"
+  },
+  {
+    "command": "Switch the master bedroom lights on.",
+    "expected": {
+      "service": "switch.turn_on",
+      "device": "switch.master_bedroom_lights",
+      "assistant": "aye, settin' master bedroom lights switch aglow, like a treasure chest o' gold!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 17168,
+    "id": "P070",
+    "family": "paraphrase",
+    "parent_id": "T070"
+  },
+  {
+    "command": "Start the master bedroom vacuum, please.",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.master_bedroom_shark",
+      "assistant": "master bedroom vacuum will begin its cleaning task shortly."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10676,
+    "id": "P095",
+    "family": "paraphrase",
+    "parent_id": "T095"
+  },
+  {
+    "command": "Halt the hallway path cleaner.",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.hallway_neato",
+      "assistant": "hallway path cleaner cleaning cancelled per your request."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10834,
+    "id": "P024",
+    "family": "paraphrase",
+    "parent_id": "T024"
+  },
+  {
+    "command": "Shut the motorcycle garage.",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.motorcycle",
+      "assistant": "executing garage door shutdown for you, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24477,
+    "id": "P097",
+    "family": "paraphrase",
+    "parent_id": "T097"
+  },
+  {
+    "command": "Shut off the nursery fan.",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.nursery",
+      "assistant": "stopping nursery fan for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3402,
+    "id": "P015",
+    "family": "paraphrase",
+    "parent_id": "T015"
+  },
+  {
+    "command": "Power up the honeywell turbo fan.",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.honeywell_turbo",
+      "assistant": "turning on honeywell turbo fan"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3437,
+    "id": "P040",
+    "family": "paraphrase",
+    "parent_id": "T040"
+  },
+  {
+    "command": "turn off the back study light",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.back_study_lifx",
+      "assistant": "powering off back study light, deactivation protocol in effect."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24729,
+    "id": "P017",
+    "family": "paraphrase",
+    "parent_id": "T017"
+  },
+  {
+    "command": "turn on the lights in the man cave",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.man_cave_light",
+      "assistant": "proceeding with light activation, beep boop."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 1473,
+    "id": "P078",
+    "family": "paraphrase",
+    "parent_id": "T078"
+  },
+  {
+    "command": "lock the fence gate",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.fence_gate",
+      "assistant": "locking the door for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 871,
+    "id": "P007",
+    "family": "paraphrase",
+    "parent_id": "T007"
+  },
+  {
+    "command": "unlock the cinema room",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.cinema_room",
+      "assistant": "sure, unlocking the door."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 1036,
+    "id": "P008",
+    "family": "paraphrase",
+    "parent_id": "T008"
+  },
+  {
+    "command": "switch off the deck lighting",
+    "expected": {
+      "service": "switch.turn_off",
+      "device": "switch.deck_lights",
+      "assistant": "deactivating deck lighting switch."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 5226,
+    "id": "P117",
+    "family": "paraphrase",
+    "parent_id": "T117"
+  },
+  {
+    "command": "start the hallway path cleaner",
+    "expected": {
+      "service": "vacuum.start",
+      "device": "vacuum.hallway_neato",
+      "assistant": "commencing the cleaning process with hallway path cleaner."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10592,
+    "id": "P023",
+    "family": "paraphrase",
+    "parent_id": "T023"
+  },
+  {
+    "command": "stop the left corner dirt sucker",
+    "expected": {
+      "service": "vacuum.stop",
+      "device": "vacuum.left_corner_bot",
+      "assistant": "left corner dirt sucker's operation has been stopped."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 10764,
+    "id": "P036",
+    "family": "paraphrase",
+    "parent_id": "T036"
+  },
+  {
+    "command": "shut the blinds in the office",
+    "expected": {
+      "service": "cover.close_cover",
+      "device": "cover.office_window",
+      "assistant": "i'll close the blinds for you, beep boop."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24081,
+    "id": "P085",
+    "family": "paraphrase",
+    "parent_id": "T085"
+  },
+  {
+    "command": "lift the guest bathroom blinds",
+    "expected": {
+      "service": "cover.open_cover",
+      "device": "cover.guest_bathroom",
+      "assistant": "raising guest bathroom blinds for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3078,
+    "id": "P050",
+    "family": "paraphrase",
+    "parent_id": "T050"
+  },
+  {
+    "command": "shut off the attic ventilation fan",
+    "expected": {
+      "service": "fan.turn_off",
+      "device": "fan.attic_ventilation",
+      "assistant": "beep boop, switching off the fan as requested."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 24389,
+    "id": "P027",
+    "family": "paraphrase",
+    "parent_id": "T027"
+  },
+  {
+    "command": "start the master bathroom fan",
+    "expected": {
+      "service": "fan.turn_on",
+      "device": "fan.master_bath",
+      "assistant": "i'll get the fan going for you."
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 3438,
+    "id": "P088",
+    "family": "paraphrase",
+    "parent_id": "T088"
+  },
+  {
+    "command": "turn the pool table light off now",
+    "expected": {
+      "service": "light.turn_off",
+      "device": "light.pool_table_light",
+      "assistant": "deactivatin' Pool Table Light as ye wish, dark as a moonless night."
+    },
+    "source_file": "home_assistant_test.jsonl",
+    "source_line": 957,
+    "id": "P089",
+    "family": "paraphrase",
+    "parent_id": "T089"
+  },
+  {
+    "command": "verify the garden light is on",
+    "expected": {
+      "service": "light.turn_on",
+      "device": "light.garden_2",
+      "assistant": "illuminatin' the room for ye, arr!"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 16885,
+    "id": "P090",
+    "family": "paraphrase",
+    "parent_id": "T090"
+  },
+  {
+    "command": "secure the service entrance lock",
+    "expected": {
+      "service": "lock.lock",
+      "device": "lock.service_entrance",
+      "assistant": "securing service entrance lock for you"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4956,
+    "id": "P091",
+    "family": "paraphrase",
+    "parent_id": "T091"
+  },
+  {
+    "command": "unlock the dining room lock",
+    "expected": {
+      "service": "lock.unlock",
+      "device": "lock.dining_room",
+      "assistant": "unlocking dining room lock now"
+    },
+    "source_file": "home_assistant_train.jsonl",
+    "source_line": 4628,
+    "id": "P080",
+    "family": "paraphrase",
+    "parent_id": "T080"
+  }
+]

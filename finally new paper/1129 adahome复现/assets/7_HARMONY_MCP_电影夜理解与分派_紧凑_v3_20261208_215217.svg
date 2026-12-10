@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="635" viewBox="0 0 1600 635">
+<title>电影夜需求的理解、协调和三个领域角色分工，明确补充参数属于讲解设定。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="635" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">电影夜：先理解与分派，再由领域角色准备工具请求</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">对应①—④；题面来自原文Prompt 2，现场状态和30%答复为本文讲解设定。</text>
+<rect x="32" y="110" width="1536" height="102" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="49" y="143" font-size="24" font-weight="700" fill="#203047">① 用户原句与现场上下文</text>
+<text x="49" y="180" font-size="20" font-weight="400" fill="#203047">准备电影夜：调暗灯、启动Netflix；再查前门和门口运动。当前灯60%，电视待机，前门未关，近期无运动。</text>
+<path d="M257 212V270" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="275" width="450" height="180" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="49" y="308" font-size="23" font-weight="700" fill="#203047">② MLLM-C需求理解</text>
+<text x="49" y="345" font-size="20" font-weight="400" fill="#203047">灯光：调暗，但目标亮度缺失</text>
+<text x="49" y="376" font-size="20" font-weight="400" fill="#203047">媒体：启动Netflix</text>
+<text x="49" y="407" font-size="20" font-weight="400" fill="#203047">安全：查询前门及近期运动记录</text>
+<rect x="540" y="275" width="500" height="180" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="557" y="308" font-size="23" font-weight="700" fill="#203047">③ OA总控协调</text>
+<text x="557" y="345" font-size="20" font-weight="400" fill="#203047">灯光→CAA，媒体→EWA，安全查询→SSA</text>
+<text x="557" y="376" font-size="20" font-weight="400" fill="#203047">澄清亮度时仍保留其余待办</text>
+<text x="557" y="407" font-size="20" font-weight="400" fill="#203047">没有要求自动关门或锁门</text>
+<path d="M482 365H535" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1090" y="247" font-size="24" font-weight="700" fill="#203047">④ 领域Agent分工</text>
+<rect x="1090" y="268" width="478" height="90" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1107" y="301" font-size="22" font-weight="700" fill="#203047">CAA：灯光</text>
+<text x="1107" y="338" font-size="19" font-weight="400" fill="#203047">询问目标亮度 → 讲解中用户答30%</text>
+<rect x="1090" y="379" width="478" height="90" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1107" y="412" font-size="22" font-weight="700" fill="#203047">EWA：媒体</text>
+<text x="1107" y="449" font-size="19" font-weight="400" fill="#203047">检查电视与应用能力，准备开机和Netflix</text>
+<rect x="1090" y="490" width="478" height="90" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="1107" y="523" font-size="22" font-weight="700" fill="#203047">SSA：安全</text>
+<text x="1107" y="560" font-size="19" font-weight="400" fill="#203047">查询前门和运动记录，不额外关门锁门</text>
+<path d="M1040 365H1063V313H1085" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1063 365V424H1085" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1063 424V535H1085" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="510" width="1008" height="95" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="49" y="543" font-size="23" font-weight="700" fill="#203047">到这里形成待办，设备尚未因此改变</text>
+<text x="49" y="580" font-size="21" font-weight="400" fill="#203047">下一张图继续⑤—⑥；30%只用于讲解，不是作者的真实运行日志。</text>
+</g></svg>

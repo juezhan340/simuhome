@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="745" viewBox="0 0 1800 745">
+<title>CIDER简化工作流：模型调用与system、user的例子</title>
+<desc>①至⑧沿用首图名称，重点区分模型阶段和程序阶段，仅展示system与user级别的上下文组装。</desc>
+<defs><marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7a8b9e"/></marker></defs>
+<rect width="1800" height="745" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="45" font-size="33" font-weight="700" text-anchor="start" fill="#203047">CIDER工作流编排：程序串联同一个Qwen4B</text>
+<text x="34" y="78" font-size="21" font-weight="400" text-anchor="start" fill="#607187">只看是否调用模型，以及每次system要求什么、user提供什么。例子取自本地C017。</text>
+<text x="34" y="115" font-size="21" font-weight="400" text-anchor="start" fill="#347f76">准备：①家庭资料 → ②本体与规则构建（离线DeepSeek）→ ③本体知识图谱</text>
+<rect x="32" y="137" width="1736" height="50" rx="5" fill="#f3f6fa" stroke="#c2ccd8" stroke-width="1.5"/>
+<text x="50" y="170" font-size="24" font-weight="700" text-anchor="start" fill="#203047">用户原句：客厅灯调成我平时喜欢的亮度</text>
+<rect x="32" y="220" width="400" height="342" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="48" y="255" font-size="25" font-weight="700" text-anchor="start" fill="#203047">④ 意图解析</text>
+<rect x="294" y="231" width="122" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="355.0" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">调用Qwen</text>
+<rect x="730" y="220" width="490" height="342" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="746" y="255" font-size="25" font-weight="700" text-anchor="start" fill="#203047">⑥ 计划生成</text>
+<rect x="1082" y="231" width="122" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="1143.0" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">调用Qwen</text>
+<rect x="1254" y="220" width="514" height="342" rx="7" fill="white" stroke="#c5cfda" stroke-width="1.5"/>
+<text x="1270" y="255" font-size="25" font-weight="700" text-anchor="start" fill="#203047">⑦ 计划选择</text>
+<rect x="1630" y="231" width="122" height="34" rx="5" fill="#f1ecf8" stroke="#7760a6" stroke-width="1.5"/>
+<text x="1691.0" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#7760a6">按需调Qwen</text>
+<rect x="48" y="284" width="368" height="89" rx="5" fill="#f4f0fa" stroke="#c8badd" stroke-width="1.5"/>
+<text x="62" y="311" font-size="20" font-weight="700" text-anchor="start" fill="#7760a6">SYSTEM：当前任务要求</text>
+<text x="62" y="345" font-size="20" font-weight="400" text-anchor="start" fill="#203047">解析原句，识别目标及上下文依赖</text>
+<rect x="48" y="390" width="368" height="100" rx="5" fill="#f2f8f5" stroke="#b5d2c3" stroke-width="1.5"/>
+<text x="62" y="417" font-size="20" font-weight="700" text-anchor="start" fill="#347f76">USER：原句＋家庭现场资料</text>
+<text x="62" y="451" font-size="20" font-weight="400" text-anchor="start" fill="#203047">“客厅灯调成我平时喜欢的亮度”</text>
+<text x="62" y="479" font-size="20" font-weight="400" text-anchor="start" fill="#203047">＋用户位置与设备目录</text>
+<text x="50" y="535" font-size="21" font-weight="400" text-anchor="start" fill="#203047">返回：目标、房间等解析结果</text>
+<rect x="466" y="220" width="230" height="342" rx="7" fill="#f2f8f5" stroke="#aacaba" stroke-width="1.5"/>
+<text x="482" y="255" font-size="23" font-weight="700" text-anchor="start" fill="#203047">⑤ 相关子图检索</text>
+<text x="483" y="317" font-size="18" font-weight="400" text-anchor="start" fill="#203047">程序查询③知识图谱</text>
+<text x="483" y="380" font-size="21" font-weight="400" text-anchor="start" fill="#203047">例：查到用户偏好</text>
+<text x="483" y="416" font-size="23" font-weight="700" text-anchor="start" fill="#347f76">客厅灯亮度37</text>
+<text x="483" y="478" font-size="18" font-weight="400" text-anchor="start" fill="#607187">不组装模型提示词</text>
+<text x="483" y="535" font-size="21" font-weight="700" text-anchor="start" fill="#347f76">不调用模型</text>
+<path d="M432 403H462" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M696 403H726" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1220 403H1250" fill="none" stroke="#7a8b9e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="746" y="284" width="458" height="89" rx="5" fill="#f4f0fa" stroke="#c8badd" stroke-width="1.5"/>
+<text x="760" y="311" font-size="20" font-weight="700" text-anchor="start" fill="#7760a6">SYSTEM：当前任务要求</text>
+<text x="760" y="345" font-size="20" font-weight="400" text-anchor="start" fill="#203047">按设备能力与用户偏好生成计划</text>
+<rect x="746" y="390" width="458" height="100" rx="5" fill="#f2f8f5" stroke="#b5d2c3" stroke-width="1.5"/>
+<text x="760" y="417" font-size="20" font-weight="700" text-anchor="start" fill="#347f76">USER：原句＋前序结果</text>
+<text x="760" y="451" font-size="20" font-weight="400" text-anchor="start" fill="#203047">原句＋④的解析结果</text>
+<text x="760" y="479" font-size="20" font-weight="400" text-anchor="start" fill="#203047">＋⑤查到的偏好“亮度37”</text>
+<text x="748" y="535" font-size="21" font-weight="400" text-anchor="start" fill="#203047">例：候选为“设亮度37”或“只开灯”</text>
+<rect x="1270" y="284" width="482" height="89" rx="5" fill="#f4f0fa" stroke="#c8badd" stroke-width="1.5"/>
+<text x="1284" y="311" font-size="20" font-weight="700" text-anchor="start" fill="#7760a6">SYSTEM：当前任务要求</text>
+<text x="1284" y="345" font-size="20" font-weight="400" text-anchor="start" fill="#203047">选择最符合需求的合法计划</text>
+<rect x="1270" y="390" width="482" height="100" rx="5" fill="#f2f8f5" stroke="#b5d2c3" stroke-width="1.5"/>
+<text x="1284" y="417" font-size="20" font-weight="700" text-anchor="start" fill="#347f76">USER：原句＋选优所需资料</text>
+<text x="1284" y="451" font-size="20" font-weight="400" text-anchor="start" fill="#203047">原句＋偏好37</text>
+<text x="1284" y="479" font-size="20" font-weight="400" text-anchor="start" fill="#203047">＋程序检查后的合法候选计划</text>
+<text x="1272" y="535" font-size="21" font-weight="400" text-anchor="start" fill="#203047">例：选中“设亮度37”</text>
+<text x="34" y="603" font-size="22" font-weight="400" text-anchor="start" fill="#203047">⑦先由程序检查：多个合法候选才调Qwen，只有一个则直接采用，没有则返回失败。</text>
+<text x="34" y="635" font-size="22" font-weight="400" text-anchor="start" fill="#607187">每次重新拼system＋user；只传当前需要的资料和前序结果，不自动共享整段聊天历史。</text>
+<rect x="32" y="662" width="1736" height="65" rx="5" fill="#f2f8f5" stroke="#aacaba" stroke-width="1.5"/>
+<text x="50" y="703" font-size="24" font-weight="700" text-anchor="start" fill="#203047">⑧ 执行与响应：程序执行选中计划，客厅灯亮度30→37；不再调用小模型。</text>
+</g></svg>

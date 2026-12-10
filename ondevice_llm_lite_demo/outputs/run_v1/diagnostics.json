@@ -1,0 +1,244 @@
+{
+  "groups": {
+    "base_f16": {
+      "error_counts": {
+        "both_wrong": 180,
+        "invalid_format": 4,
+        "wrong_device": 5
+      },
+      "examples": {
+        "both_wrong": {
+          "id": "T001",
+          "command": "lower the motorcycle garage",
+          "expected": {
+            "service": "cover.close_cover",
+            "device": "cover.motorcycle",
+            "assistant": "closing motorcycle garage now"
+          },
+          "actual": {
+            "service": "motorcycle_garage",
+            "device": "motorcycle_garage",
+            "assistant": "OK"
+          },
+          "target_seen_in_training": true
+        },
+        "invalid_format": {
+          "id": "T010",
+          "command": "i need garage workshop lights switch on,1\nswitch,turn_off,turn off garage workshop lights switch",
+          "expected": {
+            "service": "switch.turn_on",
+            "device": "switch.garage_workshop_lights",
+            "assistant": "switchin' on garage workshop lights switch, straight away, no dallyin'!"
+          },
+          "actual": {},
+          "target_seen_in_training": true
+        },
+        "wrong_device": {
+          "id": "T029",
+          "command": "deactivate the office light",
+          "expected": {
+            "service": "light.turn_off",
+            "device": "light.office",
+            "assistant": "turning off Office"
+          },
+          "actual": {
+            "service": "light.turn_off",
+            "device": "office_light",
+            "assistant": "OK"
+          },
+          "target_seen_in_training": true
+        }
+      },
+      "cache_nonzero": 0,
+      "generation_limit_stops": 0
+    },
+    "sft_f16": {
+      "error_counts": {
+        "correct": 149,
+        "wrong_device": 32,
+        "both_wrong": 8
+      },
+      "examples": {
+        "wrong_device": {
+          "id": "T006",
+          "command": "make sure the basement workshop light is on",
+          "expected": {
+            "service": "light.turn_on",
+            "device": "light.basement_workshop_mqtt",
+            "assistant": "activatin' basement workshop light, let there be light!"
+          },
+          "actual": {
+            "service": "light.turn_on",
+            "device": "light.basement_workshop_zigbee",
+            "assistant": "certainly, turning on basement workshop light now"
+          },
+          "target_seen_in_training": true
+        },
+        "both_wrong": {
+          "id": "T009",
+          "command": "could we turn off the hobby room lights?",
+          "expected": {
+            "service": "switch.turn_off",
+            "device": "switch.hobby_room",
+            "assistant": "turning off Hobby Room now."
+          },
+          "actual": {
+            "service": "light.turn_off",
+            "device": "light.hobby_room_2",
+            "assistant": "deactivating hobby room lights as requested"
+          },
+          "target_seen_in_training": false
+        }
+      },
+      "cache_nonzero": 0,
+      "generation_limit_stops": 0
+    },
+    "sft_q8": {
+      "error_counts": {
+        "correct": 149,
+        "wrong_device": 32,
+        "both_wrong": 8
+      },
+      "examples": {
+        "wrong_device": {
+          "id": "T006",
+          "command": "make sure the basement workshop light is on",
+          "expected": {
+            "service": "light.turn_on",
+            "device": "light.basement_workshop_mqtt",
+            "assistant": "activatin' basement workshop light, let there be light!"
+          },
+          "actual": {
+            "service": "light.turn_on",
+            "device": "light.basement_workshop_zigbee",
+            "assistant": "sure, i'll turn on the light now."
+          },
+          "target_seen_in_training": true
+        },
+        "both_wrong": {
+          "id": "T009",
+          "command": "could we turn off the hobby room lights?",
+          "expected": {
+            "service": "switch.turn_off",
+            "device": "switch.hobby_room",
+            "assistant": "turning off Hobby Room now."
+          },
+          "actual": {
+            "service": "light.turn_off",
+            "device": "light.hobby_room_2",
+            "assistant": "deactivating hobby room lights as requested"
+          },
+          "target_seen_in_training": false
+        }
+      },
+      "cache_nonzero": 0,
+      "generation_limit_stops": 0
+    },
+    "sft_q4": {
+      "error_counts": {
+        "wrong_device": 51,
+        "correct": 120,
+        "both_wrong": 15,
+        "invalid_format": 3
+      },
+      "examples": {
+        "wrong_device": {
+          "id": "T001",
+          "command": "lower the motorcycle garage",
+          "expected": {
+            "service": "cover.close_cover",
+            "device": "cover.motorcycle",
+            "assistant": "closing motorcycle garage now"
+          },
+          "actual": {
+            "service": "cover.close_cover",
+            "device": "cover.motorhome",
+            "assistant": "lowering motorcycle garage for you"
+          },
+          "target_seen_in_training": true
+        },
+        "both_wrong": {
+          "id": "T003",
+          "command": "stop the front porch fan please",
+          "expected": {
+            "service": "fan.turn_off",
+            "device": "fan.front_porch",
+            "assistant": "turning off front porch fan, beep boop"
+          },
+          "actual": {
+            "service": "switch.turn_off",
+            "device": "switch.front_porch",
+            "assistant": "sure, turning front porch fan off, beep boop."
+          },
+          "target_seen_in_training": true
+        },
+        "invalid_format": {
+          "id": "T047",
+          "command": "begin vacuuming with master bedroom vacuum.",
+          "expected": {
+            "service": "vacuum.start",
+            "device": "vacuum.master_bedroom_shark",
+            "assistant": "commencing the cleaning process with master bedroom vacuum."
+          },
+          "actual": {},
+          "target_seen_in_training": true
+        }
+      },
+      "cache_nonzero": 0,
+      "generation_limit_stops": 0
+    }
+  },
+  "paired": {
+    "sft_q8": {
+      "new_errors_vs_f16": [
+        "T088"
+      ],
+      "new_correct_vs_f16": [
+        "T066"
+      ]
+    },
+    "sft_q4": {
+      "new_errors_vs_f16": [
+        "T001",
+        "T003",
+        "T007",
+        "T011",
+        "T012",
+        "T015",
+        "T027",
+        "T043",
+        "T048",
+        "T051",
+        "T052",
+        "T063",
+        "T075",
+        "T083",
+        "T084",
+        "T091",
+        "T097",
+        "T103",
+        "T104",
+        "T111",
+        "T120",
+        "T123",
+        "N099",
+        "N062",
+        "N015",
+        "N040",
+        "N117",
+        "N027",
+        "P044",
+        "P097",
+        "P015",
+        "P078",
+        "P027"
+      ],
+      "new_correct_vs_f16": [
+        "T029",
+        "T126",
+        "N091",
+        "P088"
+      ]
+    }
+  }
+}

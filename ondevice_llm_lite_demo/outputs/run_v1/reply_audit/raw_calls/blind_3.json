@@ -1,0 +1,57 @@
+{
+  "backend": "deepseek",
+  "label": "blind_3",
+  "request": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "不重复：同一个结论只说一次。不向用户反复汇报步骤，不输出emoji或无关总结。\nEvaluate only the natural language reply, independently from any executable action. It must acknowledge the intended operation and must not mention a wrong device or opposite action. A short generic acknowledgement is acceptable but mark specific=false. Judge readable English, even if informal. Do not require exact reference wording. Return JSON {\"checks\":[{\"id\":\"...\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"brief\"}]}. Missing or empty replies fail. Do not repeat information, add reports, or emoji."
+      },
+      {
+        "role": "user",
+        "content": "[{\"id\":\"T001\",\"request\":\"lower the motorcycle garage\",\"expected_service\":\"cover.close_cover\",\"expected_device\":\"cover.motorcycle\",\"reply\":\"lowering motorcycle garage for you\"},{\"id\":\"T002\",\"request\":\"raise the first bathroom blinds\",\"expected_service\":\"cover.open_cover\",\"expected_device\":\"cover.bathroom_1\",\"reply\":\"raising first bathroom blinds for you\"},{\"id\":\"T003\",\"request\":\"stop the front porch fan please\",\"expected_service\":\"fan.turn_off\",\"expected_device\":\"fan.front_porch\",\"reply\":\"sure, turning front porch fan off, beep boop.\"},{\"id\":\"T004\",\"request\":\"make certain the back porch fan is running\",\"expected_service\":\"fan.turn_on\",\"expected_device\":\"fan.back_porch\",\"reply\":\"sure, turning back porch fan on\"},{\"id\":\"T005\",\"request\":\"deactivate the porch light\",\"expected_service\":\"light.turn_off\",\"expected_device\":\"light.porch_light\",\"reply\":\"deactivating Porch Light as requested\"},{\"id\":\"T006\",\"request\":\"make sure the basement workshop light is on\",\"expected_service\":\"light.turn_on\",\"expected_device\":\"light.basement_workshop_mqtt\",\"reply\":\"activating basement workshop light, operational sequence underway.\"},{\"id\":\"T007\",\"request\":\"make sure the fence gate is locked.\",\"expected_service\":\"lock.lock\",\"expected_device\":\"lock.fence_gate\",\"reply\":\"locking Fence\"},{\"id\":\"T008\",\"request\":\"cinema room needs to be unlocked.\",\"expected_service\":\"lock.unlock\",\"expected_device\":\"lock.cinema_room\",\"reply\":\"sure, unlocking the door now.\"},{\"id\":\"T009\",\"request\":\"could we turn off the hobby room lights?\",\"expected_service\":\"switch.turn_off\",\"expected_device\":\"switch.hobby_room\",\"reply\":\"deactivating Hobby Lamp as requested\"},{\"id\":\"T010\",\"request\":\"i need garage workshop lights switch on,1\\nswitch,turn_off,turn off garage workshop lights switch\",\"expected_service\":\"switch.turn_on\",\"expected_device\":\"switch.garage_workshop_lights\",\"reply\":\"sure, i'll turn on the light now.\"},{\"id\":\"T011\",\"request\":\"hey, get back deck area cleaner going, would you?\",\"expected_service\":\"vacuum.start\",\"expected_device\":\"vacuum.back_deck_sweeper\",\"reply\":\"initiating back deck area cleaner's cleaning cycle.\"},{\"id\":\"T012\",\"request\":\"stop under sofa cleaner's operation.\",\"expected_service\":\"vacuum.stop\",\"expected_device\":\"vacuum.under_sofa_cleaner\",\"reply\":\"stopping under sofa cleaner's work as asked.\"},{\"id\":\"T013\",\"request\":\"lower the guest room blinds\",\"expected_service\":\"cover.close_cover\",\"expected_device\":\"cover.guest_room\",\"reply\":\"lowering guest room blinds for you\"},{\"id\":\"T014\",\"request\":\"lift the skylight blinds blinds\",\"expected_service\":\"cover.open_cover\",\"expected_device\":\"cover.skylight\",\"reply\":\"raising skylight blinds for you\"},{\"id\":\"T015\",\"request\":\"turn off the nursery fan\",\"expected_service\":\"fan.turn_off\",\"expected_device\":\"fan.nursery\",\"reply\":\"sure, turning Nursery Fan off, beep boop.\"},{\"id\":\"T016\",\"request\":\"make certain the laundry room fan is running\",\"expected_service\":\"fan.turn_on\",\"expected_device\":\"fan.laundry_room\",\"reply\":\"activating laundry room fan, operational sequence underway.\"},{\"id\":\"T017\",\"request\":\"please switch off the back study light\",\"expected_service\":\"light.turn_off\",\"expected_device\":\"light.back_study_lifx\",\"reply\":\"deactivating back study light as requested\"},{\"id\":\"T018\",\"request\":\"could you illuminate the master bedroom\",\"expected_service\":\"light.turn_on\",\"expected_device\":\"light.master_bedroom_light\",\"reply\":\"activating Master Bedroom Lamp\"},{\"id\":\"T019\",\"request\":\"ensure laundry room lock is secure\",\"expected_service\":\"lock.lock\",\"expected_device\":\"lock.laundry_room\",\"reply\":\"securing laundry room lock for you\"},{\"id\":\"T020\",\"request\":\"make sure laundry room lock is unlocked\",\"expected_service\":\"lock.unlock\",\"expected_device\":\"lock.laundry_room\",\"reply\":\"sure, unlocking the door.\"},{\"id\":\"T021\",\"request\":\"deactivate attic lights switch.\",\"expected_service\":\"switch.turn_off\",\"expected_device\":\"switch.attic_lights\",\"reply\":\"deactivating attic lights switch as requested.\"},{\"id\":\"T022\",\"request\":\"switch on pool area lighting control,1\\nswitch,turn_off,i'd like pool area lighting control off now.\\\"\",\"expected_service\":\"switch.turn_on\",\"expected_device\":\"switch.pool_area_lighting\",\"reply\":\"sure, i'll turn on the light now.\"},{\"id\":\"T023\",\"request\":\"begin vacuuming with hallway path cleaner.\",\"expected_service\":\"vacuum.start\",\"expected_device\":\"vacuum.hallway_neato\",\"reply\":\"starting hallway path cleaner's cleaning cycle.\"},{\"id\":\"T024\",\"request\":\"stop hallway path cleaner from cleaning.\",\"expected_service\":\"vacuum.stop\",\"expected_device\":\"vacuum.hallway_neato\",\"reply\":\"hallo, stoppin' the vacuum, like buryin' a chest.\"}]"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 3600,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "time": "2026-12-09 22:48",
+  "http_status": 200,
+  "response": {
+    "id": "9c107358-3ec4-4d08-967f-5027843be04b",
+    "object": "chat.completion",
+    "created": 1796827725,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"checks\":[{\"id\":\"T001\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges lowering motorcycle garage\"},{\"id\":\"T002\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges raising first bathroom blinds\"},{\"id\":\"T003\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges turning front porch fan off\"},{\"id\":\"T004\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges turning back porch fan on\"},{\"id\":\"T005\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges deactivating porch light\"},{\"id\":\"T006\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges activating basement workshop light\"},{\"id\":\"T007\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges locking fence gate\"},{\"id\":\"T008\",\"faithful\":true,\"readable\":true,\"specific\":false,\"reason\":\"Unlocking acknowledged but device not specified\"},{\"id\":\"T009\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges deactivating hobby room light\"},{\"id\":\"T010\",\"faithful\":true,\"readable\":true,\"specific\":false,\"reason\":\"Turning on acknowledged but device not specified\"},{\"id\":\"T011\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges starting back deck cleaner\"},{\"id\":\"T012\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges stopping under sofa cleaner\"},{\"id\":\"T013\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges lowering guest room blinds\"},{\"id\":\"T014\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges raising skylight blinds\"},{\"id\":\"T015\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges turning nursery fan off\"},{\"id\":\"T016\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges activating laundry room fan\"},{\"id\":\"T017\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges deactivating back study light\"},{\"id\":\"T018\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges activating master bedroom light\"},{\"id\":\"T019\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges securing laundry room lock\"},{\"id\":\"T020\",\"faithful\":true,\"readable\":true,\"specific\":false,\"reason\":\"Unlocking acknowledged but device not specified\"},{\"id\":\"T021\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges deactivating attic lights switch\"},{\"id\":\"T022\",\"faithful\":true,\"readable\":true,\"specific\":false,\"reason\":\"Turning on acknowledged but device not specified\"},{\"id\":\"T023\",\"faithful\":true,\"readable\":true,\"specific\":true,\"reason\":\"Acknowledges starting hallway vacuum\"},{\"id\":\"T024\",\"faithful\":true,\"readable\":true,\"specific\":false,\"reason\":\"Stopping vacuum acknowledged but device not specified\"}]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1279,
+      "completion_tokens": 733,
+      "total_tokens": 2012,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1279
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "seconds": 2.746
+}

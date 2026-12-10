@@ -1,6 +1,11 @@
+最后修改：2026-12-09 22:01（Asia/Shanghai）
+
 # 0524_4个bench
 
-本目录含 4 篇独立智能家居 benchmark 论文，实际有 5 个 PDF，因为 SMH-Bench 同时保留了中文版和英文版。四篇共同回答：大模型能否在设备、环境状态、无效指令和时间约束都存在的真实家庭里可靠执行任务。
+本目录现含 5 篇独立智能家居 benchmark 论文，实际有 6 个 PDF，因为 SMH-Bench 同时保留了中文版和英文版。原四篇主要回答：大模型能否在设备、环境状态、无效指令和时间约束都存在的真实家庭里可靠执行任务。
+
+
+新增SmartBench专门检查异常设备状态及状态转换上下文，侧重发现异常、解释或给出建议，与原四篇的任务执行评测互补。目录名沿用历史名称，未改动旧链接。
 
 ```text
 HomeBench
@@ -24,8 +29,9 @@ PersonalHomeBench
 | 02 | [PersonalHomeBench](./02_2026_arXiv_PersonalHomeBench-Personalized-Eval_个性化智能家居评估_英.no_watermark.zh-CN.mono.pdf) | 模型能否使用长期记忆、人物偏好和工具完成个性化任务 | 角色、设备、记忆和可选视频接地；反应式任务为 IG/CF/MC，主动式任务为 FR/PG；比较纯上下文与工具型 agent | 从“信息直接给全”切到工具调用后显著下降，计划有效性尤其脆弱；更大模型不能自动解决工具交互 | 个性化、部分可观测、工具调用和计划有效性；适合构建长期用户记忆评测 |
 | 03 | [SMH-Bench 中文版](./03_2026_arXiv_SMH-Bench-Environment-Grounded_智能家居环境推理基准_英.no_watermark.zh-CN.mono.pdf) / [英文版](./03_2026_arXiv_SMH-Bench-Environment-Grounded_EN.pdf) | 静态 API 评测无法验证动态家庭状态和组合推理 | HomeEnv 有状态模拟器，1,100 个任务、7 大类，环境从 8 台到 135 台设备；比较直接推理与 ReAct 工具交互 | Gemini-3.1-Pro 最好，EIA 85.2%、DR 83.5%；自动化/个性化调度 TC4 仍只有 64%；环境越复杂性能越低 | 有状态动作验证、环境复杂度分层、直接推理与工具交互双协议 |
 | 04 | [SimuHome](./04_2025_arXiv_SimuHome-Smart-Home-Agents_智能家居代理_英.no_watermark.zh-CN.mono.pdf) | agent 是否会先检查状态，并处理时间依赖、设备约束和隐式意图 | 基于 Matter 的可加速时间模拟器、13 个工具、600 个回合、12 类查询；统一 ReAct 驱动 11 个 agent | 最强 GPT-4.1 总成功率仅 54%；显式命令较易，隐式和不可行时间任务最差 | 时间推进、设备内部约束、不可行任务和无 GUI 自动化模拟器设计 |
+| 05 | [SmartBench](./05_SmartBench_Anomalous_Device_States_中文.pdf) | 模型能否识别异常设备状态及依赖行为上下文的异常 | 正常／异常设备状态，以及正常／异常状态转换上下文；评估13个LLM | 首页报告Claude-Sonnet-4.5在上下文无关／相关异常上的准确率为66.1%／57.8% | 补充异常发现与解释评测；不能直接等同于设备控制任务成功率 |
 
-## 横向比较
+## 原四篇的横向比较
 
 | 维度 | HomeBench | SimuHome | SMH-Bench | PersonalHomeBench |
 |---|---|---|---|---|
@@ -36,7 +42,7 @@ PersonalHomeBench
 | 个性化与长期记忆 | 少 | 少 | 部分 | 核心 |
 | 工具型 agent 评测 | 较少 | ReAct | DR 与 EIA | 纯推理与工具型 agent |
 
-## 四个共同结论
+## 原四篇的四个共同结论
 
 ```text
 1. 单设备、显式指令已经不够难

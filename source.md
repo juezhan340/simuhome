@@ -1,8 +1,8 @@
-最后修改：2026-12-07 20:17（Asia/Shanghai）
+最后修改：2026-12-09 22:36（Asia/Shanghai）
 
 # source.md
 
-基础清单由 `_tools/update_source.py` 生成于2026-11-13；第1～3节体积保留该次快照。2026-12-07手工补充的轻量复现目录与排除项见第5节。
+基础清单由 `_tools/update_source.py` 生成于2026-11-13；第1～3节体积保留该次快照。轻量复现目录与排除项见第5节（2026-12-09补充On-Device LLMs）。
 
 仓库只跟踪下面第一张表里的目录；第二、三张表里的内容不入库，只登记来源与体积。
 
@@ -104,5 +104,6 @@ C:\ProgramData\anaconda3\python.exe _tools\update_source.py
 | `cider_lite_demo` | CIDER知识图谱、偏好与候选计划流程、本地4B三组结果 | .env、运行日志 |
 | `harmony_lite_demo` | 5页Harmony的本地1.7B编排、记忆和24轮三组结果 | .env、PDF与运行日志 |
 | `sageproject/deepseek_demo` | DeepSeek接口、存储适配、14题与CLIP探针证据 | 下载模型cache、日志；同级SAGE-main官方源码仍是外部依赖 |
+| `ondevice_llm_lite_demo` | On-Device LLMs领域联合微调、去重数据、CPU四组生成与SVC对照、回复审阅及SVG附件；2026-12-09新增 | 原始公开下载data_raw、模型／适配器／合并与规范化基座、GGUF及运行日志 |
 
 PDF继续按原规则只在本机保存；论文可检索文本和阅读说明入库。模型路径与哈希见各demo的冻结配置及完成证据；克隆仓库后需自行准备基座模型、依赖与凭据，MiCU检查点可按训练入口重建。没有将外部SAGE官方项目整体纳入Git。

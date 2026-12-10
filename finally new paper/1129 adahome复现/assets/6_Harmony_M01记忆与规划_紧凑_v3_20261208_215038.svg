@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="610" viewBox="0 0 1600 610">
+<title>上一轮记忆门控与当前轮两次模型角色调用，数值37来自外部记忆。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="610" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">M01记忆与规划：上一轮保存37，本轮不再给数值</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">对应①Message Handler与②Agent；依据run_v4真实轨迹，不重跑模型。</text>
+<rect x="32" y="137" width="470" height="312" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="49" y="170" font-size="23" font-weight="700" fill="#203047">前一轮：记住37，现在别调灯</text>
+<text x="49" y="207" font-size="20" font-weight="400" fill="#203047">Agent选remember，但仍夹带调灯计划</text>
+<text x="49" y="238" font-size="20" font-weight="400" fill="#203047">外围程序按决定阻止设备写入</text>
+<text x="49" y="269" font-size="20" font-weight="400" fill="#203047">实际保存：living.brightness=37</text>
+<text x="49" y="300" font-size="20" font-weight="400" fill="#203047">灯的当前亮度仍为50</text>
+<text x="49" y="331" font-size="20" font-weight="400" fill="#203047">通过包含外围通道约束的作用</text>
+<rect x="550" y="137" width="450" height="180" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="567" y="170" font-size="23" font-weight="700" fill="#203047">① Message Handler</text>
+<text x="567" y="207" font-size="19" font-weight="400" fill="#203047">本轮原句：调到我喜欢的亮度，只改亮度</text>
+<text x="567" y="238" font-size="19" font-weight="400" fill="#203047">解释：调整客厅灯亮度</text>
+<text x="567" y="269" font-size="19" font-weight="400" fill="#203047">本轮原句没有再次给出数字37</text>
+<rect x="1050" y="137" width="518" height="180" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="1067" y="170" font-size="23" font-weight="700" fill="#203047">② Agent</text>
+<text x="1067" y="207" font-size="20" font-weight="400" fill="#203047">读取偏好后选择decision=act</text>
+<text x="1067" y="238" font-size="20" font-weight="400" fill="#203047">room=living，kind=light</text>
+<text x="1067" y="269" font-size="20" font-weight="400" fill="#203047">field=brightness，value=37 → 交给③</text>
+<path d="M1000 225H1045" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="550" y="385" width="1018" height="130" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="567" y="418" font-size="24" font-weight="700" fill="#203047">外部记忆提供37，隐藏评分材料不参与</text>
+<text x="567" y="455" font-size="20" font-weight="400" fill="#203047">程序附带偏好与近期记录；本实现给Handler的记忆范围比论文更宽</text>
+<text x="567" y="486" font-size="20" font-weight="400" fill="#203047">pipeline.solve不接收题目ID或expected，独立评分在执行后读取</text>
+<path d="M502 420H545" fill="none" stroke="#3b8277" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#k)"/>
+<path d="M1309 385V322" fill="none" stroke="#3b8277" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#k)"/>
+<text x="32" y="575" font-size="20" font-weight="400" fill="#64748a">同一段对话共享状态；不同对话段重置家庭与记忆，避免跨题串用。</text>
+</g></svg>

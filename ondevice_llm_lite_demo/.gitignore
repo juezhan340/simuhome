@@ -1,0 +1,7 @@
+data_raw/
+outputs/**/merged/
+outputs/**/adapter/
+outputs/**/base_canonical/
+outputs/**/*.log
+__pycache__/
+*.gguf

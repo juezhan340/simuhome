@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1210" viewBox="0 0 1600 1210">
+<title>SAGE正式案例：论文式组件架构与独立评分</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627c96"/></marker><marker id="event" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bd7a34"/></marker></defs>
+<rect width="1600" height="1210" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">3.4 条件请求：登记一次，事件命中后再次调用Agent执行</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">实线为调用或状态流；橙色虚线为测试事件与后台通知。本例分成request_001、request_002。</text>
+<rect x="32" y="112" width="660" height="556" rx="14" fill="#fafbff" stroke="#c7d2e1" stroke-width="2"/>
+<rect x="724" y="112" width="844" height="556" rx="14" fill="#fbfdfc" stroke="#b5cfbf" stroke-width="2"/>
+<text x="54" y="152" font-size="28" font-weight="700" fill="#24374d">A 登记条件：request_001</text>
+<text x="746" y="152" font-size="28" font-weight="700" fill="#24374d">B 程序等事件：⑥独立轮询</text>
+<rect x="198" y="186" width="300" height="82" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="254.5" y="219.4" font-size="24" font-weight="400" fill="#24374d">① SAGE主Agent</text>
+<text x="240.0" y="251.4" font-size="24" font-weight="400" fill="#24374d">冰箱打开后开餐厅灯</text>
+<rect x="54" y="346" width="278" height="88" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="106.5" y="382.4" font-size="24" font-weight="400" fill="#24374d">④ 条件子Agent</text>
+<text x="109.0" y="414.4" font-size="24" font-weight="400" fill="#24374d">生成并试跑函数</text>
+<rect x="390" y="346" width="278" height="88" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="441.5" y="382.4" font-size="24" font-weight="400" fill="#24374d">⑤ 条件注册工具</text>
+<text x="421.0" y="414.4" font-size="24" font-weight="400" fill="#24374d">登记函数与后续动作</text>
+<path d="M260 268V300H194V344" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M54 390H42V228H196" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="56" y="320" font-size="22" font-weight="400" fill="#24374d">选择④</text>
+<text x="360" y="306" font-size="22" font-weight="400" fill="#24374d">接回函数名后选⑤</text>
+<path d="M450 268V320H530V344" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M530 434V470H362V508" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M74 530V610C74 633 664 633 664 610V530Z" fill="#e7f4ed" stroke="#9bbda8" stroke-width="2"/>
+<ellipse cx="369.0" cy="530" rx="295.0" ry="16" fill="#f3faf6" stroke="#9bbda8" stroke-width="2"/>
+<text x="231.5" y="568" font-size="22" font-weight="400" fill="#24374d">is_main_fridge_door_open</text>
+<text x="202.5" y="594" font-size="22" font-weight="400" fill="#24374d">notify_when=true；用户abhisek</text>
+<text x="215.0" y="620" font-size="22" font-weight="400" fill="#24374d">后续动作：打开已识别的餐厅灯</text>
+<text x="54" y="650" font-size="22" font-weight="400" fill="#24374d">已登记：门closed、函数False；餐厅灯仍off。</text>
+<rect x="748" y="190" width="302" height="90" rx="14" fill="#fff1de" stroke="#d9b98f" stroke-width="2"/>
+<text x="839.0" y="227.4" font-size="24" font-weight="400" fill="#24374d">原测试程序</text>
+<text x="793.5" y="259.4" font-size="24" font-weight="400" fill="#24374d">将main门改为open</text>
+<path d="M1126 206V278C1126 301 1540 301 1540 278V206Z" fill="#e7f4ed" stroke="#9bbda8" stroke-width="2"/>
+<ellipse cx="1333.0" cy="206" rx="207.0" ry="16" fill="#f3faf6" stroke="#9bbda8" stroke-width="2"/>
+<text x="1233.0" y="244" font-size="22" font-weight="400" fill="#24374d">同一SQLite设备状态</text>
+<text x="1247.0" y="270" font-size="22" font-weight="400" fill="#24374d">门open；灯仍off</text>
+<path d="M1050 234H1124" fill="none" stroke="#bd7a34" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#event)"/>
+<rect x="1086" y="364" width="430" height="106" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1213.5" y="393.4" font-size="24" font-weight="400" fill="#24374d">⑥ 条件后台进程</text>
+<text x="1179.0" y="425.4" font-size="24" font-weight="400" fill="#24374d">每10秒运行已登记函数</text>
+<text x="1193.0" y="457.4" font-size="24" font-weight="400" fill="#24374d">读取同一份设备状态</text>
+<path d="M1333 294V362" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="748" y="364" width="282" height="106" rx="14" fill="#fff1de" stroke="#d9b98f" stroke-width="2"/>
+<text x="821.5234375" y="409.7" font-size="22" font-weight="400" fill="#24374d">False → True</text>
+<text x="773.5" y="439.7" font-size="22" font-weight="400" fill="#24374d">匹配notify_when=true</text>
+<path d="M1086 417H1032" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1300 470V510H1544V417H1518" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1230" y="544" font-size="22" font-weight="400" fill="#24374d">未命中则继续轮询</text>
+<text x="1230" y="586" font-size="22" font-weight="400" fill="#24374d">轮询不调用DeepSeek</text>
+<path d="M664 570H1120V472" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="724" y="556" font-size="22" font-weight="400" fill="#24374d">函数＋触发配置</text>
+<text x="750" y="632" font-size="22" font-weight="400" fill="#24374d">通知内容：用户＋后续动作；此时灯仍off。</text>
+<rect x="32" y="718" width="1536" height="352" rx="14" fill="#fbfcff" stroke="#c7d2e1" stroke-width="2"/>
+<path d="M748 418H710V696H20V830H52" fill="none" stroke="#bd7a34" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#event)"/>
+<text x="54" y="758" font-size="28" font-weight="700" fill="#24374d">C 执行后续动作：request_002</text>
+<rect x="54" y="786" width="320" height="88" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="98.0" y="822.7" font-size="22" font-weight="400" fill="#24374d">外围程序 listen(config)</text>
+<text x="66.015625" y="852.7" font-size="22" font-weight="400" fill="#24374d">重新调用coordinator.execute</text>
+<rect x="430" y="786" width="250" height="88" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="492.5" y="822.4" font-size="24" font-weight="400" fill="#24374d">① 主Agent</text>
+<text x="483.0" y="854.4" font-size="24" font-weight="400" fill="#24374d">选择设备工具</text>
+<rect x="738" y="786" width="300" height="88" rx="14" fill="#eee7fa" stroke="#b5a6cb" stroke-width="2"/>
+<text x="801.5" y="822.4" font-size="24" font-weight="400" fill="#24374d">③ 设备子Agent</text>
+<text x="815.5" y="854.4" font-size="24" font-weight="400" fill="#24374d">已知餐厅灯ID</text>
+<rect x="1094" y="786" width="438" height="88" rx="14" fill="#ffffff" stroke="#aebed0" stroke-width="2"/>
+<text x="1184.5234375" y="822.4" font-size="24" font-weight="400" fill="#24374d">ExecuteCommandTool</text>
+<text x="1190.0" y="854.4" font-size="24" font-weight="400" fill="#24374d">main / switch / on / []</text>
+<path d="M374 830H428" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M680 830H736" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1038 830H1092" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1312 874V948" fill="none" stroke="#627c96" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1334" y="922" font-size="22" font-weight="400" fill="#24374d">fake_requests</text>
+<path d="M1094 966V1030C1094 1053 1532 1053 1532 1030V966Z" fill="#e7f4ed" stroke="#9bbda8" stroke-width="2"/>
+<ellipse cx="1313.0" cy="966" rx="219.0" ry="16" fill="#f3faf6" stroke="#9bbda8" stroke-width="2"/>
+<text x="1235.0" y="1004" font-size="22" font-weight="400" fill="#24374d">同一SQLite写回</text>
+<text x="1197.5" y="1030" font-size="22" font-weight="400" fill="#24374d">灯switch=on；level=0</text>
+<rect x="54" y="954" width="740" height="82" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="220.5" y="987.4" font-size="24" font-weight="400" fill="#24374d">request_002.before：门open／灯off</text>
+<text x="222.0" y="1019.4" font-size="24" font-weight="400" fill="#24374d">call_00153选③；call_00156执行开灯</text>
+<text x="54" y="1108" font-size="22" font-weight="400" fill="#24374d">餐厅灯设备ID：c4b4a179-6f75-48ed-a6b3-95080be6afc6</text>
+<text x="54" y="1144" font-size="22" font-weight="400" fill="#24374d">冰箱设备ID：51f02f33-4b43-11bf-2a6d-e7b5cf5be0ee</text>
+<text x="54" y="1180" font-size="22" font-weight="400" fill="#24374d">④试跑中的错误与修正见正文3.3；发出通知与设备实际开灯属于两个时点。</text>
+</g></svg>

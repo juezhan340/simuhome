@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="665" viewBox="0 0 1600 665">
+<title>Controller原始额外动作被外围规则绑定收敛，实际只提交计划中唯一动作。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8294a7"/></marker><marker id="k" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3b8277"/></marker></defs>
+<rect width="1600" height="665" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="32" y="44" font-size="31" font-weight="700" fill="#203047">M01命令修正与执行：原始5条，实际只提交1条</text>
+<text x="33" y="78" font-size="20" font-weight="400" fill="#64748a">对应③Controller与④执行；保留原模型错误，明确外围程序的修正边界。</text>
+<rect x="32" y="112" width="1536" height="85" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="49" y="145" font-size="24" font-weight="700" fill="#203047">② Agent交来的唯一计划：客厅灯brightness=37；没有要求操作其他设备</text>
+<rect x="32" y="253" width="480" height="220" rx="6" fill="#f3eef9" stroke="#c4b5d8" stroke-width="1.4"/>
+<text x="49" y="286" font-size="23" font-weight="700" fill="#203047">③ Controller原始输出</text>
+<text x="49" y="323" font-size="19" font-weight="400" fill="#203047">Qwen真实生成5条命令</text>
+<text x="49" y="354" font-size="19" font-weight="400" fill="#203047">其中一条：living.light.brightness=37</text>
+<text x="49" y="385" font-size="19" font-weight="400" fill="#203047">额外操作卧室灯、浴室灯、卧室空调、窗帘</text>
+<text x="49" y="416" font-size="19" font-weight="400" fill="#203047">原始响应不能算忠实转换</text>
+<rect x="560" y="253" width="480" height="220" rx="6" fill="#fff7ec" stroke="#d9c19b" stroke-width="1.4"/>
+<text x="577" y="286" font-size="23" font-weight="700" fill="#203047">外围程序：规则绑定</text>
+<text x="577" y="323" font-size="19" font-weight="400" fill="#203047">按②的房间、类别、字段和参数唯一找实体</text>
+<text x="577" y="354" font-size="19" font-weight="400" fill="#203047">只保留living.light.brightness=37</text>
+<text x="577" y="385" font-size="19" font-weight="400" fill="#203047">repaired=true；原始与修正结果分开保存</text>
+<text x="577" y="416" font-size="19" font-weight="400" fill="#203047">不读原句／expected，不修正Agent语义</text>
+<rect x="1080" y="253" width="488" height="220" rx="6" fill="#f4f7fb" stroke="#becbd9" stroke-width="1.4"/>
+<text x="1097" y="286" font-size="23" font-weight="700" fill="#203047">④ 执行与反馈</text>
+<text x="1097" y="323" font-size="20" font-weight="400" fill="#203047">原子提交合法命令，再读模拟家庭状态</text>
+<text x="1097" y="354" font-size="20" font-weight="400" fill="#203047">brightness：50→37；power仍false</text>
+<text x="1097" y="385" font-size="20" font-weight="400" fill="#203047">其他设备字段均保持</text>
+<text x="1097" y="416" font-size="20" font-weight="400" fill="#203047">未连接HA、MQTT或SimuHome</text>
+<path d="M512 363H555" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1040 363H1075" fill="none" stroke="#8294a7" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="32" y="535" width="1536" height="100" rx="6" fill="#f0f8f3" stroke="#aacabb" stroke-width="1.4"/>
+<text x="49" y="568" font-size="24" font-weight="700" fill="#203047">结果归属：Qwen＋外围规则的系统成功</text>
+<text x="49" y="605" font-size="21" font-weight="400" fill="#203047">act才写设备；remember／rule写各自记忆通道。不能说Controller自己一次就答对。</text>
+</g></svg>

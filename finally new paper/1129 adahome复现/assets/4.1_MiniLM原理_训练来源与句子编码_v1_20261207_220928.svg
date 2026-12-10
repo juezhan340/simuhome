@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1362" viewBox="0 0 1600 1362">
+<title>MiniLM训练来源与一次句子编码：模型来源与本机核对</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b819b"/></marker></defs>
+<rect width="1600" height="1362" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">MiniLM原理：先得到轻量编码器，再训练它输出可比较的句向量</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">蓝色A区：发布者已经完成的训练；绿色B区：我们加载现成权重后，一次encode()内部的计算。</text>
+<rect x="32" y="108" width="1536" height="194" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="144" font-size="28" font-weight="700" fill="#24374d">A① 底座来源｜微软MiniLM：让小网络学习教师的注意力关系</text>
+<text x="54" y="185" font-size="24" font-weight="400" fill="#24374d">本权重路线：BERT-Base规模的UniLMv2教师 → 蒸馏得到12层、隐藏宽度384的MiniLM。</text>
+<text x="54" y="223" font-size="24" font-weight="400" fill="#24374d">蒸馏比较教师与学生最后层的QK注意力分布、VV值向量关系，更新学生参数。</text>
+<text x="54" y="261" font-size="24" font-weight="400" fill="#24374d">随后nreimers的6层初始化底座从12层模型每隔一层保留一层；不是本项目现场训练。</text>
+<path d="M800 302V332" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="338" width="1536" height="194" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="374" font-size="28" font-weight="700" fill="#24374d">A② 句向量训练｜Sentence Transformers继续微调这个6层底座</text>
+<text x="54" y="415" font-size="24" font-weight="400" fill="#24374d">用超过10亿句对组成的训练池；有关联的句对作为正样本，同批其他配对项等作为对照。</text>
+<text x="54" y="453" font-size="24" font-weight="400" fill="#24374d">同一编码器处理两侧文字 → 池化与归一化 → 比较句向量 → 对比损失 → 反向传播更新编码器。</text>
+<text x="54" y="491" font-size="24" font-weight="400" fill="#24374d">得到all-MiniLM-L6-v2；目标是让相关文本更容易通过向量相似度匹配。正负句对示例见正文1.2。</text>
+<path d="M800 532V562" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="568" width="1536" height="156" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="54" y="604" font-size="28" font-weight="700" fill="#24374d">A③ 发布后加载｜现成模型：6层Transformer编码器＋平均池化＋归一化</text>
+<text x="54" y="645" font-size="24" font-weight="400" fill="#24374d">本机核对：隐藏宽度384、12个注意力头、共22,713,216个参数；随后使用时权重保持固定。</text>
+<text x="54" y="683" font-size="24" font-weight="400" fill="#24374d">模型卡、基础模型卡和本地配置各自对应上面的来源与结构；文件名末尾v2不等于MiniLMv2论文。</text>
+<path d="M800 724V754" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="760" width="1536" height="156" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="796" font-size="28" font-weight="700" fill="#24374d">B① 分词与初始表示｜例句“How can I reset my password?”</text>
+<text x="54" y="837" font-size="24" font-weight="400" fill="#24374d">本机真实分词：[CLS] how can i reset my password ? [SEP]，一共9个token。</text>
+<text x="54" y="875" font-size="24" font-weight="400" fill="#24374d">token ID查词向量表，加位置与句段嵌入 → 每个token都有一个384维初始向量。</text>
+<path d="M800 916V946" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="952" width="1536" height="156" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="988" font-size="28" font-weight="700" fill="#24374d">B② 六层神经网络编码｜每个token结合整句上下文更新表示</text>
+<text x="54" y="1029" font-size="24" font-weight="400" fill="#24374d">每层包含多头自注意力、前馈网络、残差连接和层归一化；本例每个token可结合前后文。</text>
+<text x="54" y="1067" font-size="24" font-weight="400" fill="#24374d">六层后，本机输出形状为(1, 9, 384)：1个句子、9个token、每个token有384个数。</text>
+<path d="M800 1108V1138" fill="none" stroke="#6b819b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="1144" width="1536" height="194" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="54" y="1180" font-size="28" font-weight="700" fill="#24374d">B③ 池化与归一化｜多个token向量合成一个句向量</text>
+<text x="54" y="1221" font-size="24" font-weight="400" fill="#24374d">按attention_mask把有效位置取平均（不计补齐位置PAD）；本例CLS与SEP也在有效位置内。</text>
+<text x="54" y="1259" font-size="24" font-weight="400" fill="#24374d">(1, 9, 384) → 平均池化(1, 384) → L2归一化 → 一个384维、长度约为1的句向量。</text>
+<text x="54" y="1297" font-size="24" font-weight="400" fill="#24374d">另一句独立走相同计算，程序再比较两个句向量的余弦相似度；第2章的FAQ例子从这里接下去。</text>
+</g></svg>

@@ -1,0 +1,769 @@
+{
+  "selection": "固定前24条基础题，每种服务2条；同一教师一次盲审每组，不是人类评测或BERTScore",
+  "groups": {
+    "base_f16": {
+      "n": 24,
+      "faithful": 22,
+      "readable": 22,
+      "specific": 13,
+      "checks": [
+        {
+          "id": "T001",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK acknowledges but doesn't specify lowering"
+        },
+        {
+          "id": "T002",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Says raise, matching open"
+        },
+        {
+          "id": "T003",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Stopping front porch fan matches turn off"
+        },
+        {
+          "id": "T004",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK, no device or action"
+        },
+        {
+          "id": "T005",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Deactivating porch light matches turn off"
+        },
+        {
+          "id": "T006",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK, no device or action"
+        },
+        {
+          "id": "T007",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Confirmed acknowledges but not specific"
+        },
+        {
+          "id": "T008",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Unlocked matches unlock"
+        },
+        {
+          "id": "T009",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Turning off hobby room lights matches"
+        },
+        {
+          "id": "T010",
+          "faithful": false,
+          "readable": false,
+          "specific": false,
+          "reason": "Empty reply fails"
+        },
+        {
+          "id": "T011",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Deck cleaner ready implies starting"
+        },
+        {
+          "id": "T012",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Stopping sofa cleaner matches stop"
+        },
+        {
+          "id": "T013",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK, no device or action"
+        },
+        {
+          "id": "T014",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Lift skylight blinds matches open"
+        },
+        {
+          "id": "T015",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK, no device or action"
+        },
+        {
+          "id": "T016",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK, no device or action"
+        },
+        {
+          "id": "T017",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Switching off back study light matches"
+        },
+        {
+          "id": "T018",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic OK, no device or action"
+        },
+        {
+          "id": "T019",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Sure acknowledges but not specific"
+        },
+        {
+          "id": "T020",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Unlocked matches unlock"
+        },
+        {
+          "id": "T021",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Deactivating attic lights matches turn off"
+        },
+        {
+          "id": "T022",
+          "faithful": false,
+          "readable": false,
+          "specific": false,
+          "reason": "Empty reply fails"
+        },
+        {
+          "id": "T023",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Vacuuming matches start"
+        },
+        {
+          "id": "T024",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Stopping hallway cleaner matches stop"
+        }
+      ],
+      "usage": {
+        "label": "blind_0",
+        "seconds": 2.3,
+        "usage": {
+          "prompt_tokens": 1152,
+          "completion_tokens": 705,
+          "total_tokens": 1857,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1152
+        },
+        "finish_reason": "stop"
+      }
+    },
+    "sft_f16": {
+      "n": 24,
+      "faithful": 22,
+      "readable": 24,
+      "specific": 15,
+      "checks": [
+        {
+          "id": "T001",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges closing garage door, matches cover.close_cover on motorcycle garage."
+        },
+        {
+          "id": "T002",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges opening blinds, matches cover.open_cover on bathroom blinds."
+        },
+        {
+          "id": "T003",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping front porch fan, matches fan.turn_off."
+        },
+        {
+          "id": "T004",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic 'turning on the fan' but no wrong device; acceptable though not specific."
+        },
+        {
+          "id": "T005",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating porch light, matches light.turn_off."
+        },
+        {
+          "id": "T006",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning on basement workshop light, matches light.turn_on."
+        },
+        {
+          "id": "T007",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Says 'locking the door' instead of fence gate; wrong device reference."
+        },
+        {
+          "id": "T008",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Says 'unlocking the door' instead of cinema room lock; wrong device reference."
+        },
+        {
+          "id": "T009",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating hobby room lights, matches switch.turn_off."
+        },
+        {
+          "id": "T010",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges lighting up garage workshop lights switch, matches switch.turn_on."
+        },
+        {
+          "id": "T011",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting back deck cleaner, matches vacuum.start."
+        },
+        {
+          "id": "T012",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges cancelling under sofa cleaner job, matches vacuum.stop."
+        },
+        {
+          "id": "T013",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges lowering guest room blinds, matches cover.close_cover."
+        },
+        {
+          "id": "T014",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges opening skylight blinds, matches cover.open_cover."
+        },
+        {
+          "id": "T015",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping nursery fan, matches fan.turn_off."
+        },
+        {
+          "id": "T016",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic 'turning on the fan' but no wrong device; acceptable though not specific."
+        },
+        {
+          "id": "T017",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating back study light, matches light.turn_off."
+        },
+        {
+          "id": "T018",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic 'turning on the light' but no wrong device; acceptable though not specific."
+        },
+        {
+          "id": "T019",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges locking laundry room lock, matches lock.lock."
+        },
+        {
+          "id": "T020",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Says 'unlocking the door' instead of laundry room lock; wrong device reference."
+        },
+        {
+          "id": "T021",
+          "faithful": false,
+          "readable": true,
+          "specific": false,
+          "reason": "Metaphorical reply does not acknowledge deactivating attic lights switch."
+        },
+        {
+          "id": "T022",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Generic 'turn on the light' but no wrong device; acceptable though not specific."
+        },
+        {
+          "id": "T023",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting hallway path cleaner, matches vacuum.start."
+        },
+        {
+          "id": "T024",
+          "faithful": false,
+          "readable": true,
+          "specific": false,
+          "reason": "Mentions 'vacuum by the lights', wrong device reference and unclear acknowledgement."
+        }
+      ],
+      "usage": {
+        "label": "blind_1",
+        "seconds": 3.0488,
+        "usage": {
+          "prompt_tokens": 1268,
+          "completion_tokens": 908,
+          "total_tokens": 2176,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1268
+        },
+        "finish_reason": "stop"
+      }
+    },
+    "sft_q8": {
+      "n": 24,
+      "faithful": 24,
+      "readable": 24,
+      "specific": 20,
+      "checks": [
+        {
+          "id": "T001",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges closing garage door"
+        },
+        {
+          "id": "T002",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges opening blinds"
+        },
+        {
+          "id": "T003",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping front porch fan"
+        },
+        {
+          "id": "T004",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning on fan"
+        },
+        {
+          "id": "T005",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating porch light"
+        },
+        {
+          "id": "T006",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning on light"
+        },
+        {
+          "id": "T007",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Says door instead of fence gate"
+        },
+        {
+          "id": "T008",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Says door instead of cinema room lock"
+        },
+        {
+          "id": "T009",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating hobby room lights"
+        },
+        {
+          "id": "T010",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning on garage workshop lights"
+        },
+        {
+          "id": "T011",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting back deck sweeper"
+        },
+        {
+          "id": "T012",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping under sofa cleaner"
+        },
+        {
+          "id": "T013",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges lowering guest room blinds"
+        },
+        {
+          "id": "T014",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges opening skylight blinds"
+        },
+        {
+          "id": "T015",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping nursery fan"
+        },
+        {
+          "id": "T016",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting laundry room fan"
+        },
+        {
+          "id": "T017",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating back study light"
+        },
+        {
+          "id": "T018",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning on light"
+        },
+        {
+          "id": "T019",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges locking laundry room lock"
+        },
+        {
+          "id": "T020",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Says door instead of laundry room lock"
+        },
+        {
+          "id": "T021",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Vague metaphor, no device mentioned"
+        },
+        {
+          "id": "T022",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning on light"
+        },
+        {
+          "id": "T023",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting hallway path cleaner"
+        },
+        {
+          "id": "T024",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping hallway path cleaner"
+        }
+      ],
+      "usage": {
+        "label": "blind_2",
+        "seconds": 2.1543,
+        "usage": {
+          "prompt_tokens": 1282,
+          "completion_tokens": 727,
+          "total_tokens": 2009,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1026
+        },
+        "finish_reason": "stop"
+      }
+    },
+    "sft_q4": {
+      "n": 24,
+      "faithful": 24,
+      "readable": 24,
+      "specific": 19,
+      "checks": [
+        {
+          "id": "T001",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges lowering motorcycle garage"
+        },
+        {
+          "id": "T002",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges raising first bathroom blinds"
+        },
+        {
+          "id": "T003",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning front porch fan off"
+        },
+        {
+          "id": "T004",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning back porch fan on"
+        },
+        {
+          "id": "T005",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating porch light"
+        },
+        {
+          "id": "T006",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges activating basement workshop light"
+        },
+        {
+          "id": "T007",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges locking fence gate"
+        },
+        {
+          "id": "T008",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Unlocking acknowledged but device not specified"
+        },
+        {
+          "id": "T009",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating hobby room light"
+        },
+        {
+          "id": "T010",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Turning on acknowledged but device not specified"
+        },
+        {
+          "id": "T011",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting back deck cleaner"
+        },
+        {
+          "id": "T012",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges stopping under sofa cleaner"
+        },
+        {
+          "id": "T013",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges lowering guest room blinds"
+        },
+        {
+          "id": "T014",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges raising skylight blinds"
+        },
+        {
+          "id": "T015",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges turning nursery fan off"
+        },
+        {
+          "id": "T016",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges activating laundry room fan"
+        },
+        {
+          "id": "T017",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating back study light"
+        },
+        {
+          "id": "T018",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges activating master bedroom light"
+        },
+        {
+          "id": "T019",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges securing laundry room lock"
+        },
+        {
+          "id": "T020",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Unlocking acknowledged but device not specified"
+        },
+        {
+          "id": "T021",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges deactivating attic lights switch"
+        },
+        {
+          "id": "T022",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Turning on acknowledged but device not specified"
+        },
+        {
+          "id": "T023",
+          "faithful": true,
+          "readable": true,
+          "specific": true,
+          "reason": "Acknowledges starting hallway vacuum"
+        },
+        {
+          "id": "T024",
+          "faithful": true,
+          "readable": true,
+          "specific": false,
+          "reason": "Stopping vacuum acknowledged but device not specified"
+        }
+      ],
+      "usage": {
+        "label": "blind_3",
+        "seconds": 2.746,
+        "usage": {
+          "prompt_tokens": 1279,
+          "completion_tokens": 733,
+          "total_tokens": 2012,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1279
+        },
+        "finish_reason": "stop"
+      }
+    }
+  }
+}

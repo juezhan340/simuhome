@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840">
+<title>LangChain与DeepSeek的交互：提示、工具选择、工具执行和观察回填</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627c96"/></marker></defs>
+<rect width="1600" height="840" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="32" y="44" font-size="34" font-weight="700" fill="#24374d">2.2 LangChain与DeepSeek：模型选工具，框架执行工具</text>
+<text x="32" y="84" font-size="24" font-weight="400" fill="#24374d">原SAGE使用LangChain；本轮通过DeepSeekChat接入模型，保留这条交互循环。</text>
+<rect x="32" y="128" width="568" height="570" rx="14" fill="#f6f8fd" stroke="#bdcde9" stroke-width="2"/>
+<text x="56" y="172" font-size="28" font-weight="700" fill="#24374d">本机：LangChain</text>
+<rect x="72" y="210" width="488" height="100" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="256.0" y="252.4" font-size="24" font-weight="400" fill="#24374d">A 组装提示</text>
+<text x="148.0" y="284.4" font-size="24" font-weight="400" fill="#24374d">用户指令＋工具说明＋观察历史</text>
+<rect x="634" y="220" width="292" height="88" rx="14" fill="#fff3e7" stroke="#dfc8b1" stroke-width="2"/>
+<text x="695.5" y="256.4" font-size="24" font-weight="400" fill="#24374d">DeepSeekChat</text>
+<text x="712.5" y="288.4" font-size="24" font-weight="400" fill="#24374d">API消息适配</text>
+<path d="M560 260H632" fill="none" stroke="#627c96" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M926 260H1054" fill="none" stroke="#627c96" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="944" y="242" font-size="22" font-weight="400" fill="#24374d">API请求</text>
+<rect x="1056" y="208" width="480" height="280" rx="14" fill="#e7f4ed" stroke="#a7cdb7" stroke-width="2"/>
+<text x="1215.0" y="308.4" font-size="24" font-weight="400" fill="#24374d">DeepSeek API</text>
+<text x="1225.0" y="340.4" font-size="24" font-weight="400" fill="#24374d">B 决定下一步</text>
+<text x="1108.5" y="372.4" font-size="24" font-weight="400" fill="#24374d">如：Action: user_preference_tool</text>
+<text x="1165.0" y="404.4" font-size="24" font-weight="400" fill="#24374d">并给出Action Input参数</text>
+<path d="M1056 456H562" fill="none" stroke="#627c96" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="654" y="437" font-size="26" font-weight="700" fill="#24374d">返回：工具名＋参数</text>
+<rect x="72" y="390" width="488" height="132" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="142.5" y="432.4" font-size="24" font-weight="400" fill="#24374d">C 解析Action，执行Python工具</text>
+<text x="184.0" y="464.4" font-size="24" font-weight="400" fill="#24374d">本例：调用用户偏好工具</text>
+<text x="220.0" y="496.4" font-size="24" font-weight="400" fill="#24374d">得到真实工具结果</text>
+<path d="M316 522V578" fill="none" stroke="#627c96" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="338" y="558" font-size="22" font-weight="400" fill="#24374d">工具结果</text>
+<rect x="72" y="580" width="488" height="92" rx="14" fill="#eaf1ff" stroke="#bdcde9" stroke-width="2"/>
+<text x="125.4921875" y="618.4" font-size="24" font-weight="400" fill="#24374d">D 把结果作为Observation追加历史</text>
+<text x="232.0" y="650.4" font-size="24" font-weight="400" fill="#24374d">再发下一轮提示</text>
+<path d="M72 626H46V260H70" fill="none" stroke="#627c96" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="720" y="594" font-size="26" font-weight="700" fill="#24374d">一轮结束后：</text>
+<text x="720" y="636" font-size="26" font-weight="400" fill="#24374d">工具结果随下一次提示再交给DeepSeek。</text>
+<text x="720" y="676" font-size="26" font-weight="400" fill="#24374d">DeepSeek据此继续选工具，或给出最终回答。</text>
+<rect x="32" y="734" width="1536" height="82" rx="14" fill="#fff3e7" stroke="#dfc8b1" stroke-width="2"/>
+<text x="303.5" y="784.1" font-size="26" font-weight="400" fill="#24374d">结束：DeepSeek返回Final Answer → LangChain返回最终回答，结束本次request。</text>
+</g></svg>
